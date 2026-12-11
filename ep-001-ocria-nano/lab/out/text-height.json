@@ -1,0 +1,352 @@
+[
+{
+"image": "zh-expense",
+"run": "150",
+"dpi": 150,
+"textPx": 24.5,
+"digitsOk": 12,
+"digits": 12,
+"cellsOk": 41,
+"cells": 52
+},
+{
+"image": "en-invoice",
+"run": "150",
+"dpi": 150,
+"textPx": 24.5,
+"digitsOk": 12,
+"digits": 12,
+"cellsOk": 52,
+"cells": 52
+},
+{
+"image": "zh-sparse",
+"run": "150",
+"dpi": 150,
+"textPx": 25.5,
+"digitsOk": 8,
+"digits": 8,
+"cellsOk": 35,
+"cells": 36
+},
+{
+"image": "zh-sparse-2x",
+"run": "150",
+"dpi": 150,
+"textPx": 59.3,
+"digitsOk": 0,
+"digits": 8,
+"cellsOk": 6,
+"cells": 36
+},
+{
+"image": "en-invoice-2x",
+"run": "150",
+"dpi": 150,
+"textPx": 50.1,
+"digitsOk": 12,
+"digits": 12,
+"cellsOk": 52,
+"cells": 52
+},
+{
+"image": "zh-expense",
+"run": "200",
+"dpi": 200,
+"textPx": 29.7,
+"digitsOk": 12,
+"digits": 12,
+"cellsOk": 41,
+"cells": 52
+},
+{
+"image": "en-invoice",
+"run": "200",
+"dpi": 200,
+"textPx": 29.7,
+"digitsOk": 12,
+"digits": 12,
+"cellsOk": 52,
+"cells": 52
+},
+{
+"image": "zh-sparse",
+"run": "200",
+"dpi": 200,
+"textPx": 35.7,
+"digitsOk": 8,
+"digits": 8,
+"cellsOk": 36,
+"cells": 36
+},
+{
+"image": "zh-sparse-2x",
+"run": "200",
+"dpi": 200,
+"textPx": 84.9,
+"digitsOk": 0,
+"digits": 8,
+"cellsOk": 7,
+"cells": 36
+},
+{
+"image": "en-invoice-2x",
+"run": "200",
+"dpi": 200,
+"textPx": 71.3,
+"digitsOk": 12,
+"digits": 12,
+"cellsOk": 52,
+"cells": 52
+},
+{
+"image": "zh-expense",
+"run": "250",
+"dpi": 250,
+"textPx": 39.9,
+"digitsOk": 11,
+"digits": 12,
+"cellsOk": 50,
+"cells": 52
+},
+{
+"image": "en-invoice",
+"run": "250",
+"dpi": 250,
+"textPx": 39.9,
+"digitsOk": 12,
+"digits": 12,
+"cellsOk": 52,
+"cells": 52
+},
+{
+"image": "zh-sparse",
+"run": "250",
+"dpi": 250,
+"textPx": 52.3,
+"digitsOk": 5,
+"digits": 8,
+"cellsOk": 32,
+"cells": 36
+},
+{
+"image": "zh-sparse-2x",
+"run": "250",
+"dpi": 250,
+"textPx": 106.2,
+"digitsOk": 7,
+"digits": 8,
+"cellsOk": 30,
+"cells": 36
+},
+{
+"image": "en-invoice-2x",
+"run": "250",
+"dpi": 250,
+"textPx": 86.2,
+"digitsOk": 12,
+"digits": 12,
+"cellsOk": 51,
+"cells": 52
+},
+{
+"image": "zh-expense",
+"run": "300",
+"dpi": 300,
+"textPx": 50.1,
+"digitsOk": 12,
+"digits": 12,
+"cellsOk": 43,
+"cells": 52
+},
+{
+"image": "en-invoice",
+"run": "300",
+"dpi": 300,
+"textPx": 50.1,
+"digitsOk": 12,
+"digits": 12,
+"cellsOk": 52,
+"cells": 52
+},
+{
+"image": "zh-sparse",
+"run": "300",
+"dpi": 300,
+"textPx": 59.3,
+"digitsOk": 0,
+"digits": 8,
+"cellsOk": 7,
+"cells": 36
+},
+{
+"image": "zh-sparse-2x",
+"run": "300",
+"dpi": 300,
+"textPx": 126.2,
+"digitsOk": 6,
+"digits": 8,
+"cellsOk": 30,
+"cells": 36
+},
+{
+"image": "en-invoice-2x",
+"run": "300",
+"dpi": 300,
+"textPx": 103.5,
+"digitsOk": 12,
+"digits": 12,
+"cellsOk": 52,
+"cells": 52
+},
+{
+"image": "zh-expense",
+"run": "400",
+"dpi": 400,
+"textPx": 71.9,
+"digitsOk": 8,
+"digits": 12,
+"cellsOk": 44,
+"cells": 52
+},
+{
+"image": "en-invoice",
+"run": "400",
+"dpi": 400,
+"textPx": 69.0,
+"digitsOk": 12,
+"digits": 12,
+"cellsOk": 52,
+"cells": 52
+},
+{
+"image": "zh-sparse",
+"run": "400",
+"dpi": 400,
+"textPx": 89.7,
+"digitsOk": 0,
+"digits": 8,
+"cellsOk": 8,
+"cells": 36
+},
+{
+"image": "zh-sparse-2x",
+"run": "400",
+"dpi": 400,
+"textPx": 171.5,
+"digitsOk": 8,
+"digits": 8,
+"cellsOk": 32,
+"cells": 36
+},
+{
+"image": "en-invoice-2x",
+"run": "400",
+"dpi": 400,
+"textPx": 142.6,
+"digitsOk": 12,
+"digits": 12,
+"cellsOk": 51,
+"cells": 52
+},
+{
+"image": "zh-expense",
+"run": "auto",
+"dpi": 200,
+"textPx": 29.7,
+"digitsOk": 12,
+"digits": 12,
+"cellsOk": 41,
+"cells": 52
+},
+{
+"image": "en-invoice",
+"run": "auto",
+"dpi": 200,
+"textPx": 29.7,
+"digitsOk": 12,
+"digits": 12,
+"cellsOk": 52,
+"cells": 52
+},
+{
+"image": "zh-sparse",
+"run": "auto",
+"dpi": 200,
+"textPx": 35.7,
+"digitsOk": 8,
+"digits": 8,
+"cellsOk": 36,
+"cells": 36
+},
+{
+"image": "zh-sparse-2x",
+"run": "auto",
+"dpi": 78,
+"textPx": 24.9,
+"digitsOk": 8,
+"digits": 8,
+"cellsOk": 36,
+"cells": 36
+},
+{
+"image": "en-invoice-2x",
+"run": "auto",
+"dpi": 93,
+"textPx": 29.7,
+"digitsOk": 12,
+"digits": 12,
+"cellsOk": 52,
+"cells": 52
+},
+{
+"image": "zh-expense",
+"run": "default",
+"dpi": 250,
+"textPx": 39.9,
+"digitsOk": 11,
+"digits": 12,
+"cellsOk": 50,
+"cells": 52
+},
+{
+"image": "en-invoice",
+"run": "default",
+"dpi": 250,
+"textPx": 39.9,
+"digitsOk": 12,
+"digits": 12,
+"cellsOk": 52,
+"cells": 52
+},
+{
+"image": "zh-sparse",
+"run": "default",
+"dpi": 250,
+"textPx": 52.3,
+"digitsOk": 5,
+"digits": 8,
+"cellsOk": 32,
+"cells": 36
+},
+{
+"image": "zh-sparse-2x",
+"run": "default",
+"dpi": 250,
+"textPx": 106.2,
+"digitsOk": 7,
+"digits": 8,
+"cellsOk": 30,
+"cells": 36
+},
+{
+"image": "en-invoice-2x",
+"run": "default",
+"dpi": 250,
+"textPx": 86.2,
+"digitsOk": 12,
+"digits": 12,
+"cellsOk": 51,
+"cells": 52
+}
+]

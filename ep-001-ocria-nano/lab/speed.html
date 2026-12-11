@@ -1,0 +1,24 @@
+<!DOCTYPE html><meta charset="utf-8"><title>speed</title>
+<!-- 由 browser_speed.py 在沙盒的 Chromium 裡打開：量 LiteParse WASM＋OCRia-nano 在瀏覽器裡的真實速度 -->
+<script type="module">
+import init, { LiteParse, OcriaNano } from "../pkg/node_modules/@llamaindex/liteparse-wasm/pkg/liteparse_wasm.js";
+const q = new URLSearchParams(location.search), out = {};
+try {
+  const t0 = performance.now();
+  await init();
+  out.initMs = Math.round(performance.now() - t0); // 下載＋編譯 23 MB 的 wasm
+  const scripts = (q.get("scripts") || "latin,cjk").split(","), layout = q.get("layout") !== "0";
+  let t = performance.now();
+  const o = await OcriaNano.fromUrl({ scripts, layout });
+  // loadMs＝下載並載入模型；firstUseMs＝引擎＋模型
+  out.loadMs = Math.round(performance.now() - t); out.firstUseMs = Math.round(performance.now() - t0); out.scripts = scripts; out.layout = layout;
+  const p = LiteParse.withOcriaNano({ ocrEnabled: true, outputFormat: "markdown", extractBlocks: layout }, o);
+  out.images = {};
+  for (const name of (q.get("imgs") || "hello.png").split(",")) {
+    const bytes = new Uint8Array(await (await fetch(name)).arrayBuffer());
+    t = performance.now(); const r = await p.parse(bytes);
+    out.images[name] = { parseMs: Math.round(performance.now() - t), items: r.pages[0].textItems.length, text: r.text.slice(0, 300) };
+  }
+} catch (e) { out.error = String(e && e.stack || e); }
+window.__done = out;
+</script>

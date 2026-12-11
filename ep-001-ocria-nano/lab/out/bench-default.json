@@ -1,0 +1,676 @@
+{
+ "tool": "@llamaindex/liteparse-wasm 2.23.3 + OCRia-nano v1.5.0（latin+cjk, layout）",
+ "node": "v26.15.0",
+ "dpi": "預設（250）",
+ "imageDpi": "沒有 dpi 資訊，LiteParse 當成 150",
+ "scale": 1.67,
+ "runs": 3,
+ "loadModelsMs": 19242,
+ "date": "2026-12-11T12:54:06.971Z",
+ "images": {
+  "zh-expense": {
+   "size": [
+    4,
+    13
+   ],
+   "dpiUsed": 250,
+   "textItems": 44,
+   "loneDigitItems": 6,
+   "minConfidence": 0.939,
+   "medianMs": 4456,
+   "runsMs": [
+    4453,
+    4456,
+    4738
+   ],
+   "gridMjs": {
+    "shape": [
+     13,
+     4
+    ],
+    "rowsMissing": 0,
+    "cellsExact": 50,
+    "cellsTotal": 52,
+    "charAccuracy": 0.988,
+    "singleDigitCells": 12,
+    "singleDigitOk": 11,
+    "wrong": [
+     {
+      "row": 2,
+      "col": 2,
+      "want": "2",
+      "got": ""
+     },
+     {
+      "row": 2,
+      "col": 3,
+      "want": "2,400",
+      "got": "22,400"
+     }
+    ],
+    "flagged": 12,
+    "flaggedWrongCaught": 1,
+    "flaggedButRight": 11
+   },
+   "layoutNet": {
+    "tableFound": true,
+    "blocks": [
+     "merged_table"
+    ],
+    "shape": [
+     13,
+     4
+    ],
+    "rowsMissing": 0,
+    "cellsExact": 50,
+    "cellsTotal": 52,
+    "charAccuracy": 0.988,
+    "singleDigitCells": 12,
+    "singleDigitOk": 11,
+    "wrong": [
+     {
+      "row": 2,
+      "col": 2,
+      "want": "2",
+      "got": ""
+     },
+     {
+      "row": 2,
+      "col": 3,
+      "want": "2,400",
+      "got": "22,400"
+     }
+    ]
+   }
+  },
+  "en-invoice": {
+   "size": [
+    4,
+    13
+   ],
+   "dpiUsed": 250,
+   "textItems": 43,
+   "loneDigitItems": 4,
+   "minConfidence": 0.945,
+   "medianMs": 2239,
+   "runsMs": [
+    2219,
+    2239,
+    2260
+   ],
+   "gridMjs": {
+    "shape": [
+     13,
+     4
+    ],
+    "rowsMissing": 0,
+    "cellsExact": 52,
+    "cellsTotal": 52,
+    "charAccuracy": 1,
+    "singleDigitCells": 12,
+    "singleDigitOk": 12,
+    "wrong": [],
+    "flagged": 0,
+    "flaggedWrongCaught": 0,
+    "flaggedButRight": 0
+   },
+   "layoutNet": {
+    "tableFound": true,
+    "blocks": [
+     "merged_table"
+    ],
+    "shape": [
+     13,
+     4
+    ],
+    "rowsMissing": 0,
+    "cellsExact": 34,
+    "cellsTotal": 52,
+    "charAccuracy": 0.9239,
+    "singleDigitCells": 12,
+    "singleDigitOk": 4,
+    "wrong": [
+     {
+      "row": 0,
+      "col": 2,
+      "want": "Qty",
+      "got": ""
+     },
+     {
+      "row": 0,
+      "col": 3,
+      "want": "Amount",
+      "got": "Qty Amount"
+     },
+     {
+      "row": 1,
+      "col": 2,
+      "want": "5",
+      "got": ""
+     },
+     {
+      "row": 1,
+      "col": 3,
+      "want": "989.28",
+      "got": "5 989.28"
+     },
+     {
+      "row": 2,
+      "col": 2,
+      "want": "3",
+      "got": ""
+     },
+     {
+      "row": 2,
+      "col": 3,
+      "want": "924.01",
+      "got": "3 924.01"
+     },
+     {
+      "row": 3,
+      "col": 2,
+      "want": "4",
+      "got": ""
+     },
+     {
+      "row": 3,
+      "col": 3,
+      "want": "838.69",
+      "got": "4 838.69"
+     },
+     {
+      "row": 4,
+      "col": 2,
+      "want": "3",
+      "got": ""
+     },
+     {
+      "row": 4,
+      "col": 3,
+      "want": "387.22",
+      "got": "3 387.22"
+     },
+     {
+      "row": 8,
+      "col": 2,
+      "want": "2",
+      "got": ""
+     },
+     {
+      "row": 8,
+      "col": 3,
+      "want": "695.69",
+      "got": "2 695.69"
+     },
+     {
+      "row": 9,
+      "col": 2,
+      "want": "8",
+      "got": ""
+     },
+     {
+      "row": 9,
+      "col": 3,
+      "want": "312.94",
+      "got": "8 312.94"
+     },
+     {
+      "row": 10,
+      "col": 2,
+      "want": "8",
+      "got": ""
+     },
+     {
+      "row": 10,
+      "col": 3,
+      "want": "440.67",
+      "got": "8 440.67"
+     }
+    ]
+   }
+  },
+  "zh-sparse": {
+   "size": [
+    4,
+    9
+   ],
+   "dpiUsed": 250,
+   "textItems": 26,
+   "loneDigitItems": 5,
+   "minConfidence": 0.888,
+   "medianMs": 1783,
+   "runsMs": [
+    1780,
+    1783,
+    1882
+   ],
+   "gridMjs": {
+    "shape": [
+     9,
+     4
+    ],
+    "rowsMissing": 0,
+    "cellsExact": 32,
+    "cellsTotal": 36,
+    "charAccuracy": 0.9661,
+    "singleDigitCells": 8,
+    "singleDigitOk": 5,
+    "wrong": [
+     {
+      "row": 1,
+      "col": 1,
+      "want": "1",
+      "got": ""
+     },
+     {
+      "row": 3,
+      "col": 1,
+      "want": "1",
+      "got": ""
+     },
+     {
+      "row": 4,
+      "col": 1,
+      "want": "1",
+      "got": ""
+     },
+     {
+      "row": 7,
+      "col": 0,
+      "want": "宜蘭分店",
+      "got": "宜蘭分店 店"
+     }
+    ],
+    "flagged": 8,
+    "flaggedWrongCaught": 3,
+    "flaggedButRight": 5
+   },
+   "layoutNet": {
+    "tableFound": false,
+    "blocks": [
+     "heading",
+     "paragraph",
+     "paragraph",
+     "paragraph",
+     "paragraph",
+     "paragraph",
+     "paragraph",
+     "paragraph",
+     "paragraph",
+     "paragraph",
+     "paragraph",
+     "paragraph",
+     "paragraph",
+     "paragraph",
+     "paragraph"
+    ],
+    "shape": [
+     0,
+     0
+    ],
+    "rowsMissing": 9,
+    "cellsExact": 0,
+    "cellsTotal": 36,
+    "charAccuracy": 0,
+    "singleDigitCells": 8,
+    "singleDigitOk": 0,
+    "wrong": [
+     {
+      "row": 0,
+      "col": 0,
+      "want": "單位",
+      "got": null
+     },
+     {
+      "row": 0,
+      "col": 1,
+      "want": "筆數",
+      "got": null
+     },
+     {
+      "row": 0,
+      "col": 2,
+      "want": "金額",
+      "got": null
+     },
+     {
+      "row": 0,
+      "col": 3,
+      "want": "狀態",
+      "got": null
+     },
+     {
+      "row": 1,
+      "col": 0,
+      "want": "台北分店",
+      "got": null
+     },
+     {
+      "row": 1,
+      "col": 1,
+      "want": "1",
+      "got": null
+     },
+     {
+      "row": 1,
+      "col": 2,
+      "want": "29,889",
+      "got": null
+     },
+     {
+      "row": 1,
+      "col": 3,
+      "want": "已退回",
+      "got": null
+     },
+     {
+      "row": 2,
+      "col": 0,
+      "want": "新竹分店",
+      "got": null
+     },
+     {
+      "row": 2,
+      "col": 1,
+      "want": "1",
+      "got": null
+     },
+     {
+      "row": 2,
+      "col": 2,
+      "want": "81,993",
+      "got": null
+     },
+     {
+      "row": 2,
+      "col": 3,
+      "want": "待確認",
+      "got": null
+     },
+     {
+      "row": 3,
+      "col": 0,
+      "want": "台中分店",
+      "got": null
+     },
+     {
+      "row": 3,
+      "col": 1,
+      "want": "1",
+      "got": null
+     },
+     {
+      "row": 3,
+      "col": 2,
+      "want": "41,437",
+      "got": null
+     },
+     {
+      "row": 3,
+      "col": 3,
+      "want": "待確認",
+      "got": null
+     }
+    ]
+   }
+  },
+  "zh-sparse-2x": {
+   "size": [
+    4,
+    9
+   ],
+   "dpiUsed": 250,
+   "textItems": 28,
+   "loneDigitItems": 5,
+   "minConfidence": 0.569,
+   "medianMs": 2379,
+   "runsMs": [
+    2368,
+    2379,
+    2488
+   ],
+   "gridMjs": {
+    "shape": [
+     9,
+     4
+    ],
+    "rowsMissing": 0,
+    "cellsExact": 30,
+    "cellsTotal": 36,
+    "charAccuracy": 0.9068,
+    "singleDigitCells": 8,
+    "singleDigitOk": 7,
+    "wrong": [
+     {
+      "row": 0,
+      "col": 1,
+      "want": "筆數",
+      "got": ""
+     },
+     {
+      "row": 0,
+      "col": 2,
+      "want": "金額",
+      "got": "立谷"
+     },
+     {
+      "row": 2,
+      "col": 3,
+      "want": "待確認",
+      "got": "待確認 確認"
+     },
+     {
+      "row": 5,
+      "col": 3,
+      "want": "正常",
+      "got": "正E定"
+     },
+     {
+      "row": 8,
+      "col": 0,
+      "want": "嘉義分店",
+      "got": "嘉義分店 嘉義"
+     },
+     {
+      "row": 8,
+      "col": 1,
+      "want": "1",
+      "got": "1 1"
+     }
+    ],
+    "flagged": 3,
+    "flaggedWrongCaught": 3,
+    "flaggedButRight": 0
+   },
+   "layoutNet": {
+    "tableFound": false,
+    "blocks": [
+     "paragraph",
+     "paragraph",
+     "paragraph",
+     "paragraph",
+     "paragraph",
+     "paragraph",
+     "paragraph",
+     "paragraph",
+     "paragraph",
+     "paragraph",
+     "paragraph",
+     "paragraph",
+     "paragraph"
+    ],
+    "shape": [
+     0,
+     0
+    ],
+    "rowsMissing": 9,
+    "cellsExact": 0,
+    "cellsTotal": 36,
+    "charAccuracy": 0,
+    "singleDigitCells": 8,
+    "singleDigitOk": 0,
+    "wrong": [
+     {
+      "row": 0,
+      "col": 0,
+      "want": "單位",
+      "got": null
+     },
+     {
+      "row": 0,
+      "col": 1,
+      "want": "筆數",
+      "got": null
+     },
+     {
+      "row": 0,
+      "col": 2,
+      "want": "金額",
+      "got": null
+     },
+     {
+      "row": 0,
+      "col": 3,
+      "want": "狀態",
+      "got": null
+     },
+     {
+      "row": 1,
+      "col": 0,
+      "want": "台北分店",
+      "got": null
+     },
+     {
+      "row": 1,
+      "col": 1,
+      "want": "1",
+      "got": null
+     },
+     {
+      "row": 1,
+      "col": 2,
+      "want": "29,889",
+      "got": null
+     },
+     {
+      "row": 1,
+      "col": 3,
+      "want": "已退回",
+      "got": null
+     },
+     {
+      "row": 2,
+      "col": 0,
+      "want": "新竹分店",
+      "got": null
+     },
+     {
+      "row": 2,
+      "col": 1,
+      "want": "1",
+      "got": null
+     },
+     {
+      "row": 2,
+      "col": 2,
+      "want": "81,993",
+      "got": null
+     },
+     {
+      "row": 2,
+      "col": 3,
+      "want": "待確認",
+      "got": null
+     },
+     {
+      "row": 3,
+      "col": 0,
+      "want": "台中分店",
+      "got": null
+     },
+     {
+      "row": 3,
+      "col": 1,
+      "want": "1",
+      "got": null
+     },
+     {
+      "row": 3,
+      "col": 2,
+      "want": "41,437",
+      "got": null
+     },
+     {
+      "row": 3,
+      "col": 3,
+      "want": "待確認",
+      "got": null
+     }
+    ]
+   }
+  },
+  "en-invoice-2x": {
+   "size": [
+    4,
+    13
+   ],
+   "dpiUsed": 250,
+   "textItems": 31,
+   "loneDigitItems": 4,
+   "minConfidence": 0.953,
+   "medianMs": 2456,
+   "runsMs": [
+    2451,
+    2456,
+    2559
+   ],
+   "gridMjs": {
+    "shape": [
+     13,
+     4
+    ],
+    "rowsMissing": 0,
+    "cellsExact": 51,
+    "cellsTotal": 52,
+    "charAccuracy": 0.9965,
+    "singleDigitCells": 12,
+    "singleDigitOk": 12,
+    "wrong": [
+     {
+      "row": 6,
+      "col": 0,
+      "want": "INV-2605",
+      "got": "INV-2605 5"
+     }
+    ],
+    "flagged": 0,
+    "flaggedWrongCaught": 0,
+    "flaggedButRight": 0
+   },
+   "layoutNet": {
+    "tableFound": true,
+    "blocks": [
+     "merged_table"
+    ],
+    "shape": [
+     13,
+     4
+    ],
+    "rowsMissing": 0,
+    "cellsExact": 51,
+    "cellsTotal": 52,
+    "charAccuracy": 0.9965,
+    "singleDigitCells": 12,
+    "singleDigitOk": 12,
+    "wrong": [
+     {
+      "row": 6,
+      "col": 0,
+      "want": "INV-2605",
+      "got": "INV-2605 5"
+     }
+    ]
+   }
+  }
+ }
+}

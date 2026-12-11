@@ -1,0 +1,9 @@
+# 2026-12-11 19:31 第一次跑 bench_tables.mjs（舊版）的原始輸出：沙盒映像當時是 x86、在 M2 上被 qemu 模擬。中文帳目一張讀 3 次的時間是 338–349 秒（原生 arm64 後 4.5 秒，見 bench-default.json）。超過 25 分鐘被終止（exit 124，sandbox.log 19:57）。這份是 20:53 從那次執行的終端輸出存下來的。
+▶ 沙盒（/Users/Shared/ai-explorer-sandbox/work/20261211-1927 → /work）：cd lab && ls /usr/share/fonts/truetype/wqy/ && python3 make_tables.py && node bench_tables.mjs
+wqy-zenhei.ttc
+{'zh-expense': '12 列 × 4 欄', 'en-invoice': '12 列 × 4 欄', 'zh-sparse': '8 列 × 4 欄'}
+zh-expense {"rows":12,"cols":4,"tableFound":false,"gridShape":[0,0],"cellsExact":0,"cellsTotal":52,"charAccuracy":0,"singleDigitCells":12,"singleDigitOk":0,"loneDigitTextItems":7,"minConfidence":0.833,"medianMs":341682,"runsMs":[338811,341682,348789],"wrong":[{"row":0,"col":0,"want":"日期","got":null},{"row":0,"col":1,"want":"項目","got":null},{"row":0,"col":2,"want":"數量","got":null},{"row":0,"col":3,"want":"金額","got":null},{"row":1,"col":0,"want":"12/01","got":null},{"row":1,"col":1,"want":"咖啡豆","got":null}]}
+
+✖ 超過 1500 秒，已中止
+
+[exited with code 124]

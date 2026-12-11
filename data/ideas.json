@@ -1,1 +1,32 @@
-[]
+[
+ {
+  "id": "ep-001-1",
+  "episode": "ep-001",
+  "no": 1,
+  "title": "記帳士的截圖對帳工具",
+  "pitch": "客戶傳來的對帳單、報表截圖，在事務所電腦上整批轉成 CSV，資料不出門。要賣給別人用，得先跟 LlamaIndex 談模型授權，或換成 Tesseract（另一個免費的讀字程式）。",
+  "effort": "一個月",
+  "value": "按月收費的桌面工具（模型要另談商用授權）",
+  "starred": false
+ },
+ {
+  "id": "ep-001-2",
+  "episode": "ep-001",
+  "no": 1,
+  "title": "右鍵「把表格複製成 Excel」",
+  "pitch": "瀏覽器擴充功能：在網頁圖片上按右鍵，直接把裡面的表格複製成可以貼進試算表的格式。",
+  "effort": "一個週末",
+  "value": "免費擴充功能，累積使用者",
+  "starred": false
+ },
+ {
+  "id": "ep-001-3",
+  "episode": "ep-001",
+  "no": 1,
+  "title": "macOS 選單列截表",
+  "pitch": "按快捷鍵框選螢幕上的表格，幾秒後剪貼簿裡就是 Excel 格式；Mac 版的 LiteParse 用全部核心，會比瀏覽器快。",
+  "effort": "一個月",
+  "value": "Mac App Store 一次買斷（模型要另談商用授權）",
+  "starred": false
+ }
+]

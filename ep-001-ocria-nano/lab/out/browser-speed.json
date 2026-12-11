@@ -1,0 +1,28 @@
+{
+ "initMs": 52,
+ "loadMs": 5623,
+ "firstUseMs": 5675,
+ "images": {
+  "tables/zh-expense.png": {
+   "parseMs": 4338,
+   "items": 44,
+   "text": "| 日期 | 項目 | 數量 金額 |\n|---|---|---|\n| 12/01 咖啡豆 |  | 8 1,235 |\n| 12/02 牛奶 |  | 22,400 |\n| 12/03 紙杯 |  | 5 3,319 |\n| 12/04 吸管 |  | 7 1,063 |\n| 12/05 糖漿 |  | 4 3,565 |\n|  | 12/06 抹茶粉 | 4 3,988 |\n|  | 12/07 可可粉 | 4 2,795 |\n| 12/08 冰塊 |  | 3 4,081 |\n|  | 12/09 外送費 | 6 1,201 |\n|  | 12/10 清潔劑 | 2 2,511 |\n| "
+  },
+  "tables/en-invoice.png": {
+   "parseMs": 1955,
+   "items": 43,
+   "text": "| Invoice | Customer | Qty Amount |\n|---|---|---|\n| INV-2600 Initech |  | 5 989.28 |\n| INV-2601 Initech |  | 3 924.01 |\n| INV-2602 Globex |  | 4 838.69 |\n| INV-2603 Hooli |  | 3 387.22 |\n|  | INV-2604 Umbrella Co | 8 975.44 |\n| INV-2605 Initech |  | 7 501.86 |\n|  | INV-2606 Umbrella Co | 4 528.86 |\n"
+  },
+  "tables/zh-sparse.png": {
+   "parseMs": 1555,
+   "items": 26,
+   "text": "| 單位 台北分店 | 筆數 金額 | 狀態 29,889 已退回 |\n|---|---|---|\n| 新竹分店 1 台中分店 |  | 81,993 待確認 41,437 待確認 |\n| 台南分店 高雄分店 1 |  | 45,293 待確認 87,918 正常 |\n| 花蓮分店 宜蘭分店 店 | 1 | 60,285 正常 56,775 已退回 |\n\n1\n\n嘉義分店 11,184 已退回\n\n1"
+  },
+  "tables/zh-sparse-2x.png": {
+   "parseMs": 2161,
+   "items": 28,
+   "text": "單位\n\n台北分店 1\n\n新竹分店 1\n\n台中分店 1\n\n台南分店 1 高雄分店 1 花蓮分店\n\n1\n\n宜蘭分店 1 嘉義分店 1 1\n\n嘉義\n\n狀態\n\n立谷\n\n29,889 已退回 81,993 待確認\n\n確認\n\n41,437 待確認 45,293 待確認\n\n87,918 正E定 60,285\n\n正常\n\n56,775 已退回\n\n11,184 已退回"
+  }
+ },
+ "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36"
+}

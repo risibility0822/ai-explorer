@@ -1,1 +1,45 @@
-[]
+[
+ {
+  "runId": "20261211-1927",
+  "startedAt": "2026-12-11T19:27:49+08:00",
+  "endedAt": "2026-12-11T21:16:19+08:00",
+  "status": "ok",
+  "episode": "ep-001",
+  "note": "",
+  "steps": {
+   "palette": "pass",
+   "check": "pass",
+   "qa": "pass",
+   "register": "pass",
+   "build": "pass",
+   "review": "pass",
+   "design": "pass"
+  },
+  "review": {
+   "content": {
+    "verdict": "revise",
+    "scores": {
+     "正確性": 4,
+     "Demo 真實可玩": 5,
+     "原型與需求": 4,
+     "深度與洞見": 4,
+     "新穎與價值": 4,
+     "原創與有趣": 4
+    },
+    "rounds": 2,
+    "mustFix": 9,
+    "fixed": 3
+   },
+   "design": {
+    "verdict": "revise",
+    "scores": {
+     "一眼抓重點": 4,
+     "設計與完成度": 3
+    },
+    "rounds": 2,
+    "mustFix": 13,
+    "fixed": 5
+   }
+  }
+ }
+]

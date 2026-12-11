@@ -1,1 +1,63 @@
-[]
+[
+ {
+  "no": 1,
+  "id": "ep-001",
+  "date": "2026-12-11",
+  "title": "截圖裡的表格，幾秒變成試算表，檔案不用上傳（LiteParse＋OCRia-nano-1.5）",
+  "oneliner": "LlamaIndex 的讀字模型 OCRia-nano-1.5 能在瀏覽器裡跑。我們用它做了「截表」：表格截圖丟進來，幾秒後變成可以改、可以下載的表格；也實測到字的大小會讓單獨的「1」或兩個字的中文詞整批漏掉。",
+  "domain": "模型",
+  "format": "單品",
+  "tier": "新星",
+  "lens": "厲害",
+  "resources": [
+   {
+    "name": "run-llama/liteparse",
+    "url": "https://github.com/run-llama/liteparse",
+    "license": "Apache-2.0",
+    "stars": "13,690（2026-12-11）",
+    "lang": "Rust",
+    "role": "main",
+    "title": "LiteParse＋OCRia-nano-1.5",
+    "what": "能在瀏覽器裡讀字的開源文件解析器",
+    "commercial": "程式可商用，模型另計"
+   },
+   {
+    "name": "llamaindex/OCRia-nano",
+    "url": "https://huggingface.co/llamaindex/OCRia-nano",
+    "license": "OCRia-nano Model License（改自 Open RAIL-M）",
+    "stars": "606 讚（2026-12-11）",
+    "lang": "ONNX",
+    "role": "support",
+    "what": "32M 參數的讀字與版面模型（v1.5.0）"
+   }
+  ],
+  "demo": "原型「截表」：表格截圖、照片或 PDF 第一頁丟進來，在瀏覽器裡讀成可以改的表格，標出可疑格，下載 CSV 或貼進 Excel。",
+  "highlights": [
+   "瀏覽器裡讀一張 8–12 列的表格截圖約 2–4 秒（1.6–4.3 秒）；第一次下載並載入模型 5.6 秒",
+   "字被放到約 60–90 像素高時，單獨的「1」一個都讀不到（GitHub #615、#757 回報過）",
+   "先量字高再挑 dpi：52 個個位數全對，紅筆標的 8 格有 7 格真的讀錯；但中文帳目的兩字品名會漏"
+  ],
+  "tags": [
+   "OCR",
+   "WebAssembly",
+   "表格",
+   "LlamaIndex",
+   "離線"
+  ],
+  "novelty": {
+   "kind": "new-model",
+   "date": "2026-12-07",
+   "version": "v1.5.0",
+   "evidence": "https://huggingface.co/llamaindex/OCRia-nano/commit/ed2c3847a0（Release OCRia-nano v1.5.0，2026-12-07）；官方部落格 2026-12-10",
+   "why": "12 月 7 日剛發布的 1.5 版：模型變大，表格與多語言都更準"
+  },
+  "prototype": {
+   "name": "截表",
+   "pitch": "把表格截圖變成 CSV，資料不離開瀏覽器"
+  },
+  "path": "ep-001-ocria-nano/",
+  "lab": "ep-001-ocria-nano/lab",
+  "thumb": "ep-001-ocria-nano/og.jpg",
+  "createdAt": "2026-12-11T21:16:18+08:00"
+ }
+]

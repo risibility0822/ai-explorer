@@ -1,0 +1,192 @@
+{
+ "content": [
+  {
+   "round": 1,
+   "at": "2026-12-11T20:52:47+08:00",
+   "verdict": "revise",
+   "scores": {
+    "正確性": 2,
+    "Demo 真實可玩": 4,
+    "原型與需求": 3,
+    "深度與洞見": 3,
+    "新穎與價值": 3,
+    "原創與有趣": 4
+   },
+   "must_fix": [
+    "Bench bug changes a conclusion. bench_tables.mjs line `find(b => b.kind === \"table\")` misses `merged_table`, but bench-default.json shows zh-expense, en-invoice and en-invoice-2x all as merged_table. zh-expense-default.md's LiteParse markdown is a complete table with the same errors as grid.mjs. Fix: count table and merged_table (or score the LiteParse markdown table directly), re-run the default and auto benches in the sandbox, then rewrite the third finding's caption ('5 張都沒認出表格'), the findings h2 '自己排表格比內建的準', and the README/run notes to match the new numbers (likely 'built-in table recognizes ruled tables; ours wins on borderless and sparse tables').",
+    "The zh-expense errors are mischaracterized. In bench-auto.json (the demo's actual path, 200 dpi), 中文帳目 has 11 wrong cells: besides the header row, six two-character item names (牛奶, 吸管, 糖漿, 冰塊, 蛋糕, 餅乾) are blank and 紙杯 reads 'AEEM'. Fix: the third finding's caption, the gaps bullet '灰底的表頭有時整列漏讀', and meta.prototype.gaps must say that short two-character Chinese words get dropped as a batch at 200 dpi (the same short-token problem as #670 and #757). Since 中文帳目 is the first sample button, add a note next to the demo or in the 'watch' box too.",
+    "E4 doesn't match its source. meta.prototype.evidence E4, the page's source #8 and prototype.md all call https://news.ycombinator.com/item?id=50651970 'Show HN: OCRia-nano-1, OCR at 8.1M parameters', 2026-11-26. That item is actually a link post titled 'OCRia-Nano-1' by Retro_Dev, 2 points, 0 comments. Fix: switch to the real Show HN, https://news.ycombinator.com/item?id=50615375 (cheesyFish, 2026-11-23, 9 points), or keep the URL and correct the title and signal. In prototype.md, change E3's 'OCRia-1 討論串' to that Show HN thread.",
+    "Ideas 1 and 3 contradict the model license. LICENSE Attachment A 2(c) together with definition (o) says any software product offering extraction of tables from documents that competes with LlamaParse needs a commercial license whatever the company's size. Idea 1 says '按月收費的桌面工具…小事務所在模型的免費門檻內' and idea 3 is a paid Mac App Store app, which is the opposite. Fix: in meta.ideas[0].pitch and value, ideas[2].value, and the page's ideas section, state that selling a table-extraction product needs a separate license from LlamaIndex (or swap the OCR engine), and delete '在免費門檻內'.",
+    "'第一次載入 5.7 秒' is mislabeled. speed.html starts the timer after `await init()`, so loadMs only covers OcriaNano.fromUrl (the 12.5 MB model download plus load), not the 23 MB wasm download and compile. Fix: in the first finding's bar label, aria-label and caption, and in meta.highlights[0], change it to '下載並載入模型 5.7 秒（不含 23 MB 讀表引擎）', or re-measure in the sandbox including init.",
+    "Unsourced numbers: the 'run' section says '一張表要 340 秒…改成原生 arm64 後同一張表 4 秒', but neither number is in lab/out (sandbox.log only has whole commands at 350 s, and native zh-sparse is 1.5–1.8 s). Fix: delete the specific numbers (say 'about 100× slower'), or save diag_speed's raw output into lab/out and cite it.",
+    "meta.json and the page disagree on stars: meta.resources[0].stars is '13,690（2026-12-11）' but the page's source #3 says '13,687 顆星'. Use one figure (API value on 2026-12-11: 13,690)."
+   ],
+   "should_fix": [
+    "#615 context: the issue was filed against ocria-nano 1.0.0 / LiteParse 2.21.0, and the maintainer said it was 'fixed in 2.21.1' (a confidence filter on short tokens). The open follow-up is #757 (2.23.1, a lost 1 in the last row). Fix the second finding's caption and meta E2 to say 'the 1.0 issue #615 was partly fixed; on 1.5 / 2.23.3 we still see it at specific text sizes (see also #757)', and mention the maintainer's 'confidence filter on short tokens' explanation to add depth.",
+    "#147 is closed, and the official blog says LiteParse + OCRia-nano-1.5 already has an in-browser playground. In the gaps section, '有人想要官方的瀏覽器版' should say that need has been met; the prototype's added value is table layout, flagged cells and export. Consider adding the official playground to the alternatives table.",
+    "'OCRia-nano 是從 OCRia-1 蒸餾出來的' (延伸探索) and poolAdd's '老師模型': the only source is the license line 'Part of its training labels were produced by OCRia-1'. Change it to '部分訓練標籤由 OCRia-1 產生'.",
+    "The title '3 秒變 CSV' is optimistic. Browser measurements are 1.6–4.3 s (default dpi), and the demo's auto path on Retina images reads twice (3.6–4.1 s in node). Use '幾秒' or '2–4 秒'. meta.highlights[0] '讀一張 12 列的表格…1.6–4.3 秒': the 1.6 s table has 8 rows.",
+    "The second finding's caption says '各用 150–400 dpi 讀', but the chart includes the auto point (2x at 78 dpi, 24.9 px). Mention it in the caption.",
+    "The '原型未做' line next to the demo lists only 4 items. meta.notDone also has '跨頁表格' and '批次處理'; add them so the two lists match.",
+    "qa_check.py only checks rows, columns and that flags exist, on the best-case sample (zh-sparse). It doesn't check any OCR text, and it overwrites the 1 in 筆數 before checking it. Add assertions for real values such as '台北分店' and '29,889' (or a column of 1s), and also run 中文帳目 to check its row and column count and empty-cell flags.",
+    "text-height.json has no generating script and no sandbox.log entry. The values reproduce exactly with statistics.median(height)·dpi/72, but put that dozen-line script in lab/ and list it in the README.",
+    "The README for the vendored wasm package says images default to 150 dpi, but the bench and the page treat the default as 250. The data supports 250 (default results differ from the 150 run, and timing falls between 200 and 300), but the sandbox ran a 250 dpi bench at 20:29 and didn't keep it. Keep bench-250.json and compare it with default, or pass dpi: 250 explicitly.",
+    "The bench uses layout:true while the demo uses layout:false. I compared text-item counts (44/43/26/28 match browser-speed.json), so the effect is small, but say so in the lab README.",
+    "E5 is the author's own paraphrased 'common quote pattern', not an actual Reddit post, and the author sells a similar tool. The gaps section's 'r/Excel 有人說…' presents it as a direct user quote. Soften the wording, or add 1–2 primary sources (actual Reddit or forum posts).",
+    "The README's re-run command `for d in - 150 200 300 400 auto; do … $d 1` doesn't match what was actually run (default, 200 and auto with 3 runs each). Update it."
+   ],
+   "fixed": []
+  },
+  {
+   "round": 2,
+   "at": "2026-12-11T21:16:18+08:00",
+   "verdict": "revise",
+   "scores": {
+    "正確性": 4,
+    "Demo 真實可玩": 5,
+    "原型與需求": 4,
+    "深度與洞見": 4,
+    "新穎與價值": 4,
+    "原創與有趣": 4
+   },
+   "must_fix": [
+    "Alternatives table, row 'LlamaIndex 官方的瀏覽器試玩', column 適合 (index.html, under 授權、限制與替代品): '不排表' is contradicted by our own lab. LiteParse's Markdown output already arranges tables: browser-speed.json text for 中文帳目 and 英文發票 is a '| … |' Markdown table, even with layout off. The playground (official blog) outputs Markdown with Copy Markdown. Fix: rewrite it as '輸出 Markdown（表格會排成 Markdown 表格），不能逐格修改、沒有可疑格標記、不能下載 CSV'. Optionally note the blog's playground copy says OCRia-nano-1. Also change '只輸出 Markdown' in prototype.md E1 to match.",
+    "E5 conflict of interest is misstated in three places: index.html 原型調查 '作者自己也賣表格工具' and the source-list '作者自己賣表格工具'; meta.prototype.evidence E5 signal '作者也賣表格工具'; prototype.md E5 '作者自己賣瀏覽器版工具'. The fetched page shows the author's bio sells nothing; the site promotes its own free ('Free forever') browser table extractor. Fix: '這個網站自己也推廣一個免費的表格擷取工具，立場不中立'."
+   ],
+   "should_fix": [
+    "Figure 3 caption: the 中文帳目 loss under 先量字高 is 6 blank two-character names plus 紙杯 misread as 'AEEM' (bench-auto.json). Also, at the demo's dpi, 11 cells are wrong but only 7 are flagged; the missing header row isn't flagged at all. Add '紙杯讀成亂碼' and '11 格錯、紅筆標到 7 格' so the 8/7 precision claim doesn't read as full coverage.",
+    "Figure 1 measures speed.html at the default dpi (250, one read). The demo actually reads at 200 and re-reads Retina images: node auto takes 3.6 s (zh-sparse-2x) and 4.1 s (en-invoice-2x) vs default 2.4/2.5. The caption should say '預設讀法、各讀一次；原型遇到兩倍大截圖會再讀一次，約多 1–2 秒'. The h3 '2–4 秒' sits next to a 1.6 s and a 4.3 s bar; consider '約 2–4 秒' or '1.6–4.3 秒'.",
+    "Dek '一個只有 12.5 MB 的讀字模型' and 要注意 '模型本身（那 12.5 MB 的檔案）' sit next to '3200 萬個參数'. The full 32M-parameter OCRia-nano-1.5 is 55 MB (HF model card). 12.5 MB is the four files the demo downloads (detector, router, Latin and CJK recognizers, no LayoutNet). Say '只下載讀字需要的 12.5 MB（完整版含版面模型 55 MB）'.",
+    "emulated-run.txt header says '原生 arm64 後約 4 秒', but the page says 4.5 s (bench-default 4456 ms). Make them agree. Also note in the header that the file is a transcription saved at 20:53 of the 19:32–19:57 run (sandbox.log confirms exit 124 after 1499 s).",
+    "lab/speed.html: the comment '// loadMs＝…；firstUseMs＝…' swallows 'out.scripts = scripts; out.layout = layout;', so browser-speed.json no longer records scripts or layout. Move the assignments before the comment.",
+    "qa_check.py edits row nth(2), column 1 of 中文帳目. Because the demo drops the header row, that row is 12/03 紙杯, and the downloaded CSV shows '12/03,牛奶,5,\"3,319\"', which writes 牛奶 into 紙杯's row. The assertion passes but the scenario is wrong. Edit a flagged blank cell instead (e.g. the 12/02 row's item) and assert it.",
+    "README re-run block still says 'for d in - 150 200 300 400 auto; do … $d 1'. The 20:59 sandbox.log run used '- 3', '200 3', 'auto 3', '150 1', '250 1', '300 1', '400 1'. Copy that loop and add text_height.py.",
+    "Acrobat 'US$19.99／月（年約月繳）': I could only reach the TW price page (NT$704/month annual, NT$1,050/month monthly). Either cite the US page with its billing-term wording or quote the TW price for Taiwanese readers."
+   ],
+   "fixed": [
+    "官方試玩改寫為輸出 Markdown 表格、不能逐格修改／標記／下載 CSV（頁面與 prototype.md）",
+    "E5 立場改成「網站自己推廣免費表格工具」（頁面兩處、meta、prototype.md）",
+    "should_fix：圖 3 補上紙杯亂碼與 11 錯標 7；圖 1 註明兩倍大會再讀；12.5 MB vs 完整 55 MB；emulated-run 4.5 秒；speed.html 註解；qa_check 改補標成空的格子並檢查表頭提醒；Acrobat 註明美國價"
+   ]
+  }
+ ],
+ "design": [
+  {
+   "round": 1,
+   "at": "2026-12-11T20:52:47+08:00",
+   "verdict": "revise",
+   "scores": {
+    "一眼抓重點": 3,
+    "設計與完成度": 3
+   },
+   "must_fix": [
+    "app.js 的 show()：讀完以後狀態列會跳回去。show() 直接寫 els.status.textContent，沒有清掉 setStatus 開的 setInterval，也沒有藏進度條。實測按「英文發票」：剛讀完顯示「讀好了：13 列 × 4 欄…」，2 秒後變回「3/3 讀字中，一般表格 2–5 秒…已經 9 秒」，之後一直往上數，#demoBar 也一直停在 70%。改法：show() 最後用 setStatus(`讀好了…`, false, \"ok\") 寫狀態（它會 clearInterval 並藏進度條）",
+    "手機上金額欄被切掉：`#demoTable input{min-width:5.5em}` 乘 4 欄＝330px，表格外框只有 290px，所以金額欄只露出「1,23」「2,40」，要在表格裡橫向捲才看得到。改法：加 `@media(max-width:480px){#demoTable input{min-width:0;padding:8px 6px}}`（或把 min-width 降到約 3.5em），讓 4 欄在 290px 內放得下",
+    "點格子後原圖上的紅框在畫面外（實測：手機框在 y≈1231、視窗 780；桌機框的 top 1157、視窗 900；真的手機上鍵盤還會再蓋掉下半）。改法二選一：(a) 在 .demo-tablewrap 正上方加一條 `.demo-peek`，用 canvas 把格子周圍的原圖裁出約 80px 高，點哪一格就換哪一段；(b) 桌機把 .demo-fig 改成 position:sticky 並和表格放在同一欄，手機用 (a)",
+    "「1?」記號太多：現在每個讀出個位數的格子都會被塗粉紅、標「1?」（中文帳目 12 個數量格全中，總共標了 19/48 格），連讀對的「8」「2」也標「這個模型常漏讀單獨的數字」。這不合邏輯，紅筆也失去意義。改法：同一欄有空格時才標個位數；或把個位數記號改成只有小字、沒有 --accent-soft 底色，粉紅底只留給「空」和「~」",
+    "圖 3（先量字高）畫錯了數字：長條畫的是 228 格裡讀對 215／188／217，三條幾乎一樣長；h3 講的「個位數 52 格全對」卻沒有畫，47／44／52 只寫在 aria-label 裡。改法：在同一個 figure 加第二組長條「52 個個位數讀對幾個」，數值 47／44／52，或直接換成這組",
+    "點圖（.dots SVG）的字太小、縱軸沒有標題：viewBox 寬 440，在手機上顯示 324px，font-size 15 實際只有 15×324/440≈11px，低於 12px 的規則（qa 的 small:0 沒量 SVG 文字）。改法：`.dots text{font-size:18px}` 並調整標籤位置；縱軸的「8」「0」加上標題，例如 `<text>讀到幾個「1」（共 8 個）</text>`",
+    "主線沒講「為什麼字會被放大」，外行人讀不懂發現 2、3。在圖 2 前面或它的 h3 下面加一句白話，例如：「LiteParse 讀之前會先把圖放大，dpi（每英寸放幾個點）越高、字就越大；字被放到 60–90 像素高時，單獨的 1 會消失，所以原型先量字高，再挑一個讓字避開這段高度的 dpi。」之後「解析度」全頁統一改用同一個詞",
+    "幫主線的術語加白話：dek 的「32M 參數」改成「3200 萬個數字組成（大約 35 MB，手機也載得動）」這類說法；h1 或 Demo 標題第一次出現 CSV 時加 gloss「（試算表能直接打開的檔案）」；「模型權重」改成「模型本身（那個 12.5 MB 的檔案）」；圖 1 圖說改成「在隔離的測試電腦裡用瀏覽器每張讀一次（只用一個核心）；第一次要先下載 12.5 MB 的模型。你的電腦和網路會不一樣。」；「issue」改成「GitHub 上的問題回報」；Hugging Face 第一次出現時加「（放模型的網站）」",
+    "深色模式的「下載 CSV」對比不足：底色 --pal-1 暗色版 #447a8f，配上 var(--bg) #1c1e22 的字，對比只有 3.4:1（15px 粗體需要 4.5:1；qa 跑 axe 時結果還沒出現，所以沒檢查到）。改法：`.demo-act button.demo-main{background:var(--pal-1-ink);border-color:var(--pal-1-ink)}`，暗色版 #639ab0 對 #1c1e22 約 5.4:1"
+   ],
+   "should_fix": [
+    "圖號會跳：series.css 第 65 行 `section figure{counter-increment:fig}` 會把 Demo 的原圖 figure 也算進去。還沒讀表時計時長條是「圖 1」，讀完以後變「圖 2」，點圖從圖 2 變圖 3。要的結果：Demo 的原圖不算進圖號",
+    "圖 1 的四條計時長條改用 --pal-2（藍綠），照設計計畫讓紅色只代表「要確認」。「第一次載入」維持灰色",
+    "第一個範例按鈕「中文帳目」是最差的結果：表頭整列消失，第一筆資料 12/01 被排成粗體表頭；6 個品項名稱是空的，紙杯被讀成「AEEM」。第一次來的人按第一個按鈕就看到這樣。改成把「英文發票」放第一個，中文帳目標成「中文帳目（難一點）」；另外，偵測到表頭可能漏讀時在圖例加一行提醒",
+    "PDF 沒有原圖（run() 裡 els.fig.hidden = !isImg），狀態列卻還是說「點一下格子，原圖上會框出位置」。不是圖片時要拿掉這句",
+    "手機第一屏：dek 刪掉第二句，同時解決孤行並把選檔框往上推；「原型未做」這行移到範例按鈕下面，讓範例按鈕進第一屏",
+    "發現區的 h2「快、但會挑字的大小；自己排表格比內建的準」，後半句沒有圖支持，只寫在圖 3 圖說裡。要嘛畫出「內建表格模型 0/5 張認出表格」，要嘛把那半句刪掉",
+    "桌機上範例按鈕「整欄都是 1」自己掉到第二行。縮短標籤（例如「全是 1」）或讓 .demo-samples 的說明文字獨佔一行",
+    "點圖在 y=0 那一列有記號互相重疊（x≈146 的方塊和 x≈153 的圓點，x≈194 和 x≈210 也很近）。把圓點和方塊上下錯開幾 px",
+    "30 秒看懂只留「先說背景」和「它是什麼」：「為什麼值得看」重複 h1，「要注意」和 gaps 的授權條目重複"
+   ],
+   "fixed": [],
+   "plan_check": [
+    {
+     "plan": "SUBJECT：帳簿與對帳；薄荷綠帳簿紙、紅筆記號；OCR 的世界是「框」",
+     "result": "部分",
+     "note": "紅筆格和原圖上的框都做出來了，也真的能用。但框只有點格子才出現，而且出現在畫面外：手機上格子在 y≈530–920，框在 y≈1231，視窗只有 780；桌機的框在 y≈1157，視窗 900。「帳簿紙」只是淡薄荷綠的底，沒有帳簿的線或格子，讀者看不出是帳簿"
+    },
+    {
+     "plan": "COLOR：第 14 組；薄荷綠＝舞台；珊瑚紅＝對帳紅筆，只用在要確認的格子和原圖的框；藍綠＝表格墨水與圖表",
+     "result": "部分",
+     "note": "palette.why 有寫出顏色和主題的關係，符合要求。但紅色超出計畫：圖 1 四條計時長條全是 accent 紅，圖 3 也用紅條。藍綠只出現在點圖裡。表格裡的紅也太多：中文帳目 48 格標了 19 格，「1?」把每一個個位數格都塗成粉紅，紅筆就不再代表「這格要對」"
+    },
+    {
+     "plan": "TYPE：系列字型；表格數字用 tabular-nums",
+     "result": "做到",
+     "note": "#demoTable 有設 font-variant-numeric:tabular-nums，桌機截圖裡金額欄對齊"
+    },
+    {
+     "plan": "LAYOUT：product，從草稿 A 改；原型佔第一屏，結果和帶走按鈕緊貼輸入；唯一大膽的地方是薄荷綠舞台＋紅筆＋原圖紅框",
+     "result": "部分",
+     "note": "狀態列、表格、圖例、下載按鈕一路接在輸入下面，這部分做到了。但手機第一屏只露出選檔框的上緣，範例按鈕在第一屏外；而最大膽的「原圖紅框」在手機和桌機上點格子時都看不到"
+    },
+    {
+     "plan": "CHECKED：沒有側邊色條、漸層、全大寫小標、01/02 假編號、淡入動畫；深色用系列深灰",
+     "result": "做到",
+     "note": "沒有找到這些特徵；深色底 #1c1e22；只有進度條一個動態，而且有處理 prefers-reduced-motion"
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "at": "2026-12-11T21:16:18+08:00",
+   "verdict": "revise",
+   "scores": {
+    "一眼抓重點": 4,
+    "設計與完成度": 3
+   },
+   "must_fix": [
+    "原圖放大（#demoPeek）只對表格上半部有用，round 1 的「框在畫面外」只修好一半。放大圖固定插在 .demo-tablewrap 上方，每列高 41.5px，實測放大圖頂端到最後一列底部的距離：英文發票（13 列）596px、中文帳目 574px、全是 1 的欄 436px。手機鍵盤彈出後只剩約 350–450px 高，點下半部的格子時，放大圖和格子不可能同時在畫面裡。另外 app.js 最後的 `addEventListener(\"resize\", …)` 會在任何 resize 時把放大圖藏起來；實測只改視窗高度（360×780→360×700）放大圖就消失。真機上 iOS Safari 捲動時網址列收起、部分瀏覽器的鍵盤彈出都可能觸發這個 resize，這點沒有實機量過，是風險。改法：(1) `#demoPeek{position:sticky;top:8px;z-index:1;box-shadow:0 2px 8px color-mix(in srgb,var(--ink) 15%,transparent)}`，讓它在捲動表格時一直貼在畫面頂端；(2) resize 只在寬度改變時才藏：`let lastW=innerWidth; addEventListener(\"resize\",()=>{if(innerWidth===lastW)return;lastW=innerWidth;els.mark.hidden=true;els.peek.hidden=true;});`",
+    "圖 2 點圖的縱軸標題壓到資料點：字改成 18px 以後，`<text x=\"48\" y=\"14\">讀到幾個「1」（共 8 個）</text>` 的字身大約落在 y −2 到 18，正好疊在左上角「8 個全讀到」的方塊（x 81、y 13–27）和圓點（cx 89／109、cy 20）上。桌機與手機截圖都看得到「讀到幾個」壓在記號上。改法：把標題移到 y=−2（viewBox 從 −12 開始，上方有空間）並把那幾個點的 cy 調到 22 以上，或把標題移到右側 x≈250、y≈14（那一帶沒有點）",
+    "round 1 的 dpi must_fix 有一句沒做到：要求「之後『解析度』全頁統一改用同一個詞」，但 app.js 第 8 行 STAGES.again 還是「3/3 字比較大（或比較小），換個解析度再讀一次」。讀者在需要重讀的那條路上會看到這句。改成「…，換個 dpi（放大的程度）再讀一次」",
+    "主線術語（要和上面的 cut 一起改，字數才不會超過 1500）：.demo-not 的「批次處理」→「一次處理很多張」；點子 1 的「批次轉成 CSV」→「整批轉成 CSV」，「換成 Tesseract」→「換成 Tesseract（另一個免費的讀字程式）」；點子 3 的「原生 LiteParse」→「Mac 版的 LiteParse」；圖 1 圖說刪掉「（M2 上的 Linux 容器）」，留下「在隔離的測試電腦裡」"
+   ],
+   "should_fix": [
+    "手機上格子的字被切掉：min-width:0 解決了橫向溢出，但改成直接截斷。360 寬實測英文發票有 3 格被截（「Customer」顯示成「Custome」，2 個「Umbrella Co」顯示成「Umbrella」），讀者會以為 OCR 讀錯了。改法：依每欄最長字數給 `<col>` 寬度（例如 `inp.size = Math.max(4, 該欄最長字數)`），或在手機上把字串欄改成可換行的 textarea；至少讓被截的格子出現「…」提示",
+    "中文帳目的表頭整列漏讀後，第一筆資料「12/01 咖啡豆 8 1,235」被排成粗體表頭，下載的 CSV 也會把它當表頭，但圖例沒有提醒（round 1 的 should_fix，這輪沒做）。改法：第一列第一格長得像日期或數字時，在圖例加一行「表頭可能漏讀：第一列看起來是資料，下載前確認」",
+    "圖 3 的兩條「先量字高」長條改用藍綠：在 index.html 207、210 行的 <i> 加 class，CSS 寫 `.f-acc i.win{background:var(--pal-2)}`，讓紅色只留給紅筆格。兩組長條中間加 10px 間隔或小標「個位數 52 格」「全部 228 格」，不然第二組的「固定 200」「先量字高」看起來像在接續第一組",
+    "第一次點格子時放大圖插進表格上方，把整張表往下推 48–67px，點到的格子會跳一下。可以先保留一條同高的空位，或改成 sticky 後疊在表格上",
+    "圖 3 的 h3「紅筆標的 8 格有 7 格真的讀錯」這個數字沒有圖；可以在圖 3 加一條 8 格方格（7 紅 1 灰），或把這半句移到圖說",
+    "手機第一屏：範例按鈕在 y≈808，只差約 30px。照 cut 刪掉 dek 後半句以後再看一次是否進了第一屏",
+    "桌機上「中文帳目（難）」掉到第二行，同一行剩一大片空白。讓說明文字「沒有截圖？試範例：」獨佔一行，三個按鈕就能排在同一行"
+   ],
+   "fixed": [
+    "#demoPeek 改 sticky、resize 只在寬度改變時才藏",
+    "點圖縱軸標題移到資料點上方（viewBox 加高）",
+    "STAGES.again 改用 dpi（放大的程度）",
+    "術語：批次→一次處理很多張／整批、Tesseract 加註、原生→Mac 版、刪 Linux 容器；照 cut 刪 dek 後半、要注意末句、點子重複的授權句",
+    "should_fix：手機格寬依內容（中文算兩格）不再截字；表頭漏讀時圖例提醒；圖 3 先量字高改藍綠並加分組小標"
+   ],
+   "plan_check": [
+    {
+     "plan": "SUBJECT：帳簿與對帳；薄荷綠帳簿紙、紅筆記號；OCR 的世界是「框」",
+     "result": "做到",
+     "note": "這輪新加的 #demoPeek 會在表格上方放大原圖並畫紅框（實測：手機 360 寬點英文發票第 7 列，放大圖在 y 0–48，格子在 y 348），紅筆記號也收斂了：中文帳目 48 格標 7 格（6 個「空」、1 個「~」），英文發票 0 格。「帳簿紙」仍然只是淡薄荷綠的底，可以接受"
+    },
+    {
+     "plan": "COLOR：第 14 組；薄荷綠＝舞台；珊瑚紅＝對帳紅筆，只用在要確認的格子和原圖的框；藍綠＝表格墨水與圖表",
+     "result": "部分",
+     "note": "圖 1 的計時長條已改成 --pal-2 藍綠，深色模式的「下載 CSV」改用 --pal-1-ink，看起來清楚。但圖 3 的兩條「先量字高」長條還是 accent 紅（index.html 207、210 行的 <i> 沒有加 class，吃到 series.css 預設的紅），違反「紅只給要確認的格子」"
+    },
+    {
+     "plan": "TYPE：系列字型；表格數字用 tabular-nums",
+     "result": "做到",
+     "note": "#demoTable 有 font-variant-numeric:tabular-nums，手機截圖裡 Amount 欄對齊"
+    },
+    {
+     "plan": "LAYOUT：product，從草稿 A 改；原型佔第一屏，結果和帶走按鈕緊貼輸入；唯一大膽的地方是薄荷綠舞台＋紅筆＋原圖紅框",
+     "result": "部分",
+     "note": "狀態列、表格、圖例、下載按鈕一路接在輸入下面。狀態列讀完後維持「讀好了：13 列 × 4 欄，花了 1.8 秒…」，4 秒後沒有跳回去，#demoBar 也藏起來了。表格在 360 寬不再橫向溢出（tablewrap scrollWidth 290＝clientWidth 290）。但放大圖固定在表格最上方，表格一長就看不到（見 must_fix 1）"
+    },
+    {
+     "plan": "CHECKED：沒有側邊色條、漸層、全大寫小標、01/02 假編號、淡入動畫；深色用系列深灰",
+     "result": "做到",
+     "note": "impeccable 沒有發現；深色底 #1c1e22；只有進度條一個動態，有處理 prefers-reduced-motion"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 探索誌 #001｜截圖裡的表格，幾秒變成試算表，檔案不用上傳（LiteParse＋OCRia-nano-1.5）</title>
+<meta name="description" content="LlamaIndex 的 OCRia-nano-1.5 能在瀏覽器裡讀字。我們用它做了「截表」：表格截圖丟進來，幾秒後變成可以改、可以下載的表格，檔案不上傳；也實測到它會在某些字級整欄漏掉「1」。">
+<meta property="og:title" content="AI 探索誌 #001｜截圖裡的表格，幾秒變成試算表，檔案不用上傳（LiteParse＋OCRia-nano-1.5）">
+<meta property="og:description" content="LlamaIndex 的 OCRia-nano-1.5 能在瀏覽器裡讀字。我們用它做了「截表」：表格截圖丟進來，幾秒後變成可以改、可以下載的表格，檔案不上傳；也實測到它會在某些字級整欄漏掉「1」。">
+<meta property="og:image" content="https://risibility0822.github.io/ai-explorer/ep-001-ocria-nano/og.jpg">
+<meta property="og:url" content="https://risibility0822.github.io/ai-explorer/ep-001-ocria-nano/">
+<meta property="og:type" content="article">
+<link rel="alternate" type="application/atom+xml" title="AI 探索誌" href="../feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<!-- 系列字型（固定）：Noto Serif TC（標題）＋Noto Sans TC（內文）＋Bricolage Grotesque（大數字）。Demo 需要特別字型可以再加一個 -->
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Noto+Sans+TC:wght@400;600;700;800&family=Noto+Serif+TC:wght@700;800&family=Archivo:wght@900&family=Bodoni+Moda:ital,wght@0,400;1,400;1,500&display=swap" rel="stylesheet">
+<!-- 系列骨架（固定，不要覆寫）：版面、字型、30 秒看懂、發現、圖說、步驟圖、點子、深入區 -->
+<link rel="stylesheet" href="../assets/series.css">
+<style>
+/* palette:start — 由 ai.py palette 產生，不要手改 */
+/* SlideHelper 配色第 14 組：色1 #114b5f、色2 #028090、色3 #e4fde1、色4 #456990、色5 #f45b69。重點色＝第 5 色、舞台＝第 3 色；文字與重點色只調明度過對比，底色用同色相的淡色。資料 https://slidehelper.com（主人精選 24 組） */
+:root{
+  --accent:light-dark(#d0394d,#f45b69);
+  --accent-ink:light-dark(#c02841,#fb616e);
+  --accent-soft:light-dark(#ffe4e3,#3f2223);
+  --stage:light-dark(#e7f0e6,#242c23);
+  --pal-1:light-dark(#114b5f,#447a8f);
+  --pal-1-ink:light-dark(#114b5f,#639ab0);
+  --pal-1-soft:light-dark(#dceff7,#1b2e37);
+  --pal-1-mark:light-dark(#c3ecfe,#114b5f);
+  --pal-2:light-dark(#028090,#028090);
+  --pal-2-ink:light-dark(#007382,#389faf);
+  --pal-2-soft:light-dark(#d3f2f8,#0b3137);
+  --pal-2-mark:light-dark(#adf2ff,#005763);
+  --pal-3:light-dark(#788f76,#e4fde1);
+  --pal-3-ink:light-dark(#596e56,#e4fde1);
+  --pal-3-soft:light-dark(#e5eee4,#262e25);
+  --pal-3-mark:light-dark(#e8fbe6,#3f543d);
+  --pal-4:light-dark(#456990,#51759d);
+  --pal-4-ink:light-dark(#456990,#7095bf);
+  --pal-4-soft:light-dark(#dfedfd,#1f2d3c);
+  --pal-4-mark:light-dark(#d2e7ff,#2c4f75);
+  --pal-5:light-dark(#ec5362,#f45b69);
+  --pal-5-ink:light-dark(#c42c43,#f75e6b);
+  --pal-5-soft:light-dark(#ffe4e3,#3f2223);
+  --pal-5-mark:light-dark(#ffdada,#76363a);
+}
+/* palette:end */
+/* ===== 本集設計 =====
+   SUBJECT: 會計的帳簿與對帳：薄荷綠的帳簿紙、紅筆在可疑的數字旁打記號；OCR 的世界是「框」：每段字有一個框和信心分數。
+   COLOR:   SlideHelper 第 14 組。第 3 色薄荷綠＝帳簿紙（Demo 舞台）；第 5 色珊瑚紅＝對帳紅筆，只用在「要確認」的格子和原圖上的框；第 1、2 色藍綠＝表格墨水與圖表。
+   TYPE:    系列字型；表格數字用等寬數字（tabular-nums），讓金額對齊。
+   LAYOUT:  product，從草稿 A 改：原型佔第一屏，結果和帶走按鈕緊貼在輸入旁邊。唯一大膽的地方：Demo 舞台是薄荷綠帳簿紙，可疑格用紅筆記號，原圖上用紅框對照。
+   CHECKED: 沒有側邊色條卡片、沒有漸層、沒有全大寫小標、沒有 01/02 假編號、沒有淡入動畫；深色模式用系列的深灰，不用近黑。 */
+.demo-stage{background:var(--stage);border-radius:18px;padding:clamp(16px,3vw,28px);margin-top:8px}
+#demo h2{margin:0 0 4px}
+#demo figure{counter-increment:none}
+#demo figcaption::before{content:none}
+#demoPeek{display:block;max-width:100%;margin:0 0 8px;border-radius:8px;border:1px solid var(--line);color:var(--accent);position:sticky;top:8px;z-index:1;background:var(--bg);box-shadow:0 2px 8px color-mix(in srgb,var(--ink) 15%,transparent)}
+.demo-pitch{margin:0 0 6px;font-size:17px}
+.demo-not{margin:10px 0 0;font-size:14px;color:var(--mute)}
+.demo-grid{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.demo-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"in out" "fig out"}.demo-in{grid-area:in}.demo-out{grid-area:out}.demo-fig{grid-area:fig}}
+.demo-drop{display:block;border:2px dashed var(--pal-2);border-radius:14px;padding:20px 16px;text-align:center;cursor:pointer;background:var(--bg)}
+.demo-drop.demo-over{border-style:solid;background:var(--pal-2-soft)}
+.demo-drop b{display:block;font-size:18px;margin-bottom:4px}
+.demo-drop span{font-size:14px;color:var(--mute)}
+.demo-drop input{position:absolute;width:1px;height:1px;opacity:0}
+.demo-drop:focus-within{outline:3px solid var(--pal-2);outline-offset:2px}
+.demo-samples{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;align-items:center}
+.demo-samples>span{font-size:14px;color:var(--mute)}
+.demo-samples button,.demo-act button{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.demo-samples button:hover,.demo-act button:hover{border-color:var(--pal-2)}
+.demo-act button.demo-main{background:var(--pal-1-ink);border-color:var(--pal-1-ink);color:var(--bg);font-weight:700}
+#demoStatus{margin:12px 0 0;font-size:15px;min-height:1.6em}
+#demoStatus[data-kind=err]{color:var(--risk)}
+#demoBar{height:4px;border-radius:2px;background:var(--pal-2-soft);overflow:hidden;margin-top:6px}
+#demoBar i{display:block;height:100%;width:10%;background:var(--pal-2);transition:width .4s ease-out}
+@media(prefers-reduced-motion:reduce){#demoBar i{transition:none}}
+.demo-empty{background:var(--bg);border-radius:14px;padding:18px;color:var(--mute);font-size:15px}
+.demo-tablewrap{overflow-x:auto;background:var(--bg);border-radius:14px;border:1px solid var(--line)}
+#demoTable{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+#demoTable td,#demoTable th{border-bottom:1px solid var(--line);padding:0;position:relative}
+#demoTable th{background:var(--pal-1-soft)}
+#demoTable input{width:100%;min-width:5.5em;min-height:40px;box-sizing:border-box;border:0;background:transparent;color:var(--ink);font:inherit;font-size:15px;padding:8px 10px}
+#demoTable th input{font-weight:700}
+@media(max-width:480px){#demoTable input{min-width:0;width:auto;padding:8px 5px;font-size:14px}}
+#demoTable input:focus{outline:2px solid var(--pal-2);outline-offset:-2px;background:var(--pal-2-soft)}
+#demoTable td[data-flag]{background:var(--accent-soft)}
+#demoTable td[data-flag]::after{content:attr(data-flag);position:absolute;top:2px;right:3px;font-size:13px;font-weight:700;line-height:1;color:var(--accent-ink);pointer-events:none}
+#demoTable td.demo-f-empty{outline:2px dashed var(--accent);outline-offset:-3px}
+#demoLegend{list-style:none;padding:0;margin:10px 0;font-size:14px;display:grid;gap:4px}
+#demoLegend b{display:inline-block;min-width:2.2em;text-align:center;border-radius:6px;background:var(--accent-soft);color:var(--accent-ink);margin-right:4px}
+.demo-act{display:flex;flex-wrap:wrap;gap:8px}
+.demo-fig{margin:0}
+.demo-fig .demo-imgbox{position:relative;display:inline-block;max-width:100%;background:var(--bg);border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.demo-fig img{display:block;max-width:100%;height:auto}
+#demoMark{position:absolute;border:3px solid var(--accent);border-radius:4px;pointer-events:none;box-shadow:0 0 0 2000px color-mix(in srgb,var(--bg) 35%,transparent)}
+.demo-fig figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+.watch{margin:22px 0 0;padding:14px 16px;border-radius:12px;background:var(--bg);font-size:15px}
+.watch b{color:var(--accent-ink)}
+.dots text{font-size:18px;fill:var(--mute)}
+.f-time .t i,.f-acc .t i{background:var(--pal-2)}
+.f-acc .t i.base{background:var(--mute)}
+.f-acc .gap{grid-column:1/-1;font-size:14px;color:var(--mute);margin-top:6px}
+.f-time .t i.base{background:var(--mute)}
+.find-note{font-size:16px;color:var(--mute);margin-top:8px}
+.dots .ax{stroke:var(--line)}
+.dots .zone{fill:var(--accent-soft)}
+.dots .p1{fill:var(--pal-2)}
+.dots .p2{fill:var(--pal-1)}
+.gaps li{margin:6px 0}
+</style>
+</head>
+<body>
+<header class="wrap mast-wrap" data-section="header" style="padding-top:clamp(24px,4vw,48px)">
+  <p class="spine">AI 探索誌｜每集打開一個黑盒子</p>
+  <div class="mast"><p class="logo"><a href="../" aria-label="AI 探索誌首頁"><small>AI 探索誌</small>AI <br>EXPLORER</a></p><p class="no">001</p><p class="meta">2026-12-11　<br>模型　<br><a class="home" href="../">回首頁</a></p></div>
+  <div class="cover">
+    <div><h1>截圖裡的表格，幾秒變成試算表，檔案不用上傳</h1>
+    <p class="dek">LlamaIndex 的新讀字模型，現在能直接在瀏覽器裡跑，只要下載 12.5 MB。</p>
+    </div>
+    <!-- subject:start -->
+      <aside class="subject" aria-label="本集主角">
+        <p class="nm"><span class="lab">本集主角</span>LiteParse＋OCRia-nano-1.5</p><a class="open" href="https://github.com/run-llama/liteparse">看原始碼</a>
+        <p class="what">能在瀏覽器裡讀字的開源文件解析器</p>
+        <p class="facts"><span><b>★ 1.4 萬</b> GitHub 星</span><span>Apache-2.0：程式可商用，模型另計</span></p>
+        <p class="src">run-llama/liteparse（星數 2026-12-11 查）</p>
+        <p class="also">搭配：<a href="https://huggingface.co/llamaindex/OCRia-nano">OCRia-nano</a>（32M 參數的讀字與版面模型（v1.5.0））</p>
+        <p class="why"><b>新在哪</b>12 月 7 日剛發布的 1.5 版：模型變大，表格與多語言都更準（2026-12-07）</p>
+      </aside>
+      <!-- subject:end -->
+  </div>
+</header>
+
+<section class="wrap" data-section="demo" id="demo" aria-label="原型：截表"><div class="demo-stage">
+  <h2>截表：表格截圖 → 可以改的表格 → CSV</h2>
+  <p class="demo-pitch">給要把報表、帳目、發票截圖變成試算表，又不想把財務資料上傳的人。</p>
+  <div class="demo-grid">
+    <div class="demo-in">
+      <label class="demo-drop" id="demoDrop"><b>選一張表格截圖或照片</b><span>也可以拖進來，或直接按 ⌘V／Ctrl+V 貼上。PNG、JPG、PDF 第一頁。</span>
+        <input type="file" id="demoFile" accept="image/png,image/jpeg,image/webp,application/pdf"></label>
+      <div class="demo-samples"><span>沒有截圖？試範例：</span>
+        <button type="button" data-sample="samples/en-invoice.png">英文發票</button>
+        <button type="button" data-sample="samples/zh-sparse.png">全是 1 的欄</button>
+        <button type="button" data-sample="samples/zh-expense.png">中文帳目（難）</button></div>
+      <p class="demo-not">CSV＝試算表能直接打開的檔案。原型未做：多頁 PDF（只讀第一頁）、手寫字、合併儲存格、跨頁表格、一次處理很多張、帳號與雲端存檔。</p>
+      <p id="demoStatus" role="status" aria-live="polite">第一次使用會下載約 35 MB（讀表引擎＋模型），之後都在你的瀏覽器裡跑。</p>
+      <div id="demoBar" hidden><i></i></div>
+    </div>
+    <div class="demo-out">
+      <div class="demo-empty" id="demoHint">讀好的表格會出現在這裡。每一格都可以直接改；紅筆記號的格子是最可能讀錯的地方。</div>
+      <div id="demoOut" hidden>
+        <canvas id="demoPeek" hidden role="img" aria-label="原圖裡這一格附近的放大圖"></canvas>
+        <div class="demo-tablewrap"><table id="demoTable"></table></div>
+        <ul id="demoLegend"></ul>
+        <div class="demo-act"><button type="button" class="demo-main" id="demoCsv">下載 CSV</button><button type="button" id="demoTsv">複製（貼進 Excel）</button><button type="button" id="demoMd">複製 Markdown</button><button type="button" id="demoAgain">換一張</button></div>
+      </div>
+    </div>
+    <figure class="demo-fig" id="demoFig" hidden><div class="demo-imgbox"><img id="demoImg" src="samples/zh-sparse.png" alt="你放進來的原圖"><div id="demoMark" hidden></div></div>
+      <figcaption>你放進來的原圖：點表格裡的格子，這裡也會框出位置。</figcaption></figure>
+  </div>
+  <p class="watch"><b>要注意</b>：字的大小會決定讀不讀得到。單獨的「1」在字太大時會整欄消失，兩個字的中文品名在字太小時會漏掉（下面第二、三張圖）。原型先量字高再讀，但下載前還是要對一下紅筆格。</p>
+</div></section>
+
+<section class="wrap tldr" data-section="tldr" id="tldr">
+  <h2>30 秒看懂</h2>
+  <dl>
+    <dt>先說背景</dt><dd>截圖裡的表格要變成試算表，現在多半貼給 ChatGPT 或用付費的 Acrobat；不想上傳帳目的人只好手打。</dd>
+    <dt>它是什麼</dt><dd>LlamaIndex 12 月 7 日發布的 <dfn>OCR</dfn><span class="gloss">（從圖片裡認出文字）</span>模型 OCRia-nano-1.5（3200 萬個參數，也就是模型裡可調的數字），跑在他們開源的文件解析器 LiteParse 裡；LiteParse 有編成 <dfn>WebAssembly</dfn><span class="gloss">（能在瀏覽器裡跑的程式格式）</span>的版本。</dd>
+    <dt>要注意</dt><dd>程式可以免費商用，但模型本身（原型只下載讀字需要的 12.5 MB，完整版含版面模型約 55 MB）另有授權：個人與年營收、募資都低於 200 萬美元的公司可免費用；拿來做表格擷取、文件解析這類跟 LlamaIndex 競爭的產品，不管公司多小都要另外談。</dd>
+  </dl>
+</section>
+
+<section class="wrap" data-section="findings" id="findings">
+  <h2>幾秒就讀完，但字的大小決定讀不讀得到</h2>
+  <div class="finding"><figure>
+    <div class="bars f-time" role="img" aria-label="瀏覽器裡讀一張表的秒數：中文帳目 4.3、英文發票 2.0、全是 1 的欄 1.6、兩倍大的截圖 2.2；第一次下載並載入模型 5.6">
+      <span>中文帳目</span><span class="t"><i style="width:77%"></i></span><span class="v">4.3 秒</span>
+      <span>英文發票</span><span class="t"><i style="width:35%"></i></span><span class="v">2.0 秒</span>
+      <span>全是 1 的欄</span><span class="t"><i style="width:28%"></i></span><span class="v">1.6 秒</span>
+      <span>兩倍大截圖</span><span class="t"><i style="width:38%"></i></span><span class="v">2.2 秒</span>
+      <span>第一次載模型</span><span class="t"><i class="base" style="width:100%"></i></span><span class="v">5.6 秒</span>
+    </div>
+    <figcaption>在隔離的測試電腦裡用瀏覽器、LiteParse 預設讀法每張讀一次，只用一個核心；兩倍大截圖原型會再讀一次，多 1–2 秒。「第一次載模型」＝從 Hugging Face（放模型的網站）下載並載入 12.5 MB。</figcaption></figure>
+    <div><h3>一張 8–12 列的表，瀏覽器裡約 2–4 秒讀完</h3></div></div>
+
+  <div class="finding"><figure>
+    <svg class="dots" viewBox="0 -28 440 282" role="img" aria-label="字被放大成多少像素高，與 8 個「1」讀到幾個：25 到 36 像素全部讀到，52 像素讀到 5 個，約 60 到 90 像素一個都沒有，106 像素以上又讀到 6 到 8 個">
+      <rect class="zone" x="148" y="20" width="67" height="180"/>
+      <text x="152" y="44">消失區</text>
+      <line class="ax" x1="40" y1="200" x2="430" y2="200"/><line class="ax" x1="40" y1="20" x2="40" y2="200"/>
+      <text x="4" y="26">8</text><text x="4" y="206">0</text>
+      <text x="48" y="-8">讀到幾個「1」（共 8 個）</text>
+      <text x="36" y="226">0</text><text x="125" y="226">50</text><text x="215" y="226">100</text><text x="310" y="226">150</text>
+      <text x="120" y="250">字被放大後的高度（像素）</text>
+      <g class="p1"><circle cx="89" cy="20" r="7"/><circle cx="109" cy="20" r="7"/><circle cx="139" cy="88" r="7"/><circle cx="153" cy="200" r="7"/><circle cx="210" cy="200" r="7"/></g>
+      <g class="p2"><rect x="81" y="13" width="14" height="14"/><rect x="146" y="182" width="14" height="14"/><rect x="194" y="182" width="14" height="14"/><rect x="235" y="36" width="14" height="14"/><rect x="273" y="58" width="14" height="14"/><rect x="359" y="13" width="14" height="14"/></g>
+      <g class="p1"><circle cx="290" cy="125" r="7"/></g><text x="302" y="131">原尺寸截圖</text>
+      <g class="p2"><rect x="283" y="147" width="14" height="14"/></g><text x="302" y="160">兩倍大截圖</text>
+    </svg>
+    <figcaption>「全是 1 的欄」那張表（8 個 1），原尺寸與兩倍大各用 150–400 dpi 讀，加上原型自動挑的那次。1.0 版在 GitHub 有人回報過（<a href="https://github.com/run-llama/liteparse/issues/615">#615</a>，維護者說是信心低的一兩位數被當雜訊丟掉，已修）；1.5 版還有 <a href="https://github.com/run-llama/liteparse/issues/757">#757</a> 未解決。只測了 2 張表。</figcaption></figure>
+    <div><h3>字被放到約 60–90 像素高時，單獨的「1」一個都讀不到</h3><p class="find-note">LiteParse 讀之前會先把圖放大，放大的程度叫 dpi。原型先讀一次、量字高，不在 26–40 像素之間就換個 dpi 再讀。</p></div></div>
+
+  <div class="finding"><figure>
+    <div class="bars f-acc" role="img" aria-label="52 個個位數格讀對幾個：預設讀法 47、固定 200 dpi 44、先量字高 52；228 格全部讀對幾格：215、188、217">
+      <span class="gap">個位數格（共 52 格）</span>
+      <span>預設讀法</span><span class="t"><i class="base" style="width:90.4%"></i></span><span class="v">47</span>
+      <span>固定 200</span><span class="t"><i class="base" style="width:84.6%"></i></span><span class="v">44</span>
+      <span>先量字高</span><span class="t"><i class="win" style="width:100%"></i></span><span class="v">52</span>
+      <span class="gap">全部格子（共 228 格）</span>
+      <span>預設讀法</span><span class="t"><i class="base" style="width:94.3%"></i></span><span class="v">215</span>
+      <span>固定 200</span><span class="t"><i class="base" style="width:82.5%"></i></span><span class="v">188</span>
+      <span>先量字高</span><span class="t"><i style="width:95.2%"></i></span><span class="v">217</span>
+    </div>
+    <figcaption>5 張我們產生的截圖（3 張原尺寸＋2 張兩倍大），每格完全一樣才算對。但書：先量字高在「中文帳目」比預設差（41 格對 50 格），表頭和 6 個兩字品名整格漏掉、紙杯讀成亂碼；那張表錯 11 格，紅筆只標到 7 格（漏掉的表頭沒標）。LiteParse 內建的表格模型只認出 3 張有格線的表，逐格 135 格對；同一次 OCR 用本集的排表規則（<a href="grid.mjs">grid.mjs</a>）是 215 格。</figcaption></figure>
+    <div><h3>先量字高再讀，個位數 52 格全對；紅筆標的 8 格有 7 格真的讀錯</h3></div></div>
+</section>
+
+<section class="wrap" data-section="gaps" id="gaps">
+  <h2>離真正的產品還差什麼</h2>
+  <ul class="gaps">
+    <li><b>字的大小兩難</b>：單獨的數字要字小一點、兩個字的中文詞要字大一點。下一步是兩種大小各讀一次再合併，每張多花 2–4 秒。</li>
+    <li><b>表頭和合併儲存格</b>：灰底表頭有時整列漏讀；合併儲存格還不會排。</li>
+  </ul>
+  <p>OCRia-nano 負責讀字，並給每段字的位置和<dfn>信心分數</dfn><span class="gloss">（模型覺得自己讀對的把握）</span>；原型補上排表、紅筆記號和下載。</p>
+</section>
+
+<section class="wrap" data-section="ideas" id="ideas">
+  <h2>你可以拿它做什麼</h2>
+  <div class="idea"><h3>記帳士的截圖對帳工具<span class="effort">一個月</span></h3><p>客戶傳來的對帳單、報表截圖，在事務所電腦上整批轉成 CSV，資料不出門。要賣給別人用，得先跟 LlamaIndex 談模型授權，或換成 Tesseract（另一個免費的讀字程式）。</p></div>
+  <div class="idea"><h3>右鍵「把表格複製成 Excel」<span class="effort">一個週末</span></h3><p>瀏覽器擴充功能：在網頁圖片上按右鍵，直接把裡面的表格複製成可以貼進試算表的格式。</p></div>
+  <div class="idea"><h3>macOS 選單列截表<span class="effort">一個月</span></h3><p>按快捷鍵框選螢幕上的表格，幾秒後剪貼簿裡就是 Excel 格式；Mac 版的 LiteParse 用全部核心，會比瀏覽器快。</p></div>
+</section>
+
+<section class="wrap deep" id="deep" aria-label="深入">
+  <h2>想深入再展開</h2>
+  <details data-section="research" id="research"><summary><b>原型調查</b><span>8 個來源、3 個構想，為什麼選「截表」</span></summary><div class="body">
+    <p>完整紀錄在 <a href="lab/research/prototype.md">lab/research/prototype.md</a>。</p>
+    <table class="stack"><thead><tr><th>構想</th><th>給誰做什麼</th><th>需求／做得出來／想玩</th></tr></thead><tbody>
+      <tr><td><b>截表</b>（選這個）</td><td>表格截圖變 CSV，不上傳、標出可疑格</td><td>5／4／4</td></tr>
+      <tr><td>收據小幫手</td><td>拍收據抓日期、店名、金額存成記帳 CSV</td><td>4／2／4</td></tr>
+      <tr><td>掃描 PDF 變可搜尋文字</td><td>掃描檔每頁文字可以複製、搜尋</td><td>3／4／2</td></tr>
+    </tbody></table>
+    <p>需求依據：不想上傳財務資料（一篇整理 Reddit 討論的部落格，是轉述不是原文；這個網站自己也推廣一個免費的表格擷取工具，立場不中立）、想要瀏覽器版（GitHub #147，已關閉；作者在 HN 的 Show HN 討論串說 OCR 可以全在瀏覽器裡跑）、怕漏讀個位數（#615、#757）、Acrobat Pro 約 US$19.99／月（Adobe 價目頁）。</p></div></details>
+  <details data-section="run" id="run"><summary><b>實測紀錄</b><span>在 Colima 沙盒裡跑了什麼、數字從哪裡來</span></summary><div class="body">
+    <p>2026-12-11 在 Colima 沙盒（Apple M2 上的 Linux VM，4 核、5 GB、無 GPU 的隔離容器，不帶任何憑證）裡實際執行。腳本與原始輸出在 <a href="https://github.com/risibility0822/ai-explorer/tree/main/ep-001-ocria-nano/lab">lab/ 資料夾</a>，每次執行的指令記在 <a href="lab/sandbox.log">sandbox.log</a>。</p>
+    <ul>
+      <li>版本：@llamaindex/liteparse-wasm 2.23.3（npm）、OCRia-nano v1.5.0（Hugging Face，只下載偵測器、路由、拉丁文與中日韓辨識器）、Node 26.15、Chromium 160（headless）。</li>
+      <li><code>lab/make_tables.py</code> 用文泉驛正黑畫 3 張表（含正確答案），再放大成 2 張兩倍大的版本。</li>
+      <li><code>node lab/bench_tables.mjs &lt;dpi|auto&gt;</code>：預設、200、auto 各讀 3 次取中位數，150／250／300／400 各讀 1 次（250 的結果跟預設一模一樣，確認預設是 250）；同時比 grid.mjs 與 LiteParse 內建表格模型（table 與 merged_table 都算），先把列對齊再逐格比。bench 開了內建表格模型，網頁沒開，兩者讀到的字段數相同。結果：<a href="lab/out/bench-auto.json">bench-auto.json</a>、<a href="lab/out/bench-default.json">bench-default.json</a>、其他 bench-*.json。</li>
+      <li><code>python3 lab/text_height.py</code> 從原始輸出算字高（中位數 × dpi ÷ 72）：<a href="lab/out/text-height.json">text-height.json</a>，第二張圖的資料。</li>
+      <li><code>lab/browser_speed.py</code> 在沙盒的 Chromium 打開 <code>lab/speed.html</code>：<a href="lab/out/browser-speed.json">browser-speed.json</a>（下載並載入模型 5.6 秒；讀表引擎從本機載入只要 0.05 秒，所以沒算網路下載；每張 1.6–4.3 秒）。</li>
+      <li>一個坑：一開始沙盒映像被做成 x86 版，在 M2 上靠模擬器跑，中文帳目一張要 338–349 秒（<a href="lab/out/emulated-run.txt">emulated-run.txt</a>）、Chromium 直接當掉；改成原生 arm64 後同一張 4.5 秒。<code>lab/diag_speed.mjs</code> 與 sandbox.log 前段是那時的紀錄。</li>
+    </ul></div></details>
+  <details data-section="start" id="start"><summary><b>五分鐘上手</b><span>在自己的網頁裡用 OCRia-nano 讀圖</span></summary><div class="body">
+    <div class="codehead"><span>瀏覽器（ES module）</span><button type="button" class="copybtn" data-copy="c1">複製</button></div>
+<pre id="c1">import init, { LiteParse, OcriaNano } from "@llamaindex/liteparse-wasm";
+await init();
+// 第一次會從 Hugging Face 下載模型並核對 sha256
+const ocria = await OcriaNano.fromUrl({ scripts: ["latin", "cjk"], layout: false });
+const parser = LiteParse.withOcriaNano({ ocrEnabled: true, outputFormat: "json", dpi: 200 }, ocria);
+const r = await parser.parse(new Uint8Array(await file.arrayBuffer()));
+console.log(r.pages[0].textItems); // 每段字：text、x、y、width、height、confidence</pre>
+    <p>要排成表格，可以直接用本集的 <a href="grid.mjs">grid.mjs</a>（<code>toGrid(textItems)</code>、<code>nextDpi()</code>），解析放在 Web Worker 裡，畫面才不會卡住（見 <a href="worker.js">worker.js</a>）。</p></div></details>
+  <details data-section="limits" id="limits"><summary><b>授權、限制與替代品</b><span>程式 Apache-2.0，模型權重另計</span></summary><div class="body">
+    <ul>
+      <li><b>LiteParse（程式）</b>：Apache-2.0，可以免費商用。本站放的 wasm 檔附了原文 LICENSE（<a href="../vendor/liteparse-wasm-2.23.3/">vendor/liteparse-wasm-2.23.3/</a>）。</li>
+      <li><b>OCRia-nano 模型權重</b>：OCRia-nano Model License（改自 Open RAIL-M）。研究、個人使用、年營收與募資都低於 200 萬美元的組織可免費商用；超過門檻，或做跟 LlamaParse／LlamaCloud 競爭的產品（授權把「從文件擷取表格的軟體」算在內），不管公司多小都要另外授權。所以本站不轉發模型，由你的瀏覽器直接從 Hugging Face 下載。</li>
+      <li><b>只測了我們做的 5 張表</b>：一種中文字型、乾淨的截圖。拍照、歪斜、手寫、淡色字都沒測。</li>
+      <li>官方說法是 16 核 CPU 每秒 26 頁；瀏覽器版只用一條執行緒，我們量到的是每張 2–4 秒。</li>
+    </ul>
+    <table class="stack"><thead><tr><th>做法</th><th>資料去哪裡</th><th>費用</th><th>適合</th></tr></thead><tbody>
+      <tr><td>截表（本集原型）</td><td>留在瀏覽器</td><td>免費</td><td>小表格、不想上傳</td></tr>
+      <tr><td>LlamaIndex 官方的瀏覽器試玩</td><td>留在瀏覽器</td><td>免費</td><td>輸出 Markdown（表格會排成 Markdown 表格），不能逐格修改、沒有可疑格標記、不能下載 CSV</td></tr>
+      <tr><td>ChatGPT 等聊天機器人</td><td>上傳到服務商</td><td>免費版有限制</td><td>表格亂、要它順便整理</td></tr>
+      <tr><td>Adobe Acrobat Pro</td><td>看功能</td><td>約 US$19.99／月</td><td>PDF 很多、本來就在用</td></tr>
+      <tr><td>Tesseract＋img2table（Python）</td><td>留在本機</td><td>免費</td><td>會寫程式、要批次處理</td></tr>
+    </tbody></table></div></details>
+  <details data-section="more" id="more"><summary><b>延伸探索</b><span>官方資源與相關專案</span></summary><div class="body">
+    <ul>
+      <li><a href="https://developers.llamaindex.ai/liteparse/guides/ocria-nano/">OCRia-nano 使用說明</a>（LiteParse 文件）</li>
+      <li><a href="https://huggingface.co/llamaindex/OCRia-1">OCRia-1</a>：同一家的 4B 文件模型，OCRia-nano 的部分訓練標籤是它產生的（模型授權附件 B）。</li>
+      <li><a href="https://github.com/run-llama/ParseBench">ParseBench</a>：官方用來比較文件解析器的測試集。</li>
+      <li>這是 AI 探索誌第一集，之後的集數會在這裡接上跨集組合。</li>
+    </ul></div></details>
+  <details data-section="sources" id="sources"><summary><b>來源</b><span>12 筆，數字都標了取得日期</span></summary><div class="body"><ol class="src">
+    <li><a href="https://huggingface.co/llamaindex/OCRia-nano">llamaindex/OCRia-nano 模型卡</a>：32M 參數、v1.5.0 發布於 2026-12-07、授權門檻（2026-12-11 讀取）</li>
+    <li><a href="https://www.llamaindex.ai/blog/introducing-ocria-nano-1-5">Introducing OCRia-nano-1.5</a>，LlamaIndex 部落格，2026-12-10</li>
+    <li><a href="https://github.com/run-llama/liteparse">run-llama/liteparse</a>：Apache-2.0、13,690 顆星（2026-12-11 查詢）、最後 commit 2026-12-10</li>
+    <li><a href="https://www.npmjs.com/package/@llamaindex/liteparse-wasm">@llamaindex/liteparse-wasm 2.23.3</a>（npm）</li>
+    <li><a href="https://github.com/run-llama/liteparse/issues/147">issue #147：官方瀏覽器版</a>，2026-04-23</li>
+    <li><a href="https://github.com/run-llama/liteparse/issues/615">issue #615：稀疏數字欄的「1」讀不到</a>，2026-11-23</li>
+    <li><a href="https://news.ycombinator.com/item?id=50616047">作者在 Show HN 討論串的留言：OCR 可以完全在瀏覽器裡跑</a>，2026-11-23</li>
+    <li><a href="https://news.ycombinator.com/item?id=50615375">Show HN: OCRia-nano-1, OCR at 8.1M parameters</a>，2026-11-23（9 分）</li>
+    <li><a href="https://github.com/run-llama/liteparse/issues/757">issue #757：1.5 版短表格最後一列的「1」不見</a>，2026-12-09，未解決</li>
+    <li><a href="https://www.wildandfreetools.com/blog/extract-table-from-image-reddit-picks/">What Reddit Actually Recommends for Extracting Tables From Images in 2026</a>（2026-03；網站自己也推廣一個免費的表格擷取工具）</li>
+    <li><a href="https://www.adobe.com/acrobat/pricing">Adobe Acrobat 價目頁</a>：Pro 美國價約 US$19.99／月（年約月繳，2026-12-11 讀取）</li>
+    <li>配色：<a href="https://slidehelper.com">SlideHelper</a> 精選配色第 14 組</li>
+  </ol></div></details>
+</section>
+
+<footer class="wrap">
+  <p class="folio"><span><i>001</i>AI 探索誌｜OCRia-nano</span><span>每集打開一個黑盒子</span></p>
+  <p>本集由 Claude 自動選題、研究、實作，製作於 2026-12-11。</p>
+  <p><a href="https://github.com/risibility0822/ai-explorer/edit/main/feedback.md">幫這集評分或許願（feedback.md）</a>　<a href="../">回到 AI 探索誌首頁</a></p>
+</footer>
+<script>
+{
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{
+  const t=document.getElementById(b.dataset.copy);if(!t)return;
+  try{await navigator.clipboard.writeText(t.textContent);b.textContent="已複製"}catch(e){b.textContent="請手動選取"}
+  setTimeout(()=>b.textContent="複製",1600)}));
+const openHash=()=>{const d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==="DETAILS")d.open=true};
+addEventListener("hashchange",openHash);openHash();
+}
+</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

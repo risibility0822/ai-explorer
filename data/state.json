@@ -1,11 +1,25 @@
 {
- "episodeCount": 0,
- "domainCounts": {},
- "recentDomains": [],
- "covered": [],
- "pool": [],
+ "episodeCount": 1,
+ "domainCounts": {
+  "模型": 1
+ },
+ "recentDomains": [
+  "模型"
+ ],
+ "covered": [
+  "https://github.com/run-llama/liteparse"
+ ],
+ "pool": [
+  {
+   "name": "OCRia-1（4B 文件模型）",
+   "url": "https://huggingface.co/llamaindex/OCRia-1",
+   "domain": "模型",
+   "why": "同一家的 4B 文件模型，OCRia-nano 的部分訓練標籤是它產生的；量化後也許能在沙盒 CPU 上跑一頁，比較大小模型的差距"
+  }
+ ],
  "wishes": [],
  "feedback": {},
- "lastRunAt": null,
- "nextHint": ""
+ "lastRunAt": "2026-12-11T21:16:18+08:00",
+ "nextHint": "下一集：從 AI 雷達挑一個這週剛發布、能在你電腦上跑的新東西。",
+ "starNotes": []
 }

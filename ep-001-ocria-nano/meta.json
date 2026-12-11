@@ -1,0 +1,264 @@
+{
+ "no": 1,
+ "id": "ep-001",
+ "slug": "ep-001-ocria-nano",
+ "date": "2026-12-11",
+ "title": "截圖裡的表格，幾秒變成試算表，檔案不用上傳（LiteParse＋OCRia-nano-1.5）",
+ "oneliner": "LlamaIndex 的讀字模型 OCRia-nano-1.5 能在瀏覽器裡跑。我們用它做了「截表」：表格截圖丟進來，幾秒後變成可以改、可以下載的表格；也實測到字的大小會讓單獨的「1」或兩個字的中文詞整批漏掉。",
+ "domain": "模型",
+ "format": "單品",
+ "tier": "新星",
+ "lens": "厲害",
+ "resources": [
+  {
+   "name": "run-llama/liteparse",
+   "url": "https://github.com/run-llama/liteparse",
+   "license": "Apache-2.0",
+   "stars": "13,690（2026-12-11）",
+   "lang": "Rust",
+   "role": "main",
+   "title": "LiteParse＋OCRia-nano-1.5",
+   "what": "能在瀏覽器裡讀字的開源文件解析器",
+   "commercial": "程式可商用，模型另計"
+  },
+  {
+   "name": "llamaindex/OCRia-nano",
+   "url": "https://huggingface.co/llamaindex/OCRia-nano",
+   "license": "OCRia-nano Model License（改自 Open RAIL-M）",
+   "stars": "606 讚（2026-12-11）",
+   "lang": "ONNX",
+   "role": "support",
+   "what": "32M 參數的讀字與版面模型（v1.5.0）"
+  }
+ ],
+ "demo": "原型「截表」：表格截圖、照片或 PDF 第一頁丟進來，在瀏覽器裡讀成可以改的表格，標出可疑格，下載 CSV 或貼進 Excel。",
+ "highlights": [
+  "瀏覽器裡讀一張 8–12 列的表格截圖約 2–4 秒（1.6–4.3 秒）；第一次下載並載入模型 5.6 秒",
+  "字被放到約 60–90 像素高時，單獨的「1」一個都讀不到（GitHub #615、#757 回報過）",
+  "先量字高再挑 dpi：52 個個位數全對，紅筆標的 8 格有 7 格真的讀錯；但中文帳目的兩字品名會漏"
+ ],
+ "tags": [
+  "OCR",
+  "WebAssembly",
+  "表格",
+  "LlamaIndex",
+  "離線"
+ ],
+ "ideas": [
+  {
+   "title": "記帳士的截圖對帳工具",
+   "pitch": "客戶傳來的對帳單、報表截圖，在事務所電腦上整批轉成 CSV，資料不出門。要賣給別人用，得先跟 LlamaIndex 談模型授權，或換成 Tesseract（另一個免費的讀字程式）。",
+   "effort": "一個月",
+   "value": "按月收費的桌面工具（模型要另談商用授權）"
+  },
+  {
+   "title": "右鍵「把表格複製成 Excel」",
+   "pitch": "瀏覽器擴充功能：在網頁圖片上按右鍵，直接把裡面的表格複製成可以貼進試算表的格式。",
+   "effort": "一個週末",
+   "value": "免費擴充功能，累積使用者"
+  },
+  {
+   "title": "macOS 選單列截表",
+   "pitch": "按快捷鍵框選螢幕上的表格，幾秒後剪貼簿裡就是 Excel 格式；Mac 版的 LiteParse 用全部核心，會比瀏覽器快。",
+   "effort": "一個月",
+   "value": "Mac App Store 一次買斷（模型要另談商用授權）"
+  }
+ ],
+ "sources": [
+  "https://huggingface.co/llamaindex/OCRia-nano",
+  "https://www.llamaindex.ai/blog/introducing-ocria-nano-1-5",
+  "https://github.com/run-llama/liteparse",
+  "https://www.npmjs.com/package/@llamaindex/liteparse-wasm",
+  "https://github.com/run-llama/liteparse/issues/147",
+  "https://github.com/run-llama/liteparse/issues/615",
+  "https://news.ycombinator.com/item?id=50616047",
+  "https://news.ycombinator.com/item?id=50615375",
+  "https://www.wildandfreetools.com/blog/extract-table-from-image-reddit-picks/",
+  "https://www.adobe.com/acrobat/pricing",
+  "https://github.com/run-llama/liteparse/issues/757"
+ ],
+ "poolAdd": [
+  {
+   "name": "OCRia-1（4B 文件模型）",
+   "url": "https://huggingface.co/llamaindex/OCRia-1",
+   "domain": "模型",
+   "why": "同一家的 4B 文件模型，OCRia-nano 的部分訓練標籤是它產生的；量化後也許能在沙盒 CPU 上跑一頁，比較大小模型的差距"
+  }
+ ],
+ "wish": null,
+ "nextHint": "下一集：從 AI 雷達挑一個這週剛發布、能在你電腦上跑的新東西。",
+ "palette": {
+  "source": "slidehelper",
+  "combo": 14,
+  "accent": 5,
+  "stage": 3,
+  "colors": [
+   "#114b5f",
+   "#028090",
+   "#e4fde1",
+   "#456990",
+   "#f45b69"
+  ],
+  "names": [
+   "色1",
+   "色2",
+   "色3",
+   "色4",
+   "色5"
+  ],
+  "why": "帳簿紙的薄荷綠當 Demo 舞台、會計紅筆的珊瑚紅標要確認的格子、藍綠是表格墨水",
+  "url": "https://slidehelper.com"
+ },
+ "layout": {
+  "kind": "product",
+  "why": "原型就是主角：截圖丟進去、改好、下載；發現只用來說明它什麼時候會出錯"
+ },
+ "novelty": {
+  "kind": "new-model",
+  "date": "2026-12-07",
+  "version": "v1.5.0",
+  "evidence": "https://huggingface.co/llamaindex/OCRia-nano/commit/ed2c3847a0（Release OCRia-nano v1.5.0，2026-12-07）；官方部落格 2026-12-10",
+  "why": "12 月 7 日剛發布的 1.5 版：模型變大，表格與多語言都更準"
+ },
+ "prototype": {
+  "name": "截表",
+  "pitch": "把表格截圖變成 CSV，資料不離開瀏覽器",
+  "who": "要把報表、帳目截圖變成試算表、又不想上傳財務資料的人",
+  "job": "把截圖裡的表格變成可以編輯、可以下載的資料，並知道哪幾格要對一下",
+  "flow": [
+   "輸入：選檔、拖進來、貼上截圖，或按範例",
+   "結果：可以直接改的表格，紅筆標出可能讀錯的格子，點格子會在原圖上框出位置",
+   "帶走：下載 CSV、複製成 Excel 格式或 Markdown"
+  ],
+  "output": [
+   "download",
+   "copy"
+  ],
+  "notDone": [
+   "多頁 PDF（只讀第一頁）",
+   "手寫字",
+   "合併儲存格",
+   "跨頁表格",
+   "批次處理",
+   "帳號與雲端存檔"
+  ],
+  "gaps": [
+   "字的大小兩難：單獨的數字要字小、兩字中文詞要字大，下一步兩種大小各讀一次再合併",
+   "灰底表頭有時整列漏讀，合併儲存格、跨頁表格還不會排",
+   "多頁 PDF 與批次處理"
+  ],
+  "why": "三個需求（不想上傳、不想裝東西付月費、要知道哪裡可能錯）它都打到；LiteParse 給了讀字、座標和信心分數，我們補上排表與標記。",
+  "evidence": [
+   {
+    "id": "E1",
+    "type": "issue",
+    "url": "https://github.com/run-llama/liteparse/issues/147",
+    "date": "2026-04-23",
+    "title": "[Feature] Official browser version of LiteParse",
+    "signal": "使用者想要不用安裝、直接在瀏覽器裡跑的版本（已關閉，官方後來做了試玩頁）"
+   },
+   {
+    "id": "E2",
+    "type": "issue",
+    "url": "https://github.com/run-llama/liteparse/issues/615",
+    "date": "2026-11-23",
+    "title": "ocria-nano drops single-digit cells",
+    "signal": "1.0 版稀疏數字欄的 1 讀不到；維護者說 2.21.1 修過，1.5 版又有 #757"
+   },
+   {
+    "id": "E3",
+    "type": "forum",
+    "url": "https://news.ycombinator.com/item?id=50616047",
+    "date": "2026-11-23",
+    "title": "作者在 Show HN 討論串的留言",
+    "signal": "作者說 OCR 可以完全在瀏覽器裡跑，是他最得意的部分"
+   },
+   {
+    "id": "E4",
+    "type": "forum",
+    "url": "https://news.ycombinator.com/item?id=50615375",
+    "date": "2026-11-23",
+    "title": "Show HN: OCRia-nano-1, OCR at 8.1M parameters（9 分）",
+    "signal": "1.0 版在 HN 發表，賣點是小、在 CPU 上跑；討論不多"
+   },
+   {
+    "id": "E5",
+    "type": "article",
+    "url": "https://www.wildandfreetools.com/blog/extract-table-from-image-reddit-picks/",
+    "date": "2026-12-11",
+    "title": "What Reddit Actually Recommends for Extracting Tables From Images in 2026（2026-03 更新，2026-12-11 讀取）",
+    "signal": "部落格轉述 r/Excel：用 ChatGPT 讀表格但不想上傳財務資料（網站自己也推廣表格工具）"
+   },
+   {
+    "id": "E6",
+    "type": "competitor",
+    "url": "https://www.adobe.com/acrobat/pricing",
+    "date": "2026-12-11",
+    "title": "Adobe Acrobat 價目頁",
+    "signal": "現有做法之一：Acrobat Pro 約 US$19.99／月"
+   },
+   {
+    "id": "E7",
+    "type": "article",
+    "url": "https://www.llamaindex.ai/blog/introducing-ocria-nano-1-5",
+    "date": "2026-12-10",
+    "title": "Introducing OCRia-nano-1.5",
+    "signal": "1.5 版 32M 參數，表格分數比 1.0 高 6 分"
+   },
+   {
+    "id": "E8",
+    "type": "other",
+    "url": "https://huggingface.co/llamaindex/OCRia-nano",
+    "date": "2026-12-10",
+    "title": "OCRia-nano 模型卡",
+    "signal": "權重另有授權：營收與募資低於 200 萬美元可免費商用"
+   }
+  ],
+  "candidates": [
+   {
+    "name": "截表",
+    "pitch": "表格截圖變 CSV，不上傳、標出可疑格",
+    "evidence": [
+     "E1",
+     "E2",
+     "E3",
+     "E5",
+     "E6"
+    ],
+    "score": {
+     "need": 5,
+     "feasible": 4,
+     "wow": 4
+    },
+    "picked": true
+   },
+   {
+    "name": "收據小幫手",
+    "pitch": "拍收據抓日期、店名、金額存成記帳 CSV",
+    "evidence": [
+     "E5",
+     "E7"
+    ],
+    "score": {
+     "need": 4,
+     "feasible": 2,
+     "wow": 4
+    }
+   },
+   {
+    "name": "掃描 PDF 變可搜尋文字",
+    "pitch": "掃描檔每頁文字可以複製、搜尋",
+    "evidence": [
+     "E1",
+     "E3",
+     "E7"
+    ],
+    "score": {
+     "need": 3,
+     "feasible": 4,
+     "wow": 2
+    }
+   }
+  ]
+ }
+}

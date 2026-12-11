@@ -1,0 +1,699 @@
+{
+ "tool": "@llamaindex/liteparse-wasm 2.23.3 + OCRia-nano v1.5.0（latin+cjk, layout）",
+ "node": "v26.15.0",
+ "dpi": 150,
+ "imageDpi": "沒有 dpi 資訊，LiteParse 當成 150",
+ "scale": 1,
+ "runs": 1,
+ "loadModelsMs": 18502,
+ "date": "2026-12-11T12:57:11.677Z",
+ "images": {
+  "zh-expense": {
+   "size": [
+    4,
+    13
+   ],
+   "dpiUsed": 150,
+   "textItems": 40,
+   "loneDigitItems": 10,
+   "minConfidence": 0.52,
+   "medianMs": 3610,
+   "runsMs": [
+    3610
+   ],
+   "gridMjs": {
+    "shape": [
+     12,
+     4
+    ],
+    "rowsMissing": 1,
+    "cellsExact": 41,
+    "cellsTotal": 52,
+    "charAccuracy": 0.8623,
+    "singleDigitCells": 12,
+    "singleDigitOk": 12,
+    "wrong": [
+     {
+      "row": 0,
+      "col": 0,
+      "want": "日期",
+      "got": null
+     },
+     {
+      "row": 0,
+      "col": 1,
+      "want": "項目",
+      "got": null
+     },
+     {
+      "row": 0,
+      "col": 2,
+      "want": "數量",
+      "got": null
+     },
+     {
+      "row": 0,
+      "col": 3,
+      "want": "金額",
+      "got": null
+     },
+     {
+      "row": 2,
+      "col": 1,
+      "want": "牛奶",
+      "got": ""
+     },
+     {
+      "row": 3,
+      "col": 1,
+      "want": "紙杯",
+      "got": "2EM"
+     },
+     {
+      "row": 4,
+      "col": 1,
+      "want": "吸管",
+      "got": ""
+     },
+     {
+      "row": 5,
+      "col": 1,
+      "want": "糖漿",
+      "got": ""
+     },
+     {
+      "row": 8,
+      "col": 1,
+      "want": "冰塊",
+      "got": ""
+     },
+     {
+      "row": 11,
+      "col": 1,
+      "want": "蛋糕",
+      "got": ""
+     },
+     {
+      "row": 12,
+      "col": 1,
+      "want": "餅乾",
+      "got": ""
+     }
+    ],
+    "flagged": 7,
+    "flaggedWrongCaught": 7,
+    "flaggedButRight": 0
+   },
+   "layoutNet": {
+    "tableFound": true,
+    "blocks": [
+     "merged_table"
+    ],
+    "shape": [
+     12,
+     4
+    ],
+    "rowsMissing": 1,
+    "cellsExact": 41,
+    "cellsTotal": 52,
+    "charAccuracy": 0.8623,
+    "singleDigitCells": 12,
+    "singleDigitOk": 12,
+    "wrong": [
+     {
+      "row": 0,
+      "col": 0,
+      "want": "日期",
+      "got": null
+     },
+     {
+      "row": 0,
+      "col": 1,
+      "want": "項目",
+      "got": null
+     },
+     {
+      "row": 0,
+      "col": 2,
+      "want": "數量",
+      "got": null
+     },
+     {
+      "row": 0,
+      "col": 3,
+      "want": "金額",
+      "got": null
+     },
+     {
+      "row": 2,
+      "col": 1,
+      "want": "牛奶",
+      "got": ""
+     },
+     {
+      "row": 3,
+      "col": 1,
+      "want": "紙杯",
+      "got": "2EM"
+     },
+     {
+      "row": 4,
+      "col": 1,
+      "want": "吸管",
+      "got": ""
+     },
+     {
+      "row": 5,
+      "col": 1,
+      "want": "糖漿",
+      "got": ""
+     },
+     {
+      "row": 8,
+      "col": 1,
+      "want": "冰塊",
+      "got": ""
+     },
+     {
+      "row": 11,
+      "col": 1,
+      "want": "蛋糕",
+      "got": ""
+     },
+     {
+      "row": 12,
+      "col": 1,
+      "want": "餅乾",
+      "got": ""
+     }
+    ]
+   }
+  },
+  "en-invoice": {
+   "size": [
+    4,
+    13
+   ],
+   "dpiUsed": 150,
+   "textItems": 51,
+   "loneDigitItems": 11,
+   "minConfidence": 0.958,
+   "medianMs": 1754,
+   "runsMs": [
+    1754
+   ],
+   "gridMjs": {
+    "shape": [
+     13,
+     4
+    ],
+    "rowsMissing": 0,
+    "cellsExact": 52,
+    "cellsTotal": 52,
+    "charAccuracy": 1,
+    "singleDigitCells": 12,
+    "singleDigitOk": 12,
+    "wrong": [],
+    "flagged": 0,
+    "flaggedWrongCaught": 0,
+    "flaggedButRight": 0
+   },
+   "layoutNet": {
+    "tableFound": true,
+    "blocks": [
+     "merged_table"
+    ],
+    "shape": [
+     13,
+     4
+    ],
+    "rowsMissing": 0,
+    "cellsExact": 50,
+    "cellsTotal": 52,
+    "charAccuracy": 0.9585,
+    "singleDigitCells": 12,
+    "singleDigitOk": 11,
+    "wrong": [
+     {
+      "row": 7,
+      "col": 2,
+      "want": "4",
+      "got": "4 528.86"
+     },
+     {
+      "row": 7,
+      "col": 3,
+      "want": "528.86",
+      "got": null
+     }
+    ]
+   }
+  },
+  "zh-sparse": {
+   "size": [
+    4,
+    9
+   ],
+   "dpiUsed": 150,
+   "textItems": 34,
+   "loneDigitItems": 5,
+   "minConfidence": 0.95,
+   "medianMs": 1622,
+   "runsMs": [
+    1622
+   ],
+   "gridMjs": {
+    "shape": [
+     9,
+     4
+    ],
+    "rowsMissing": 0,
+    "cellsExact": 35,
+    "cellsTotal": 36,
+    "charAccuracy": 0.9915,
+    "singleDigitCells": 8,
+    "singleDigitOk": 8,
+    "wrong": [
+     {
+      "row": 7,
+      "col": 0,
+      "want": "宜蘭分店",
+      "got": "宜 宜蘭分店"
+     }
+    ],
+    "flagged": 0,
+    "flaggedWrongCaught": 0,
+    "flaggedButRight": 0
+   },
+   "layoutNet": {
+    "tableFound": true,
+    "blocks": [
+     "table",
+     "table",
+     "paragraph",
+     "paragraph"
+    ],
+    "shape": [
+     2,
+     4
+    ],
+    "rowsMissing": 7,
+    "cellsExact": 8,
+    "cellsTotal": 36,
+    "charAccuracy": 0.1864,
+    "singleDigitCells": 8,
+    "singleDigitOk": 1,
+    "wrong": [
+     {
+      "row": 2,
+      "col": 0,
+      "want": "新竹分店",
+      "got": null
+     },
+     {
+      "row": 2,
+      "col": 1,
+      "want": "1",
+      "got": null
+     },
+     {
+      "row": 2,
+      "col": 2,
+      "want": "81,993",
+      "got": null
+     },
+     {
+      "row": 2,
+      "col": 3,
+      "want": "待確認",
+      "got": null
+     },
+     {
+      "row": 3,
+      "col": 0,
+      "want": "台中分店",
+      "got": null
+     },
+     {
+      "row": 3,
+      "col": 1,
+      "want": "1",
+      "got": null
+     },
+     {
+      "row": 3,
+      "col": 2,
+      "want": "41,437",
+      "got": null
+     },
+     {
+      "row": 3,
+      "col": 3,
+      "want": "待確認",
+      "got": null
+     },
+     {
+      "row": 4,
+      "col": 0,
+      "want": "台南分店",
+      "got": null
+     },
+     {
+      "row": 4,
+      "col": 1,
+      "want": "1",
+      "got": null
+     },
+     {
+      "row": 4,
+      "col": 2,
+      "want": "45,293",
+      "got": null
+     },
+     {
+      "row": 4,
+      "col": 3,
+      "want": "待確認",
+      "got": null
+     },
+     {
+      "row": 5,
+      "col": 0,
+      "want": "高雄分店",
+      "got": null
+     },
+     {
+      "row": 5,
+      "col": 1,
+      "want": "1",
+      "got": null
+     },
+     {
+      "row": 5,
+      "col": 2,
+      "want": "87,918",
+      "got": null
+     },
+     {
+      "row": 5,
+      "col": 3,
+      "want": "正常",
+      "got": null
+     }
+    ]
+   }
+  },
+  "zh-sparse-2x": {
+   "size": [
+    4,
+    9
+   ],
+   "dpiUsed": 150,
+   "textItems": 26,
+   "loneDigitItems": 0,
+   "minConfidence": 0.909,
+   "medianMs": 1818,
+   "runsMs": [
+    1818
+   ],
+   "gridMjs": {
+    "shape": [
+     9,
+     3
+    ],
+    "rowsMissing": 3,
+    "cellsExact": 6,
+    "cellsTotal": 36,
+    "charAccuracy": -0.0254,
+    "singleDigitCells": 8,
+    "singleDigitOk": 0,
+    "wrong": [
+     {
+      "row": 0,
+      "col": 0,
+      "want": "單位",
+      "got": null
+     },
+     {
+      "row": 0,
+      "col": 1,
+      "want": "筆數",
+      "got": null
+     },
+     {
+      "row": 0,
+      "col": 2,
+      "want": "金額",
+      "got": null
+     },
+     {
+      "row": 0,
+      "col": 3,
+      "want": "狀態",
+      "got": null
+     },
+     {
+      "row": 1,
+      "col": 1,
+      "want": "1",
+      "got": "29,889"
+     },
+     {
+      "row": 1,
+      "col": 2,
+      "want": "29,889",
+      "got": "已退回"
+     },
+     {
+      "row": 1,
+      "col": 3,
+      "want": "已退回",
+      "got": null
+     },
+     {
+      "row": 2,
+      "col": 1,
+      "want": "1",
+      "got": "81,993"
+     },
+     {
+      "row": 2,
+      "col": 2,
+      "want": "81,993",
+      "got": "待確認"
+     },
+     {
+      "row": 2,
+      "col": 3,
+      "want": "待確認",
+      "got": null
+     },
+     {
+      "row": 3,
+      "col": 1,
+      "want": "1",
+      "got": "41,437"
+     },
+     {
+      "row": 3,
+      "col": 2,
+      "want": "41,437",
+      "got": "待確認"
+     },
+     {
+      "row": 3,
+      "col": 3,
+      "want": "待確認",
+      "got": null
+     },
+     {
+      "row": 4,
+      "col": 0,
+      "want": "台南分店",
+      "got": null
+     },
+     {
+      "row": 4,
+      "col": 1,
+      "want": "1",
+      "got": null
+     },
+     {
+      "row": 4,
+      "col": 2,
+      "want": "45,293",
+      "got": null
+     }
+    ],
+    "flagged": 0,
+    "flaggedWrongCaught": 0,
+    "flaggedButRight": 0
+   },
+   "layoutNet": {
+    "tableFound": true,
+    "blocks": [
+     "table",
+     "paragraph",
+     "paragraph",
+     "paragraph",
+     "paragraph"
+    ],
+    "shape": [
+     3,
+     3
+    ],
+    "rowsMissing": 6,
+    "cellsExact": 3,
+    "cellsTotal": 36,
+    "charAccuracy": 0.1356,
+    "singleDigitCells": 8,
+    "singleDigitOk": 0,
+    "wrong": [
+     {
+      "row": 0,
+      "col": 1,
+      "want": "筆數",
+      "got": "筆數 金額"
+     },
+     {
+      "row": 0,
+      "col": 2,
+      "want": "金額",
+      "got": "狀態"
+     },
+     {
+      "row": 0,
+      "col": 3,
+      "want": "狀態",
+      "got": null
+     },
+     {
+      "row": 1,
+      "col": 1,
+      "want": "1",
+      "got": ""
+     },
+     {
+      "row": 1,
+      "col": 2,
+      "want": "29,889",
+      "got": "29,889 已退回"
+     },
+     {
+      "row": 1,
+      "col": 3,
+      "want": "已退回",
+      "got": null
+     },
+     {
+      "row": 2,
+      "col": 1,
+      "want": "1",
+      "got": ""
+     },
+     {
+      "row": 2,
+      "col": 2,
+      "want": "81,993",
+      "got": "81,993 待確認"
+     },
+     {
+      "row": 2,
+      "col": 3,
+      "want": "待確認",
+      "got": null
+     },
+     {
+      "row": 3,
+      "col": 0,
+      "want": "台中分店",
+      "got": null
+     },
+     {
+      "row": 3,
+      "col": 1,
+      "want": "1",
+      "got": null
+     },
+     {
+      "row": 3,
+      "col": 2,
+      "want": "41,437",
+      "got": null
+     },
+     {
+      "row": 3,
+      "col": 3,
+      "want": "待確認",
+      "got": null
+     },
+     {
+      "row": 4,
+      "col": 0,
+      "want": "台南分店",
+      "got": null
+     },
+     {
+      "row": 4,
+      "col": 1,
+      "want": "1",
+      "got": null
+     },
+     {
+      "row": 4,
+      "col": 2,
+      "want": "45,293",
+      "got": null
+     }
+    ]
+   }
+  },
+  "en-invoice-2x": {
+   "size": [
+    4,
+    13
+   ],
+   "dpiUsed": 150,
+   "textItems": 34,
+   "loneDigitItems": 7,
+   "minConfidence": 0.965,
+   "medianMs": 2612,
+   "runsMs": [
+    2612
+   ],
+   "gridMjs": {
+    "shape": [
+     13,
+     4
+    ],
+    "rowsMissing": 0,
+    "cellsExact": 52,
+    "cellsTotal": 52,
+    "charAccuracy": 1,
+    "singleDigitCells": 12,
+    "singleDigitOk": 12,
+    "wrong": [],
+    "flagged": 0,
+    "flaggedWrongCaught": 0,
+    "flaggedButRight": 0
+   },
+   "layoutNet": {
+    "tableFound": true,
+    "blocks": [
+     "merged_table"
+    ],
+    "shape": [
+     13,
+     4
+    ],
+    "rowsMissing": 0,
+    "cellsExact": 52,
+    "cellsTotal": 52,
+    "charAccuracy": 1,
+    "singleDigitCells": 12,
+    "singleDigitOk": 12,
+    "wrong": []
+   }
+  }
+ }
+}

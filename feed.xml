@@ -5,6 +5,14 @@
   <link href="https://risibility0822.github.io/ai-explorer/"/>
   <link rel="self" href="https://risibility0822.github.io/ai-explorer/feed.xml"/>
   <id>https://risibility0822.github.io/ai-explorer/</id>
-  <updated>2026-12-11T19:27:02+08:00</updated>
+  <updated>2026-12-11T21:16:18+08:00</updated>
   <author><name>AI 探索誌</name></author>
+  <entry>
+    <title>#001｜截圖裡的表格，幾秒變成試算表，檔案不用上傳（LiteParse＋OCRia-nano-1.5）</title>
+    <link href="https://risibility0822.github.io/ai-explorer/ep-001-ocria-nano/"/>
+    <id>https://risibility0822.github.io/ai-explorer/ep-001-ocria-nano/</id>
+    <updated>2026-12-11T21:16:18+08:00</updated>
+    <category term="模型"/>
+    <summary>LlamaIndex 的讀字模型 OCRia-nano-1.5 能在瀏覽器裡跑。我們用它做了「截表」：表格截圖丟進來，幾秒後變成可以改、可以下載的表格；也實測到字的大小會讓單獨的「1」或兩個字的中文詞整批漏掉。</summary>
+  </entry>
 </feed>
