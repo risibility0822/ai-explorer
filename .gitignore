@@ -1,0 +1,7 @@
+.run/
+ops/node_modules/
+node_modules/
+__pycache__/
+*.tmp
+.DS_Store
+.venv/

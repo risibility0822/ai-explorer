@@ -1,0 +1,680 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "ep-NNN-slug/meta.json：本集唯一資料來源（register 會把它寫進 data/*.json）",
+ "type": "object",
+ "required": [
+  "no",
+  "id",
+  "date",
+  "title",
+  "oneliner",
+  "domain",
+  "format",
+  "tier",
+  "lens",
+  "resources",
+  "demo",
+  "highlights",
+  "tags",
+  "slug",
+  "ideas",
+  "sources",
+  "nextHint"
+ ],
+ "properties": {
+  "no": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "id": {
+   "type": "string",
+   "pattern": "^ep-\\d{3}$"
+  },
+  "date": {
+   "type": "string",
+   "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+  },
+  "title": {
+   "type": "string",
+   "minLength": 4,
+   "maxLength": 60
+  },
+  "oneliner": {
+   "type": "string",
+   "minLength": 10,
+   "maxLength": 140
+  },
+  "domain": {
+   "enum": [
+    "模型",
+    "Agent 與框架",
+    "寫程式的 AI",
+    "語音・影像・影片",
+    "推論與基礎設施",
+    "評測與安全",
+    "AI 產品",
+    "AI 新聞與政策"
+   ]
+  },
+  "format": {
+   "enum": [
+    "單品",
+    "組合技"
+   ]
+  },
+  "tier": {
+   "enum": [
+    "巨星",
+    "寶石",
+    "新星"
+   ]
+  },
+  "lens": {
+   "enum": [
+    "厲害",
+    "好玩",
+    "商業潛力"
+   ]
+  },
+  "resources": {
+   "type": "array",
+   "minItems": 1,
+   "maxItems": 5,
+   "items": {
+    "type": "object",
+    "required": [
+     "name",
+     "url",
+     "license",
+     "stars",
+     "lang"
+    ],
+    "properties": {
+     "name": {
+      "type": "string",
+      "minLength": 1
+     },
+     "url": {
+      "type": "string",
+      "pattern": "^https://"
+     },
+     "license": {
+      "type": "string",
+      "minLength": 1
+     },
+     "stars": {
+      "type": [
+       "string",
+       "integer"
+      ]
+     },
+     "lang": {
+      "type": "string"
+     },
+     "role": {
+      "enum": [
+       "main",
+       "support"
+      ]
+     },
+     "title": {
+      "type": "string",
+      "description": "卡片上顯示的名字（例如 Headroom），不填就用 repo 名"
+     },
+     "what": {
+      "type": "string",
+      "maxLength": 30,
+      "description": "一句白話：它是什麼（例如「送給 AI 前先壓縮內容的 Python 套件」）"
+     },
+     "commercial": {
+      "type": "string",
+      "maxLength": 24,
+      "description": "能不能商用的結論（例如「可免費商用」「商用要付費」）"
+     },
+     "closed": {
+      "type": "boolean",
+      "description": "閉源產品或服務（沒有原始碼）：卡片不顯示星數，stars／lang 填「—」"
+     }
+    }
+   }
+  },
+  "demo": {
+   "type": "string",
+   "minLength": 10,
+   "maxLength": 200
+  },
+  "highlights": {
+   "type": "array",
+   "minItems": 3,
+   "maxItems": 3,
+   "items": {
+    "type": "string",
+    "minLength": 6,
+    "maxLength": 90
+   }
+  },
+  "tags": {
+   "type": "array",
+   "maxItems": 6,
+   "items": {
+    "type": "string",
+    "minLength": 1
+   }
+  },
+  "slug": {
+   "type": "string",
+   "pattern": "^ep-\\d{3}-[a-z0-9-]+$"
+  },
+  "ideas": {
+   "type": "array",
+   "minItems": 3,
+   "maxItems": 5,
+   "items": {
+    "type": "object",
+    "required": [
+     "title",
+     "pitch",
+     "effort",
+     "value"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "title": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 40
+     },
+     "pitch": {
+      "type": "string",
+      "minLength": 15,
+      "maxLength": 220
+     },
+     "effort": {
+      "enum": [
+       "一個週末",
+       "一個月",
+       "長期"
+      ]
+     },
+     "value": {
+      "type": "string",
+      "minLength": 4,
+      "maxLength": 120
+     }
+    }
+   }
+  },
+  "sources": {
+   "type": "array",
+   "minItems": 5,
+   "items": {
+    "type": "string",
+    "pattern": "^https://"
+   }
+  },
+  "poolAdd": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "name",
+     "url",
+     "domain",
+     "why"
+    ],
+    "properties": {
+     "name": {
+      "type": "string",
+      "minLength": 1
+     },
+     "url": {
+      "type": "string",
+      "pattern": "^https://"
+     },
+     "domain": {
+      "enum": [
+       "模型",
+       "Agent 與框架",
+       "寫程式的 AI",
+       "語音・影像・影片",
+       "推論與基礎設施",
+       "評測與安全",
+       "AI 產品",
+       "AI 新聞與政策"
+      ]
+     },
+     "why": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   }
+  },
+  "wish": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "required": [
+    "id",
+    "reply"
+   ],
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "reply": {
+     "type": "string",
+     "minLength": 1
+    },
+    "status": {
+     "enum": [
+      "done",
+      "blocked"
+     ]
+    }
+   }
+  },
+  "wishUpdates": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id"
+    ]
+   }
+  },
+  "nextHint": {
+   "type": "string",
+   "minLength": 6,
+   "maxLength": 120
+  },
+  "createdAt": {
+   "type": "string"
+  },
+  "review": {
+   "type": "object"
+  },
+  "trend": {
+   "type": "object",
+   "description": "熱門話題日必填：這集接上了哪個熱門話題（來自 ai.py radar 的 data/trends.json）",
+   "required": [
+    "kind",
+    "topic",
+    "source",
+    "date",
+    "why"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "kind": {
+     "enum": [
+      "public",
+      "dev"
+     ]
+    },
+    "topic": {
+     "type": "string"
+    },
+    "source": {
+     "type": "string"
+    },
+    "url": {
+     "type": "string",
+     "pattern": "^https://"
+    },
+    "date": {
+     "type": "string"
+    },
+    "traffic": {
+     "type": "string"
+    },
+    "why": {
+     "type": "string",
+     "maxLength": 60
+    }
+   }
+  },
+  "palette": {
+   "type": "object",
+   "description": "主題色出處：SlideHelper 精選配色的組別（只能由 ai.py palette 寫入）",
+   "required": [
+    "source",
+    "combo",
+    "accent",
+    "stage",
+    "colors",
+    "why"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "source": {
+     "enum": [
+      "slidehelper"
+     ]
+    },
+    "combo": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 348
+    },
+    "accent": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 5
+    },
+    "stage": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 5
+    },
+    "colors": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^#[0-9a-f]{6}$"
+     },
+     "minItems": 2,
+     "maxItems": 5
+    },
+    "names": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "why": {
+     "type": "string",
+     "maxLength": 60
+    },
+    "url": {
+     "type": "string"
+    }
+   }
+  },
+  "novelty": {
+   "type": "object",
+   "description": "新在哪（必填）：近期誕生的專案、剛發重大版本、新模型、新資料，或閉源產品發布、AI 新聞",
+   "required": [
+    "kind",
+    "date",
+    "evidence",
+    "why"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "kind": {
+     "enum": [
+      "new-project",
+      "major-release",
+      "new-model",
+      "new-data",
+      "product-release",
+      "news"
+     ]
+    },
+    "date": {
+     "type": "string",
+     "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "evidence": {
+     "type": "string"
+    },
+    "why": {
+     "type": "string",
+     "maxLength": 60
+    },
+    "version": {
+     "type": "string"
+    }
+   }
+  },
+  "layout": {
+   "type": "object",
+   "description": "這期的版型（2026-12-04 起必填）：外框固定、內頁依內容設計",
+   "required": [
+    "kind",
+    "why"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "kind": {
+     "enum": [
+      "product",
+      "data-story",
+      "toy",
+      "comparison",
+      "explainer",
+      "timeline",
+      "visual",
+      "essay",
+      "custom"
+     ]
+    },
+    "why": {
+     "type": "string",
+     "maxLength": 60
+    }
+   }
+  },
+  "prototype": {
+   "type": "object",
+   "description": "產品原型（2026-12-12 起必填）：先做網路調查，再從三個構想挑一個做成可用的原型",
+   "required": [
+    "evidence",
+    "candidates"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "name": {
+     "type": "string"
+    },
+    "pitch": {
+     "type": "string",
+     "maxLength": 40
+    },
+    "who": {
+     "type": "string"
+    },
+    "job": {
+     "type": "string"
+    },
+    "flow": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "minItems": 3,
+     "maxItems": 3
+    },
+    "output": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "download",
+       "copy",
+       "share-link",
+       "print",
+       "other"
+      ]
+     }
+    },
+    "notDone": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "gaps": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "maxItems": 3
+    },
+    "why": {
+     "type": "string",
+     "maxLength": 100
+    },
+    "evidence": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "type",
+       "url",
+       "date",
+       "signal"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "type": {
+        "enum": [
+         "issue",
+         "discussion",
+         "forum",
+         "review",
+         "competitor",
+         "search",
+         "article",
+         "dependents",
+         "other"
+        ]
+       },
+       "url": {
+        "type": "string"
+       },
+       "date": {
+        "type": "string"
+       },
+       "title": {
+        "type": "string"
+       },
+       "signal": {
+        "type": "string",
+        "maxLength": 80
+       }
+      }
+     }
+    },
+    "candidates": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "name",
+       "pitch",
+       "evidence"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "pitch": {
+        "type": "string"
+       },
+       "evidence": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "score": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "integer",
+         "minimum": 1,
+         "maximum": 5
+        }
+       },
+       "picked": {
+        "type": "boolean"
+       },
+       "note": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "downgraded": {
+     "type": "object",
+     "required": [
+      "reason"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "reason": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  },
+  "demoSource": {
+   "type": "object",
+   "description": "主角是閉源產品或新聞時必填：Demo 的素材從哪來（不用 API 金鑰、不開新帳號）。頁面上要寫出對應的標示",
+   "required": [
+    "kind",
+    "url",
+    "note"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "kind": {
+     "enum": [
+      "vendor-example",
+      "free-web",
+      "side-by-side"
+     ]
+    },
+    "url": {
+     "type": "string",
+     "pattern": "^https://"
+    },
+    "note": {
+     "type": "string",
+     "minLength": 4,
+     "maxLength": 80
+    }
+   }
+  },
+  "sandbox": {
+   "type": "object",
+   "description": "這集完全沒有在 Colima 沙盒跑任何第三方程式時才填：none 寫原因（≥10 字）",
+   "required": [
+    "none"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "none": {
+     "type": "string",
+     "minLength": 10,
+     "maxLength": 120
+    }
+   }
+  }
+ },
+ "allOf": [
+  {
+   "if": {
+    "properties": {
+     "format": {
+      "const": "組合技"
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "resources": {
+      "minItems": 2
+     }
+    }
+   }
+  }
+ ]
+}

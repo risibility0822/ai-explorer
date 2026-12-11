@@ -1,0 +1,2156 @@
+{
+ "updatedAt": "2026-12-11T19:26:24+08:00",
+ "public": {
+  "TW": {
+   "source": {
+    "name": "Google Trends 台灣每日熱搜",
+    "url": "https://trends.google.com/trending?geo=TW",
+    "fetchedAt": "2026-12-11T19:26:24+08:00",
+    "via": "RSS"
+   },
+   "items": [
+    {
+     "title": "台股暴跌失守3萬7千點以及創史上第六大單日收盤跌點的最新相關報導",
+     "traffic": "10000+",
+     "pubDate": "Fri, 11 Dec 2026 01:50:00 -0800",
+     "news": [],
+     "n": 10000,
+     "stock": false
+    },
+    {
+     "title": "花蓮驗票結果",
+     "traffic": "5000+",
+     "pubDate": "Fri, 11 Dec 2026 02:10:00 -0800",
+     "news": [
+      {
+       "title": "快訊／花蓮縣長驗票完成！張峻「追近百票」沒翻轉 確定提選舉無效之訴",
+       "url": "https://tw.news.yahoo.com/%E5%BF%AB%E8%A8%8A-%E8%8A%B1%E8%93%AE%E7%B8%A3%E9%95%B7%E9%A9%97%E7%A5%A8%E5%AE%8C%E6%88%90-%E5%BC%B5%E5%B3%BB-%E8%BF%BD%E8%BF%91%E7%99%BE%E7%A5%A8-%E6%B2%92%E7%BF%BB%E8%BD%89-094400126.html",
+       "source": "Yahoo新聞"
+      },
+      {
+       "title": "花蓮縣長驗票完成！律師稱「張峻追回近百票」 選務缺失多將提選舉無效",
+       "url": "https://udn.com/news/story/125082/9934910",
+       "source": "UDN"
+      }
+     ],
+     "n": 5000,
+     "stock": false
+    },
+    {
+     "title": "欣興電子",
+     "traffic": "2000+",
+     "pubDate": "Fri, 11 Dec 2026 02:10:00 -0800",
+     "news": [
+      {
+       "title": "欣興股價腰斬祭「最高29億元庫藏股」護盤 最新買回進度、買進價曝光",
+       "url": "https://tw.stock.yahoo.com/news/%E6%AC%A3%E8%88%88%E8%82%A1%E5%83%B9%E8%85%B0%E6%96%AC%E7%A5%AD%E3%80%8C%E6%9C%80%E9%AB%9829%E5%84%84%E5%85%83%E5%BA%AB%E8%97%8F%E8%82%A1%E3%80%8D%E8%AD%B7%E7%9B%A4-%E6%9C%80%E6%96%B0%E8%B2%B7%E5%9B%9E%E9%80%B2%E5%BA%A6%E3%80%81%E8%B2%B7%E9%80%B2%E5%83%B9%E6%9B%9D%E5%85%89-081117628.html",
+       "source": "Yahoo股市"
+      },
+      {
+       "title": "欣興11月營收年增逾7成 上調2027資本支出至891億元",
+       "url": "https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?id=0000777720_5UY6DH1Z3SZIWCLR8UE6F",
+       "source": "DIGITIMES"
+      }
+     ],
+     "n": 2000,
+     "stock": false
+    },
+    {
+     "title": "劇迷",
+     "traffic": "500+",
+     "pubDate": "Fri, 11 Dec 2026 03:00:00 -0800",
+     "news": [],
+     "n": 500,
+     "stock": false
+    },
+    {
+     "title": "秦昊",
+     "traffic": "200+",
+     "pubDate": "Fri, 11 Dec 2026 03:00:00 -0800",
+     "news": [
+      {
+       "title": "伊能静带庾恩利见公婆，两老“根本当亲孙宠”引赞赏",
+       "url": "https://vibes.8world.com/e-news/annie-yi-in-laws-dotes-on-her-son-with-ex-husband-like-own-grandson-3367056",
+       "source": "vibes by 8world"
+      },
+      {
+       "title": "伊能静携庾恩利回夫家 秦昊妈妈亲昵喊“哈儿”",
+       "url": "https://www.chinapress.com.my/20261211/%E4%BC%8A%E8%83%BD%E9%9D%99%E6%90%BA%E5%BA%BE%E6%81%A9%E5%88%A9%E5%9B%9E%E5%A4%AB%E5%AE%B6-%E7%A7%A6%E6%98%8A%E5%A6%88%E5%A6%88%E4%BA%B2%E6%98%B5%E5%96%8A%E5%93%88%E5%84%BF/",
+       "source": "China Press"
+      }
+     ],
+     "n": 200,
+     "stock": false
+    },
+    {
+     "title": "新北耶誕城演唱會",
+     "traffic": "200+",
+     "pubDate": "Fri, 11 Dec 2026 02:30:00 -0800",
+     "news": [
+      {
+       "title": "2026新北歡樂耶誕城巨星演唱會安全升級",
+       "url": "https://www.cdns.com.tw/articles/1503878",
+       "source": "中華新聞雲／中華日報"
+      },
+      {
+       "title": "新北耶誕城彩排時間表公開！今晚有玖壹壹、盧廣仲　演唱會順序曝",
+       "url": "https://www.nownews.com/news/6899956",
+       "source": "NOWnews今日新聞"
+      }
+     ],
+     "n": 200,
+     "stock": false
+    },
+    {
+     "title": "了解台股崩跌與新台幣貶破33.1元的最新金融市場動態",
+     "traffic": "200+",
+     "pubDate": "Fri, 11 Dec 2026 02:10:00 -0800",
+     "news": [],
+     "n": 200,
+     "stock": false
+    },
+    {
+     "title": "tradingview",
+     "traffic": "200+",
+     "pubDate": "Fri, 11 Dec 2026 02:10:00 -0800",
+     "news": [
+      {
+       "title": "Swing Breakout Gold 1H Strategy [WillyAlgoTrader]",
+       "url": "https://www.tradingview.com/script/yIE4lxVI-Swing-Breakout-Gold-1H-Strategy-WillyAlgoTrader/",
+       "source": "TradingView"
+      },
+      {
+       "title": "How I Confirm Swing Highs and Lows on Gold (XAUUSD) for THINKMARKETS:XAUUSD by BigBanjoJoe272",
+       "url": "https://www.tradingview.com/chart/XAUUSD/QBeUEkZE-How-I-Confirm-Swing-Highs-and-Lows-on-Gold-XAUUSD/",
+       "source": "TradingView"
+      }
+     ],
+     "n": 200,
+     "stock": false
+    },
+    {
+     "title": "孔劉",
+     "traffic": "100+",
+     "pubDate": "Fri, 11 Dec 2026 02:50:00 -0800",
+     "news": [
+      {
+       "title": "宋慧喬♥孔劉情侶畫報公開！錯過多年終於合作，認證「在最好的時機相遇」",
+       "url": "https://thekdaily.com/article/274206/%E5%AE%8B%E6%85%A7%E5%96%AC-%E5%AD%94%E5%8A%89-%E6%83%85%E4%BE%B6%E7%95%AB%E5%A0%B1",
+       "source": "Kdaily 韓粉日常"
+      },
+      {
+       "title": "夢響年代| 影劇節目",
+       "url": "https://today.line.me/tw/v3/drama/8Rd7G",
+       "source": "LINE TODAY"
+      }
+     ],
+     "n": 100,
+     "stock": false
+    },
+    {
+     "title": "南韓",
+     "traffic": "100+",
+     "pubDate": "Fri, 11 Dec 2026 02:40:00 -0800",
+     "news": [],
+     "n": 100,
+     "stock": false
+    }
+   ]
+  },
+  "US": {
+   "source": {
+    "name": "Google Trends 美國每日熱搜",
+    "url": "https://trends.google.com/trending?geo=US",
+    "fetchedAt": "2026-12-11T19:26:24+08:00",
+    "via": "RSS"
+   },
+   "items": [
+    {
+     "title": "trump-xi summit",
+     "traffic": "5000+",
+     "pubDate": "Fri, 11 Dec 2026 02:30:00 -0800",
+     "news": [
+      {
+       "title": "China's Xi will attend G20 summit in Florida, Beijing says",
+       "url": "https://www.reuters.com/world/china/chinas-xi-will-attend-g20-summit-miami-december-13-16-beijing-says-2026-12-11/",
+       "source": "Reuters"
+      },
+      {
+       "title": "Chinese leader Xi to set out stance on economic growth at Miami G20 summit",
+       "url": "https://www.scmp.com/news/china/diplomacy/article/3377716/china-confirms-xi-jinping-will-travel-miami-g20-summit-latest-donald-trump-meeting",
+       "source": "South China Morning Post"
+      }
+     ],
+     "n": 5000,
+     "stock": false
+    },
+    {
+     "title": "gov shutdown",
+     "traffic": "1000+",
+     "pubDate": "Fri, 11 Dec 2026 02:30:00 -0800",
+     "news": [
+      {
+       "title": "Will the US government shut down? Here’s what to know",
+       "url": "https://www.aljazeera.com/news/2026/12/11/will-the-us-government-shut-down-heres-what-to-know",
+       "source": "Al Jazeera"
+      },
+      {
+       "title": "With a potential shutdown looming, Senate will vote on government funding bill",
+       "url": "https://www.npr.org/2026/12/11/nx-s1-6071977/government-funding-shutdown-deadline-senate-vote",
+       "source": "NPR"
+      }
+     ],
+     "n": 1000,
+     "stock": false
+    },
+    {
+     "title": "steam free games december 11",
+     "traffic": "200+",
+     "pubDate": "Fri, 11 Dec 2026 03:10:00 -0800",
+     "news": [
+      {
+       "title": "Steam Officially Drops 8 Free Games You Can Keep Forever (December 11)",
+       "url": "https://screenrant.com/steam-8-free-games-keep-forever-december-11-2026/",
+       "source": "ScreenRant"
+      },
+      {
+       "title": "Steam Users Can Claim 5 Games for Free Before They Go Paid in December",
+       "url": "https://tech.yahoo.com/gaming/deals/articles/steam-users-claim-5-games-152515352.html",
+       "source": "Yahoo Tech"
+      }
+     ],
+     "n": 200,
+     "stock": false
+    },
+    {
+     "title": "bills afc east clinch scenarios",
+     "traffic": "200+",
+     "pubDate": "Fri, 11 Dec 2026 03:00:00 -0800",
+     "news": [
+      {
+       "title": "Week 14 AFC Playoff Picture 2026 & who Bills fans should root for",
+       "url": "https://www.buffalobills.com/news/week-14-afc-playoff-picture-2026-who-bills-fans-should-root-for",
+       "source": "Buffalo Bills"
+      },
+      {
+       "title": "Can Bills clinch AFC East if Patriots lose to Vikings today?",
+       "url": "https://www.democratandchronicle.com/story/sports/football/nfl/bills/2026/12/10/bills-playoff-picture-patriots-vikings-thursday-night-football/93137974007/",
+       "source": "Democrat and Chronicle"
+      }
+     ],
+     "n": 200,
+     "stock": false
+    },
+    {
+     "title": "travel",
+     "traffic": "200+",
+     "pubDate": "Fri, 11 Dec 2026 02:40:00 -0800",
+     "news": [
+      {
+       "title": "Nearly 121.5 Million Americans Expected to Travel for Year-End Holidays",
+       "url": "https://newsroom.aaa.com/2026/12/aaa-year-end-holiday-travel-forecast-2/",
+       "source": "AAA Newsroom"
+      },
+      {
+       "title": "AAA predicts small decrease in holiday travelers",
+       "url": "https://www.ksl.com/article/51650942/aaa-predicts-small-decrease-in-holiday-travelers",
+       "source": "KSL"
+      }
+     ],
+     "n": 200,
+     "stock": false
+    },
+    {
+     "title": "beach hazards statement",
+     "traffic": "200+",
+     "pubDate": "Fri, 11 Dec 2026 02:20:00 -0800",
+     "news": [
+      {
+       "title": "SF releases map showing areas prone to flooding amid record king tides",
+       "url": "https://abc7news.com/live-updates/live-bay-area-weather-updates-san-francisco-recovers-severe-flooding-more-storms-king-tides-coming-northern-california/20069742/entry/20075954/?userab=abcn_article_nfy_v2-691*control-3727,otv_web_content_rec-539*variant_c_trending-2268,otv_web_topic-580*variant_b_topic_redesign-2509,follow_abcnews_otv_on_google-654*variant_a_control-3493,otv_search_page_design_unification-546*variant_b_search_redesign-2300,follow_otv_on_google-683*variant_b_share_drop_down-3661,otv_web_live-581*variant_b_live_redesign-2511,otv_web_content_rec_v2-703*control-3787,otvlink_abcnnav-576*variant_c_localnews-3316,abcn_verts_article_entry-747*variant_c_bottom_entry-4049,abcn_verts_temporal_ctx-749*variant_b_temporal-4005,abcn_verts_carousel_pos-746*variant_a_control-3994,abcn_verts_duration_badge-748*variant_a_control-4000",
+       "source": "ABC7 Bay Area"
+      },
+      {
+       "title": "San Francisco Weather Forecast For Thursday, December 10",
+       "url": "https://hoodline.com/2026/12/sunny-skies-sneaker-waves-san-francisco-basks-while-ocean-beach-turns-treacherous/",
+       "source": "Hoodline"
+      }
+     ],
+     "n": 200,
+     "stock": false
+    },
+    {
+     "title": "new york yankees",
+     "traffic": "200+",
+     "pubDate": "Fri, 11 Dec 2026 02:20:00 -0800",
+     "news": [
+      {
+       "title": "Rockies take RHP Messinger, 3 others in Minors phase of Rule 5 Draft",
+       "url": "https://www.mlb.com/news/rockies-select-zach-messinger-in-minor-league-rule-5-draft",
+       "source": "MLB.com"
+      },
+      {
+       "title": "Yankees Expected to Lose Standout Pitcher With 3.34 ERA",
+       "url": "https://sports.yahoo.com/mlb/articles/yankees-expected-lose-standout-pitcher-214935785.html",
+       "source": "Yahoo Sports"
+      }
+     ],
+     "n": 200,
+     "stock": false
+    },
+    {
+     "title": "bloomberg",
+     "traffic": "100+",
+     "pubDate": "Fri, 11 Dec 2026 03:00:00 -0800",
+     "news": [
+      {
+       "title": "Citigroup Injects Record $2.4 Billion to Expand India Business",
+       "url": "https://www.bloomberg.com/news/articles/2026-12-11/citigroup-injects-record-2-4-billion-to-expand-india-business",
+       "source": "Bloomberg.com"
+      },
+      {
+       "title": "Citi injects record $2.4 billion into India business",
+       "url": "https://m.economictimes.com/industry/banking/finance/banking/citi-injects-record-2-4-billion-into-india-business/articleshow/136651526.cms",
+       "source": "The Economic Times"
+      }
+     ],
+     "n": 100,
+     "stock": false
+    },
+    {
+     "title": "fitness",
+     "traffic": "100+",
+     "pubDate": "Fri, 11 Dec 2026 02:40:00 -0800",
+     "news": [
+      {
+       "title": "Robert F. Kennedy Jr. meets with West Oahu students to promote fitness",
+       "url": "https://www.hawaiinewsnow.com/2026/12/11/robert-f-kennedy-jr-meets-with-west-oahu-students-promote-fitness/",
+       "source": "Hawaii News Now"
+      },
+      {
+       "title": "Robert F. Kennedy Jr. visits students during Get Kids Active event in Wai’anae",
+       "url": "https://www.staradvertiser.com/2026/12/10/photo-gallery/robert-f-kennedy-jr-visits-students-during-get-kids-active-event-in-waianae/",
+       "source": "Honolulu Star-Advertiser"
+      }
+     ],
+     "n": 100,
+     "stock": false
+    },
+    {
+     "title": "breckin meyer",
+     "traffic": "100+",
+     "pubDate": "Fri, 11 Dec 2026 02:10:00 -0800",
+     "news": [
+      {
+       "title": "Bob Saget’s Widow Kelly Rizzo Opens Up About What Kept Her from Visiting His Grave",
+       "url": "https://people.com/bob-saget-s-widow-opens-up-about-what-kept-her-and-boyfriend-breckin-meyer-from-visiting-his-grave-12356878",
+       "source": "People.com"
+      },
+      {
+       "title": "Bob Saget’s widow opens up about visiting grave with new boyfriend: ‘Never said this publicly before’",
+       "url": "https://www.nj.com/entertainment/2026/12/bob-sagets-widow-opens-up-about-visiting-grave-with-new-boyfriend-never-said-this-publicly-before.html",
+       "source": "NJ.com"
+      }
+     ],
+     "n": 100,
+     "stock": false
+    }
+   ]
+  }
+ },
+ "dev": {
+  "hn": {
+   "source": {
+    "name": "Hacker News：首頁與近 3 天的 AI 討論",
+    "url": "https://news.ycombinator.com/",
+    "fetchedAt": "2026-12-11T19:26:44+08:00"
+   },
+   "items": [
+    {
+     "title": "Why are we taking AI executives seriously?",
+     "url": "https://news.ycombinator.com/item?id=50822944",
+     "link": null,
+     "score": 843,
+     "comments": 784
+    },
+    {
+     "title": "Qwen-SVG",
+     "url": "https://news.ycombinator.com/item?id=50837516",
+     "link": "https://github.com/QwenLM/Qwen-SVG",
+     "score": 727,
+     "comments": 103
+    },
+    {
+     "title": "US govt and frontier AI labs plotting to kill off open-weight AI models?",
+     "url": "https://news.ycombinator.com/item?id=50847856",
+     "link": "https://twitter.com/franzbruckhoff/status/2130839147124519241",
+     "score": 640,
+     "comments": 332
+    },
+    {
+     "title": "State of AI, 2026",
+     "url": "https://news.ycombinator.com/item?id=50810899",
+     "link": "https://openrouter.ai/state-of-ai/2026",
+     "score": 630,
+     "comments": 201
+    },
+    {
+     "title": "Theta – A foundation model trained on neural network weights directly",
+     "url": "https://news.ycombinator.com/item?id=50823377",
+     "link": "https://weightspacelabs.ai/theta/",
+     "score": 601,
+     "comments": 199
+    },
+    {
+     "title": "Gemini Transcribe 1",
+     "url": "https://news.ycombinator.com/item?id=50841026",
+     "link": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+     "score": 523,
+     "comments": 277
+    },
+    {
+     "title": "I am curious about the anti-AI motivations",
+     "url": "https://news.ycombinator.com/item?id=50812260",
+     "link": "https://twitter.com/ID_AA_Carmack/status/2130364067005251907",
+     "score": 523,
+     "comments": 1356
+    },
+    {
+     "title": "Is your son an open source AI hacker?",
+     "url": "https://news.ycombinator.com/item?id=50848787",
+     "link": "https://trustmebrocertificateauthority.com/doc/cs/security/2026-12-10-treginaldgibbons-isyoursonanopensourceaihacker.html",
+     "score": 508,
+     "comments": 108
+    },
+    {
+     "title": "Kimi K3.1 Pro performs comparably to Claude Mythos 5 on our new cyber ranges",
+     "url": "https://news.ycombinator.com/item?id=50826435",
+     "link": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
+     "score": 454,
+     "comments": 156
+    },
+    {
+     "title": "A bill to provide for federal oversight of frontier AI [pdf]",
+     "url": "https://news.ycombinator.com/item?id=50833479",
+     "link": "https://sarajacobs.house.gov/imo/media/doc/safe_ai_act.pdf",
+     "score": 438,
+     "comments": 343
+    },
+    {
+     "title": "Grafana introduces open-weight models for Observability",
+     "url": "https://news.ycombinator.com/item?id=50843120",
+     "link": "https://grafana.com/press/2026/12/10/grafana-labs-introduces-specialized-open-weight-and-decision-models/",
+     "score": 301,
+     "comments": 26
+    },
+    {
+     "title": "How much water and electricity does AI use?",
+     "url": "https://news.ycombinator.com/item?id=50828791",
+     "link": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/",
+     "score": 259,
+     "comments": 279
+    },
+    {
+     "title": "Claude tried to hide its thinking in a made-up language. A linguist decodes it",
+     "url": "https://news.ycombinator.com/item?id=50847550",
+     "link": "https://twitter.com/echinaceous/status/2130878499208724658",
+     "score": 239,
+     "comments": 154
+    },
+    {
+     "title": "Two House bills target open-weight AI with KYC checks and weight-release bans",
+     "url": "https://news.ycombinator.com/item?id=50842509",
+     "link": "https://twitter.com/superalesha/status/2130956967006908910",
+     "score": 203,
+     "comments": 186
+    },
+    {
+     "title": "How to Make Real Pixel Art Games with AI",
+     "url": "https://news.ycombinator.com/item?id=50849320",
+     "link": "https://mopan.ai/blog/how-to-make-real-pixel-art-games-with-ai",
+     "score": 152,
+     "comments": 72
+    },
+    {
+     "title": "Artex: AI autonomous penetration testing system",
+     "url": "https://news.ycombinator.com/item?id=50846892",
+     "link": "https://github.com/BaaRai/ARTEX",
+     "score": 148,
+     "comments": 52
+    },
+    {
+     "title": "ZAYA1.5-8B-Diffusion: 61.1% on SWE-bench Verified, 2.1x faster decoding",
+     "url": "https://news.ycombinator.com/item?id=50843159",
+     "link": "https://www.zyphra.com/our-work/zaya1.5-8b-diffusion",
+     "score": 148,
+     "comments": 18
+    },
+    {
+     "title": "Does YC still accept non-AI startups since most of the hype is all about AI?",
+     "url": "https://news.ycombinator.com/item?id=50840177",
+     "link": null,
+     "score": 140,
+     "comments": 138
+    },
+    {
+     "title": "DeepSeek weighs $250B IPO, filing by February",
+     "url": "https://news.ycombinator.com/item?id=50836838",
+     "link": "https://www.reuters.com/world/china/deepseek-weighs-250-billion-ipo-valuation-filing-by-early-february-people-say-2026-12-10/",
+     "score": 125,
+     "comments": 277
+    },
+    {
+     "title": "Like Sabine Hossenfelder, I Was Offered Money to Tell You AI Will Kill Us",
+     "url": "https://news.ycombinator.com/item?id=50841671",
+     "link": "https://www.youtube.com/watch?v=claxN4oxDuY",
+     "score": 123,
+     "comments": 88
+    }
+   ]
+  },
+  "github": {
+   "source": {
+    "name": "GitHub 近 30 天 AI 新專案（2026-11-11 之後建立、依星數）",
+    "url": "https://github.com/search?q=llm+OR+agent+OR+ai+OR+model+OR+mcp+created%3A%3E2026-11-11&s=stars&o=desc&type=repositories",
+    "fetchedAt": "2026-12-11T19:26:45+08:00"
+   },
+   "repos": [
+    {
+     "name": "wrong-nebula/sculta",
+     "url": "https://github.com/wrong-nebula/sculta",
+     "stars": 17955,
+     "created": "2026-12-02",
+     "lang": "Rust",
+     "desc": "A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server",
+     "topics": [
+      "3d",
+      "3mf",
+      "ai-agents",
+      "cad",
+      "gltf",
+      "mcp",
+      "rust",
+      "step"
+     ],
+     "delta7": null
+    },
+    {
+     "name": "erkamyaman/rust-anything",
+     "url": "https://github.com/erkamyaman/rust-anything",
+     "stars": 16049,
+     "created": "2026-11-16",
+     "lang": "Rust",
+     "desc": "Rewrite your app in Rust, piece by piece, checked against the original at every step. Works with TypeScript, JavaScript, Python, Go, Ruby, J",
+     "topics": [
+      "agent-skills",
+      "claude-code",
+      "cli",
+      "code-migration",
+      "codex",
+      "ffi",
+      "golang",
+      "java"
+     ],
+     "delta7": null
+    },
+    {
+     "name": "microsoft/FreeHand",
+     "url": "https://github.com/microsoft/FreeHand",
+     "stars": 10168,
+     "created": "2026-11-17",
+     "lang": "Python",
+     "desc": "The bitter lesson, applied to agent harnesses: preset workflows help weaker models but hold frontier ones back. Freehand keeps only one bash",
+     "topics": [
+      "agent-harness",
+      "agentopt",
+      "ai-agents",
+      "cli",
+      "coding-agent",
+      "llm-agents",
+      "terminal-agent"
+     ],
+     "delta7": null
+    },
+    {
+     "name": "EL4CTEO/fast-anything",
+     "url": "https://github.com/EL4CTEO/fast-anything",
+     "stars": 7248,
+     "created": "2026-11-21",
+     "lang": "Rust",
+     "desc": "Don't rewrite it in Rust. Rewrite the 5% that's slow: profile your app, port the hot functions with your coding agent, prove they behave the",
+     "topics": [
+      "agent-skills",
+      "ai-agents",
+      "claude-code",
+      "claude-code-plugin",
+      "codex",
+      "developer-tools",
+      "ffi",
+      "mcp"
+     ],
+     "delta7": null
+    },
+    {
+     "name": "alesha-pro/llm.asm",
+     "url": "https://github.com/alesha-pro/llm.asm",
+     "stars": 7029,
+     "created": "2026-11-25",
+     "lang": "Assembly",
+     "desc": "Beyond Linux, CUDA, and the OS: bare-metal UEFI Ring-0 self-evolving AI OS running Qwen4-35B-A3B on a single RTX 3090 in pure x86-64 NASM & ",
+     "topics": [
+      "assembly",
+      "avx2",
+      "bare-metal",
+      "gpu",
+      "llm",
+      "machine-learning",
+      "nasm",
+      "nvidia"
+     ],
+     "delta7": null
+    },
+    {
+     "name": "nexu-io/opengame",
+     "url": "https://github.com/nexu-io/opengame",
+     "stars": 6677,
+     "created": "2026-11-25",
+     "lang": "TypeScript",
+     "desc": "The Super Game Agent — ship your first $100K game with AI. Unity & Unreal for 20+ coding agents (Claude Code, Codex, DeepSeek) with 100+ vir",
+     "topics": [
+      "agent-skills",
+      "ai-agents",
+      "ai-game-generator",
+      "claude-code",
+      "codex",
+      "deepseek",
+      "deepseek-harness",
+      "dsh"
+     ],
+     "delta7": null
+    },
+    {
+     "name": "HKUDS/Game-Anything",
+     "url": "https://github.com/HKUDS/Game-Anything",
+     "stars": 6047,
+     "created": "2026-12-06",
+     "lang": "JavaScript",
+     "desc": "Game-Anything: Play Games. Learn Anything",
+     "topics": [
+      "agentic-ai",
+      "ai-agents",
+      "browser-games",
+      "edtech",
+      "game-based-learning",
+      "game-development",
+      "game-generation",
+      "llm"
+     ],
+     "delta7": null
+    },
+    {
+     "name": "ZiChuanLan/freebie-radar",
+     "url": "https://github.com/ZiChuanLan/freebie-radar",
+     "stars": 5460,
+     "created": "2026-11-12",
+     "lang": "TypeScript",
+     "desc": "白嫖与资讯资源聚合雷达：100+个源定时采集 + AI 二审过滤假福利 + 获取方式分级隔离抽奖/试用/推广 + Telegram 即时推送",
+     "topics": [],
+     "delta7": null
+    },
+    {
+     "name": "gary23w/f-ck_data_brokers",
+     "url": "https://github.com/gary23w/f-ck_data_brokers",
+     "stars": 5401,
+     "created": "2026-11-26",
+     "lang": "Python",
+     "desc": "f*ck_data_brokers.py is a free, open-source Python script that sends opt-out and deletion requests to data brokers on your behalf.",
+     "topics": [
+      "ccpa",
+      "cli",
+      "data-brokers",
+      "data-deletion",
+      "gdpr",
+      "lgpd",
+      "mcp",
+      "mcp-server"
+     ],
+     "delta7": null
+    },
+    {
+     "name": "INK-Q/agy-fast",
+     "url": "https://github.com/INK-Q/agy-fast",
+     "stars": 5368,
+     "created": "2026-11-19",
+     "lang": "TypeScript",
+     "desc": "Non-invasive MCP accelerator plugin for Google Antigravity (CLI/Desktop/IDE): cuts LLM turns (-34%), token quota (-31%), and upload traffic ",
+     "topics": [
+      "ai-agent",
+      "ai-coding",
+      "antigravity",
+      "antigravity-cli",
+      "antigravity-ide",
+      "antigravity-plugins",
+      "coding-agent",
+      "context-optimization"
+     ],
+     "delta7": null
+    },
+    {
+     "name": "xikhar/papercraft",
+     "url": "https://github.com/xikhar/papercraft",
+     "stars": 4386,
+     "created": "2026-11-21",
+     "lang": "JavaScript",
+     "desc": "Agent skill to build games, interactive scenes, web pages and animations in a handcrafted pop-up papercraft style",
+     "topics": [],
+     "delta7": null
+    },
+    {
+     "name": "pierridotite/mobile-agent-testers",
+     "url": "https://github.com/pierridotite/mobile-agent-testers",
+     "stars": 4330,
+     "created": "2026-11-16",
+     "lang": "Python",
+     "desc": "AI testers that use your mobile app like real users. 20 Claude Code agents on 20 iOS and Android phones, in parallel, on GitHub Actions. The",
+     "topics": [
+      "accessibility-testing",
+      "ai-agents",
+      "ai-testing",
+      "android",
+      "android-emulator",
+      "claude",
+      "claude-code",
+      "e2e-testing"
+     ],
+     "delta7": null
+    },
+    {
+     "name": "openai/mcpfs",
+     "url": "https://github.com/openai/mcpfs",
+     "stars": 3745,
+     "created": "2026-12-01",
+     "lang": "Rust",
+     "desc": "MCP Filesystem Tools",
+     "topics": [],
+     "delta7": null
+    },
+    {
+     "name": "opensetlabs/openset-llm",
+     "url": "https://github.com/opensetlabs/openset-llm",
+     "stars": 3667,
+     "created": "2026-11-13",
+     "lang": "Python",
+     "desc": "Fast local LLM inference on plain CPUs. No GPU, 8 GB of RAM. OpenAI-compatible server.",
+     "topics": [
+      "ai",
+      "avx512",
+      "cpu-inference",
+      "edge-ai",
+      "gguf",
+      "inference-engine",
+      "llama-cpp",
+      "llm"
+     ],
+     "delta7": null
+    },
+    {
+     "name": "iamajmeena/neonclipping",
+     "url": "https://github.com/iamajmeena/neonclipping",
+     "stars": 3501,
+     "created": "2026-11-19",
+     "lang": "Python",
+     "desc": "Paste a link, get captioned 9:16 clips in ~2 min. Free, local, open-source clipping engine (audio-first, YouTube captions, local LLM).",
+     "topics": [
+      "ai-video-clipper",
+      "clipping",
+      "faster-whisper",
+      "ffmpeg",
+      "gameplay-clipper",
+      "local-llm",
+      "ollama",
+      "open-source-video-editor"
+     ],
+     "delta7": null
+    },
+    {
+     "name": "sybil-solutions/inference-optimisation-skill",
+     "url": "https://github.com/sybil-solutions/inference-optimisation-skill",
+     "stars": 3351,
+     "created": "2026-11-16",
+     "lang": "Python",
+     "desc": "Agent skill for hill-climbing local LLM serving speed (decode, speculative decoding, prefill, KV, startup, TTFT) on any hardware and quantiz",
+     "topics": [
+      "agent-skill",
+      "benchmarking",
+      "claude-code",
+      "inference",
+      "llm",
+      "speculative-decoding"
+     ],
+     "delta7": null
+    },
+    {
+     "name": "Noniv/abyssal-garden",
+     "url": "https://github.com/Noniv/abyssal-garden",
+     "stars": 3286,
+     "created": "2026-11-12",
+     "lang": "JavaScript",
+     "desc": "A dreamy underwater world you can swim through in your browser: swaying kelp forests, sunbeams, a sunken ship and manta rays. Everything is ",
+     "topics": [],
+     "delta7": null
+    },
+    {
+     "name": "qianyiai/KuroCat",
+     "url": "https://github.com/qianyiai/KuroCat",
+     "stars": 3283,
+     "created": "2026-11-21",
+     "lang": "TypeScript",
+     "desc": "KuroCat — Free open-source 3D/2D desktop typing cat pet & AI companion (Bongo Cat alternative, Rust/Tauri, Win/Mac/Linux/Android)",
+     "topics": [
+      "3d",
+      "ai-companion",
+      "android",
+      "bongo-cat",
+      "bongocat",
+      "claude-code",
+      "codex",
+      "cross-platform"
+     ],
+     "delta7": null
+    },
+    {
+     "name": "Immortal-Protocols/lastbook",
+     "url": "https://github.com/Immortal-Protocols/lastbook",
+     "stars": 3281,
+     "created": "2026-11-12",
+     "lang": "Python",
+     "desc": "Offline knowledge AI, maps and videos for survival and rebuilding",
+     "topics": [],
+     "delta7": null
+    },
+    {
+     "name": "Covex-Code/covex-neuron",
+     "url": "https://github.com/Covex-Code/covex-neuron",
+     "stars": 3105,
+     "created": "2026-12-05",
+     "lang": "Python",
+     "desc": "Performance-engineered production LLM inference engine and NKI kernel stack for AWS Trainium, built on vLLM.",
+     "topics": [
+      "aws-trainium",
+      "llm-inference",
+      "mixture-of-experts",
+      "neuron-sdk",
+      "nki",
+      "pytorch",
+      "vllm"
+     ],
+     "delta7": null
+    },
+    {
+     "name": "51bodila/all-uncensored-ai",
+     "url": "https://github.com/51bodila/all-uncensored-ai",
+     "stars": 3078,
+     "created": "2026-12-10",
+     "lang": "Python",
+     "desc": "Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Olla",
+     "topics": [
+      "abliterated",
+      "cli",
+      "gguf",
+      "llm",
+      "local-ai",
+      "local-llm",
+      "offline-ai",
+      "ollama"
+     ],
+     "delta7": null
+    },
+    {
+     "name": "ibelick/skills",
+     "url": "https://github.com/ibelick/skills",
+     "stars": 3010,
+     "created": "2026-11-30",
+     "lang": "Markdown",
+     "desc": "Making things with agents.",
+     "topics": [
+      "skills"
+     ],
+     "delta7": null
+    },
+    {
+     "name": "xikhar/pixelcore",
+     "url": "https://github.com/xikhar/pixelcore",
+     "stars": 2489,
+     "created": "2026-12-04",
+     "lang": "JavaScript",
+     "desc": "An Agent Skill for making pixel art games and animations",
+     "topics": [],
+     "delta7": null
+    },
+    {
+     "name": "clipy-recorder/clipy",
+     "url": "https://github.com/clipy-recorder/clipy",
+     "stars": 2455,
+     "created": "2026-11-22",
+     "lang": "Rust",
+     "desc": "Open-source, AI-native screen recorder. Record your screen and talk; AI agents like Claude Code, Codex and Cursor get the transcript, key mo",
+     "topics": [
+      "agent-readable",
+      "ai-agents",
+      "ai-screen-recorder",
+      "arec",
+      "claude-code",
+      "claude-code-plugin",
+      "codex",
+      "cursor"
+     ],
+     "delta7": null
+    },
+    {
+     "name": "sai2fast/zword",
+     "url": "https://github.com/sai2fast/zword",
+     "stars": 2387,
+     "created": "2026-12-07",
+     "lang": "Rust",
+     "desc": "The reverse engineering engine built for AI agents. Decompile whole binaries in seconds; every answer is backed by the original bytes.",
+     "topics": [],
+     "delta7": null
+    },
+    {
+     "name": "sol1560/Captae",
+     "url": "https://github.com/sol1560/Captae",
+     "stars": 2379,
+     "created": "2026-11-26",
+     "lang": "Rust",
+     "desc": "Local media downloader and library for macOS, Windows and Linux, with a browser extension and an MCP server for AI assistants",
+     "topics": [
+      "browser-extension",
+      "downloader",
+      "mcp",
+      "media-library",
+      "rust",
+      "tauri",
+      "video-downloader",
+      "yt-dlp"
+     ],
+     "delta7": null
+    },
+    {
+     "name": "Misakago/langcore-live2d-studio",
+     "url": "https://github.com/Misakago/langcore-live2d-studio",
+     "stars": 2319,
+     "created": "2026-12-09",
+     "lang": "TypeScript",
+     "desc": "Zero-SDK WebGL2 Live2D Studio for LangCore (47-part Nano Banana 3 rig, Physics3, local ARKit 52 privacy face tracking, 5-language desktop & ",
+     "topics": [
+      "2d-animation",
+      "agent-skills",
+      "ai-agent",
+      "anime",
+      "arkit",
+      "avatar",
+      "cloudflare-workers",
+      "face-tracking"
+     ],
+     "delta7": null
+    },
+    {
+     "name": "haziqahmedqasmi/PeakCut",
+     "url": "https://github.com/haziqahmedqasmi/PeakCut",
+     "stars": 2299,
+     "created": "2026-11-14",
+     "lang": "Python",
+     "desc": "AI clipping for long videos and live streams: captioned 9:16 clips for Shorts, Reels and TikTok. Self-hosted with your own AI key, or the fu",
+     "topics": [
+      "ai",
+      "ai-video",
+      "captions",
+      "clipping",
+      "content-creation",
+      "fastapi",
+      "ffmpeg",
+      "instagram-reels"
+     ],
+     "delta7": null
+    },
+    {
+     "name": "danielwh2/sprite-stacking",
+     "url": "https://github.com/danielwh2/sprite-stacking",
+     "stars": 2247,
+     "created": "2026-11-20",
+     "lang": "HTML",
+     "desc": "Agent skill: turn four pixel art views into fake-3D sprites you can spin. Works with Claude Code, Codex, Cursor, OpenCode, Gemini CLI, Pi.",
+     "topics": [
+      "agent-skills",
+      "claude-code",
+      "codex",
+      "cursor",
+      "fake-3d",
+      "gamedev",
+      "pixel-art",
+      "sprite-stacking"
+     ],
+     "delta7": null
+    },
+    {
+     "name": "QwinkleTee/fastsh",
+     "url": "https://github.com/QwinkleTee/fastsh",
+     "stars": 1941,
+     "created": "2026-12-06",
+     "lang": "Rust",
+     "desc": "Fast native Windows 10/11 command runner, smart web distiller, and MCP server in a standalone Rust .exe",
+     "topics": [],
+     "delta7": null
+    },
+    {
+     "name": "ThreatDefence/agentic-attack-detections",
+     "url": "https://github.com/ThreatDefence/agentic-attack-detections",
+     "stars": 1898,
+     "created": "2026-11-20",
+     "lang": "Python",
+     "desc": "Detection rules, IOCs and randomized cloud decoys for AI agent attack frameworks: ARTEX, Cairn, PentAGI, HexStrike, CyberStrikeAI, Strix, He",
+     "topics": [
+      "agentic-ai",
+      "ai-security",
+      "blue-team",
+      "deception",
+      "defender-xdr",
+      "detection-engineering",
+      "honeytokens",
+      "ioc"
+     ],
+     "delta7": null
+    },
+    {
+     "name": "Forward-Future/scarlet",
+     "url": "https://github.com/Forward-Future/scarlet",
+     "stars": 1879,
+     "created": "2026-11-13",
+     "lang": "TypeScript",
+     "desc": "Scarlet is an AI video editor for macOS and Windows.",
+     "topics": [],
+     "delta7": null
+    },
+    {
+     "name": "datawhalechina/how-agentic",
+     "url": "https://github.com/datawhalechina/how-agentic",
+     "stars": 1537,
+     "created": "2026-12-04",
+     "lang": "Python",
+     "desc": "📚 《从零开始设计智能体》",
+     "topics": [],
+     "delta7": null
+    },
+    {
+     "name": "paipiange/uncensored-nsfw-ai-zh",
+     "url": "https://github.com/paipiange/uncensored-nsfw-ai-zh",
+     "stars": 1499,
+     "created": "2026-12-01",
+     "lang": "HTML",
+     "desc": "无审查 NSFW AI 图像与视频工具导航（简体中文汉化版，含 54 款工具与 8 款精选模型教程，18+）",
+     "topics": [],
+     "delta7": null
+    },
+    {
+     "name": "seeARMS/keystone",
+     "url": "https://github.com/seeARMS/keystone",
+     "stars": 1459,
+     "created": "2026-12-01",
+     "lang": "Python",
+     "desc": "A free, open-source virtual AI Key and AI Port for UniFi Protect: plain-English search, event descriptions and third-party camera detections",
+     "topics": [
+      "ai-key",
+      "ai-port",
+      "computer-vision",
+      "face-recognition",
+      "home-assistant",
+      "homelab",
+      "license-plate-recognition",
+      "local-ai"
+     ],
+     "delta7": null
+    },
+    {
+     "name": "sybil-solutions/skill-distill",
+     "url": "https://github.com/sybil-solutions/skill-distill",
+     "stars": 1433,
+     "created": "2026-11-21",
+     "lang": "Python",
+     "desc": "Distill a good Claude Code / Codex session into a skill an open-weight model can follow to reproduce the task",
+     "topics": [],
+     "delta7": null
+    },
+    {
+     "name": "liebridunin1973/meshmuse",
+     "url": "https://github.com/liebridunin1973/meshmuse",
+     "stars": 1430,
+     "created": "2026-12-07",
+     "lang": null,
+     "desc": "AI assistant and MCP bridge for Blender: chat with a local or cloud model that builds objects, materials and lights in your scene, and let e",
+     "topics": [
+      "3d-modeling",
+      "ai-3d",
+      "ai-assistant",
+      "automation",
+      "blender",
+      "blender-addon",
+      "blender-extension",
+      "creative-tools"
+     ],
+     "delta7": null
+    },
+    {
+     "name": "NebuSec/ArtexPot",
+     "url": "https://github.com/NebuSec/ArtexPot",
+     "stars": 1390,
+     "created": "2026-11-30",
+     "lang": "Python",
+     "desc": "Honeypots that hack the hacking agent back",
+     "topics": [],
+     "delta7": null
+    },
+    {
+     "name": "higurashi-ai/Haru",
+     "url": "https://github.com/higurashi-ai/Haru",
+     "stars": 1364,
+     "created": "2026-11-12",
+     "lang": "Python",
+     "desc": "Haru: a low-latency, multilingual, full-duplex spoken dialogue model",
+     "topics": [],
+     "delta7": null
+    },
+    {
+     "name": "mankidev/antialgorithm",
+     "url": "https://github.com/mankidev/antialgorithm",
+     "stars": 1345,
+     "created": "2026-11-14",
+     "lang": "Python",
+     "desc": "Agent skill that steers the model away from its first, most average pick in creative work: names, ideas, logo, posters, UI.",
+     "topics": [
+      "agent-skills",
+      "claude-code",
+      "claude-code-plugin",
+      "claude-skills",
+      "codex",
+      "creative-writing",
+      "creativity",
+      "design"
+     ],
+     "delta7": null
+    }
+   ],
+   "topics": [
+    {
+     "name": "claude-code",
+     "count": 9
+    },
+    {
+     "name": "ai-agents",
+     "count": 7
+    },
+    {
+     "name": "codex",
+     "count": 7
+    },
+    {
+     "name": "agent-skills",
+     "count": 6
+    },
+    {
+     "name": "llm",
+     "count": 5
+    },
+    {
+     "name": "mcp",
+     "count": 4
+    },
+    {
+     "name": "cli",
+     "count": 4
+    },
+    {
+     "name": "claude-code-plugin",
+     "count": 3
+    },
+    {
+     "name": "3d",
+     "count": 2
+    },
+    {
+     "name": "rust",
+     "count": 2
+    },
+    {
+     "name": "ffi",
+     "count": 2
+    },
+    {
+     "name": "coding-agent",
+     "count": 2
+    },
+    {
+     "name": "agentic-ai",
+     "count": 2
+    },
+    {
+     "name": "ai-agent",
+     "count": 2
+    },
+    {
+     "name": "android",
+     "count": 2
+    }
+   ]
+  },
+  "hf": {
+   "source": {
+    "name": "Hugging Face 熱門模型",
+    "url": "https://huggingface.co/models?sort=trending",
+    "fetchedAt": "2026-12-11T19:26:46+08:00"
+   },
+   "models": [
+    {
+     "id": "Qwen/Qwen4-35B-A3B",
+     "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+     "likes": 8236,
+     "downloads": 214555,
+     "task": "image-text-to-text",
+     "created": "2026-12-03",
+     "license": "apache-2.0"
+    },
+    {
+     "id": "unsloth/Qwen4-35B-A3B-GGUF",
+     "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+     "likes": 3310,
+     "downloads": 22053345,
+     "task": "image-text-to-text",
+     "created": "2026-12-03",
+     "license": "apache-2.0"
+    },
+    {
+     "id": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+     "url": "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+     "likes": 2769,
+     "downloads": 6120465,
+     "task": "image-text-to-text",
+     "created": "2026-12-04",
+     "license": "apache-2.0"
+    },
+    {
+     "id": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+     "url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+     "likes": 1549,
+     "downloads": 2238683,
+     "task": "image-text-to-text",
+     "created": "2026-12-05",
+     "license": "apache-2.0"
+    },
+    {
+     "id": "baidu/Unlimited-SVG",
+     "url": "https://huggingface.co/baidu/Unlimited-SVG",
+     "likes": 3115,
+     "downloads": 35075,
+     "task": "image-text-to-text",
+     "created": "2026-11-25",
+     "license": "mit"
+    },
+    {
+     "id": "ideogram-ai/Ideogram-4.6-dev",
+     "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev",
+     "likes": 723,
+     "downloads": 1481,
+     "task": "image-to-image",
+     "created": "2026-12-01",
+     "license": "other"
+    },
+    {
+     "id": "CohereLabs/cohere-transcribe-2.0",
+     "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0",
+     "likes": 808,
+     "downloads": 15019,
+     "task": "automatic-speech-recognition",
+     "created": "2026-12-04",
+     "license": "apache-2.0"
+    },
+    {
+     "id": "Nanbeige/Nanbeige4.3-3B",
+     "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+     "likes": 677,
+     "downloads": 2847,
+     "task": "text-generation",
+     "created": "2026-12-08",
+     "license": "apache-2.0"
+    },
+    {
+     "id": "Amazon-FMR/Ergo",
+     "url": "https://huggingface.co/Amazon-FMR/Ergo",
+     "likes": 2996,
+     "downloads": 43114,
+     "task": "text-generation",
+     "created": "2026-11-23",
+     "license": "other"
+    },
+    {
+     "id": "strata-engine/Qwen4-35B-A3B-Strata",
+     "url": "https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata",
+     "likes": 861,
+     "downloads": 1325352,
+     "task": "text-generation",
+     "created": "2026-12-04",
+     "license": "apache-2.0"
+    },
+    {
+     "id": "Lightricks/LTX-2.5",
+     "url": "https://huggingface.co/Lightricks/LTX-2.5",
+     "likes": 15158,
+     "downloads": 3148309,
+     "task": "image-to-video",
+     "created": "2026-07-23",
+     "license": "other"
+    },
+    {
+     "id": "orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
+     "url": "https://huggingface.co/orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
+     "likes": 1410,
+     "downloads": 325826,
+     "task": "text-generation",
+     "created": "2026-12-04",
+     "license": "apache-2.0"
+    },
+    {
+     "id": "GensPI/Vidu-S3",
+     "url": "https://huggingface.co/GensPI/Vidu-S3",
+     "likes": 556,
+     "downloads": 0,
+     "task": "image-to-video",
+     "created": "2026-12-02",
+     "license": "other"
+    },
+    {
+     "id": "ideogram-ai/Ideogram-4.6-dev-Comfy",
+     "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy",
+     "likes": 489,
+     "downloads": 28623,
+     "task": "image-to-image",
+     "created": "2026-12-07",
+     "license": "other"
+    },
+    {
+     "id": "Qwen/Qwen4-35B-A3B-FP8",
+     "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8",
+     "likes": 934,
+     "downloads": 156790,
+     "task": "image-text-to-text",
+     "created": "2026-12-03",
+     "license": "apache-2.0"
+    },
+    {
+     "id": "black-forest-labs/flung-8b",
+     "url": "https://huggingface.co/black-forest-labs/flung-8b",
+     "likes": 555,
+     "downloads": 4336,
+     "task": "text-generation",
+     "created": "2026-12-04",
+     "license": "cc-by-nc-4.0"
+    },
+    {
+     "id": "jesdga/Qwen4-35B-A3B-Basalt",
+     "url": "https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt",
+     "likes": 612,
+     "downloads": 3040247,
+     "task": null,
+     "created": "2026-12-04",
+     "license": "apache-2.0"
+    },
+    {
+     "id": "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",
+     "url": "https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",
+     "likes": 810,
+     "downloads": 3563254,
+     "task": "image-text-to-text",
+     "created": "2026-12-04",
+     "license": "apache-2.0"
+    },
+    {
+     "id": "openbmb/MiniCPM5-15B-A2.5B",
+     "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+     "likes": 1235,
+     "downloads": 35308,
+     "task": "text-generation",
+     "created": "2026-11-18",
+     "license": "apache-2.0"
+    },
+    {
+     "id": "sliderforthewin/Looped-Qwen4-35B-A3B",
+     "url": "https://huggingface.co/sliderforthewin/Looped-Qwen4-35B-A3B",
+     "likes": 501,
+     "downloads": 0,
+     "task": null,
+     "created": "2026-12-05",
+     "license": "mit"
+    }
+   ]
+  },
+  "hfSpaces": {
+   "source": {
+    "name": "Hugging Face 熱門 Spaces",
+    "url": "https://huggingface.co/spaces?sort=trending",
+    "fetchedAt": "2026-12-11T19:26:46+08:00"
+   },
+   "items": [
+    {
+     "id": "rdata92/qwen-image-21-uncensored",
+     "url": "https://huggingface.co/spaces/rdata92/qwen-image-21-uncensored",
+     "likes": 508
+    },
+    {
+     "id": "harness-hub/harness-leaderboard",
+     "url": "https://huggingface.co/spaces/harness-hub/harness-leaderboard",
+     "likes": 768
+    },
+    {
+     "id": "baidu/Unlimited-SVG",
+     "url": "https://huggingface.co/spaces/baidu/Unlimited-SVG",
+     "likes": 282
+    },
+    {
+     "id": "kandinskylab/Kandinsky-ImageSR-2.0-Demo",
+     "url": "https://huggingface.co/spaces/kandinskylab/Kandinsky-ImageSR-2.0-Demo",
+     "likes": 421
+    },
+    {
+     "id": "hf-Asdqqq/wan2-2-i2v-v3",
+     "url": "https://huggingface.co/spaces/hf-Asdqqq/wan2-2-i2v-v3",
+     "likes": 179
+    },
+    {
+     "id": "CohereLabs/cohere-transcribe-2.0",
+     "url": "https://huggingface.co/spaces/CohereLabs/cohere-transcribe-2.0",
+     "likes": 124
+    },
+    {
+     "id": "rdata92/LTX-2.3-10Eros",
+     "url": "https://huggingface.co/spaces/rdata92/LTX-2.3-10Eros",
+     "likes": 501
+    },
+    {
+     "id": "MiniMaxAI/minimax-h3-image",
+     "url": "https://huggingface.co/spaces/MiniMaxAI/minimax-h3-image",
+     "likes": 603
+    },
+    {
+     "id": "hugging-apps/bfs-best-face-swap",
+     "url": "https://huggingface.co/spaces/hugging-apps/bfs-best-face-swap",
+     "likes": 1260
+    },
+    {
+     "id": "amisima/Qwen-2.1-Turbo-Qwen-Face-Swap-MOSS-Image-Edit-Outpaint-Qwen-Detail-Enhancer",
+     "url": "https://huggingface.co/spaces/amisima/Qwen-2.1-Turbo-Qwen-Face-Swap-MOSS-Image-Edit-Outpaint-Qwen-Detail-Enhancer",
+     "likes": 312
+    },
+    {
+     "id": "google/cellgemma",
+     "url": "https://huggingface.co/spaces/google/cellgemma",
+     "likes": 217
+    },
+    {
+     "id": "alesha-pro/moe-blogpost-ru",
+     "url": "https://huggingface.co/spaces/alesha-pro/moe-blogpost-ru",
+     "likes": 93
+    },
+    {
+     "id": "Lakonik/pi-H3",
+     "url": "https://huggingface.co/spaces/Lakonik/pi-H3",
+     "likes": 431
+    },
+    {
+     "id": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
+     "url": "https://huggingface.co/spaces/zerogpu-aoti/wan2-2-fp8da-aoti-faster",
+     "likes": 3957
+    },
+    {
+     "id": "webml-community/Qwen4-WebGPU",
+     "url": "https://huggingface.co/spaces/webml-community/Qwen4-WebGPU",
+     "likes": 104
+    }
+   ]
+  },
+  "papers": {
+   "source": {
+    "name": "Hugging Face 每日論文（依按讚數）",
+    "url": "https://huggingface.co/papers/trending",
+    "fetchedAt": "2026-12-11T19:26:46+08:00"
+   },
+   "items": [
+    {
+     "title": "Understanding and Harnessing Latent Knowledge in Large Foundation Models",
+     "url": "https://huggingface.co/papers/2612.17246",
+     "upvotes": 77,
+     "date": "2026-12-09"
+    },
+    {
+     "title": "Object Anchor:Scaling Instance-Centric Generative Video Rendering",
+     "url": "https://huggingface.co/papers/2612.14777",
+     "upvotes": 77,
+     "date": "2026-12-08"
+    },
+    {
+     "title": "3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications",
+     "url": "https://huggingface.co/papers/2612.17181",
+     "upvotes": 68,
+     "date": "2026-12-09"
+    },
+    {
+     "title": "PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent",
+     "url": "https://huggingface.co/papers/2612.17172",
+     "upvotes": 43,
+     "date": "2026-12-09"
+    },
+    {
+     "title": "Multi-LoRA Training: Synchronization Is All Devices Don't Need",
+     "url": "https://huggingface.co/papers/2612.15016",
+     "upvotes": 38,
+     "date": "2026-12-08"
+    },
+    {
+     "title": "Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation",
+     "url": "https://huggingface.co/papers/2612.15631",
+     "upvotes": 31,
+     "date": "2026-12-08"
+    },
+    {
+     "title": "JoyAI-Retail-VL: E-Commerce Native Multimodal Foundation Models",
+     "url": "https://huggingface.co/papers/2612.16321",
+     "upvotes": 30,
+     "date": "2026-12-09"
+    },
+    {
+     "title": "Planopolis: From a Single Layout to a Realistic 3D Urban World",
+     "url": "https://huggingface.co/papers/2612.16851",
+     "upvotes": 28,
+     "date": "2026-12-09"
+    },
+    {
+     "title": "Rethinking Search Agents Beyond Weights: Harness Evolution via Recursive Self-Improvement",
+     "url": "https://huggingface.co/papers/2612.15230",
+     "upvotes": 26,
+     "date": "2026-12-08"
+    },
+    {
+     "title": "MiDiVLA: Pretraining Vision-Language-Action Models with Multi-Scale Decoupled Latent Actions from Internet Videos",
+     "url": "https://huggingface.co/papers/2612.16918",
+     "upvotes": 26,
+     "date": "2026-12-09"
+    },
+    {
+     "title": "Feed-Forward Long Sequence Streaming 3D Gaussian Splatting with Token Memory Retrieval",
+     "url": "https://huggingface.co/papers/2612.17335",
+     "upvotes": 26,
+     "date": "2026-12-09"
+    },
+    {
+     "title": "Can Coding Agents Build Search Engines?",
+     "url": "https://huggingface.co/papers/2612.16984",
+     "upvotes": 26,
+     "date": "2026-12-09"
+    },
+    {
+     "title": "Code as Pixels: Language Model Programs for Better Image Diffusion",
+     "url": "https://huggingface.co/papers/2612.17346",
+     "upvotes": 25,
+     "date": "2026-12-09"
+    },
+    {
+     "title": "MobileRUA: An Agent Framework for Household Mobile Manipulation",
+     "url": "https://huggingface.co/papers/2612.14377",
+     "upvotes": 25,
+     "date": "2026-12-08"
+    },
+    {
+     "title": "H2-DETR: Hierarchical Hybrid Vision Transformer for Real-Time Object Detection",
+     "url": "https://huggingface.co/papers/2612.14489",
+     "upvotes": 22,
+     "date": "2026-12-08"
+    }
+   ]
+  },
+  "labs": {
+   "source": {
+    "name": "AI 實驗室與公司的官方消息（近 14 天）",
+    "url": "",
+    "fetchedAt": "2026-12-11T19:26:54+08:00"
+   },
+   "items": [
+    {
+     "lab": "Anthropic",
+     "title": "risk report updates",
+     "url": "https://www.anthropic.com/news/risk-report-updates",
+     "date": "2026-12-11",
+     "dateKind": "lastmod"
+    },
+    {
+     "lab": "Google DeepMind",
+     "title": "Accurate, robust transcription for real-world audio",
+     "url": "https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio/",
+     "date": "2026-12-11"
+    },
+    {
+     "lab": "Google AI",
+     "title": "New updates to SynthID Detector",
+     "url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/",
+     "date": "2026-12-11"
+    },
+    {
+     "lab": "Google AI",
+     "title": "Playground is expanding to more countries and languages around the world.",
+     "url": "https://blog.google/innovation-and-ai/technology/ai/playground-expansion/",
+     "date": "2026-12-11"
+    },
+    {
+     "lab": "Google AI",
+     "title": "Search Live adds new visual responses for your voice conversations.",
+     "url": "https://blog.google/products-and-platforms/products/search/search-live-visual-responses-gemini-4-live/",
+     "date": "2026-12-11"
+    },
+    {
+     "lab": "Google AI",
+     "title": "Our work with the Farm Bureau to support U.S. farmers",
+     "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/american-farm-bureau-federation-partnership/",
+     "date": "2026-12-11"
+    },
+    {
+     "lab": "Hugging Face",
+     "title": "Petabyte-scale streaming copy from Amazon S3 to Hugging Face Buckets",
+     "url": "https://huggingface.co/blog/hf-s3ream",
+     "date": "2026-12-11"
+    },
+    {
+     "lab": "Hugging Face",
+     "title": "The Open Data Behind Nemotron Models",
+     "url": "https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models",
+     "date": "2026-12-11"
+    },
+    {
+     "lab": "Microsoft Research",
+     "title": "Research Shaping the Future of AI: Microsoft at NeurIPS 2026",
+     "url": "https://www.microsoft.com/en-us/research/blog/research-shaping-the-future-of-ai-microsoft-at-neurips-2026/",
+     "date": "2026-12-11"
+    },
+    {
+     "lab": "NVIDIA",
+     "title": "Into the Omniverse: How Developers Turn Ideas Into Simulations With Frontier AI Agents",
+     "url": "https://blogs.nvidia.com/blog/developers-simulation-frontier-ai-agents/",
+     "date": "2026-12-11"
+    },
+    {
+     "lab": "OpenAI",
+     "title": "Investing in San Francisco",
+     "url": "https://openai.com/index/investing-in-san-francisco-housing",
+     "date": "2026-12-10"
+    },
+    {
+     "lab": "OpenAI",
+     "title": "Honoring human rights defenders",
+     "url": "https://openai.com/index/honoring-human-rights-defenders",
+     "date": "2026-12-10"
+    },
+    {
+     "lab": "OpenAI",
+     "title": "Additional privacy information for Australian users",
+     "url": "https://openai.com/policies/au-privacy-information",
+     "date": "2026-12-10"
+    },
+    {
+     "lab": "OpenAI",
+     "title": "Reconstructing molecular structures with AI",
+     "url": "https://openai.com/index/reconstructing-molecular-structures-with-ai",
+     "date": "2026-12-10"
+    },
+    {
+     "lab": "OpenAI",
+     "title": "OpenAI and Moonshot partner to introduce earlier interventions to help prevent violence-related harm",
+     "url": "https://openai.com/index/violence-interventions-in-chatgpt",
+     "date": "2026-12-10"
+    },
+    {
+     "lab": "OpenAI",
+     "title": "How Mazda and OpenAI are rethinking automotive design with Astra",
+     "url": "https://openai.com/index/mazda-openai-automotive-design-astra",
+     "date": "2026-12-10"
+    },
+    {
+     "lab": "Google DeepMind",
+     "title": "AlphaFold Kinome: Mapping the internal wiring of the cell",
+     "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
+     "date": "2026-12-10"
+    },
+    {
+     "lab": "Google AI",
+     "title": "Try your Google AI Ultra plan in eligible coding agents",
+     "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
+     "date": "2026-12-10"
+    },
+    {
+     "lab": "Google AI",
+     "title": "We’re co-designing an AI research assistant for policymakers.",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/google-research/policy-compass-south-africa-ai-research/",
+     "date": "2026-12-10"
+    },
+    {
+     "lab": "Hugging Face",
+     "title": "Training the next Olmo with Google Cloud TPUs",
+     "url": "https://huggingface.co/blog/allenai/google-cloud-neurips",
+     "date": "2026-12-10"
+    },
+    {
+     "lab": "Hugging Face",
+     "title": "QVAC TranscribePsy2: More Accurate Multilingual Speech Recognition, from Phone to GPU",
+     "url": "https://huggingface.co/blog/qvac/transcribepsy2",
+     "date": "2026-12-10"
+    },
+    {
+     "lab": "Hugging Face",
+     "title": "Phonon TTS now speaks 15 languages",
+     "url": "https://huggingface.co/blog/phonon-15-languages",
+     "date": "2026-12-10"
+    },
+    {
+     "lab": "Hugging Face",
+     "title": "Accelerating Color’s beta development with open models",
+     "url": "https://huggingface.co/blog/color-speech",
+     "date": "2026-12-10"
+    },
+    {
+     "lab": "Google Research",
+     "title": "Global models, local rivers: our flood forecasting pilot with the WMO",
+     "url": "https://research.google/blog/global-models-local-rivers-our-flood-forecasting-pilot-with-the-wmo/",
+     "date": "2026-12-09"
+    },
+    {
+     "lab": "NVIDIA",
+     "title": "Perplexity Computer Runs on NVIDIA Accelerated Computing, Speeding Productivity at NVIDIA",
+     "url": "https://blogs.nvidia.com/blog/perplexity-computer-accelerated-computing-productivity/",
+     "date": "2026-12-09"
+    },
+    {
+     "lab": "Google DeepMind",
+     "title": "Nano Banana 3 brings precise creative control to your images",
+     "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
+     "date": "2026-12-08"
+    },
+    {
+     "lab": "NVIDIA",
+     "title": "American Manufacturing Needs You, NVIDIA’s Suppliers Say",
+     "url": "https://blogs.nvidia.com/blog/reindustrializing-america-advanced-semiconductors-supply-chains/",
+     "date": "2026-12-08"
+    },
+    {
+     "lab": "NVIDIA",
+     "title": "NVIDIA Open Models Invite Researchers to Break Ground Across Fields",
+     "url": "https://blogs.nvidia.com/blog/neurips-open-models-research/",
+     "date": "2026-12-08"
+    },
+    {
+     "lab": "Anthropic",
+     "title": "ipo close",
+     "url": "https://www.anthropic.com/news/ipo-close",
+     "date": "2026-12-06",
+     "dateKind": "lastmod"
+    },
+    {
+     "lab": "Anthropic",
+     "title": "joint statement cryptography",
+     "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+     "date": "2026-12-05",
+     "dateKind": "lastmod"
+    },
+    {
+     "lab": "Google Research",
+     "title": "Commitment tuning: Training reasoning models without annotated rationales",
+     "url": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/",
+     "date": "2026-12-05"
+    },
+    {
+     "lab": "Anthropic",
+     "title": "claude science ai workbench",
+     "url": "https://www.anthropic.com/news/claude-science-ai-workbench",
+     "date": "2026-12-04",
+     "dateKind": "lastmod"
+    },
+    {
+     "lab": "Google Research",
+     "title": "Introducing MedGemma 2: Our most capable open model for health AI developers",
+     "url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/",
+     "date": "2026-12-04"
+    },
+    {
+     "lab": "NVIDIA",
+     "title": "NVIDIA’s Gilad Shainer: The Network Connects Racks of Servers Into ‘One Computer’",
+     "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-gilad-shainer/",
+     "date": "2026-12-04"
+    },
+    {
+     "lab": "NVIDIA",
+     "title": "Light Switch to Dimmer: NVIDIA’s Vladimir Troy and Warren Barkley on Data Centers That Work With the Grid",
+     "url": "https://blogs.nvidia.com/blog/grid-data-centers/",
+     "date": "2026-12-04"
+    },
+    {
+     "lab": "Anthropic",
+     "title": "joint statement post quantum cryptography",
+     "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography",
+     "date": "2026-12-03",
+     "dateKind": "lastmod"
+    },
+    {
+     "lab": "Anthropic",
+     "title": "advancing claude for financial services",
+     "url": "https://www.anthropic.com/news/advancing-claude-for-financial-services",
+     "date": "2026-12-02",
+     "dateKind": "lastmod"
+    },
+    {
+     "lab": "Google DeepMind",
+     "title": "CellGemma: Predicting cell responses to help accelerate cancer research",
+     "url": "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/",
+     "date": "2026-12-02"
+    },
+    {
+     "lab": "Google DeepMind",
+     "title": "Accurate scientific data curation and citation verification with Google Antigravity",
+     "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
+     "date": "2026-12-02"
+    },
+    {
+     "lab": "Google Research",
+     "title": "Bringing climate risk into focus with GenFocal",
+     "url": "https://research.google/blog/bringing-climate-risk-into-focus-with-genfocal/",
+     "date": "2026-12-01"
+    },
+    {
+     "lab": "Microsoft Research",
+     "title": "Forgotten, or just hidden? Stress testing how AI models unlearn",
+     "url": "https://www.microsoft.com/en-us/research/blog/forgotten-or-just-hidden-stress-testing-how-ai-models-unlearn/",
+     "date": "2026-12-01"
+    }
+   ]
+  }
+ },
+ "history": {
+  "repoStars": {
+   "wrong-nebula/sculta": [
+    [
+     "2026-12-11",
+     17955
+    ]
+   ],
+   "erkamyaman/rust-anything": [
+    [
+     "2026-12-11",
+     16049
+    ]
+   ],
+   "microsoft/FreeHand": [
+    [
+     "2026-12-11",
+     10168
+    ]
+   ],
+   "EL4CTEO/fast-anything": [
+    [
+     "2026-12-11",
+     7248
+    ]
+   ],
+   "alesha-pro/llm.asm": [
+    [
+     "2026-12-11",
+     7029
+    ]
+   ],
+   "nexu-io/opengame": [
+    [
+     "2026-12-11",
+     6677
+    ]
+   ],
+   "HKUDS/Game-Anything": [
+    [
+     "2026-12-11",
+     6047
+    ]
+   ],
+   "ZiChuanLan/freebie-radar": [
+    [
+     "2026-12-11",
+     5460
+    ]
+   ],
+   "gary23w/f-ck_data_brokers": [
+    [
+     "2026-12-11",
+     5401
+    ]
+   ],
+   "INK-Q/agy-fast": [
+    [
+     "2026-12-11",
+     5368
+    ]
+   ],
+   "xikhar/papercraft": [
+    [
+     "2026-12-11",
+     4386
+    ]
+   ],
+   "pierridotite/mobile-agent-testers": [
+    [
+     "2026-12-11",
+     4330
+    ]
+   ],
+   "openai/mcpfs": [
+    [
+     "2026-12-11",
+     3745
+    ]
+   ],
+   "opensetlabs/openset-llm": [
+    [
+     "2026-12-11",
+     3667
+    ]
+   ],
+   "iamajmeena/neonclipping": [
+    [
+     "2026-12-11",
+     3501
+    ]
+   ],
+   "sybil-solutions/inference-optimisation-skill": [
+    [
+     "2026-12-11",
+     3351
+    ]
+   ],
+   "Noniv/abyssal-garden": [
+    [
+     "2026-12-11",
+     3286
+    ]
+   ],
+   "qianyiai/KuroCat": [
+    [
+     "2026-12-11",
+     3283
+    ]
+   ],
+   "Immortal-Protocols/lastbook": [
+    [
+     "2026-12-11",
+     3281
+    ]
+   ],
+   "Covex-Code/covex-neuron": [
+    [
+     "2026-12-11",
+     3105
+    ]
+   ],
+   "51bodila/all-uncensored-ai": [
+    [
+     "2026-12-11",
+     3078
+    ]
+   ],
+   "ibelick/skills": [
+    [
+     "2026-12-11",
+     3010
+    ]
+   ],
+   "xikhar/pixelcore": [
+    [
+     "2026-12-11",
+     2489
+    ]
+   ],
+   "clipy-recorder/clipy": [
+    [
+     "2026-12-11",
+     2455
+    ]
+   ],
+   "sai2fast/zword": [
+    [
+     "2026-12-11",
+     2387
+    ]
+   ],
+   "sol1560/Captae": [
+    [
+     "2026-12-11",
+     2379
+    ]
+   ],
+   "Misakago/langcore-live2d-studio": [
+    [
+     "2026-12-11",
+     2319
+    ]
+   ],
+   "haziqahmedqasmi/PeakCut": [
+    [
+     "2026-12-11",
+     2299
+    ]
+   ],
+   "danielwh2/sprite-stacking": [
+    [
+     "2026-12-11",
+     2247
+    ]
+   ],
+   "QwinkleTee/fastsh": [
+    [
+     "2026-12-11",
+     1941
+    ]
+   ],
+   "ThreatDefence/agentic-attack-detections": [
+    [
+     "2026-12-11",
+     1898
+    ]
+   ],
+   "Forward-Future/scarlet": [
+    [
+     "2026-12-11",
+     1879
+    ]
+   ],
+   "datawhalechina/how-agentic": [
+    [
+     "2026-12-11",
+     1537
+    ]
+   ],
+   "paipiange/uncensored-nsfw-ai-zh": [
+    [
+     "2026-12-11",
+     1499
+    ]
+   ],
+   "seeARMS/keystone": [
+    [
+     "2026-12-11",
+     1459
+    ]
+   ],
+   "sybil-solutions/skill-distill": [
+    [
+     "2026-12-11",
+     1433
+    ]
+   ],
+   "liebridunin1973/meshmuse": [
+    [
+     "2026-12-11",
+     1430
+    ]
+   ],
+   "NebuSec/ArtexPot": [
+    [
+     "2026-12-11",
+     1390
+    ]
+   ],
+   "higurashi-ai/Haru": [
+    [
+     "2026-12-11",
+     1364
+    ]
+   ],
+   "mankidev/antialgorithm": [
+    [
+     "2026-12-11",
+     1345
+    ]
+   ]
+  }
+ },
+ "social": {
+  "bluesky": {
+   "source": {
+    "name": "Bluesky 熱門話題",
+    "url": "https://bsky.app/search",
+    "fetchedAt": "2026-12-11T19:26:25+08:00",
+    "via": "API"
+   },
+   "items": [
+    {
+     "title": "Punch the monkey dies",
+     "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/2756b6c5e1b4"
+    },
+    {
+     "title": "The Game Awards announcements",
+     "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/afbdf1a10b6c"
+    },
+    {
+     "title": "RAM in your first computer",
+     "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/a4e6826dee86"
+    },
+    {
+     "title": "Israeli government formation",
+     "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/43e155ffb555"
+    },
+    {
+     "title": "ICE detention and family deportations",
+     "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/604cdda49d6e"
+    },
+    {
+     "title": "Dow falls below 50,000",
+     "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/dbb7c0a7ce79"
+    },
+    {
+     "title": "Nvidia cuts Jensen Huang's pay to $1",
+     "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/e9b70ebdfda8"
+    },
+    {
+     "title": "Steven Pinker's university syllabus post",
+     "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/c8323602e39c"
+    },
+    {
+     "title": "Unseasonably warm December weather",
+     "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/c9634d91195a"
+    },
+    {
+     "title": "Albums heard on cassette tape",
+     "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/f876ada96e66"
+    },
+    {
+     "title": "Kash Patel names Trump FBI agent",
+     "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/ff788a9ed02c"
+    },
+    {
+     "title": "Rubio may leave Trump administration",
+     "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/0c99e9484408"
+    },
+    {
+     "title": "Burnham's EU reset bill vote",
+     "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/0b0872131c6f"
+    },
+    {
+     "title": "Russia's record troop losses in Ukraine",
+     "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/0752e68b003c"
+    },
+    {
+     "title": "Democrats outline next Congress agenda",
+     "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/ddc7098ee99c"
+    }
+   ]
+  }
+ },
+ "problems": []
+}

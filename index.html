@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="repo" content="https://github.com/risibility0822/ai-explorer">
+<meta name="description" content="每個工作日打開一件全世界正在討論的 AI 新東西：新模型、新工具、新產品。真的跑過或對照過，2 分鐘看完，可以直接玩。">
+<meta property="og:title" content="AI 探索誌">
+<meta property="og:description" content="每個工作日打開一件全世界正在討論的 AI 新東西：新模型、新工具、新產品。真的跑過或對照過，2 分鐘看完，可以直接玩。">
+<meta property="og:type" content="website">
+<link rel="alternate" type="application/atom+xml" title="AI 探索誌" href="feed.xml">
+<title>AI 探索誌</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<!-- 系列字型（跟各集相同）：Noto Serif TC（標題）＋Noto Sans TC（內文）＋Bricolage Grotesque（大數字）＋Archivo（刊頭）＋Bodoni Moda（期數、章節編號） -->
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Noto+Sans+TC:wght@400;600;700;800&family=Noto+Serif+TC:wght@700;800&family=Archivo:wght@900&family=Bodoni+Moda:ital,wght@0,400;1,400;1,500&display=swap" rel="stylesheet">
+<!-- 系列骨架：跟各集共用刊頭、章節頭、目錄、頁尾、紙色與字型 -->
+<link rel="stylesheet" href="assets/series.css">
+<style>
+/* palette:start — 由 ai.py palette 產生，不要手改 */
+/* SlideHelper 配色第 6 組：色1 #264653、色2 #2a9d8f、色3 #e9c46a、色4 #f4a261、色5 #e76f51。重點色＝第 5 色、舞台＝第 3 色；文字與重點色只調明度過對比，底色用同色相的淡色。資料 https://slidehelper.com（主人精選 24 組） */
+:root{
+  --accent:light-dark(#c14d30,#e76f51);
+  --accent-ink:light-dark(#b13f21,#eb7254);
+  --accent-soft:light-dark(#ffe4dd,#3f231c);
+  --stage:light-dark(#f3edde,#2f291a);
+  --pal-1:light-dark(#264653,#557785);
+  --pal-1-ink:light-dark(#264653,#7598a6);
+  --pal-1-soft:light-dark(#e1eef3,#212d33);
+  --pal-1-mark:light-dark(#cfeaf6,#264653);
+  --pal-2:light-dark(#23988b,#2a9d8f);
+  --pal-2-ink:light-dark(#00756a,#32a394);
+  --pal-2-soft:light-dark(#d3f3ed,#0a332d);
+  --pal-2-mark:light-dark(#abf6e9,#005951);
+  --pal-3:light-dark(#a88424,#e9c46a);
+  --pal-3-ink:light-dark(#826400,#e9c46a);
+  --pal-3-soft:light-dark(#f5ead1,#352a0e);
+  --pal-3-mark:light-dark(#fee2a1,#614900);
+  --pal-4:light-dark(#c47633,#f4a261);
+  --pal-4-ink:light-dark(#9f5500,#f4a261);
+  --pal-4-soft:light-dark(#fee6d5,#3c2514);
+  --pal-4-mark:light-dark(#ffddc5,#713f11);
+  --pal-5:light-dark(#db6547,#e76f51);
+  --pal-5-ink:light-dark(#b54225,#e76f51);
+  --pal-5-soft:light-dark(#ffe4dd,#3f231c);
+  --pal-5-mark:light-dark(#ffdbd2,#763929);
+}
+/* palette:end */
+
+/* 首頁＝書報架：只放各期封面（Demo 截圖）＋大期數。字型、紙色、刊頭、書背來自 series.css。
+   大膽只用在一個地方：疊在封面左下角的 Bodoni 斜體期數。其他都安靜。 */
+.home-top{padding-top:clamp(24px,4vw,48px)}
+.home-top .spine{white-space:nowrap}   /* 首頁的刊頭比較矮，書背文字不能被擠成兩欄 */
+.home-pitch{max-width:none;margin:0;font-size:clamp(16px,1.6vw,18px);line-height:1.6;color:var(--mute)}
+.home-pitch b{color:var(--ink);font-weight:700}
+.home-alert{margin:10px 0 0;font-size:14px;font-weight:600;color:var(--risk)}
+.home-alert:empty,.home-status:empty{display:none}
+.home-status{margin:10px 0 0;font-size:14px;color:var(--mute)}
+
+/* 封面：圖＋疊在左下角的期數 */
+.cv{display:block;position:relative;color:inherit;text-decoration:none}
+.cv .pic{display:block;aspect-ratio:1200/630;overflow:hidden;border:1px solid var(--ink);background:var(--tint)}
+.cv .pic img{display:block;width:100%;height:100%;object-fit:cover}
+.cv .no{position:absolute;left:-2px;bottom:0;transform:translateY(46%);margin:0;padding:0 .12em 0 0;background:var(--bg);
+  font-family:var(--it);font-style:italic;font-weight:400;line-height:.9;font-variant-numeric:lining-nums;color:var(--ink)}
+.cv:hover .pic,.cv:focus-visible .pic{outline:3px solid var(--accent);outline-offset:3px}
+.cv:focus-visible{outline:none}
+
+/* 本期 */
+.lead{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(24px,4vw,56px);align-items:end;margin-top:clamp(28px,4vw,48px)}
+.lead .cv .no{font-size:clamp(84px,11vw,150px);color:var(--accent-ink)}
+.lead .txt{padding-bottom:4px}
+.who{margin:0 0 8px;font-size:14px;font-weight:600;color:var(--mute);overflow-wrap:anywhere}
+.lead h1{margin:0;font-size:clamp(28px,3.2vw,40px);line-height:1.22;word-break:normal;line-break:strict;text-wrap:pretty}
+.lead h1 a{color:inherit;text-decoration:none}
+.lead h1 a:hover{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:6px}
+.lead .dek{margin:14px 0 0;font-size:16px;line-height:1.7;max-width:34em}
+.lead .date{margin:14px 0 0;font-size:14px;color:var(--mute)}
+@media(max-width:760px){
+  .lead{grid-template-columns:minmax(0,1fr)}
+  .lead .txt{padding-top:clamp(44px,12vw,64px)}
+  .lead .cv .no{font-size:clamp(72px,22vw,104px)}
+}
+
+/* 往期 */
+.rack{margin-top:clamp(72px,9vw,120px)}
+.rack-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--ink);padding-bottom:8px;margin:0 0 clamp(20px,3vw,32px)}
+.rack-h h2{margin:0;font-size:clamp(20px,2.2vw,24px)}
+.rack-h span{font-size:14px;color:var(--mute)}
+.issues{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(20px,3vw,40px);row-gap:clamp(44px,5vw,64px)}
+.issues li{margin:0}
+.issues .cv .no{font-size:clamp(46px,5vw,64px)}
+.issues .txt{padding-top:clamp(30px,3.6vw,42px)}
+.issues h3{margin:0;font-size:clamp(17px,1.5vw,19px);line-height:1.45;word-break:normal;line-break:strict;text-wrap:pretty}
+.issues h3 a{color:inherit;text-decoration:none}
+.issues h3 a:hover{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
+.issues .who{margin:6px 0 0;font-size:13px}
+@media(max-width:900px){.issues{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){
+  .issues{grid-template-columns:minmax(0,1fr);row-gap:28px}
+  .issues li{display:grid;grid-template-columns:42% minmax(0,1fr);column-gap:14px;align-items:start}
+  .issues .cv .no{font-size:40px;transform:translateY(40%)}
+  .issues .txt{padding-top:0}
+  .issues h3{font-size:16px}
+}
+
+/* 更多：預設收起來 */
+.more{margin-top:clamp(72px,9vw,112px);border-top:1px solid var(--ink)}
+.more details{border-bottom:1px solid var(--line)}
+.more summary{display:flex;justify-content:space-between;align-items:baseline;gap:12px;cursor:pointer;list-style:none;padding-top:16px;padding-bottom:16px;min-height:44px}
+.more summary::-webkit-details-marker{display:none}
+.more summary b{font-family:var(--head);font-size:clamp(18px,1.8vw,21px)}
+.more summary span{margin-left:auto;font-size:14px;color:var(--mute);text-align:right}
+.more summary::after{content:"＋";font-size:18px;color:var(--mute);margin-left:4px}
+.more details[open] summary::after{content:"－"}
+.more summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.more .in{padding-bottom:28px}
+.more .in>p{margin-top:0}
+.ideas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,4vw,48px)}
+.ideas li{border-top:1px solid var(--line);padding-top:12px;padding-bottom:12px}
+.ideas b{display:block;font-size:16px}
+.ideas span{display:block;font-size:14px;color:var(--mute);margin-top:2px}
+@media(max-width:700px){.ideas{grid-template-columns:minmax(0,1fr)}}
+.radar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,4vw,48px);row-gap:24px}
+@media(max-width:760px){.radar{grid-template-columns:minmax(0,1fr)}}
+.radar h3{margin:0 0 8px;font-size:17px}
+.radar ol{margin:0;padding-left:1.4em;font-size:15px}.radar li{margin:5px 0}
+.radar li a{color:var(--ink)}.radar li small{color:var(--mute)}
+.how-list{padding-left:1.4em;max-width:68ch;margin:0}.how-list li{margin:6px 0}
+.home-foot{margin-top:clamp(40px,6vw,64px)}
+.home-foot p{max-width:none;font-size:14px;color:var(--mute)}
+.home-foot a{color:var(--ink)}
+</style>
+</head>
+<body>
+<header class="wrap mast-wrap home-top" data-section="header">
+  <p class="spine">AI 探索誌｜每集打開一個黑盒子</p>
+  <div class="mast"><p class="logo"><small>AI 探索誌</small>AI <br>EXPLORER</p><p class="no" id="mNo">–</p><p class="meta">每週一到週五　<br>早上出刊（台北）</p></div>
+  <p class="home-pitch">每個工作日，打開一件全世界正在討論的 <b>AI 新東西</b>：新模型、新工具、新產品。真的跑過或對照過，2 分鐘看完，可以直接玩。</p>
+  <p class="home-alert" id="alert"></p>
+  <p class="home-status" id="status">載入中…</p>
+</header>
+
+<main class="wrap">
+  <article class="lead" id="lead" hidden></article>
+
+  <section class="rack" id="episodes" aria-labelledby="rackH" hidden>
+    <div class="rack-h"><h2 id="rackH">往期</h2><span id="rackN"></span></div>
+    <ol class="issues" id="issues" reversed></ol>
+  </section>
+
+  <section class="more" aria-label="更多">
+    <details id="ideas">
+      <summary><b>點子庫</b><span id="ideaN">每集留下的「可以拿它做什麼」</span></summary>
+      <div class="in"><p>每集最後都會寫幾個用它做產品或工具的點子，這裡是最新的 8 個。完整清單在各集頁面裡。</p><ul class="ideas" id="ideaList"></ul></div>
+    </details>
+    <details id="trends">
+      <summary><b>AI 雷達</b><span id="trUpd">新模型、新專案、官方消息</span></summary>
+      <div class="in">
+        <div class="radar">
+          <div><h3>AI 實驗室官方消息</h3><ol id="trLabs"></ol></div>
+          <div><h3>Hugging Face 熱門模型</h3><ol id="trHF"></ol></div>
+          <div><h3>GitHub 近 30 天 AI 新專案</h3><ol id="trRepos"></ol></div>
+          <div><h3>Hacker News 的 AI 討論</h3><ol id="trHN"></ol></div>
+        </div>
+      </div>
+    </details>
+    <details id="how">
+      <summary><b>怎麼做出來的</b><span>選題、實測、審查、發布</span></summary>
+      <div class="in"><ol class="how-list">
+        <li><b>選題</b>：挑全世界正在討論、而且是新的 AI 東西：新模型、剛誕生的專案、重大版本、閉源產品的新功能，或重要的 AI 新聞。</li>
+        <li><b>實際跑起來</b>：開源的東西在隔離的沙盒（不碰任何帳號與金鑰）裡安裝執行；閉源產品只用官方公開範例、免費網頁版或並排比較，頁面上會標出來。數字都是真的輸出，腳本和原始結果放在每集的 lab/。</li>
+        <li><b>做成能玩的 Demo</b>：能在瀏覽器跑的就直接放進頁面。</li>
+        <li><b>審查與發布</b>：一位審查員查事實，一位用第一次來的讀者的眼睛看頁面；通過後發布，再到線上親手玩一次。</li>
+      </ol></div>
+    </details>
+  </section>
+</main>
+
+<footer class="wrap home-foot">
+  <p class="folio"><span><i id="fNo">–</i>AI 探索誌</span><span>每集打開一個黑盒子</span></p>
+  <p>用 RSS 閱讀器訂閱：<a href="feed.xml">feed.xml</a>　想看什麼題目：<a id="fbEdit" href="#">寫在 feedback.md</a></p>
+</footer>
+<script>
+{
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl=u=>/^https:\/\//.test(String(u||""))?String(u):"";
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(3,"0");
+const REPO=document.querySelector('meta[name="repo"]').content;
+$("fbEdit").href=REPO+"/edit/main/feedback.md";
+// 標題結尾的「（主角名）」拆出來，放在標題上方的小字
+const split=t=>{const m=String(t||"").match(/^(.*)（([^（）]+)）$/);return m?{t:m[1],who:m[2]}:{t:String(t||""),who:""}};
+const href=e=>e.path?e.path:safeUrl(e.url);
+const cover=(e,cls,lazy)=>{const u=href(e);return `<a class="cv" href="${esc(u)}" tabindex="-1" aria-hidden="true"><span class="pic">${e.thumb?`<img src="${esc(e.thumb)}" alt="" width="1200" height="630"${lazy?' loading="lazy"':""}>`:""}</span><p class="no">${pad(e.no)}</p></a>`};
+function fmtN(n){return n>=10000?(n/10000).toLocaleString("en-US",{maximumFractionDigits:1})+" 萬":Number(n||0).toLocaleString("en-US")}
+
+function render(S){
+  const eps=[...S.eps].sort((a,b)=>b.no-a.no);
+  if(!eps.length){$("status").textContent="第一集出刊後會出現在這裡。";return}
+  const L=eps[0],T=split(L.title);
+  $("mNo").textContent=pad(L.no);$("fNo").textContent=pad(L.no);
+  $("lead").innerHTML=`${cover(L,"",false)}<div class="txt">${T.who?`<p class="who">${esc(T.who)}</p>`:""}<h1><a href="${esc(href(L))}">${esc(T.t)}</a></h1><p class="dek">${esc(L.oneliner||"")}</p><p class="date">第 ${pad(L.no)} 期・${esc(L.date||"")}</p></div>`;
+  $("lead").hidden=false;
+  const back=eps.slice(1);
+  $("issues").innerHTML=back.map(e=>{const t=split(e.title);return `<li id="ep-${pad(e.no)}">${cover(e,"",true)}<div class="txt"><h3><a href="${esc(href(e))}">${esc(t.t)}</a></h3>${t.who?`<p class="who">${esc(t.who)}・${esc(e.date||"")}</p>`:`<p class="who">${esc(e.date||"")}</p>`}</div></li>`}).join("");
+  $("rackN").textContent=back.length?`共 ${eps.length} 期`:"";$("episodes").hidden=!back.length;
+
+  const ideas=[...S.ideas].sort((a,b)=>(b.no||0)-(a.no||0)).slice(0,8);
+  $("ideaN").textContent=`${S.ideas.length} 個點子`;
+  $("ideaList").innerHTML=ideas.map(i=>`<li><b>${esc(i.title)}</b><span>${esc(i.pitch)}</span><span>第 ${pad(i.no||0)} 期・工作量 ${esc(i.effort||"—")}</span></li>`).join("");
+
+  const R=S.trends;
+  if(!R){$("trends").hidden=true}else{
+    if(R.updatedAt)$("trUpd").textContent=`${String(R.updatedAt).slice(5,10).replace("-","/")} 更新`;
+    const gh=((R.dev||{}).github||{}).repos||[];
+    $("trRepos").innerHTML=gh.slice(0,5).map(r=>`<li><a href="${esc(safeUrl(r.url))}">${esc(r.name)}</a> <small>★ ${fmtN(r.stars)}</small></li>`).join("");
+    const hn=(((R.dev||{}).hn||{}).items)||[];
+    $("trHN").innerHTML=hn.slice(0,5).map(x=>`<li><a href="${esc(safeUrl(x.url))}">${esc(x.title)}</a> <small>${x.score||0} 分</small></li>`).join("");
+    const hf=((R.dev||{}).hf||{}).models||[];
+    $("trHF").innerHTML=hf.slice(0,5).map(m=>`<li><a href="${esc(safeUrl(m.url))}">${esc(m.id)}</a></li>`).join("");
+    const labs=((R.dev||{}).labs||{}).items||[];
+    $("trLabs").innerHTML=labs.slice(0,5).map(g=>`<li><a href="${esc(safeUrl(g.url))}">${esc(g.title)}</a> <small>${esc(g.lab)}・${esc(String(g.date||"").slice(5))}</small></li>`).join("");
+  }
+  const last=S.last;
+  if(last&&last.status&&last.status!=="ok"){const t=String(last.endedAt||"").replace("T"," ").slice(0,16);$("alert").textContent=`最近一次出刊沒有完成（${t}）：${last.note||"原因未記錄"}`}
+  $("status").textContent="";
+}
+
+(async()=>{
+  const get=async p=>{const r=await fetch(p,{cache:"no-store"});if(!r.ok)throw new Error(p);return r.json()};
+  try{
+    const [eps,ideas,runs,trends]=await Promise.all([get("data/episodes.json"),get("data/ideas.json").catch(()=>[]),get("data/runs.json").catch(()=>[]),get("data/trends.json").catch(()=>null)]);
+    render({eps:Array.isArray(eps)?eps:[],ideas:Array.isArray(ideas)?ideas:[],trends,last:Array.isArray(runs)&&runs.length?runs[runs.length-1]:null});
+  }catch(e){$("status").textContent="資料讀取失敗，請重新整理。"}
+})();
+}
+</script>
+</body>
+</html>

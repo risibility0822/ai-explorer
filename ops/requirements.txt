@@ -1,0 +1,10 @@
+# 流程工具（主機上的 repo .venv，ai.py preflight 安裝）：qa／live 截圖與互動測試、schema 驗證、縮圖
+# 主人 2026-12-11 同意在主機上跑；全部版本鎖定（含間接依賴）。主角的套件不放這裡（它們只在 Colima 沙盒裡裝）。
+playwright==1.66.0
+greenlet==3.5.6
+jsonschema==4.23.0
+jsonschema-specifications==2025.9.1
+referencing==0.37.0
+rpds-py==2026.9.1
+attrs==26.1.0
+pillow==11.3.0

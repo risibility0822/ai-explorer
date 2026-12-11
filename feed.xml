@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>AI 探索誌</title>
+  <subtitle>每週一到週五自動出刊：一件全世界正在討論的 AI 新東西，真的跑過或對照過，附可玩的原型。</subtitle>
+  <link href="https://risibility0822.github.io/ai-explorer/"/>
+  <link rel="self" href="https://risibility0822.github.io/ai-explorer/feed.xml"/>
+  <id>https://risibility0822.github.io/ai-explorer/</id>
+  <updated>2026-12-11T19:27:02+08:00</updated>
+  <author><name>AI 探索誌</name></author>
+</feed>

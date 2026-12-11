@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 探索誌 #{{NNN}}｜{{TITLE_SHORT}}</title>
+<meta name="description" content="{{ONELINER}}">
+<meta property="og:title" content="AI 探索誌 #{{NNN}}｜{{TITLE_SHORT}}">
+<meta property="og:description" content="{{ONELINER}}">
+<meta property="og:image" content="{{SITE}}{{SLUG}}/og.jpg">
+<meta property="og:url" content="{{SITE}}{{SLUG}}/">
+<meta property="og:type" content="article">
+<link rel="alternate" type="application/atom+xml" title="AI 探索誌" href="../feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<!-- 系列字型（固定）：Noto Serif TC（標題）＋Noto Sans TC（內文）＋Bricolage Grotesque（大數字）。Demo 需要特別字型可以再加一個 -->
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Noto+Sans+TC:wght@400;600;700;800&family=Noto+Serif+TC:wght@700;800&family=Archivo:wght@900&family=Bodoni+Moda:ital,wght@0,400;1,400;1,500&display=swap" rel="stylesheet">
+<!-- 系列骨架（固定，不要覆寫）：版面、字型、30 秒看懂、發現、圖說、步驟圖、點子、深入區 -->
+<link rel="stylesheet" href="../assets/series.css">
+<style>
+/* ===== 本集設計（先讀 frontend-design、visual-explainer、eli5-method 與 ai-episode/design.md）=====
+   SUBJECT: {{這集主題的世界：材料、行話、慣用的視覺}}
+   ACCENT:  {{主題色＝從主題來的一個顏色，例如 Postgres 藍、Rust 橘；寫出亮／暗兩個值與出處}}
+   MOTIF:   {{2–3 個主題小細節：Demo 舞台的質感、一種主題符號、一個字體習慣。拿掉不會更難讀的就不要}}
+   ANSWER:  {{答案句：這東西替人做了什麼，約 25 字內}}
+   ===== 只能設定這四個 token，加上 Demo 自己的元素與上面的小細節 ===== */
+:root{
+  --accent:light-dark({{亮}},{{暗}});
+  --accent-ink:light-dark({{亮，對白底 ≥4.5:1}},{{暗}});
+  --accent-soft:light-dark({{淡底}},{{暗淡底}});
+  --stage:light-dark({{Demo 舞台底}},{{暗}});
+}
+/* ↓ Demo 自己的元素（用 #demo 或 .demo-* 開頭的選擇器） */
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<!-- 版型規則（ai.py check／qa 會檢查）：
+     主線＝header → demo → tldr → how（從兩格長大的機制圖）→ findings（三張圖）→ ideas；可見文字 ≤ 1500 字，至少 4 張 <figure>，每張有寫結論的 <figcaption>。
+     深入＝run／start／limits／more／cross／sources，全部收在 <details>。
+     讀者什麼都不懂：名詞第一次出現就用白話解釋 <dfn>名詞</dfn><span class="gloss">（白話）</span>；先講背景，再講新東西。 -->
+<header class="wrap mast-wrap" data-section="header" style="padding-top:clamp(24px,4vw,48px)">
+  <p class="spine">AI 探索誌｜每集打開一個黑盒子</p>
+  <div class="mast"><p class="logo"><a href="../" aria-label="AI 探索誌首頁"><small>AI 探索誌</small>AI <br>EXPLORER</a></p><p class="no">{{NNN}}</p><p class="meta">{{DATE}}　<br>{{DOMAIN}}　<br><a class="home" href="../">回首頁</a></p></div>
+  <div class="cover">
+    <div><h1>{{結論式標題}}</h1>
+    <p class="dek">{{答案句：這東西替人做了什麼＋你可以在下面玩什麼}}</p>
+      <!-- 本集主角卡：填好 meta.json 後跑 `ai.py card` 自動插在這裡（名字、連結、星數、授權），不要手寫 --></div>
+    <!-- 目錄：每列照抄該區的 h2（結論），check 會比對 -->
+    <nav class="toc" aria-label="本集目錄"><p class="t">本集</p><ol><li><a href="#tldr"><i>01</i><span>30 秒看懂</span></a></li><li><a href="#how"><i>02</i><span>它怎麼運作</span></a></li><li><a href="#findings"><i>03</i><span>三個發現</span></a></li><li><a href="#ideas"><i>04</i><span>你可以拿它做什麼</span></a></li><li><a href="#deep"><i>05</i><span>想深入再展開</span></a></li></ol></nav>
+  </div>
+</header>
+
+<section class="wrap" data-section="demo" id="demo" aria-label="Demo">
+  <!-- 互動 Demo 放第一屏（作品本身就是主視覺）。函式庫用相對路徑載入；共用引擎放 ../vendor/ -->
+  {{互動 Demo}}
+</section>
+
+<section class="wrap tldr" data-section="tldr" id="tldr">
+  <div class="sec" aria-hidden="true"><i>01</i><em>Briefing</em></div>
+  <h2>30 秒看懂</h2>
+  <dl>
+    <dt>先說背景</dt><dd>{{一句話：這個領域平常的做法或問題是什麼（讀者什麼都不懂也能懂）}}</dd>
+    <dt>它是什麼</dt><dd>{{一句話：誰做的、它怎麼做；星數放深入區，這裡只講能不能免費商用}}</dd>
+    <dt>為什麼值得看</dt><dd>{{一句話：最厲害／最好玩的那一點}}</dd>
+    <dt>要注意</dt><dd>{{一句話：最大的陷阱}}</dd>
+    <dt>最適合你的點子</dt><dd>{{一句話，連到下面的點子}}</dd>
+  </dl>
+</section>
+
+<section class="wrap" data-section="how" id="how">
+  <div class="sec" aria-hidden="true"><i>02</i><em>How it Works</em></div>
+  <h2>{{用一句話寫出機制的重點}}</h2>
+  <!-- 從兩格長大：第 1 步只有「你（或你碰到的東西）」和「結果」，中間是黑盒子；每一步打開一點、加 1–3 個部分；最後一步才是全圖。
+       每步：一個寫「發生什麼」的標題＋一句白話（12 歲讀得懂）。比喻只放在說明、不放在圖上的標籤。從第 1 步開始。 -->
+  <figure class="mech">
+    <svg viewBox="0 0 440 600" role="img" aria-label="{{機制圖的文字描述}}" id="mechSvg">{{手寫 SVG，各部分用 <g class="st" data-s="N"> 標出第幾步出現}}</svg>
+    <div class="stepper">
+      <ol class="caps" id="mCaps">
+        <li data-n="1" data-of="{{總步數}}"><b class="h">{{答案句}}</b>{{這是你，和你碰到的第一個東西。}}</li>
+        <li data-n="2" data-of="{{總步數}}"><b class="h">{{發生什麼}}</b>{{一句白話}}</li>
+      </ol>
+      <div class="ctrl"><button type="button" id="mPrev">上一步</button><span class="pos" id="mPos" aria-live="polite"></span><button type="button" id="mNext">下一步</button></div>
+    </div>
+    <figcaption>{{一句話：這張圖證明了什麼}}</figcaption>
+  </figure>
+</section>
+
+<section class="wrap" data-section="findings" id="findings">
+  <div class="sec" aria-hidden="true"><i>03</i><em>Findings</em></div>
+  <h2>{{三個發現的總標題，寫重點，例如「全對、怕雜訊、單題很慢」}}</h2>
+  <!-- 恰好三個，跟 meta.highlights 一致。左邊一張 figure（圖先、字當標籤，figcaption 寫數字），右邊只有一個寫結論的 h3 -->
+  <div class="finding"><figure>{{圖：small multiples／長條（.bars）／對照圖／號誌表}}<figcaption>{{數字與出處}}</figcaption></figure><div><h3>{{發現一的結論}}</h3></div></div>
+  <div class="finding"><figure>{{圖}}<figcaption>{{…}}</figcaption></figure><div><h3>{{發現二}}</h3></div></div>
+  <div class="finding"><figure>{{圖}}<figcaption>{{…}}</figcaption></figure><div><h3>{{發現三}}</h3></div></div>
+</section>
+
+<section class="wrap" data-section="ideas" id="ideas">
+  <div class="sec" aria-hidden="true"><i>04</i><em>Ideas</em></div>
+  <h2>你可以拿它做什麼</h2>
+  <!-- 每個點子一個 class="idea"，與 meta.json 的 ideas 一致；一句話就好 -->
+  <div class="idea"><h3>{{點子標題}}<span class="effort">{{一個週末／一個月／長期}}</span></h3><p>{{一句話 pitch 與價值}}</p></div>
+</section>
+
+<section class="wrap deep" id="deep" aria-label="深入">
+  <div class="sec" aria-hidden="true"><i>05</i><em>Deep Dive</em></div>
+  <h2>想深入再展開</h2>
+  <details data-section="run" id="run"><summary><b>實測紀錄</b><span>{{一句話}}</span></summary><div class="body">
+    <p>{{DATE}} 在 Colima 沙盒（4 核、5 GB、無 GPU 的隔離容器）裡實際執行。腳本與原始輸出在 <a href="{{REPO}}/tree/main/{{SLUG}}/lab">lab/ 資料夾</a>，clone 下來就能重跑。</p>
+    {{指令、版本、數字、輸出}}</div></details>
+  <details data-section="start" id="start"><summary><b>五分鐘上手</b><span>{{一句話}}</span></summary><div class="body">{{最小可行程式碼＋複製按鈕 <div class="codehead"><span>說明</span><button type="button" class="copybtn" data-copy="c1">複製</button></div><pre id="c1">…</pre>}}</div></details>
+  <details data-section="limits" id="limits"><summary><b>授權、限制與替代品</b><span>{{一句話}}</span></summary><div class="body">{{授權陷阱、成熟度、效能；替代品比較表 class="stack"}}</div></details>
+  <details data-section="more" id="more"><summary><b>延伸探索與跨集組合</b><span>{{一句話}}</span></summary><div class="body">{{3–5 個相關資源；跟以前哪一集搭配（../ep-XXX-slug/）}}</div></details>
+  <details data-section="sources" id="sources"><summary><b>來源</b><span>{{N}} 筆，數字都標了取得日期</span></summary><div class="body"><ol class="src">{{來源連結}}</ol></div></details>
+</section>
+
+<footer class="wrap">
+  <p class="folio"><span><i>{{NNN}}</i>AI 探索誌｜{{主要資源名稱，例如 Qwen4}}</span><span>每集打開一個黑盒子</span></p>
+  <p>本集由 Claude 自動選題、研究、實作，製作於 {{DATE}}。</p>
+  <p><a href="https://github.com/risibility0822/ai-explorer/edit/main/feedback.md">幫這集評分或許願（feedback.md）</a>　<a href="../">回到AI 探索誌首頁</a></p>
+</footer>
+<script>
+{
+// 共用小工具：保留
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{
+  const t=document.getElementById(b.dataset.copy);if(!t)return;
+  try{await navigator.clipboard.writeText(t.textContent);b.textContent="已複製"}catch(e){b.textContent="請手動選取"}
+  setTimeout(()=>b.textContent="複製",1600)}));
+const openHash=()=>{const d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==="DETAILS")d.open=true};
+addEventListener("hashchange",openHash);openHash();
+// 步驟圖：<g class="st" data-s="N">、<li data-n="N">；從第 1 步（兩格）開始，讀者按「下一步」讓圖長大；不自動播放
+{const $=id=>document.getElementById(id),groups=[...document.querySelectorAll("#mechSvg .st")],caps=[...document.querySelectorAll("#mCaps li")],N=caps.length;let step=1;
+ const go=k=>{step=Math.max(1,Math.min(N,k));groups.forEach(g=>{const s=+g.dataset.s;g.classList.toggle("off",s>step);g.classList.toggle("now",s===step&&step<N)});caps.forEach(li=>li.classList.toggle("on",+li.dataset.n===step));$("mPos").textContent=`${step} / ${N}`;$("mPrev").disabled=step===1;$("mNext").disabled=step===N};
+ if(N){$("mPrev").addEventListener("click",()=>go(step-1));$("mNext").addEventListener("click",()=>go(step+1));go(1);window.__mech={go,get step(){return step}}}}
+// ↓ 本集的 Demo 程式
+}
+</script>
+</body>
+</html>

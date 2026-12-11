@@ -1,0 +1,10 @@
+{
+  "name": "ai-explorer-ops",
+  "private": true,
+  "description": "AI 探索誌流程工具的 Node 依賴（由 ai.py preflight 安裝）：axe-core 無障礙、html-validate、impeccable 設計反模式偵測（Apache-2.0）",
+  "dependencies": {
+    "axe-core": "4.14.1",
+    "html-validate": "11.21.1",
+    "impeccable": "4.10.0"
+  }
+}

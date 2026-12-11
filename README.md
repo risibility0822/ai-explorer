@@ -1,2 +1,14 @@
-# ai-explorer
-AI 探索誌: a weekday issue on what is new in AI
+# AI 探索誌
+
+每週一到週五早上（台北時間）自動出刊。每集由 Claude 挑一件全世界正在討論的 AI 新東西（新模型、新工具、新產品或新聞），在隔離的沙盒裡實際跑起來或跟公開範例對照，做一個能玩的原型，再寫成一頁介紹。姊妹刊：[開源探索誌](https://risibility0822.github.io/oss-explorer/)。
+
+- **網站**：https://risibility0822.github.io/ai-explorer/
+- **每一集**：`ep-NNN-<主題>/`，裡面有介紹頁 `index.html`、Demo 用到的檔案，以及 `lab/`（實驗腳本、benchmark、沙盒執行紀錄）
+- **資料**：`data/episodes.json`（各集）、`data/ideas.json`（點子庫）、`data/state.json`（輪替狀態、候選池、許願處理狀態）
+- **許願與回饋**：編輯 [`feedback.md`](feedback.md)
+- **流程**：[`CLAUDE.md`](CLAUDE.md)（營運手冊）、[`ops/README.md`](ops/README.md)（給人看的說明）
+
+<!-- EPISODES:START -->
+| 集數 | 日期 | 主題 | 領域 |
+|---|---|---|---|
+<!-- EPISODES:END -->

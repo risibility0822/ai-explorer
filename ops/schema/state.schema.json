@@ -1,0 +1,130 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "type": "object",
+ "required": [
+  "episodeCount",
+  "domainCounts",
+  "recentDomains",
+  "covered",
+  "pool",
+  "wishes"
+ ],
+ "properties": {
+  "episodeCount": {
+   "type": "integer",
+   "minimum": 0
+  },
+  "domainCounts": {
+   "type": "object",
+   "propertyNames": {
+    "enum": [
+     "模型",
+     "Agent 與框架",
+     "寫程式的 AI",
+     "語音・影像・影片",
+     "推論與基礎設施",
+     "評測與安全",
+     "AI 產品",
+     "AI 新聞與政策"
+    ]
+   },
+   "additionalProperties": {
+    "type": "integer"
+   }
+  },
+  "recentDomains": {
+   "type": "array",
+   "maxItems": 6,
+   "items": {
+    "enum": [
+     "模型",
+     "Agent 與框架",
+     "寫程式的 AI",
+     "語音・影像・影片",
+     "推論與基礎設施",
+     "評測與安全",
+     "AI 產品",
+     "AI 新聞與政策"
+    ]
+   }
+  },
+  "covered": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "pattern": "^https://"
+   }
+  },
+  "pool": {
+   "type": "array",
+   "maxItems": 40,
+   "items": {
+    "type": "object",
+    "required": [
+     "name",
+     "url",
+     "domain",
+     "why"
+    ],
+    "properties": {
+     "name": {
+      "type": "string",
+      "minLength": 1
+     },
+     "url": {
+      "type": "string",
+      "pattern": "^https://"
+     },
+     "domain": {
+      "enum": [
+       "模型",
+       "Agent 與框架",
+       "寫程式的 AI",
+       "語音・影像・影片",
+       "推論與基礎設施",
+       "評測與安全",
+       "AI 產品",
+       "AI 新聞與政策"
+      ]
+     },
+     "why": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   }
+  },
+  "wishes": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "text",
+     "status"
+    ],
+    "properties": {
+     "status": {
+      "enum": [
+       "open",
+       "done",
+       "blocked"
+      ]
+     }
+    }
+   }
+  },
+  "feedback": {
+   "type": "object"
+  },
+  "lastRunAt": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "nextHint": {
+   "type": "string"
+  }
+ }
+}
