@@ -5,3 +5,6 @@ __pycache__/
 *.tmp
 .DS_Store
 .venv/
+# 主人的全域 gitignore 排除 .claude：這個 repo 的 runbook、skill、agents、hooks 都在裡面，要進 git
+!.claude/
+.claude/settings.local.json
