@@ -32,6 +32,7 @@ def check(page):
     page.wait_for_timeout(2500)
     assert "讀好了" in page.locator("#demoStatus").inner_text(), "讀完 2.5 秒後狀態列跳回「讀字中」"
     assert not page.locator("#demoBar").is_visible(), "讀完了進度條還在"
+    assert not page.locator("#demoPeek").is_visible(), "還沒點格子，表格上方就出現空白的放大框"
     log.append(f"全是 1 的欄：{len(grid)}×4，8 個 1 都讀到；{status}")
 
     status = _run_sample(page, "zh-expense.png")
