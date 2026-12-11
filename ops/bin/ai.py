@@ -27,7 +27,7 @@
 from __future__ import annotations
 
 import argparse, datetime as dt, functools, hashlib, html, http.server, json, os, re, shutil
-import socketserver, subprocess, sys, threading, time
+import platform, socketserver, subprocess, sys, threading, time
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -48,7 +48,9 @@ COLIMA_PROFILE = "ai-explorer"
 DOCKER_CTX = f"colima-{COLIMA_PROFILE}"
 COLIMA_START = ["colima", "start", COLIMA_PROFILE, "--cpu", "4", "--memory", "6", "--disk", "40", "--vm-type", "vz",
                 "--mount-type", "virtiofs", "--mount", f"{SANDBOX}:w"]
-BOX_IMAGE = "ai-explorer-box:1"   # ops/sandbox/Dockerfile
+BOX_IMAGE = "ai-explorer-box:2"   # ops/sandbox/Dockerfile
+# 一律用 VM 原生架構：主人的 shell 設了 DOCKER_DEFAULT_PLATFORM=linux/amd64，沒寫死的話映像會變成 x86、在 M2 上用 qemu 模擬（WASM 慢 10 倍以上、Chromium 直接當掉）
+BOX_PLATFORM = "linux/arm64" if platform.machine() in ("arm64", "aarch64") else "linux/amd64"
 BOX_MEM, BOX_CPUS = "5g", "4"
 FORMATS, TIERS, LENSES = ["單品", "組合技"], ["巨星", "寶石", "新星"], ["厲害", "好玩", "商業潛力"]
 RULES_SINCE = "2026-12-01"   # AI 探索誌從第 1 集起就套用所有規則（配色、新穎、版型、原型）
@@ -203,11 +205,15 @@ def sandbox_up(verbose=True) -> list[str]:
     if re.search(r"SSH_AUTH_SOCK=\S", r.stdout): probs.append("VM 裡有 SSH_AUTH_SOCK：SSH agent 被轉送進去了")
     if probs: return probs
     say(f"VM 只掛載 {SANDBOX}（家目錄、SSH agent 都不在裡面）")
-    if sh("docker", "--context", DOCKER_CTX, "image", "inspect", BOX_IMAGE, cwd="/", timeout=60).returncode:
-        print(f"  … 建置沙盒映像 {BOX_IMAGE}（ops/sandbox/Dockerfile，第一次約 10 分鐘）")
-        r = sh("docker", "--context", DOCKER_CTX, "build", "-q", "-t", BOX_IMAGE, str(OPS / "sandbox"), cwd="/", timeout=1800)
+    arch = sh("docker", "--context", DOCKER_CTX, "image", "inspect", BOX_IMAGE, "--format", "{{.Os}}/{{.Architecture}}", cwd="/", timeout=60)
+    if arch.returncode or arch.stdout.strip() != BOX_PLATFORM:
+        print(f"  … 建置沙盒映像 {BOX_IMAGE}（{BOX_PLATFORM}，ops/sandbox/Dockerfile，第一次約 10 分鐘）")
+        r = sh("docker", "--context", DOCKER_CTX, "build", "--platform", BOX_PLATFORM, "-q", "-t", BOX_IMAGE, str(OPS / "sandbox"), cwd="/", timeout=1800)
         if r.returncode: return [f"沙盒映像建置失敗：{(r.stderr or r.stdout).strip()[-300:]}"]
     probe = SANDBOX / "work" / "_probe"; probe.mkdir(parents=True, exist_ok=True)
+    r = sh(*box_argv(probe, "uname -m"), cwd="/", timeout=120)
+    if r.stdout.strip() != platform.machine().replace("arm64", "aarch64"):
+        return [f"沙盒容器不是原生架構（{r.stdout.strip() or r.stderr.strip()[-120:]}），會被 qemu 模擬到極慢：刪掉映像 {BOX_IMAGE} 後重跑 preflight"]
     r = sh(*box_argv(probe, "test ! -e /Users && test ! -S /var/run/docker.sock && env | grep -ciE 'token|secret|passw|api_?key|ssh_auth' || true"), cwd="/", timeout=300)
     if r.returncode or r.stdout.strip() not in ("0",): return [f"沙盒容器自我檢查失敗（看得到主機資料夾、docker socket 或憑證）：{(r.stdout + r.stderr).strip()[-200:]}"]
     say(f"沙盒容器 {BOX_IMAGE} 可用（不帶憑證、看不到主機）")
@@ -217,7 +223,7 @@ def box_argv(workdir: Path, cmd: str, net=True) -> list[str]:
     """唯一一種啟動沙盒容器的方式：固定的安全旗標。不要加 -e、--env-file、-v 其他路徑、--privileged、docker socket。"""
     return ["docker", "--context", DOCKER_CTX, "run", "--rm", "--init",
             "--cap-drop", "ALL", "--security-opt", "no-new-privileges", "--pids-limit", "4096",
-            "--memory", BOX_MEM, "--memory-swap", BOX_MEM, "--cpus", BOX_CPUS, "--network", "bridge" if net else "none",
+            "--platform", BOX_PLATFORM, "--memory", BOX_MEM, "--memory-swap", BOX_MEM, "--cpus", BOX_CPUS, "--network", "bridge" if net else "none",
             "-v", f"{workdir}:/work", "-w", "/work", BOX_IMAGE, "bash", "-lc", cmd]
 
 def _box_log(entry: dict):
@@ -238,8 +244,15 @@ def cmd_sandbox(a):
     if a.action == "path":
         print(box_workdir()); return
     if a.action == "run":
-        cmd = " ".join(a.args).strip()
-        if cmd.startswith("-- "): cmd = cmd[3:]
+        rest = list(a.args)   # argparse 的 REMAINDER 會把 action 後面的選項也收進來：自己解析到 -- 為止
+        while rest and rest[0] != "--":
+            x = rest.pop(0)
+            if x == "--no-net": a.no_net = True
+            elif x == "--timeout" and rest: a.timeout = int(rest.pop(0))
+            elif x.startswith("--timeout="): a.timeout = int(x.split("=", 1)[1])
+            else: rest.insert(0, x); break
+        if rest and rest[0] == "--": rest.pop(0)
+        cmd = " ".join(rest).strip()
         if not cmd: die("用法：ai.py sandbox run [--no-net] [--timeout 秒] -- '<在容器裡執行的指令>'")
         probs = sandbox_up(verbose=False)
         if probs: [bad(p_) for p_ in probs]; die("沙盒不可用：修好之前不能跑任何第三方程式（不要改在主機上跑）")
@@ -251,11 +264,15 @@ def cmd_sandbox(a):
         _box_log({"at": iso(), "runId": cur().get("runId"), "cmd": cmd[:500], "exit": code, "sec": int(time.time() - t0), "net": not a.no_net})
         sys.exit(code)
     if a.action == "pull":
-        if len(a.args) != 2: die("用法：ai.py sandbox pull <工作資料夾裡的路徑> <本集資料夾裡的目的地>")
+        if len(a.args) != 2: die("用法：ai.py sandbox pull <工作資料夾裡的路徑> <本集資料夾裡的目的地｜vendor/<名稱-版本>/…>")
         wd = box_workdir().resolve(); src = (wd / a.args[0]).resolve()
-        ep = ep_dir(); dest = (ep / a.args[1]).resolve()
+        ep = ep_dir()
+        # 共用引擎（附 LICENSE）可以帶回 repo 的 vendor/<名稱-版本>/；其他一律只能進本集資料夾
+        to_vendor = re.match(r"vendor/[a-z0-9][a-z0-9._-]*-\d[\w.]*/", a.args[1]) is not None
+        dest = ((ROOT if to_vendor else ep) / a.args[1]).resolve()
         if wd not in src.parents and src != wd: die(f"來源要在沙盒工作資料夾 {wd} 裡面")
-        if ep.resolve() not in dest.parents and dest != ep.resolve(): die(f"目的地要在本集資料夾 {ep.name}/ 裡面")
+        base = (ROOT / "vendor").resolve() if to_vendor else ep.resolve()
+        if base not in dest.parents and dest != base: die(f"目的地要在本集資料夾 {ep.name}/ 或 vendor/<名稱-版本>/ 裡面")
         if (ep / a.args[0].split("/")[0]).name in (".git", ".claude"): die("不能寫進 .git 或 .claude")
         n = 0
         def copy_one(s: Path, d: Path):

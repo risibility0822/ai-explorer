@@ -1,5 +1,5 @@
 # AI 探索誌 沙盒映像：主角的程式碼、npm／pip 套件、模型權重、Demo 建置只在這裡跑（Colima profile ai-explorer）。
-# `ai.py sandbox up`（preflight 會呼叫）在映像不存在時用這個檔案建置。改了這個檔案要把 ai.py 的 BOX_IMAGE 版本號加一。
+# `ai.py sandbox up`（preflight 會呼叫）在映像不存在或不是原生架構時，用 --platform linux/arm64 建置（M2；不寫死會被 DOCKER_DEFAULT_PLATFORM 變成 x86、整個沙盒被 qemu 模擬）。改了這個檔案要把 ai.py 的 BOX_IMAGE 版本號加一。
 FROM mcr.microsoft.com/playwright:v1.66.0-noble
 ENV DEBIAN_FRONTEND=noninteractive PIP_BREAK_SYSTEM_PACKAGES=1 PIP_DISABLE_PIP_VERSION_CHECK=1 \
     npm_config_update_notifier=false npm_config_fund=false npm_config_audit=false
