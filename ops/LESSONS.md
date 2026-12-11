@@ -55,3 +55,6 @@
 - 2026-12-10：unkernel（Linux 核心編成 WASM）在 Playwright 的 Chromium 158 可直接開機（JSPI 有）；磁碟映像靠 Range 分段讀，ai.py 的本機測試伺服器已補 Range。GitHub Pages 上 openDistroDisk 的整包預取會中斷並印 console 錯誤，用 { prefetch: false } 只分段讀。Pages 會壓縮 .wasm：13 MB 核心實際只下載約 7 MB，頁面寫下載量要用線上實測值。
 - 2026-12-11：Rust 專案要做瀏覽器 Demo 時，不要把整個指令引擎（含幾何、繪圖）編成 WASM：FieldCraft 整包 25 分鐘、294 MB；只取 model／mesh／solver 三個 crate 加 70 行包裝，2 分鐘、3.6 MB，結果跟官方 CLI 相差 1e-11。先用同一份包裝編原生版對答案，再編 wasm32。cargo 抓大型 git 依賴用 CARGO_NET_GIT_FETCH_WITH_CLI=true；大 crate 平行編譯會 OOM，用 -j 2～3。官方發行版 CLI 的 MCP batch 工具可當原生對照組。
 - 2026-12-11：主要 Demo 是產品原型：先做 2b 原型調查（≥6 個真實來源、要有使用者的聲音和競品），三個構想都要引用來源，再做；降級一週最多一次。閉源產品與新聞也一樣。
+- 2026-12-11：沙盒變慢 100 倍、容器裡 Chromium 報 qemu: unknown option 或 Target crashed，先查是不是在模擬 amd64：主人的 shell 有 DOCKER_DEFAULT_PLATFORM=linux/amd64。ai.py 現在固定用原生架構並在 preflight 檢查，不要拿掉。
+- 2026-12-11：容器裡跑 Chromium（Playwright）要加 --disable-dev-shm-usage，否則 /dev/shm 太小會當掉。sandbox_guard 也會擋主機上任何指到沙盒路徑的指令（連用 python 讀 JSON 都算）：先 sandbox pull 回本集再讀。
+- 2026-12-11：親手玩要用自己的資料，而且 PNG 和 PDF 都試：內建範例沒抓到的『hidden 被 CSS display 蓋掉』和『Retina 圖表頭漏讀』都是用自己的檔案才看到的。元素用 hidden 屬性切換時，CSS 有 display 就要補 [hidden]{display:none}。
