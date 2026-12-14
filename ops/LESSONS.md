@@ -58,3 +58,5 @@
 - 2026-12-11：沙盒變慢 100 倍、容器裡 Chromium 報 qemu: unknown option 或 Target crashed，先查是不是在模擬 amd64：主人的 shell 有 DOCKER_DEFAULT_PLATFORM=linux/amd64。ai.py 現在固定用原生架構並在 preflight 檢查，不要拿掉。
 - 2026-12-11：容器裡跑 Chromium（Playwright）要加 --disable-dev-shm-usage，否則 /dev/shm 太小會當掉。sandbox_guard 也會擋主機上任何指到沙盒路徑的指令（連用 python 讀 JSON 都算）：先 sandbox pull 回本集再讀。
 - 2026-12-11：親手玩要用自己的資料，而且 PNG 和 PDF 都試：內建範例沒抓到的『hidden 被 CSS display 蓋掉』和『Retina 圖表頭漏讀』都是用自己的檔案才看到的。元素用 hidden 屬性切換時，CSS 有 display 就要補 [hidden]{display:none}。
+- 2026-12-14：純 Python＋numpy＋Pillow 的 AI 技能腳本可以原封不動在 Pyodide 314（vendor/pyodide-314.0.8，約 17 MB）跑：用 runpy 帶 sys.argv 執行，結果跟 CPython 逐像素相同、時間約 1–1.8 倍。原腳本若讀『同資料夾』的範本檔（如 viewer.html），要一起寫進 Pyodide 的 FS 同一個資料夾，否則 FileNotFoundError 會讓 qa 逾時。沙盒每次是新容器：要用的 venv 放在 /work 底下（--system-site-packages 可沿用映像的 Playwright）。sandbox pull 的目的地是相對本集資料夾，vendor 要寫 vendor/<名稱-版本>/。
+- 2026-12-14：轉盤這種要邊調邊看的 Demo，選項要放在畫面正下方；打開收合選項時主畫面被捲出視窗是親手玩才發現的。像素圖縮放用整數倍＋nearest，旋轉後把 alpha 量化成 0/255，手機上才不會糊邊。
