@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 探索誌 #002｜四張像素圖，在瀏覽器裡變成會轉的假 3D（sprite-stacking）</title>
+<meta name="description" content="sprite-stacking 是給 AI 寫程式助手用的技能：把俯視、側面、正面、背面四張像素圖刻成一疊切片，轉起來像 3D。我們把它的原版程式放進瀏覽器，做成「疊疊樂工坊」：丟圖、看體檢、下載遊戲素材，圖不上傳。">
+<meta property="og:title" content="AI 探索誌 #002｜四張像素圖，在瀏覽器裡變成會轉的假 3D（sprite-stacking）">
+<meta property="og:description" content="sprite-stacking 是給 AI 寫程式助手用的技能：把俯視、側面、正面、背面四張像素圖刻成一疊切片，轉起來像 3D。我們把它的原版程式放進瀏覽器，做成「疊疊樂工坊」：丟圖、看體檢、下載遊戲素材，圖不上傳。">
+<meta property="og:image" content="https://risibility0822.github.io/ai-explorer/ep-002-sprite-stacking/og.jpg">
+<meta property="og:url" content="https://risibility0822.github.io/ai-explorer/ep-002-sprite-stacking/">
+<meta property="og:type" content="article">
+<link rel="alternate" type="application/atom+xml" title="AI 探索誌" href="../feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<!-- 系列字型（固定）：Noto Serif TC（標題）＋Noto Sans TC（內文）＋Bricolage Grotesque（大數字）。Demo 需要特別字型可以再加一個 -->
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Noto+Sans+TC:wght@400;600;700;800&family=Noto+Serif+TC:wght@700;800&family=Archivo:wght@900&family=Bodoni+Moda:ital,wght@0,400;1,400;1,500&display=swap" rel="stylesheet">
+<!-- 系列骨架（固定，不要覆寫）：版面、字型、30 秒看懂、發現、圖說、步驟圖、點子、深入區 -->
+<link rel="stylesheet" href="../assets/series.css">
+<style>
+/* palette:start — 由 ai.py palette 產生，不要手改 */
+/* SlideHelper 配色第 15 組：色1 #ef476f、色2 #ffd166、色3 #06d6a0、色4 #118ab2、色5 #073b4c。重點色＝第 4 色、舞台＝第 3 色；文字與重點色只調明度過對比，底色用同色相的淡色。資料 https://slidehelper.com（主人精選 24 組） */
+:root{
+  --accent:light-dark(#007ba1,#1c8fb7);
+  --accent-ink:light-dark(#006f91,#38a3cb);
+  --accent-soft:light-dark(#d4f0fe,#0e303d);
+  --stage:light-dark(#e1f2ea,#1c2e26);
+  --pal-1:light-dark(#ef476f,#ef476f);
+  --pal-1-ink:light-dark(#cb1d53,#ff587d);
+  --pal-1-soft:light-dark(#ffe3e6,#3f2226);
+  --pal-1-mark:light-dark(#ffdade,#763641);
+  --pal-2:light-dark(#ad8300,#ffd166);
+  --pal-2-ink:light-dark(#856400,#ffd166);
+  --pal-2-soft:light-dark(#f6ead1,#352a0e);
+  --pal-2-mark:light-dark(#ffe1a0,#624900);
+  --pal-3:light-dark(#009c74,#06d6a0);
+  --pal-3-ink:light-dark(#007859,#06d6a0);
+  --pal-3-soft:light-dark(#d6f3e6,#113226);
+  --pal-3-mark:light-dark(#90fed3,#005b43);
+  --pal-4:light-dark(#118ab2,#118ab2);
+  --pal-4-ink:light-dark(#007295,#34a0c8);
+  --pal-4-soft:light-dark(#d4f0fe,#0e303d);
+  --pal-4-mark:light-dark(#c3ecff,#005570);
+  --pal-5:light-dark(#073b4c,#4a798c);
+  --pal-5-ink:light-dark(#073b4c,#6c9baf);
+  --pal-5-soft:light-dark(#deeef6,#1d2e35);
+  --pal-5-mark:light-dark(#c7ebfb,#073b4c);
+}
+/* palette:end */
+/* ===== 本集設計 =====
+   SUBJECT: 像素遊戲美術：一格一格的像素、四視圖設定稿、一條條的切片、轉盤預覽；行話是「層」「切片」「轉盤」。
+   COLOR:   SlideHelper 第 15 組，街機遊戲常見的五色。第 4 色藍＝操作與重點（按鈕、長條）；第 3 色薄荷綠＝工作台（Demo 舞台）；第 2 色黃＝體檢的警告；第 1 色粉紅只在「失敗」狀態出現。
+   TYPE:    系列字型；圖片一律 image-rendering:pixelated，像素不糊。
+   LAYOUT:  product，從草稿 A 改：原型佔第一屏，轉盤和下載按鈕緊貼在輸入旁邊。唯一大膽的地方：大大的轉盤，拖得動、像素清楚。
+   CHECKED: 沒有側邊色條卡片、沒有漸層、沒有全大寫小標、沒有 01/02 假編號、沒有淡入動畫（轉盤自動旋轉尊重減少動態設定）；深色模式用系列的深灰。 */
+.demo-stage{background:var(--stage);border-radius:18px;padding:clamp(16px,3vw,28px);margin-top:8px}
+#demo h2{margin:0 0 4px}
+#demo [hidden]{display:none!important}
+#demo figure{counter-increment:none;margin:0}
+#demo figcaption::before{content:none}
+.demo-pitch{margin:0 0 10px;font-size:17px}
+.demo-not{margin:12px 0 0;font-size:14px;color:var(--mute)}
+.demo-grid{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.demo-grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+.demo-drop{display:block;border:2px dashed var(--pal-4);border-radius:14px;padding:18px 16px;text-align:center;cursor:pointer;background:var(--bg)}
+.demo-drop.demo-over{border-style:solid;background:var(--pal-4-soft)}
+.demo-drop b{display:block;font-size:18px;margin-bottom:4px}
+.demo-drop span{font-size:14px;color:var(--mute)}
+.demo-drop input{position:absolute;width:1px;height:1px;opacity:0}
+.demo-drop:focus-within{outline:3px solid var(--pal-4);outline-offset:2px}
+.demo-samples{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;align-items:center}
+.demo-samples>span{font-size:14px;color:var(--mute)}
+#demo button{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+#demo button:hover{border-color:var(--pal-4)}
+#demo button:disabled{opacity:.5;cursor:not-allowed}
+#demo button.demo-main{background:var(--pal-4-ink);border-color:var(--pal-4-ink);color:var(--bg);font-weight:700}
+.demo-opts{display:grid;margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 14px;margin:14px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.demo-opts legend{font-size:14px;color:var(--mute);padding:0 4px}
+.demo-opts label{display:flex;align-items:center;gap:8px;font-size:15px;min-height:44px}
+.demo-opts input[type=number],.demo-opts select{min-height:40px;width:6.5em;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:4px 8px}
+.demo-opts input[type=checkbox]{width:22px;height:22px;accent-color:var(--pal-4)}
+.demo-opts button{grid-column:1/-1}
+#demoStatus{margin:12px 0 0;font-size:15px;min-height:1.6em}
+#demoStatus[data-kind=err]{color:var(--pal-1-ink)}
+#demoBar{height:4px;border-radius:2px;background:var(--pal-4-soft);overflow:hidden;margin-top:6px}
+#demoBar i{display:block;height:100%;width:8%;background:var(--pal-4);transition:width .4s ease-out}
+@media(prefers-reduced-motion:reduce){#demoBar i{transition:none}}
+#demoSrcFig{margin-top:12px}
+#demoSrc{display:block;max-width:100%;height:auto;image-rendering:pixelated;background:var(--bg);border-radius:8px;border:1px solid var(--line)}
+#demo figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+.demo-spinbox{background:var(--bg);border-radius:14px;border:1px solid var(--line);padding:14px;display:grid;justify-items:center;min-height:220px;align-content:center}
+#demoSpin{max-width:100%;image-rendering:pixelated;cursor:grab;touch-action:pan-y}
+#demoSpin:active{cursor:grabbing}
+.demo-ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px;font-size:15px}
+.demo-ang{display:flex;align-items:center;gap:8px;flex:1 1 200px}
+.demo-ctrl input[type=range]{flex:1;min-height:44px;accent-color:var(--pal-4)}
+#demoAngleOut{min-width:3em;font-variant-numeric:tabular-nums}
+.demo-out h3{font-size:18px;margin:16px 0 6px}
+#demoChecks{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+#demoChecks li{padding:8px 12px;border-radius:10px;font-size:15px;background:var(--pal-3-soft)}
+#demoChecks li[data-kind=warn]{background:var(--pal-2-soft)}
+#demoChecks li[data-kind=warn]::before{content:"⚠ ";color:var(--pal-2-ink);font-weight:700}
+#demoChecks li[data-kind=ok]::before{content:"✓ ";color:var(--pal-3-ink);font-weight:700}
+.demo-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.demo-sheet summary{cursor:pointer;font-size:15px;margin-top:12px;min-height:44px;display:flex;align-items:center}
+#demoCheckImg{display:block;max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}
+.watch{margin:22px 0 0;padding:14px 16px;border-radius:12px;background:var(--bg);font-size:15px}
+.watch b{color:var(--pal-2-ink)}
+.px{image-rendering:pixelated}
+.how-row{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:end}
+@media(min-width:760px){.how-row{grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,2fr)}}
+.how-row div{background:var(--tint);border-radius:12px;padding:12px}
+.how-row img{display:block;width:100%;height:auto}
+.how-row p{margin:8px 0 0;font-size:15px}
+.how-row b{color:var(--accent-ink)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
+.pair div{background:var(--tint);border-radius:12px;padding:10px;text-align:center}
+.pair img{display:block;margin:0 auto;max-width:100%;height:auto}
+.pair p{margin:6px 0 0;font-size:14px}
+.pair .warn{color:var(--pal-2-ink);font-weight:700}
+.f-time .gap{grid-column:1/-1;font-size:14px;color:var(--mute);margin-top:8px}
+.f-time .t i{background:var(--pal-4)}
+.f-time .t i.base{background:var(--mute)}
+.gaps li{margin:6px 0}
+.demo-optbox{margin-top:14px}
+.demo-optbox summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:15px}
+.demo-optbox summary::before{content:"＋ ";color:var(--accent-ink);font-weight:700;margin-right:4px}
+.demo-optbox[open] summary::before{content:"－ "}
+.demo-optbox .demo-opts{margin-top:6px}
+@media(max-width:899px){
+  .demo-in,.demo-out{display:contents}
+  .demo-grid{gap:12px}
+  .demo-spinbox{order:-5;min-height:180px}
+  #demoNote{order:-4;margin:0}
+  .demo-ctrl{order:-3;margin:0}
+  #demoOut{order:-2}
+  .demo-optbox{order:2;margin:0}
+}
+.demo-note{font-size:14px;color:var(--mute);margin:8px 0 0}
+.demo-in #demoStatus{margin-top:10px}
+.demo-drop{margin-top:14px}
+.demo-sheet summary::before{content:"＋ ";color:var(--accent-ink);font-weight:700}
+.demo-sheet[open] summary::before{content:"－ "}
+.ok5{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;padding:0;list-style:none;font-size:14px}
+.ok5 li{padding:4px 10px;border-radius:999px;background:var(--pal-3-soft);color:var(--pal-3-ink);font-weight:700}
+.how-row .lbl{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:4px}
+</style>
+</head>
+<body>
+<header class="wrap mast-wrap" data-section="header" style="padding-top:clamp(24px,4vw,48px)">
+  <p class="spine">AI 探索誌｜每集打開一個黑盒子</p>
+  <div class="mast"><p class="logo"><a href="../" aria-label="AI 探索誌首頁"><small>AI 探索誌</small>AI <br>EXPLORER</a></p><p class="no">002</p><p class="meta">2026-12-14　<br>寫程式的 AI　<br><a class="home" href="../">回首頁</a></p></div>
+  <div class="cover">
+    <div><h1>四張像素圖，在瀏覽器裡<wbr>變成會轉的假&nbsp;3D</h1>
+    <p class="dek">給 AI 寫程式助手用的新招 sprite-stacking，現在只要瀏覽器就能用：圖丟進來，幾秒後帶走遊戲素材。</p>
+    </div>
+    <!-- subject:start -->
+      <aside class="subject" aria-label="本集主角">
+        <p class="nm"><span class="lab">本集主角</span>sprite-stacking</p><a class="open" href="https://github.com/danielwh2/sprite-stacking">看原始碼</a>
+        <p class="what">讓 AI 寫程式助手做會轉的像素假 3D 的技能</p>
+        <p class="facts"><span><b>★ 2,343</b> GitHub 星</span><span>MIT：可以免費商用</span></p>
+        <p class="src">danielwh2/sprite-stacking（星數 2026-12-14 查）</p>
+        <p class="also">搭配：<a href="https://github.com/pyodide/pyodide">Pyodide 314.0.8</a>（在瀏覽器裡跑的 Python）</p>
+        <p class="why"><b>為什麼是現在</b>GitHub 最熱的是 AI 助手技能；工程師論壇 Hacker News 同週在吵 AI 做像素遊戲（GitHub 近 30 天 AI 新專案＋Hacker News 首頁，2026-12-14）</p>
+      </aside>
+      <!-- subject:end -->
+    
+    
+    
+  </div>
+</header>
+
+<section class="wrap" data-section="demo" id="demo" aria-label="原型：疊疊樂工坊"><div class="demo-stage">
+  <h2>疊疊樂工坊：四視圖變成會轉的素材</h2>
+  <p class="demo-pitch">給獨立遊戲作者：丟四視圖、轉一圈檢查、下載進遊戲。</p>
+  <div class="demo-grid">
+    <div class="demo-in">
+      <div class="demo-samples"><span>先試範例：</span>
+        <button type="button" data-sample="lab/samples/car.png" data-slices="12">紅色小車</button>
+        <button type="button" data-sample="lab/samples/lighthouse.png" data-slices="30" data-round="1">燈塔（圓的）</button>
+        <button type="button" data-sample="lab/samples/car-drift.png" data-slices="12">側面畫太長的車</button></div>
+      <p id="demoStatus" role="status" aria-live="polite">第一次切會下載約 17 MB 的「瀏覽器裡的 Python」（Python 是一種程式語言），之後都在你的電腦上算，圖不會上傳。</p>
+      <div id="demoBar" hidden><i></i></div>
+      <label class="demo-drop" id="demoDrop"><b>或選你自己的四視圖</b><span>四張圖排成一列（俯視、側面、正面、背面）或 2×2，透明或白底。也可以拖進來、⌘V／Ctrl+V 貼上。</span>
+        <input type="file" id="demoFile" accept="image/png,image/jpeg,image/webp"></label>
+      <figure id="demoSrcFig" hidden><img id="demoSrc" alt="你放進來的四視圖" src="lab/samples/car.png"><figcaption>你放進來的四視圖。</figcaption></figure>
+    </div>
+    <div class="demo-out">
+      <div class="demo-spinbox"><canvas id="demoSpin" width="240" height="240" role="img" aria-label="切好的模型，可以左右拖著旋轉"></canvas></div>
+      <p id="demoNote" class="demo-note">範例：紅色小車（預先切好的 12 層）。左右拖著轉，或換成你的圖。</p>
+      <div class="demo-ctrl"><span class="demo-ang"><label for="demoAngle">角度</label><input type="range" id="demoAngle" min="0" max="359" value="0"><output id="demoAngleOut">0°</output></span><button type="button" id="demoPlay" aria-pressed="true">暫停旋轉</button></div>
+      <div id="demoOut" hidden>
+        <h3>體檢</h3>
+        <ul id="demoChecks"></ul>
+        <div class="demo-act"><button type="button" class="demo-main" id="dlSlices" title="Godot、Unity、Phaser 等遊戲引擎都能讀這種切片圖">下載切片圖（放進遊戲引擎）</button><button type="button" id="dlSheet">下載 16 個角度排成一張的圖</button><button type="button" id="dlViewer" title="一個 HTML 檔，雙擊就能在瀏覽器裡轉你的模型">下載原版互動檢視器（HTML）</button><button type="button" id="dlCheck">下載檢查表</button><button type="button" id="demoAgain">換一張</button></div>
+        <details class="demo-sheet"><summary>看原版程式畫的檢查表（8 個角度、拆開的層）</summary><img id="demoCheckImg" alt="原版程式產生的檢查表" src="lab/out/car-check.png"></details>
+      </div>
+      <details class="demo-optbox"><summary>調整切法（層數、最多幾種顏色、圓的東西）</summary>
+        <fieldset class="demo-opts"><legend>改了會自動重切</legend>
+        <label>層數 <input type="number" id="optSlices" min="4" max="128" placeholder="自動" inputmode="numeric"></label>
+        <label>最多幾種顏色 <select id="optColours"><option value="24">24</option><option value="16">16</option><option value="8">8</option><option value="0">不限</option></select></label>
+        <label><input type="checkbox" id="optRound"> 圓的東西（塔、瓶子）</label>
+        <label><input type="checkbox" id="optNose"> 側面圖車頭朝右</label>
+      </fieldset>
+      </details>
+    </div>
+  </div>
+  <p class="watch"><b>要注意</b>：它只留下「四張圖都蓋得到」的地方，所以車斗、拱門這種四個方向都看不到的凹洞會被填實。AI 生的四視圖常常比例對不上，體檢會提醒，但圖要你自己改。</p>
+  <p class="demo-not">原型未做：直接在網頁上畫四視圖、打光用的附加圖、會動的關節（原版另一支程式）、帳號與雲端存檔。範例圖是本集用一段程式逐格畫的，不是 AI 生成。</p>
+</div></section>
+
+<section class="wrap tldr" data-section="tldr" id="tldr">
+  <h2>30 秒看懂</h2>
+  <dl>
+    <dt>先說背景</dt><dd>2D 遊戲想讓車子、房子轉起來，傳統做法是每個角度都畫一張。<dfn>Sprite stacking</dfn><span class="gloss">（疊圖）</span>換個方式：把東西切成一疊從上往下看的薄片，每片轉同一角度再疊起來，就像 3D。</dd>
+    <dt>它是什麼</dt><dd>Daniel White 11 月 20 日開源的<dfn>技能</dfn><span class="gloss">（一份說明書加幾支程式，讓 Claude Code、Codex 這類 AI 寫程式助手學會一件事）</span>。核心是一支 Python 程式：吃四張視圖，刻出切片。</dd>
+    <dt>要注意</dt><dd>原版要有 Python；想讓 AI 連四視圖一起畫，還要裝 AI 寫程式助手。網頁版免安裝、結果跟原版一樣。</dd>
+  </dl>
+</section>
+
+<section class="wrap" data-section="how" id="how">
+  <h2>四張圖都蓋得到的格子留下，切成薄片，再疊起來轉</h2>
+  <figure>
+    <div class="how-row">
+      <div><img class="px" src="lab/samples/car.png" width="752" height="272" alt="紅色小車的四視圖：俯視、側面、正面、背面排成一列"><p><b>1 四張圖</b>：從上、側、前、後看同一台車。</p></div>
+      <div><img class="px" src="fig/car-slices.png" width="168" height="26" alt="12 片從地面到車頂的切片，由左到右排成一條"><span class="lbl"><span>地面</span><span>車頂</span></span><p><b>2 刻成 12 片</b>：四張圖都蓋得到的格子才留下，再從地面往上切。</p></div>
+      <div><img class="px" src="fig/car-35.png" width="192" height="198" alt="12 片切片轉 35 度疊起來，看起來像立體的小車"><p><b>3 疊起來</b>：每片轉 35°、壓扁，往上疊 1 格。</p></div>
+    </div>
+    <figcaption>一張 168×26 像素的切片圖，就能畫出小車的每一個角度。第 2 格是原版程式切出的真實切片；第 3 格是本集照原型的畫法把它們疊起來。</figcaption>
+  </figure>
+</section>
+
+<section class="wrap" data-section="findings" id="findings">
+  <h2>結果跟原版一樣；畫錯比例它會說，圓的東西要另外勾</h2>
+  <div class="finding"><figure>
+    <ul class="ok5" aria-label="5 組測試都 0 像素不同"><li>✓ 小車</li><li>✓ 燈塔</li><li>✓ 自動層數</li><li>✓ 比例錯的車</li><li>✓ 大圖</li></ul>
+    <div class="bars f-time" role="img" aria-label="切一張圖的秒數，瀏覽器對原版（終端機）：小車 12 層 0.34 對 0.35，燈塔 30 層 0.38 對 0.34，小車自動層數 0.69 對 0.52，3008 像素寬的大圖 3.8 對 2.1">
+      <span class="gap">小車 12 層（藍＝瀏覽器，灰＝原版在終端機）</span>
+      <span>瀏覽器</span><span class="t"><i style="width:8.8%"></i></span><span class="v">0.34</span>
+      <span>原版</span><span class="t"><i class="base" style="width:9.1%"></i></span><span class="v">0.35</span>
+      <span class="gap">燈塔 30 層</span>
+      <span>瀏覽器</span><span class="t"><i style="width:10%"></i></span><span class="v">0.38</span>
+      <span>原版</span><span class="t"><i class="base" style="width:8.9%"></i></span><span class="v">0.34</span>
+      <span class="gap">小車自動層數（36 層）</span>
+      <span>瀏覽器</span><span class="t"><i style="width:18%"></i></span><span class="v">0.69</span>
+      <span>原版</span><span class="t"><i class="base" style="width:13.5%"></i></span><span class="v">0.52</span>
+      <span class="gap">3008×1088 的大圖</span>
+      <span>瀏覽器</span><span class="t"><i style="width:100%"></i></span><span class="v">3.8</span>
+      <span>原版</span><span class="t"><i class="base" style="width:55.5%"></i></span><span class="v">2.1</span>
+    </div>
+    <figcaption>單位：秒，各跑 3 次取中位數，只算切片；原版的用法是在終端機打指令跑 Python，時間含啟動 Python。腳本：<a href="lab/parity.py">parity.py</a>。</figcaption></figure>
+    <div><h3>瀏覽器裡跑的就是原版程式：5 組測試，0 個像素不同，一般大小的圖不到 1 秒</h3></div></div>
+
+  <div class="finding"><figure>
+    <div class="pair">
+      <div><img class="px" src="fig/car-35.png" width="192" height="198" alt="比例正確的小車，轉 35 度"><p>四張圖對齊</p></div>
+      <div><img class="px" src="fig/drift-35.png" width="234" height="222" alt="側面畫長的小車，轉 35 度，車身變得又長又扁"><p class="warn">側面畫長：差 19%</p></div>
+    </div>
+    <figcaption>右邊是故意做壞的範例：連外面那圈黑邊，側面從 26 格拉長到 32 格（放大 8 倍就是體檢顯示的 208 對 256 像素），模擬生圖模型常見的錯（工程師論壇 Hacker News 上多人提到 AI 不守像素格）。原版拿較長的一邊當分母：(32−26)÷32≈19%。按「側面畫太長的車」試試。</figcaption></figure>
+    <div><h3>側面畫長 19%，體檢會警告，車身被拉得又長又扁</h3></div></div>
+
+  <div class="finding"><figure>
+    <div class="pair">
+      <div><img class="px" src="fig/lighthouse-square-35.png" width="135" height="240" alt="沒勾圓形的燈塔，塔身是方的"><p>沒勾「圓的」</p></div>
+      <div><img class="px" src="fig/lighthouse-35.png" width="135" height="240" alt="勾了圓形的燈塔，塔身是圓的、往上變細"><p>勾了「圓的」</p></div>
+      <div><img class="px" src="fig/lh-slice14-square.png" width="136" height="136" alt="沒勾圓形時，第 15 層從上往下看是正方形"><p>第 15 層俯視：方的</p></div>
+      <div><img class="px" src="fig/lh-slice14-round.png" width="136" height="136" alt="勾了圓形時，第 15 層從上往下看是圓的"><p>第 15 層俯視：圓的</p></div>
+    </div>
+    <figcaption>同一張燈塔四視圖、都切 30 層，只差有沒有勾「圓的東西」。只看四張圖能刻出的是方柱；勾了以後每一層照寬度削成橢圓。</figcaption></figure>
+    <div><h3>圓的東西要勾「圓的」，不然塔身刻出來是方柱</h3></div></div>
+</section>
+
+<section class="wrap" data-section="gaps" id="gaps">
+  <h2>離真正的產品還差什麼</h2>
+  <ul class="gaps">
+    <li><b>沒有畫圖的地方</b>：原版的賣點是 AI 會自己畫四視圖；網頁版只能吃你準備好的圖。下一步是內建四格像素畫板。</li>
+    <li><b>凹洞要手修</b>：要能點開某一層直接擦掉格子。</li>
+    <li><b>只帶走圖</b>：還不能直接匯出成遊戲引擎（Godot、Unity 這類做遊戲的軟體）能直接用的檔案。</li>
+  </ul>
+  </section>
+
+<section class="wrap" data-section="ideas" id="ideas">
+  <h2>你可以拿它做什麼</h2>
+  <div class="idea"><h3>48 小時做遊戲比賽用的素材小工具<span class="effort">一個週末</span></h3><p>把本集原型加上四格像素畫板，畫完當場轉給隊友看、下載切片放進遊戲。不用伺服器，放上任何網頁空間就能用。</p></div>
+  <div class="idea"><h3>AI 生圖的四視圖修正器<span class="effort">一個月</span></h3><p>生圖模型畫的四視圖常常比例不合、線條糊掉：自動把四張縮到同一個比例、對齊像素格、壓成同一組調色盤，再交給 sprite-stacking 切。</p></div>
+  <div class="idea"><h3>App 圖示的 3D 轉場<span class="effort">一個週末</span></h3><p>把 Mac App 的像素風圖示畫成四視圖切片，關於視窗裡放一個會轉的小模型，切片圖只有幾 KB。</p></div>
+</section>
+
+<section class="wrap deep" id="deep" aria-label="深入">
+  <h2>想深入再展開</h2>
+  <details data-section="research" id="research"><summary><b>原型調查</b><span>7 個來源、3 個構想，為什麼選「疊疊樂工坊」</span></summary><div class="body">
+    <p>完整紀錄在 <a href="lab/research/prototype.md">lab/research/prototype.md</a>。</p>
+    <table class="stack"><thead><tr><th>構想</th><th>給誰做什麼</th><th>需求／做得出來／想玩</th></tr></thead><tbody>
+      <tr><td><b>疊疊樂工坊</b>（選這個）</td><td>丟四視圖，瀏覽器裡切片、體檢、帶走素材</td><td>4／5／4</td></tr>
+      <tr><td>四視圖畫板</td><td>在網頁上直接畫四個小視圖，即時看它轉</td><td>3／3／5</td></tr>
+      <tr><td>AI 四視圖體檢表</td><td>只檢查比例和細零件，列出修圖清單</td><td>3／4／2</td></tr>
+    </tbody></table>
+    <p>需求依據：HN 上「用 AI 做像素遊戲」的討論，多人說生圖模型不守像素格；Stacked Sprite Viewer 的使用者在 game jam 裡用疊圖趕素材，也回報過外掛更新後壞掉（作者已修）；付費 30 美元的 SpriteStack 被留言說停更；SpritePile 要在 Windows 上一層層手畫；Godot 的 SpriteStack2D 只能在 Godot 裡用；sprite-stacking 的 issue 裡有人想把 viewer.html 直接交給別人看，也有第三方網站特地做線上入口來推廣（推銷性質，只當訊號）。</p></div></details>
+  <details data-section="run" id="run"><summary><b>實測紀錄</b><span>在 Colima 沙盒裡跑了什麼、數字從哪裡來</span></summary><div class="body">
+    <p>2026-12-14 在 Colima 沙盒（Apple M2 上的 Linux VM，4 核、5 GB、無 GPU 的隔離容器，不帶任何憑證）裡執行。腳本與原始輸出在 <a href="https://github.com/risibility0822/ai-explorer/tree/main/ep-002-sprite-stacking/lab">lab/ 資料夾</a>，每次執行的指令記在 <a href="lab/sandbox.log">sandbox.log</a>。</p>
+    <ul>
+      <li>版本：sprite-stacking commit 4293ace（2026-12-11）的 <code>views_to_slices.py</code>，未修改（本集複製一份在 <a href="sts/views_to_slices.py">sts/</a>，附 <a href="sts/LICENSE">MIT 原文</a>）；Pyodide 314.0.8（Python 3.14.2）、numpy 2.4.6、Pillow 12.2.0；命令列對照用一般 Python 3.12＋同版本 numpy、Pillow；Chromium 160（headless）。</li>
+      <li><code>lab/make_samples.py</code>：照官方說明書「沒有生圖工具」的做法，用 numpy 逐格畫三張範例四視圖（小車、燈塔、側面故意拉長的小車），再加一張放大 4 倍的大圖。</li>
+      <li><code>lab/parity.py</code>＋<code>lab/parity.html</code>：同一張圖分別用一般 Python 和瀏覽器（Pyodide）各跑 3 次，取中位數，逐像素比對輸出：<a href="lab/out/parity.json">parity.json</a>。</li>
+      <li><code>lab/make_figs.py</code>：用切片圖畫頁面上的 35° 疊圖（跟原型同一種畫法）。</li>
+      <li>原型的轉盤與 16 角度轉盤圖是本集寫的 JavaScript（<a href="app.js">app.js</a>），去背、統一調色盤、切片、檢查表與互動檢視器 HTML 都是原版程式產生的。瀏覽器第一次載入 Python 要 1.3 秒（不含下載）；終端機的時間含啟動 Python。</li>
+    </ul></div></details>
+  <details data-section="start" id="start"><summary><b>五分鐘上手</b><span>在自己的電腦上用原版命令列</span></summary><div class="body">
+    <div class="codehead"><span>終端機（需要 Python 3、numpy、Pillow）</span><button type="button" class="copybtn" data-copy="c1">複製</button></div>
+<pre id="c1">git clone https://github.com/danielwh2/sprite-stacking
+cd sprite-stacking/skills/sprite-stacking/scripts
+python3 views_to_slices.py views.png slices.png \
+  --slices 12 --preview check.png --html viewer.html</pre>
+    <p>四視圖的規則：俯視圖車頭朝下、側面圖車頭朝左，四張同一個比例，中間留空白。要讓 AI 寫程式助手直接用，照 README 用 <code>npx skills add danielwh2/sprite-stacking</code> 安裝成技能（我們沒有實測這一步）。</p></div></details>
+  <details data-section="limits" id="limits"><summary><b>授權、限制與替代品</b><span>MIT，可以免費商用</span></summary><div class="body">
+    <ul>
+      <li><b>sprite-stacking</b>：MIT，可以免費商用，要保留版權聲明。39 個 commit 裡有 14 個是 AI 寫程式助手 Devin 的機器人帳號送的。</li>
+      <li><b>Pyodide</b>：MPL-2.0；本站放的檔案未修改，附原文（<a href="../vendor/pyodide-314.0.8/LICENSE">vendor/pyodide-314.0.8/LICENSE</a>）。</li>
+      <li><b>只測了我們畫的範例</b>：沒有拿真的生圖模型輸出來測。大張的圖（3000 像素寬）瀏覽器要約 4 秒，比在終端機跑慢約 1.8 倍。</li>
+      <li>手機上第一次要下載約 17 MB（未壓縮的大小），行動網路要等一下。</li>
+      <li><b>審查兩輪後還沒改的</b>：深色模式下範例四視圖是白底，會亮一塊；機制圖三格的放大倍率不一樣；轉盤底還是素白，沒有像素格。</li>
+    </ul>
+    <table class="stack"><thead><tr><th>做法</th><th>要裝什麼</th><th>費用</th><th>適合</th></tr></thead><tbody>
+      <tr><td>疊疊樂工坊（本集原型）</td><td>只要瀏覽器</td><td>免費</td><td>已經有四視圖、想快速試</td></tr>
+      <tr><td>sprite-stacking 原版技能</td><td>AI 寫程式助手＋Python</td><td>免費（助手另計）</td><td>想讓 AI 連圖一起畫、放進專案</td></tr>
+      <tr><td>第三方線上入口（issue #10 推廣的網站）</td><td>只要瀏覽器，圖要上傳到對方</td><td>未查</td><td>未實測</td></tr>
+      <tr><td>SpritePile</td><td>Windows 程式</td><td>自由定價</td><td>一層層手畫、要匯出 OBJ</td></tr>
+      <tr><td>SpriteStack2D</td><td>Godot 4 外掛</td><td>免費（MIT）</td><td>只用 Godot</td></tr>
+      <tr><td>SpriteStack</td><td>網頁版／付費程式</td><td>itch.io 標 30 美元</td><td>用體素（3D 像素）直接捏</td></tr>
+    </tbody></table></div></details>
+  <details data-section="more" id="more"><summary><b>延伸探索</b><span>官方資源與跨集組合</span></summary><div class="body">
+    <ul>
+      <li><a href="https://github.com/danielwh2/sprite-stacking/blob/main/skills/sprite-stacking/SKILL.md">SKILL.md</a>：給 AI 看的說明書，也寫了給生圖模型的提示詞和「教訓表」。</li>
+      <li>原版還有 <code>articulate.py</code>（車門會開、輪子會轉的關節）和 <code>runtime.js</code>（遊戲裡的即時算圖）。</li>
+      <li>跨集組合：<a href="../ep-001-ocria-nano/">第 001 集的截表</a>也是「把原版程式整包放進瀏覽器」的做法（那集是 WebAssembly 讀字模型），兩集都是檔案不離開你的電腦。</li>
+    </ul></div></details>
+  <details data-section="sources" id="sources"><summary><b>來源</b><span>11 筆，數字都標了取得日期</span></summary><div class="body"><ol class="src">
+    <li><a href="https://github.com/danielwh2/sprite-stacking">danielwh2/sprite-stacking</a>：MIT、2,343 顆星（2026-12-14 查詢）、2026-11-20 建立、最後 commit 2026-12-11</li>
+    <li><a href="https://github.com/danielwh2/sprite-stacking/blob/main/skills/sprite-stacking/SKILL.md">sprite-stacking 的 SKILL.md</a>（commit 4293ace）</li>
+    <li><a href="https://news.ycombinator.com/item?id=50849320">HN：How to make real pixel art games with AI</a>，2026-12-11（246 分）</li>
+    <li><a href="https://jontopielski.itch.io/stacked-sprite-viewer/comments">Stacked Sprite Viewer 的 itch.io 留言</a>（2026-12-14 讀取）</li>
+    <li><a href="https://rezoner.itch.io/spritestack/comments?after=62">SpriteStack 的 itch.io 留言</a>（2026-12-14 讀取）</li>
+    <li><a href="https://freshwaterfern.itch.io/spritepile">SpritePile（Sprite Stacker）</a>，itch.io</li>
+    <li><a href="https://80.lv/articles/create-fake-3d-objects-from-one-texture-with-this-godot-tool">80 Level：Create Fake 3D Objects From One Texture With This Godot Tool</a>，2026-07-16</li>
+    <li><a href="https://github.com/danielwh2/sprite-stacking/issues/8">sprite-stacking issue #8：share viewer.html at a link</a>，2026-11-23</li>
+    <li><a href="https://github.com/danielwh2/sprite-stacking/issues/10">sprite-stacking issue #10：第三方線上入口</a>，2026-12-03</li>
+    <li><a href="https://www.npmjs.com/package/pyodide">Pyodide 314.0.8</a>（npm，MPL-2.0）</li>
+    <li>配色：<a href="https://slidehelper.com">SlideHelper</a> 精選配色第 15 組</li>
+  </ol></div></details>
+</section>
+
+<footer class="wrap">
+  <p class="folio"><span><i>002</i>AI 探索誌｜sprite-stacking</span><span>每集打開一個黑盒子</span></p>
+  <p>本集由 Claude 自動選題、研究、實作，製作於 2026-12-14。</p>
+  <p><a href="https://github.com/risibility0822/ai-explorer/edit/main/feedback.md">幫這集評分或許願（feedback.md）</a>　<a href="../">回到 AI 探索誌首頁</a></p>
+</footer>
+<script>
+{
+document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{
+  const t=document.getElementById(b.dataset.copy);if(!t)return;
+  try{await navigator.clipboard.writeText(t.textContent);b.textContent="已複製"}catch(e){b.textContent="請手動選取"}
+  setTimeout(()=>b.textContent="複製",1600)}));
+const openHash=()=>{const d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==="DETAILS")d.open=true};
+addEventListener("hashchange",openHash);openHash();
+}
+</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

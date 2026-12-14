@@ -1,0 +1,267 @@
+{
+ "no": 2,
+ "id": "ep-002",
+ "slug": "ep-002-sprite-stacking",
+ "date": "2026-12-14",
+ "title": "四張像素圖，在瀏覽器裡變成會轉的假 3D（sprite-stacking）",
+ "oneliner": "sprite-stacking 是給 AI 寫程式助手用的技能：把俯視、側面、正面、背面四張像素圖刻成一疊切片，轉起來像 3D。我們把它的原版程式放進瀏覽器，做成「疊疊樂工坊」：丟圖、看體檢、下載遊戲素材，圖不上傳。",
+ "domain": "寫程式的 AI",
+ "format": "單品",
+ "tier": "新星",
+ "lens": "好玩",
+ "resources": [
+  {
+   "name": "danielwh2/sprite-stacking",
+   "url": "https://github.com/danielwh2/sprite-stacking",
+   "license": "MIT",
+   "stars": "2,343（2026-12-14）",
+   "lang": "Python（核心）／HTML",
+   "role": "main",
+   "title": "sprite-stacking",
+   "what": "讓 AI 寫程式助手做會轉的像素假 3D 的技能",
+   "commercial": "可以免費商用"
+  },
+  {
+   "name": "Pyodide 314.0.8",
+   "url": "https://github.com/pyodide/pyodide",
+   "license": "MPL-2.0",
+   "stars": "npm pyodide 314.0.8",
+   "lang": "WebAssembly",
+   "role": "support",
+   "what": "在瀏覽器裡跑的 Python"
+  }
+ ],
+ "demo": "原型「疊疊樂工坊」：四視圖丟進來，在瀏覽器裡用原版程式切成切片，拖著轉一圈、看白話體檢，下載切片圖、16 角度轉盤圖或原版互動檢視器。",
+ "highlights": [
+  "瀏覽器裡跑的就是原版程式：5 組測試，0 個像素不同，一般大小的圖不到 1 秒",
+  "側面畫長 19%，體檢會警告，車身被拉得又長又扁",
+  "圓的東西要勾「圓的」，不然塔身刻出來是方柱"
+ ],
+ "tags": [
+  "像素藝術",
+  "agent 技能",
+  "遊戲開發",
+  "Pyodide",
+  "瀏覽器"
+ ],
+ "ideas": [
+  {
+   "title": "48 小時做遊戲比賽用的素材小工具",
+   "pitch": "把本集原型加上四格像素畫板，畫完當場轉給隊友看、下載切片放進遊戲。不用伺服器，放上任何網頁空間就能用。",
+   "effort": "一個週末",
+   "value": "免費工具累積使用者，素材包另售"
+  },
+  {
+   "title": "AI 生圖的四視圖修正器",
+   "pitch": "生圖模型畫的四視圖常常比例不合、線條糊掉：自動把四張縮到同一個比例、對齊像素格、壓成同一組調色盤，再交給 sprite-stacking 切。",
+   "effort": "一個月",
+   "value": "賣給用生圖模型做素材的獨立遊戲作者"
+  },
+  {
+   "title": "App 圖示的 3D 轉場",
+   "pitch": "把 Mac App 的像素風圖示畫成四視圖切片，關於視窗裡放一個會轉的小模型，切片圖只有幾 KB。",
+   "effort": "一個週末",
+   "value": "讓自己的 App 有記憶點"
+  }
+ ],
+ "sources": [
+  "https://github.com/danielwh2/sprite-stacking",
+  "https://github.com/danielwh2/sprite-stacking/blob/main/skills/sprite-stacking/SKILL.md",
+  "https://news.ycombinator.com/item?id=50849320",
+  "https://jontopielski.itch.io/stacked-sprite-viewer/comments",
+  "https://rezoner.itch.io/spritestack/comments?after=62",
+  "https://freshwaterfern.itch.io/spritepile",
+  "https://80.lv/articles/create-fake-3d-objects-from-one-texture-with-this-godot-tool",
+  "https://github.com/danielwh2/sprite-stacking/issues/8",
+  "https://github.com/danielwh2/sprite-stacking/issues/10",
+  "https://www.npmjs.com/package/pyodide"
+ ],
+ "poolAdd": [
+  {
+   "name": "CohereLabs/cohere-transcribe-2.0-nano",
+   "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano",
+   "domain": "語音・影像・影片",
+   "why": "HF 熱門的新語音辨識模型（Apache-2.0，含逐字時間戳）；社群 ONNX 版約 280 MB，若出現更小的瀏覽器版可做本機字幕產生器"
+  },
+  {
+   "name": "sai2fast/zword",
+   "url": "https://github.com/sai2fast/zword",
+   "domain": "Agent 與框架",
+   "why": "給 AI agent 用的 Rust 反編譯器（Apache-2.0，2026-12-07 建立）；要先確認能不能只編核心成 WASM"
+  }
+ ],
+ "wish": null,
+ "nextHint": "下一集：從 AI 雷達挑一個語音或影像的新東西，看它能不能在你的電腦上跑。",
+ "palette": {
+  "source": "slidehelper",
+  "combo": 15,
+  "accent": 4,
+  "stage": 3,
+  "colors": [
+   "#ef476f",
+   "#ffd166",
+   "#06d6a0",
+   "#118ab2",
+   "#073b4c"
+  ],
+  "names": [
+   "色1",
+   "色2",
+   "色3",
+   "色4",
+   "色5"
+  ],
+  "why": "像素遊戲的街機配色：藍＝操作與重點，薄荷綠當像素工作台的舞台，黃與粉紅留給體檢的警告",
+  "url": "https://slidehelper.com"
+ },
+ "layout": {
+  "kind": "product",
+  "why": "原型就是主角：丟四視圖、轉一圈、下載；發現只說它什麼時候會出錯"
+ },
+ "novelty": {
+  "kind": "new-project",
+  "date": "2026-11-20",
+  "evidence": "https://api.github.com/repos/danielwh2/sprite-stacking（created_at 2026-11-20T14:32:43Z；最後 commit 2026-12-11）",
+  "why": "11 月 20 日才開源的 agent 技能，三週 2,300 顆星"
+ },
+ "trend": {
+  "kind": "dev",
+  "topic": "agent-skills（AI 寫程式助手的技能）",
+  "source": "GitHub 近 30 天 AI 新專案＋Hacker News 首頁",
+  "url": "https://news.ycombinator.com/item?id=50849320",
+  "date": "2026-12-14",
+  "traffic": "GitHub ★2,343；HN 討論 246 分",
+  "why": "GitHub 最熱的是 AI 助手技能；工程師論壇 Hacker News 同週在吵 AI 做像素遊戲"
+ },
+ "prototype": {
+  "name": "疊疊樂工坊",
+  "pitch": "給獨立遊戲作者：丟四視圖，在瀏覽器裡切成會轉的假 3D 並帶走素材",
+  "who": "想讓 2D 遊戲裡的車、房子轉起來，但不想每個角度都畫、也不想裝 agent 的獨立遊戲作者",
+  "job": "把四張視圖變成遊戲引擎能用的切片圖，並在放進遊戲前知道圖哪裡畫錯",
+  "flow": [
+   "輸入：選檔、拖進來、貼上四視圖，或按範例；可調層數、顏色數、圓形",
+   "結果：拖得動的轉盤預覽、白話體檢（比例對不上、太細的零件）、原版檢查表",
+   "帶走：下載切片圖、16 角度轉盤圖、原版互動檢視器 HTML、檢查表"
+  ],
+  "output": [
+   "download"
+  ],
+  "notDone": [
+   "網頁上畫四視圖",
+   "法線圖與發光遮罩",
+   "關節動畫（articulate.py）",
+   "帳號與雲端存檔"
+  ],
+  "gaps": [
+   "沒有畫圖的地方：原版的賣點是 AI 會自己畫四視圖，網頁版只能吃準備好的圖",
+   "凹洞（車斗、拱門）會被填實，要能點開某一層手動擦掉",
+   "還不能直接匯出成遊戲引擎（Godot、Unity）能直接用的檔案"
+  ],
+  "why": "它同時回應三個需求（切片前先知道圖對不對、不用裝程式、做好能帶走），核心是把原版程式原封不動放進瀏覽器，結果跟命令列逐像素相同。",
+  "evidence": [
+   {
+    "id": "E1",
+    "type": "forum",
+    "url": "https://news.ycombinator.com/item?id=50849320",
+    "date": "2026-12-11",
+    "title": "HN：How to make real pixel art games with AI（246 分）",
+    "signal": "多則留言說生圖模型不守像素格與調色盤，用程式畫才乾淨；沒美術底子的開發者靠 AI 補素材"
+   },
+   {
+    "id": "E2",
+    "type": "review",
+    "url": "https://jontopielski.itch.io/stacked-sprite-viewer/comments",
+    "date": "2024-07-25",
+    "title": "Stacked Sprite Viewer 的 itch.io 留言（代表留言 2024-07-25 game jam；外掛壞掉 2025-04-11，作者已修）",
+    "signal": "使用者在 game jam 用疊圖快速做素材、檢查角色各角度；回報尺寸上限、外掛更新後壞掉（作者已修）"
+   },
+   {
+    "id": "E3",
+    "type": "review",
+    "url": "https://rezoner.itch.io/spritestack/comments?after=62",
+    "date": "2024-08-25",
+    "title": "SpriteStack 的 itch.io 留言（2024-08-25「appears abandoned」）",
+    "signal": "付費 30 美元的編輯器被留言說停更、很多 bug，建議別買"
+   },
+   {
+    "id": "E4",
+    "type": "competitor",
+    "url": "https://freshwaterfern.itch.io/spritepile",
+    "date": "2019-05-27",
+    "title": "SpritePile（Sprite Stacker），2019-05-27 發布",
+    "signal": "現有做法：自由定價的 Windows 程式，要一層一層手畫切片"
+   },
+   {
+    "id": "E5",
+    "type": "article",
+    "url": "https://80.lv/articles/create-fake-3d-objects-from-one-texture-with-this-godot-tool",
+    "date": "2026-07-16",
+    "title": "80 Level：SpriteStack2D Godot 工具",
+    "signal": "也吃 2x2 四視圖做假 3D，但只能在 Godot 4 裡用"
+   },
+   {
+    "id": "E6",
+    "type": "issue",
+    "url": "https://github.com/danielwh2/sprite-stacking/issues/8",
+    "date": "2026-11-23",
+    "title": "#8 Optional step to share viewer.html at a link?",
+    "signal": "產出的 viewer.html 是單一檔案，有人想直接交給別人看（發文者是靜態主機業者）"
+   },
+   {
+    "id": "E7",
+    "type": "issue",
+    "url": "https://github.com/danielwh2/sprite-stacking/issues/10",
+    "date": "2026-12-03",
+    "title": "#10 第三方網站做的線上入口（推廣）",
+    "signal": "有人特地做不用裝 agent 的線上切片入口來推廣，代表有人想不裝東西就試"
+   }
+  ],
+  "candidates": [
+   {
+    "name": "疊疊樂工坊",
+    "pitch": "丟四視圖，瀏覽器裡切片、體檢、帶走素材",
+    "evidence": [
+     "E1",
+     "E2",
+     "E4",
+     "E5",
+     "E6",
+     "E7"
+    ],
+    "score": {
+     "need": 4,
+     "feasible": 5,
+     "wow": 4
+    },
+    "picked": true
+   },
+   {
+    "name": "四視圖畫板",
+    "pitch": "在網頁上直接畫四個小視圖，即時看它轉",
+    "evidence": [
+     "E1",
+     "E2",
+     "E4"
+    ],
+    "score": {
+     "need": 3,
+     "feasible": 3,
+     "wow": 5
+    }
+   },
+   {
+    "name": "AI 四視圖體檢表",
+    "pitch": "只檢查四視圖比例和細零件，列出修圖清單",
+    "evidence": [
+     "E1",
+     "E7"
+    ],
+    "score": {
+     "need": 3,
+     "feasible": 4,
+     "wow": 2
+    }
+   }
+  ]
+ }
+}

@@ -59,5 +59,74 @@
   "lab": "ep-001-ocria-nano/lab",
   "thumb": "ep-001-ocria-nano/og.jpg",
   "createdAt": "2026-12-11T21:16:18+08:00"
+ },
+ {
+  "no": 2,
+  "id": "ep-002",
+  "date": "2026-12-14",
+  "title": "四張像素圖，在瀏覽器裡變成會轉的假 3D（sprite-stacking）",
+  "oneliner": "sprite-stacking 是給 AI 寫程式助手用的技能：把俯視、側面、正面、背面四張像素圖刻成一疊切片，轉起來像 3D。我們把它的原版程式放進瀏覽器，做成「疊疊樂工坊」：丟圖、看體檢、下載遊戲素材，圖不上傳。",
+  "domain": "寫程式的 AI",
+  "format": "單品",
+  "tier": "新星",
+  "lens": "好玩",
+  "resources": [
+   {
+    "name": "danielwh2/sprite-stacking",
+    "url": "https://github.com/danielwh2/sprite-stacking",
+    "license": "MIT",
+    "stars": "2,343（2026-12-14）",
+    "lang": "Python（核心）／HTML",
+    "role": "main",
+    "title": "sprite-stacking",
+    "what": "讓 AI 寫程式助手做會轉的像素假 3D 的技能",
+    "commercial": "可以免費商用"
+   },
+   {
+    "name": "Pyodide 314.0.8",
+    "url": "https://github.com/pyodide/pyodide",
+    "license": "MPL-2.0",
+    "stars": "npm pyodide 314.0.8",
+    "lang": "WebAssembly",
+    "role": "support",
+    "what": "在瀏覽器裡跑的 Python"
+   }
+  ],
+  "demo": "原型「疊疊樂工坊」：四視圖丟進來，在瀏覽器裡用原版程式切成切片，拖著轉一圈、看白話體檢，下載切片圖、16 角度轉盤圖或原版互動檢視器。",
+  "highlights": [
+   "瀏覽器裡跑的就是原版程式：5 組測試，0 個像素不同，一般大小的圖不到 1 秒",
+   "側面畫長 19%，體檢會警告，車身被拉得又長又扁",
+   "圓的東西要勾「圓的」，不然塔身刻出來是方柱"
+  ],
+  "tags": [
+   "像素藝術",
+   "agent 技能",
+   "遊戲開發",
+   "Pyodide",
+   "瀏覽器"
+  ],
+  "trend": {
+   "kind": "dev",
+   "topic": "agent-skills（AI 寫程式助手的技能）",
+   "source": "GitHub 近 30 天 AI 新專案＋Hacker News 首頁",
+   "url": "https://news.ycombinator.com/item?id=50849320",
+   "date": "2026-12-14",
+   "traffic": "GitHub ★2,343；HN 討論 246 分",
+   "why": "GitHub 最熱的是 AI 助手技能；工程師論壇 Hacker News 同週在吵 AI 做像素遊戲"
+  },
+  "novelty": {
+   "kind": "new-project",
+   "date": "2026-11-20",
+   "evidence": "https://api.github.com/repos/danielwh2/sprite-stacking（created_at 2026-11-20T14:32:43Z；最後 commit 2026-12-11）",
+   "why": "11 月 20 日才開源的 agent 技能，三週 2,300 顆星"
+  },
+  "prototype": {
+   "name": "疊疊樂工坊",
+   "pitch": "給獨立遊戲作者：丟四視圖，在瀏覽器裡切成會轉的假 3D 並帶走素材"
+  },
+  "path": "ep-002-sprite-stacking/",
+  "lab": "ep-002-sprite-stacking/lab",
+  "thumb": "ep-002-sprite-stacking/og.jpg",
+  "createdAt": "2026-12-14T09:23:33+08:00"
  }
 ]

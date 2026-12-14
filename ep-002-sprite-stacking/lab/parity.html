@@ -1,0 +1,35 @@
+<!doctype html><meta charset="utf-8"><title>parity</title>
+<script src="../vendor/pyodide-314.0.8/pyodide.js"></script>
+<script>
+// 在瀏覽器（Pyodide）裡跑原版 views_to_slices.py，回傳輸出的 base64，讓 parity.py 跟 CPython 的輸出逐像素比對
+(async () => {
+  const t0 = performance.now();
+  const py = await loadPyodide({ indexURL: new URL("../vendor/pyodide-314.0.8/", location.href).href });
+  await py.loadPackage(["numpy", "pillow"]);
+  const tLoad = performance.now() - t0;
+  py.FS.writeFile("/sts.py", await (await fetch("views_to_slices.py")).text());
+  const jobs = JSON.parse(new URLSearchParams(location.search).get("jobs"));
+  const out = [];
+  for (const j of jobs) {
+    py.FS.writeFile("/in.png", new Uint8Array(await (await fetch(j.sheet)).arrayBuffer()));
+    const all = [];
+    for (let r = 0; r < 3; r++) {
+    const t = performance.now();
+    py.globals.set("ARGS", py.toPy(["sts", "/in.png", "/slices.png", ...j.args]));
+    await py.runPythonAsync(`
+import sys, runpy
+sys.argv = list(ARGS)
+try:
+    runpy.run_path("/sts.py", run_name="__main__")
+except SystemExit as e:
+    if e.code not in (0, None): raise
+`);
+    all.push(Math.round(performance.now() - t));
+    }
+    const ms = [...all].sort((a, b) => a - b)[1];
+    const b = py.FS.readFile("/slices.png");
+    out.push({ name: j.name, ms, all, b64: (() => { let s = ""; for (let i = 0; i < b.length; i += 32768) s += String.fromCharCode(...b.subarray(i, i + 32768)); return btoa(s); })() });
+  }
+  window.__done = { loadMs: Math.round(tLoad), jobs: out };
+})().catch(e => { window.__done = { error: String(e) }; });
+</script>

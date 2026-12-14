@@ -5,8 +5,16 @@
   <link href="https://risibility0822.github.io/ai-explorer/"/>
   <link rel="self" href="https://risibility0822.github.io/ai-explorer/feed.xml"/>
   <id>https://risibility0822.github.io/ai-explorer/</id>
-  <updated>2026-12-11T21:16:18+08:00</updated>
+  <updated>2026-12-14T09:23:33+08:00</updated>
   <author><name>AI 探索誌</name></author>
+  <entry>
+    <title>#002｜四張像素圖，在瀏覽器裡變成會轉的假 3D（sprite-stacking）</title>
+    <link href="https://risibility0822.github.io/ai-explorer/ep-002-sprite-stacking/"/>
+    <id>https://risibility0822.github.io/ai-explorer/ep-002-sprite-stacking/</id>
+    <updated>2026-12-14T09:23:33+08:00</updated>
+    <category term="寫程式的 AI"/>
+    <summary>sprite-stacking 是給 AI 寫程式助手用的技能：把俯視、側面、正面、背面四張像素圖刻成一疊切片，轉起來像 3D。我們把它的原版程式放進瀏覽器，做成「疊疊樂工坊」：丟圖、看體檢、下載遊戲素材，圖不上傳。</summary>
+  </entry>
   <entry>
     <title>#001｜截圖裡的表格，幾秒變成試算表，檔案不用上傳（LiteParse＋OCRia-nano-1.5）</title>
     <link href="https://risibility0822.github.io/ai-explorer/ep-001-ocria-nano/"/>

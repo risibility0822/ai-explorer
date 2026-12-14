@@ -1,0 +1,98 @@
+{
+ "date": "2026-12-14",
+ "script_sha": "4293acec55c96c79c74c641f3bde5e8e6d07bf4c",
+ "jobs": [
+  {
+   "name": "car",
+   "shape": [
+    26,
+    168,
+    4
+   ],
+   "identical": true,
+   "diff_px": 0,
+   "pyodide_ms_median": 338,
+   "pyodide_ms_all": [
+    834,
+    338,
+    327
+   ],
+   "cpython_ms_incl_startup_median": 348,
+   "cpython_stdout": "12 slices of 14 x 26 px -> /tmp/car.png"
+  },
+  {
+   "name": "lighthouse",
+   "shape": [
+    17,
+    510,
+    4
+   ],
+   "identical": true,
+   "diff_px": 0,
+   "pyodide_ms_median": 383,
+   "pyodide_ms_all": [
+    384,
+    380,
+    383
+   ],
+   "cpython_ms_incl_startup_median": 342,
+   "cpython_stdout": "30 slices of 17 x 17 px -> /tmp/lighthouse.png"
+  },
+  {
+   "name": "car-default",
+   "shape": [
+    78,
+    1512,
+    4
+   ],
+   "identical": true,
+   "diff_px": 0,
+   "pyodide_ms_median": 689,
+   "pyodide_ms_all": [
+    688,
+    690,
+    689
+   ],
+   "cpython_ms_incl_startup_median": 519,
+   "cpython_stdout": "36 slices of 42 x 78 px -> /tmp/car-default.png"
+  },
+  {
+   "name": "car-drift",
+   "shape": [
+    32,
+    204,
+    4
+   ],
+   "identical": true,
+   "diff_px": 0,
+   "pyodide_ms_median": 354,
+   "pyodide_ms_all": [
+    354,
+    354,
+    349
+   ],
+   "cpython_ms_incl_startup_median": 360,
+   "cpython_stdout": "12 slices of 17 x 32 px -> /tmp/car-drift.png\nwarning: TOP length vs SIDE length disagree by 19% (208 vs 256 px) — proportions may stretch; align views pixel-for-pixel."
+  },
+  {
+   "name": "car-big",
+   "shape": [
+    78,
+    1512,
+    4
+   ],
+   "identical": true,
+   "diff_px": 0,
+   "pyodide_ms_median": 3831,
+   "pyodide_ms_all": [
+    3890,
+    3831,
+    3824
+   ],
+   "cpython_ms_incl_startup_median": 2126,
+   "cpython_stdout": "36 slices of 42 x 78 px -> /tmp/car-big.png"
+  }
+ ],
+ "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36",
+ "pyodide_load_ms": 1316
+}

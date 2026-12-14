@@ -28,5 +28,35 @@
   "effort": "一個月",
   "value": "Mac App Store 一次買斷（模型要另談商用授權）",
   "starred": false
+ },
+ {
+  "id": "ep-002-1",
+  "episode": "ep-002",
+  "no": 2,
+  "title": "48 小時做遊戲比賽用的素材小工具",
+  "pitch": "把本集原型加上四格像素畫板，畫完當場轉給隊友看、下載切片放進遊戲。不用伺服器，放上任何網頁空間就能用。",
+  "effort": "一個週末",
+  "value": "免費工具累積使用者，素材包另售",
+  "starred": false
+ },
+ {
+  "id": "ep-002-2",
+  "episode": "ep-002",
+  "no": 2,
+  "title": "AI 生圖的四視圖修正器",
+  "pitch": "生圖模型畫的四視圖常常比例不合、線條糊掉：自動把四張縮到同一個比例、對齊像素格、壓成同一組調色盤，再交給 sprite-stacking 切。",
+  "effort": "一個月",
+  "value": "賣給用生圖模型做素材的獨立遊戲作者",
+  "starred": false
+ },
+ {
+  "id": "ep-002-3",
+  "episode": "ep-002",
+  "no": 2,
+  "title": "App 圖示的 3D 轉場",
+  "pitch": "把 Mac App 的像素風圖示畫成四視圖切片，關於視窗裡放一個會轉的小模型，切片圖只有幾 KB。",
+  "effort": "一個週末",
+  "value": "讓自己的 App 有記憶點",
+  "starred": false
  }
 ]

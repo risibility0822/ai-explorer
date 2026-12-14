@@ -1,13 +1,16 @@
 {
- "episodeCount": 1,
+ "episodeCount": 2,
  "domainCounts": {
-  "模型": 1
+  "模型": 1,
+  "寫程式的 AI": 1
  },
  "recentDomains": [
-  "模型"
+  "模型",
+  "寫程式的 AI"
  ],
  "covered": [
-  "https://github.com/run-llama/liteparse"
+  "https://github.com/run-llama/liteparse",
+  "https://github.com/danielwh2/sprite-stacking"
  ],
  "pool": [
   {
@@ -15,11 +18,23 @@
    "url": "https://huggingface.co/llamaindex/OCRia-1",
    "domain": "模型",
    "why": "同一家的 4B 文件模型，OCRia-nano 的部分訓練標籤是它產生的；量化後也許能在沙盒 CPU 上跑一頁，比較大小模型的差距"
+  },
+  {
+   "name": "CohereLabs/cohere-transcribe-2.0-nano",
+   "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano",
+   "domain": "語音・影像・影片",
+   "why": "HF 熱門的新語音辨識模型（Apache-2.0，含逐字時間戳）；社群 ONNX 版約 280 MB，若出現更小的瀏覽器版可做本機字幕產生器"
+  },
+  {
+   "name": "sai2fast/zword",
+   "url": "https://github.com/sai2fast/zword",
+   "domain": "Agent 與框架",
+   "why": "給 AI agent 用的 Rust 反編譯器（Apache-2.0，2026-12-07 建立）；要先確認能不能只編核心成 WASM"
   }
  ],
  "wishes": [],
  "feedback": {},
- "lastRunAt": "2026-12-11T21:16:18+08:00",
- "nextHint": "下一集：從 AI 雷達挑一個這週剛發布、能在你電腦上跑的新東西。",
+ "lastRunAt": "2026-12-14T09:23:33+08:00",
+ "nextHint": "下一集：從 AI 雷達挑一個語音或影像的新東西，看它能不能在你的電腦上跑。",
  "starNotes": []
 }

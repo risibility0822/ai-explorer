@@ -12,4 +12,5 @@
 | 集數 | 日期 | 主題 | 領域 |
 |---|---|---|---|
 | [001](ep-001-ocria-nano/) | 2026-12-11 | 截圖裡的表格，幾秒變成試算表，檔案不用上傳（LiteParse＋OCRia-nano-1.5） | 模型 |
+| [002](ep-002-sprite-stacking/) | 2026-12-14 | 四張像素圖，在瀏覽器裡變成會轉的假 3D（sprite-stacking） | 寫程式的 AI |
 <!-- EPISODES:END -->
