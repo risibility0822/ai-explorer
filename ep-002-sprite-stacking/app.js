@@ -126,7 +126,7 @@ worker.onmessage = async ({ data }) => {
   for (const c of items) { const li = document.createElement("li"); li.dataset.kind = c.kind; li.textContent = c.text; ul.append(li); }
   const img = $("#demoCheckImg"); if (img.src.startsWith("blob:")) URL.revokeObjectURL(img.src);
   img.src = URL.createObjectURL(demo.result.check);
-  $("#demoNote").textContent = `你的模型：${info.n} 層。左右拖著轉；改下面的切法會自動重切。`;
+  $("#demoNote").textContent = `你的模型：${info.n} 層。左右拖著轉；改切法會自動重切。`;
   $("#demoOut").hidden = false;
   angle = 0.6; draw();
   if (!raf) tick();

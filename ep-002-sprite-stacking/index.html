@@ -129,11 +129,11 @@
 @media(max-width:899px){
   .demo-in,.demo-out{display:contents}
   .demo-grid{gap:12px}
-  .demo-spinbox{order:-5;min-height:180px}
-  #demoNote{order:-4;margin:0}
-  .demo-ctrl{order:-3;margin:0}
+  .demo-spinbox{order:-6;min-height:180px}
+  #demoNote{order:-5;margin:0}
+  .demo-ctrl{order:-4;margin:0}
+  .demo-optbox{order:-3;margin:0}
   #demoOut{order:-2}
-  .demo-optbox{order:2;margin:0}
 }
 .demo-note{font-size:14px;color:var(--mute);margin:8px 0 0}
 .demo-in #demoStatus{margin-top:10px}
@@ -188,12 +188,6 @@
       <div class="demo-spinbox"><canvas id="demoSpin" width="240" height="240" role="img" aria-label="切好的模型，可以左右拖著旋轉"></canvas></div>
       <p id="demoNote" class="demo-note">範例：紅色小車（預先切好的 12 層）。左右拖著轉，或換成你的圖。</p>
       <div class="demo-ctrl"><span class="demo-ang"><label for="demoAngle">角度</label><input type="range" id="demoAngle" min="0" max="359" value="0"><output id="demoAngleOut">0°</output></span><button type="button" id="demoPlay" aria-pressed="true">暫停旋轉</button></div>
-      <div id="demoOut" hidden>
-        <h3>體檢</h3>
-        <ul id="demoChecks"></ul>
-        <div class="demo-act"><button type="button" class="demo-main" id="dlSlices" title="Godot、Unity、Phaser 等遊戲引擎都能讀這種切片圖">下載切片圖（放進遊戲引擎）</button><button type="button" id="dlSheet">下載 16 個角度排成一張的圖</button><button type="button" id="dlViewer" title="一個 HTML 檔，雙擊就能在瀏覽器裡轉你的模型">下載原版互動檢視器（HTML）</button><button type="button" id="dlCheck">下載檢查表</button><button type="button" id="demoAgain">換一張</button></div>
-        <details class="demo-sheet"><summary>看原版程式畫的檢查表（8 個角度、拆開的層）</summary><img id="demoCheckImg" alt="原版程式產生的檢查表" src="lab/out/car-check.png"></details>
-      </div>
       <details class="demo-optbox"><summary>調整切法（層數、最多幾種顏色、圓的東西）</summary>
         <fieldset class="demo-opts"><legend>改了會自動重切</legend>
         <label>層數 <input type="number" id="optSlices" min="4" max="128" placeholder="自動" inputmode="numeric"></label>
@@ -202,6 +196,12 @@
         <label><input type="checkbox" id="optNose"> 側面圖車頭朝右</label>
       </fieldset>
       </details>
+      <div id="demoOut" hidden>
+        <h3>體檢</h3>
+        <ul id="demoChecks"></ul>
+        <div class="demo-act"><button type="button" class="demo-main" id="dlSlices" title="Godot、Unity、Phaser 等遊戲引擎都能讀這種切片圖">下載切片圖（放進遊戲引擎）</button><button type="button" id="dlSheet">下載 16 個角度排成一張的圖</button><button type="button" id="dlViewer" title="一個 HTML 檔，雙擊就能在瀏覽器裡轉你的模型">下載原版互動檢視器（HTML）</button><button type="button" id="dlCheck">下載檢查表</button><button type="button" id="demoAgain">換一張</button></div>
+        <details class="demo-sheet"><summary>看原版程式畫的檢查表（8 個角度、拆開的層）</summary><img id="demoCheckImg" alt="原版程式產生的檢查表" src="lab/out/car-check.png"></details>
+      </div>
     </div>
   </div>
   <p class="watch"><b>要注意</b>：它只留下「四張圖都蓋得到」的地方，所以車斗、拱門這種四個方向都看不到的凹洞會被填實。AI 生的四視圖常常比例對不上，體檢會提醒，但圖要你自己改。</p>
