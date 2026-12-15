@@ -60,3 +60,6 @@
 - 2026-12-11：親手玩要用自己的資料，而且 PNG 和 PDF 都試：內建範例沒抓到的『hidden 被 CSS display 蓋掉』和『Retina 圖表頭漏讀』都是用自己的檔案才看到的。元素用 hidden 屬性切換時，CSS 有 display 就要補 [hidden]{display:none}。
 - 2026-12-14：純 Python＋numpy＋Pillow 的 AI 技能腳本可以原封不動在 Pyodide 314（vendor/pyodide-314.0.8，約 17 MB）跑：用 runpy 帶 sys.argv 執行，結果跟 CPython 逐像素相同、時間約 1–1.8 倍。原腳本若讀『同資料夾』的範本檔（如 viewer.html），要一起寫進 Pyodide 的 FS 同一個資料夾，否則 FileNotFoundError 會讓 qa 逾時。沙盒每次是新容器：要用的 venv 放在 /work 底下（--system-site-packages 可沿用映像的 Playwright）。sandbox pull 的目的地是相對本集資料夾，vendor 要寫 vendor/<名稱-版本>/。
 - 2026-12-14：轉盤這種要邊調邊看的 Demo，選項要放在畫面正下方；打開收合選項時主畫面被捲出視窗是親手玩才發現的。像素圖縮放用整數倍＋nearest，旋轉後把 alpha 量化成 0/255，手機上才不會糊邊。
+- 2026-12-15：canvas 的 fillStyle 讀不懂 light-dark() 和 var()，會畫成黑色：先把顏色設到元素的 style.color，再用 getComputedStyle 取回 rgb 值。
+- 2026-12-15：display:flex 的容器會吃掉 span 之間的空白文字節點，逐字亮起的字幕要包在一般 <p> 裡；字幕文字要照原稿還原，不要顯示給模型念的改念拼法或小寫。
+- 2026-12-15：faster-whisper 1.2.1 配 PyAV 16 會在 metadata_errors 出錯，沙盒裡先裝 av==15.1.0；GitHub Pages 剛部署完第一次抓大檔（8 MB gguf）可能失敗，前端要加重試。
