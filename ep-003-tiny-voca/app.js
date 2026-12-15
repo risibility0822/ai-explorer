@@ -129,7 +129,7 @@ go.addEventListener("click", async () => {
   const a = $("demoAudio");
   if (a.src) URL.revokeObjectURL(a.src);
   a.src = URL.createObjectURL(new Blob([wav(result.audio)], { type: "audio/wav" }));
-  a.hidden = false;
+  a.hidden = false; $("demoWave").hidden = false;
   $("demoCap").dataset.k = ""; showCue(0); drawWave(0);
   $("demoStats").hidden = false;
   $("demoStats").innerHTML = "";
@@ -171,9 +171,16 @@ window.__qaReady = (async () => {
   if (!had) text.value = SAMPLES.a;
   count();
   try {
-    const r = await fetch(new URL("lib/tiny-voca-js.gguf", location.href));
-    if (!r.ok) throw new Error(r.status);
-    engine = await load(await r.arrayBuffer());
+    let buf = null, last = null;
+    for (let k = 0; k < 3 && !buf; k++) { // 剛部署或網路不穩時，第一次可能失敗：最多試 3 次
+      try {
+        const r = await fetch(new URL("lib/tiny-voca-js.gguf", location.href), k ? { cache: "reload" } : {});
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        buf = await r.arrayBuffer();
+      } catch (e) { last = e; if (k < 2) { setStatus(`下載中斷，第 ${k + 2} 次重試…`); await new Promise((d) => setTimeout(d, 1500 * (k + 1))); } }
+    }
+    if (!buf) throw last;
+    engine = await load(buf);
     setStatus(had ? "已載入分享連結裡的講稿。按「生成配音與字幕」。" : "模型準備好了。先看左邊的紅字，再按「生成配音與字幕」。");
   } catch (e) {
     setStatus("模型下載失敗（" + e.message + "）：確認網路後重新整理。你的文字沒有被送出。", true);

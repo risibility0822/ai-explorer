@@ -94,6 +94,9 @@
 .demo-not{margin:12px 0 0;font-size:14px;color:var(--mute)}
 .demo-wave{display:block;width:100%;height:72px;margin-top:12px;border-radius:8px;background:var(--bg);border:1px solid var(--line);cursor:pointer}
 #findings h3{text-wrap:balance}
+.nw{white-space:nowrap}
+.scroll-hint{display:none;font-size:14px;color:var(--mute);margin:4px 0 0}
+@media(max-width:700px){.scroll-hint{display:block}}
 #demoStatus{margin:8px 0 0;font-size:15px}
 #demoStatus.err{color:var(--risk)}
 /* 主線圖 */
@@ -175,7 +178,7 @@
       <p id="demoStatus" role="status" aria-live="polite">正在下載 8 MB 的模型（只下載一次）…</p>
       <div class="demo-bar" id="demoBar" hidden><i></i></div>
       <div class="demo-cap" id="demoCap" aria-live="off"><em>字幕會在這裡跟著聲音亮起來</em></div>
-      <canvas id="demoWave" class="demo-wave" width="600" height="72" role="img" aria-label="配音的聲波，紅色是可能念錯的字，直線是目前播到的位置"></canvas>
+      <canvas id="demoWave" hidden class="demo-wave" width="600" height="72" role="img" aria-label="配音的聲波，紅色是可能念錯的字，直線是目前播到的位置"></canvas>
       <audio id="demoAudio" controls hidden></audio>
       <p class="demo-stats" id="demoStats" hidden></p>
       <p class="demo-not" id="demoHow">生成後：上面是聲波（紅色＝可能念錯的字），按播放，字幕會一個字一個字亮；點聲波可以跳到那裡。</p>
@@ -205,6 +208,7 @@
   <h2>先查字典、再發聲，每個音念多長順便變成字幕時間</h2>
   <figure>
     <div class="scroll"><svg class="tl" viewBox="0 0 900 230" role="img" aria-label="一句講稿的時間軸：Saoirse 是猜的（紅色），念了 0.20 到 0.66 秒；reviewed 0.66 到 0.99 秒……GitHub 到 2.36 秒；下面是同一句排成的一條字幕，正在念的 reviewed 亮黃色"><text x="20" y="22" class="lb">① 查發音：紅色＝字典沒有、模型猜的</text><text x="20" y="44" class="sm">每個音念幾格加起來 → 這個字念多久</text><rect x="85.0" y="56" width="144.6" height="40" rx="4" class="wg"/><text x="157.2" y="82" text-anchor="middle" class="wt">Saoirse</text><rect x="231.5" y="56" width="103.9" height="40" rx="4" class="wd"/><text x="283.5" y="82" text-anchor="middle" class="wt">reviewed</text><rect x="337.4" y="56" width="35.4" height="40" rx="4" class="wd"/><text x="355.2" y="82" text-anchor="middle" class="wt">the</text><rect x="374.9" y="56" width="73.2" height="40" rx="4" class="wd"/><text x="411.5" y="82" text-anchor="middle" class="wt">pull</text><rect x="450.1" y="56" width="144.9" height="40" rx="4" class="wd"/><text x="522.5" y="82" text-anchor="middle" class="wt">request</text><rect x="597.0" y="56" width="49.2" height="40" rx="4" class="wd"/><text x="621.6" y="82" text-anchor="middle" class="wt">on</text><rect x="648.2" y="56" width="124.1" height="40" rx="4" class="wd"/><text x="710.2" y="82" text-anchor="middle" class="wt">GitHub</text><line x1="20.0" y1="100" x2="20.0" y2="108" class="tk"/><text x="20.0" y="126" text-anchor="middle" class="sm">0 秒</text><line x1="180.0" y1="100" x2="180.0" y2="108" class="tk"/><text x="180.0" y="126" text-anchor="middle" class="sm">0.5 秒</text><line x1="340.0" y1="100" x2="340.0" y2="108" class="tk"/><text x="340.0" y="126" text-anchor="middle" class="sm">1 秒</text><line x1="500.0" y1="100" x2="500.0" y2="108" class="tk"/><text x="500.0" y="126" text-anchor="middle" class="sm">1.5 秒</text><line x1="660.0" y1="100" x2="660.0" y2="108" class="tk"/><text x="660.0" y="126" text-anchor="middle" class="sm">2 秒</text><line x1="820.0" y1="100" x2="820.0" y2="108" class="tk"/><text x="820.0" y="126" text-anchor="middle" class="sm">2.5 秒</text><line x1="20" y1="100" x2="871.2" y2="100" class="tk"/><text x="20" y="160" class="lb">② 字幕：同一句排成一條，念到哪個字就亮哪個字</text><rect x="20" y="172" width="851.2" height="44" rx="8" class="cb"/><text x="40" y="200" class="ct">00:00.20 → 00:02.36　Saoirse <tspan class="cy">reviewed</tspan> the pull request on GitHub</text></svg></div>
+    <p class="scroll-hint" aria-hidden="true">← 左右滑，看整句 →</p>
     <figcaption>實測的一句（男聲）：<dfn>dizione</dfn><span class="gloss">（把英文字換成發音的字典＋猜字小模型）</span>標出猜的字；tiny-voca 回報每個<dfn>音素</dfn><span class="gloss">（英文發音的最小單位，像 s、ei）</span>念了幾格，一格 10.7 毫秒。</figcaption>
   </figure>
 </section>
@@ -222,23 +226,23 @@
       <li class="miss">Nazeem ✗</li><li class="miss">Qwen ✗</li><li class="miss">PyTorch ✗</li><li class="miss">Ollama ✗</li><li class="miss">Xinyi ✗</li><li class="miss">gua ✗</li><li class="miss">Saoirse ✗</li>
     </ul>
     <figcaption>30 句測試稿（日常、數字、人名品牌、一字多音）用男聲念完，再用 <dfn>Whisper</dfn><span class="gloss">（OpenAI 開源的語音轉文字模型，這裡用 small.en）</span>聽寫回來，照順序比對每個字。聽不回不一定是念錯：Whisper 也可能不會拼這個名字；字典字裡沒聽回的多半在數字句（Whisper 寫成 $49.99，比對沒換算乾淨）。腳本：<a href="lab/roundtrip.py">roundtrip.py</a>，原始輸出 <a href="lab/out/roundtrip.json">roundtrip.json</a>。</figcaption></figure>
-    <div><h3>靠猜的字只聽回 13 個裡的 6 個，日常句子 115 個字全對：先改紅字最划算</h3></div></div>
+    <div><h3>靠猜的字只聽回 <span class="nw">13 個裡的 6 個</span>，日常句子 <span class="nw">115 個字</span>全對：先改紅字最划算</h3></div></div>
   <div class="finding"><figure>
-    <div class="hbars" role="img" aria-label="我們算的字幕開始時間跟 Whisper 估的差距：中位數 51 毫秒，九成在 192 毫秒內，最多 348 毫秒">
-      <span>一半的字差不到</span><span class="t"><i style="width:14.7%"></i></span><span class="v">51 ms</span>
-      <span>九成的字差不到</span><span class="t"><i style="width:55.2%"></i></span><span class="v">192 ms</span>
-      <span>差最多的字</span><span class="t"><i style="width:100%"></i></span><span class="v">348 ms</span>
+    <div class="hbars" role="img" aria-label="我們算的字幕開始時間跟 Whisper 估的差距：一半的字差不到 0.05 秒，九成差不到 0.19 秒，最多 0.35 秒">
+      <span>一半的字差不到</span><span class="t"><i style="width:14.7%"></i></span><span class="v">0.05 秒</span>
+      <span>九成的字差不到</span><span class="t"><i style="width:55.2%"></i></span><span class="v">0.19 秒</span>
+      <span>差最多的字</span><span class="t"><i style="width:100%"></i></span><span class="v">0.35 秒</span>
     </div>
     <figcaption>226 個兩邊都認得的字，比「開始念」的時間跟 Whisper 估的差多少。Whisper 的時間也是估的，這是互相對照、不是標準答案。</figcaption></figure>
-    <div><h3>字幕時間直接用模型算，不用再把聲音轉回文字：一半的字只差 0.05 秒，九成在 0.2 秒內</h3></div></div>
+    <div><h3>字幕時間直接用模型算，不用再把聲音轉回文字：一半的字只差 <span class="nw">0.05 秒</span>，九成在 <span class="nw">0.2 秒</span>內</h3></div></div>
   <div class="finding"><figure>
     <div class="grid31" role="img" aria-label="每格是一句：31 句裡 25 句每個音的長度完全一樣，6 句各有 1 個音差 0.01 秒">
       <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
       <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span>
     </div>
     <p class="legend">每格＝一句。<i></i>每個音的長度都一樣　<i class="d"></i>有 1 個音差 1 格（0.01 秒）</p>
-    <figcaption>網頁版把模型裡的數字從 32 位元壓成 8 位元。同一串音分別給兩版算（官方檔用 onnxruntime 跑），比每個音念幾格，一共 1578 個音。腳本：<a href="lab/parity.py">parity.py</a>。</figcaption></figure>
-    <div><h3>網頁用的是壓小的 8 MB 版，會不會比較不準？31 句裡 25 句完全一樣，另外 6 句各只有一個音差 0.01 秒</h3></div></div>
+    <figcaption>網頁版把模型裡的數字從 32 位元壓成 8 位元。同一串音分別給兩版算，比每個音念幾格，一共 1578 個音。腳本：<a href="lab/parity.py">parity.py</a>。</figcaption></figure>
+    <div><h3>網頁用的是壓小的 8 MB 版，會不會比較不準？<span class="nw">31 句裡 25 句</span>完全一樣，另外 <span class="nw">6 句</span>各只有一個音差 <span class="nw">0.01 秒</span></h3></div></div>
 </section>
 
 <section class="wrap" data-section="gaps" id="gaps">
