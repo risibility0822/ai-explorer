@@ -107,7 +107,8 @@
    "review": "pass",
    "design": "pass",
    "publish": "pass",
-   "live": "pass"
+   "live": "pass",
+   "played": "pass"
   },
   "review": {
    "content": {
