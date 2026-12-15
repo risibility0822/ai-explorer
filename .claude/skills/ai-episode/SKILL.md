@@ -157,8 +157,8 @@ python3 ops/bin/ai.py qa        # 真實 Chromium：桌機／手機／深色、J
 
 1. 修到兩個都通過。
 2. **用 Read 打開截圖親眼看**：`.run/qa/<slug>/desktop.png`、`mobile.png`、`mobile-dark.png`、`desktop-full.png`。看有沒有破版、字太小、對比不足、空白太多、內容重疊。
-3. **獨立審查**：用 Agent 工具啟動 `ai-reviewer` subagent（沒有的話用 general-purpose，並把 `.claude/agents/ai-reviewer.md` 的內容當作指示），告訴它本集資料夾名稱。它不會改檔案，會回傳 JSON 判定。
-4. **設計審查**（跟第 3 步同時啟動，兩個 subagent 平行跑）：用 Agent 工具啟動 `ai-design-reviewer`（沒有的話用 general-purpose，並把 `.claude/agents/ai-design-reviewer.md` 的內容當作指示）。它只看讀起來與看起來怎樣：3 秒抓重點、版型有沒有讓這期內容更清楚、主線是不是太長、像不像模板、手機好不好用。
+3. **獨立審查**：用 Agent 工具啟動 `ai-reviewer` subagent（沒有的話用 general-purpose、model 設為 "opus"，並把 `.claude/agents/ai-reviewer.md` 的內容當作指示），告訴它本集資料夾名稱。它不會改檔案，會回傳 JSON 判定。
+4. **設計審查**（跟第 3 步同時啟動，兩個 subagent 平行跑）：用 Agent 工具啟動 `ai-design-reviewer`（沒有的話用 general-purpose、model 設為 "opus"，並把 `.claude/agents/ai-design-reviewer.md` 的內容當作指示）。它只看讀起來與看起來怎樣：3 秒抓重點、版型有沒有讓這期內容更清楚、主線是不是太長、像不像模板、手機好不好用。
 5. 兩份審查的 `must_fix` 全部修掉，重跑 check／qa；`verdict` 是 `revise` 時修完再審一次，最多兩輪。第二輪還沒過，就把剩下的問題寫進頁面的 limits 區，並在最後訊息加 ⚠️。
 6. **把兩份審查的 JSON 存進 repo**：審查員的回覆存成暫存檔，跑 `ai.py review content <檔>`、`ai.py review design <檔>`（寫進 `lab/review.json`，每一輪都留）；修完 must_fix 後用 `--fixed "修了什麼" …` 再存一次（或存第二輪的 JSON）。`finish` 會讀這個檔，沒有就擋。
 
