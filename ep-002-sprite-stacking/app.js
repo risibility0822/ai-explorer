@@ -108,7 +108,7 @@ worker.onmessage = async ({ data }) => {
     return;
   }
   demo.busy = false; setBar(null);
-  document.querySelectorAll("#demo [data-sample]").forEach(b => { b.disabled = false; });
+  document.querySelectorAll("#demo [data-sample]").forEach(b => { b.disabled = false; if (b.dataset.label) { b.textContent = b.dataset.label; delete b.dataset.label; } });
   if (data.type === "error") {
     demo.error = data.message;
     setStatus(data.stage === "load" ? "瀏覽器裡的 Python 載入失敗：確認網路，或換一個瀏覽器再試。圖沒有被上傳。" : explainError(data.message), "err");
@@ -177,6 +177,7 @@ document.querySelectorAll("#demo [data-sample]").forEach(b => b.addEventListener
   $("#optNose").checked = false; $("#optColours").value = "24";
   const r = await fetch(b.dataset.sample), bytes = await r.arrayBuffer();
   $("#demoSrc").src = b.dataset.sample; $("#demoSrcFig").hidden = false;
+  b.dataset.label = b.textContent; b.textContent = "載入中…";
   run(bytes, b.dataset.sample.split("/").pop());
 }));
 

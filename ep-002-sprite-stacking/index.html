@@ -132,8 +132,8 @@
   .demo-spinbox{order:-6;min-height:180px}
   #demoNote{order:-5;margin:0}
   .demo-ctrl{order:-4;margin:0}
-  .demo-optbox{order:-3;margin:0}
-  #demoOut{order:-2}
+  .demo-optbox{order:-2;margin:0}
+  #demoOut{order:-3}
 }
 .demo-note{font-size:14px;color:var(--mute);margin:8px 0 0}
 .demo-in #demoStatus{margin-top:10px}
@@ -213,7 +213,7 @@
   <dl>
     <dt>先說背景</dt><dd>2D 遊戲想讓車子、房子轉起來，傳統做法是每個角度都畫一張。<dfn>Sprite stacking</dfn><span class="gloss">（疊圖）</span>換個方式：把東西切成一疊從上往下看的薄片，每片轉同一角度再疊起來，就像 3D。</dd>
     <dt>它是什麼</dt><dd>Daniel White 11 月 20 日開源的<dfn>技能</dfn><span class="gloss">（一份說明書加幾支程式，讓 Claude Code、Codex 這類 AI 寫程式助手學會一件事）</span>。核心是一支 Python 程式：吃四張視圖，刻出切片。</dd>
-    <dt>要注意</dt><dd>原版要有 Python；想讓 AI 連四視圖一起畫，還要裝 AI 寫程式助手。網頁版免安裝、結果跟原版一樣。</dd>
+    <dt>要注意</dt><dd>原版要有 Python；想讓 AI 連四視圖一起畫，還要裝 AI 寫程式助手。網頁版免安裝、圖不會上傳，結果跟原版一樣。</dd>
   </dl>
 </section>
 
@@ -294,7 +294,7 @@
       <tr><td>四視圖畫板</td><td>在網頁上直接畫四個小視圖，即時看它轉</td><td>3／3／5</td></tr>
       <tr><td>AI 四視圖體檢表</td><td>只檢查比例和細零件，列出修圖清單</td><td>3／4／2</td></tr>
     </tbody></table>
-    <p>需求依據：HN 上「用 AI 做像素遊戲」的討論，多人說生圖模型不守像素格；Stacked Sprite Viewer 的使用者在 game jam 裡用疊圖趕素材，也回報過外掛更新後壞掉（作者已修）；付費 30 美元的 SpriteStack 被留言說停更；SpritePile 要在 Windows 上一層層手畫；Godot 的 SpriteStack2D 只能在 Godot 裡用；sprite-stacking 的 issue 裡有人想把 viewer.html 直接交給別人看，也有第三方網站特地做線上入口來推廣（推銷性質，只當訊號）。</p></div></details>
+    <p>需求依據：HN 上「用 AI 做像素遊戲」的討論，多人說生圖模型不守像素格；Stacked Sprite Viewer 的使用者在 game jam 裡用疊圖趕素材，也回報過外掛更新後壞掉（作者已修）；付費 30 美元的 SpriteStack 被留言說停更；SpritePile 要在 Windows 上一層層手畫；Godot 的 SpriteStack2D 只能在 Godot 裡用；sprite-stacking 的 issue 裡有人想把 viewer.html 直接交給別人看（發文者是靜態網站主機業者），也有第三方網站特地做線上入口來推廣（推銷性質，只當訊號）。</p></div></details>
   <details data-section="run" id="run"><summary><b>實測紀錄</b><span>在 Colima 沙盒裡跑了什麼、數字從哪裡來</span></summary><div class="body">
     <p>2026-12-14 在 Colima 沙盒（Apple M2 上的 Linux VM，4 核、5 GB、無 GPU 的隔離容器，不帶任何憑證）裡執行。腳本與原始輸出在 <a href="https://github.com/risibility0822/ai-explorer/tree/main/ep-002-sprite-stacking/lab">lab/ 資料夾</a>，每次執行的指令記在 <a href="lab/sandbox.log">sandbox.log</a>。</p>
     <ul>
