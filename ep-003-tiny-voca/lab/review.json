@@ -52,6 +52,39 @@
     "lab/README 寫明實際安裝順序",
     "lib/ 加上 LICENSE.cmudict"
    ]
+  },
+  {
+   "round": 3,
+   "at": "2026-12-15T10:20:08+08:00",
+   "verdict": "revise",
+   "scores": {
+    "正確性": 4,
+    "Demo 真實可玩": 5,
+    "原型與需求": 4,
+    "深度與洞見": 4,
+    "新穎與價值": 4,
+    "原創與有趣": 4
+   },
+   "must_fix": [
+    "「40 多個語言」改成近 50 個社群版本、約 30 種語言（頁面 3 處、meta 2 處、prototype.md）",
+    "meta highlight「不到 0.05 秒」改成約 0.05 秒以內"
+   ],
+   "should_fix": [
+    "「31 句」改成「31 段」",
+    "dizione 的 lang 改成 Python",
+    "qa_check 驗證聲波像素",
+    "qa_check 檢查 $499 照原文顯示",
+    "手機第一屏看不到輸入框",
+    "92% 偏保守可補一句"
+   ],
+   "fixed": [
+    "40 多個語言改成近 50 個社群版本、約 30 種語言（頁面、meta、prototype.md）",
+    "highlight 改成約 0.05 秒以內",
+    "31 句改 31 段、圖例說明 30 句切成 31 段",
+    "dizione lang 改 Python",
+    "qa_check 加聲波像素與 $499 原文檢查",
+    "未修項目寫進 limits 區"
+   ]
   }
  ],
  "design": [

@@ -144,9 +144,10 @@
         <p class="facts"><span><b>★ 1,033</b> GitHub 星</span><span>Apache-2.0：程式與權重都可免費商用</span></p>
         <p class="src">n4ze3m/tiny-voca（星數 2026-12-15 查）</p>
         <p class="also">搭配：<a href="https://github.com/n4ze3m/dizione">dizione</a>（把英文字轉成發音，查不到的字用小模型猜）、<a href="https://github.com/SYSTRAN/faster-whisper">faster-whisper（small.en）</a>（實驗用：把念出來的聲音再聽寫回文字）</p>
-        <p class="why"><b>新在哪</b>11 月 14 日才發布、9.56 美元訓練出來的小模型，一個月冒出 40 多個語言移植（2026-11-14）</p>
+        <p class="why"><b>新在哪</b>11 月 14 日才發布、9.56 美元訓練出來的小模型，一個月冒出近 50 個社群版本（約 30 種語言）（2026-11-14）</p>
       </aside>
       <!-- subject:end -->
+    
     
   </div>
 </header>
@@ -199,7 +200,7 @@
   <dl>
     <dt>先說背景</dt><dd>影片配音常用付費的<dfn>語音合成</dfn><span class="gloss">（把文字變成人聲的程式）</span>服務，按字數收費；ElevenLabs 的免費方案不能商用（<a href="https://elevenlabs.io/pricing">價目頁</a>，12-15 讀）。</dd>
     <dt>它是什麼</dt><dd>個人開發者 Muhammed Nazeem 11 月 14 日發布的英文語音模型，只有 450 萬個<dfn>參數</dfn><span class="gloss">（模型裡可調的數字）</span>，訓練花 9.56 美元。Apache-2.0，可以免費商用。</dd>
-    <dt>為什麼值得看</dt><dd>一個月冒出 40 多個語言的移植版，連 ESP32 這種小晶片都跑得動；作者把資料、訓練方法全部公開。</dd>
+    <dt>為什麼值得看</dt><dd>一個月冒出近 50 個社群版本、約 30 種語言，連 ESP32 這種小晶片都跑得動；作者把資料、訓練方法全部公開。</dd>
     <dt>要注意</dt><dd>訓練資料是另一個 AI（Qwen3-TTS）念的，不是真人錄音，所以聲音最多跟它一樣自然。</dd>
   </dl>
 </section>
@@ -236,13 +237,13 @@
     <figcaption>226 個兩邊都認得的字，比「開始念」的時間跟 Whisper 估的差多少。Whisper 的時間也是估的，這是互相對照、不是標準答案。</figcaption></figure>
     <div><h3>字幕時間直接用模型算，不用再把聲音轉回文字：一半的字只差 <span class="nw">0.05 秒</span>，九成在 <span class="nw">0.2 秒</span>內</h3></div></div>
   <div class="finding"><figure>
-    <div class="grid31" role="img" aria-label="每格是一句：31 句裡 25 句每個音的長度完全一樣，6 句各有 1 個音差 0.01 秒">
+    <div class="grid31" role="img" aria-label="每格是一段：31 段裡 25 段每個音的長度完全一樣，6 段各有 1 個音差 0.01 秒">
       <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
       <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span>
     </div>
-    <p class="legend">每格＝一句。<i></i>每個音的長度都一樣　<i class="d"></i>有 1 個音差 1 格（0.01 秒）</p>
+    <p class="legend">每格＝一段（30 句測試稿切成 31 段）。<i></i>每個音的長度都一樣　<i class="d"></i>有 1 個音差 1 格（0.01 秒）</p>
     <figcaption>網頁版把模型裡的數字從 32 位元壓成 8 位元。同一串音分別給兩版算，比每個音念幾格，一共 1578 個音。腳本：<a href="lab/parity.py">parity.py</a>。</figcaption></figure>
-    <div><h3>網頁用的是壓小的 8 MB 版，會不會比較不準？<span class="nw">31 句裡 25 句</span>完全一樣，另外 <span class="nw">6 句</span>各只有一個音差 <span class="nw">0.01 秒</span></h3></div></div>
+    <div><h3>網頁用的是壓小的 8 MB 版，會不會比較不準？<span class="nw">31 段裡 25 段</span>完全一樣，另外 <span class="nw">6 段</span>各只有一個音差 <span class="nw">0.01 秒</span></h3></div></div>
 </section>
 
 <section class="wrap" data-section="gaps" id="gaps">
@@ -289,6 +290,7 @@ node say.mjs "Hello! This is tiny voca." --voice M2 --file tiny-voca.gguf --outp
     <p>想在自己的網頁用：把 js/ 資料夾和 gguf 檔放上去，照本集的 <a href="voiceover.js">voiceover.js</a> 呼叫 <code>speakScript()</code>，它會回傳聲音和每個字的時間。</p></div></details>
   <details data-section="limits" id="limits"><summary><b>授權、限制與替代品</b><span>可以商用；英文限定；替代品各有代價</span></summary><div class="body">
     <p><b>授權</b>：程式與權重 Apache-2.0（讀 repo 的 LICENSE 原文）；dizione 的字典資料改自 CMU 發音字典，另附授權檔（本集附上 <a href="lib/LICENSE">tiny-voca 的授權</a>與 <a href="lib/LICENSE.cmudict">CMU 字典的授權</a>）。訓練資料是用 Qwen3-TTS 合成的聲音，作者說沒有用到真人錄音。</p>
+    <p><b>審查後還沒做的</b>：兩輪審查都判「再修」，必修項目都改了；沒改的是手機第一屏只露出念稿台的標題（主角卡是系列固定外框）、桌機生成前右欄下半有空白、使用者原話只有 Hacker News 一則。</p>
     <p><b>限制</b>：只有英文、兩個聲音、不能複製聲音、不能邊算邊播（念稿台是整段算完才播）；一次最多 512 個音素、32 秒，念稿台會自動在句點與逗號切開。</p>
     <table class="stack"><thead><tr><th>選項</th><th>大小</th><th>好處</th><th>代價</th></tr></thead><tbody>
       <tr><td>tiny-voca</td><td>8 MB（網頁版）</td><td>網頁裡就能跑、可商用</td><td>英文、兩個聲音、有電子味</td></tr>
@@ -297,7 +299,7 @@ node say.mjs "Hello! This is tiny voca." --voice M2 --file tiny-voca.gguf --outp
     </tbody></table></div></details>
   <details data-section="more" id="more"><summary><b>延伸探索與跨集組合</b><span>社群移植、其他小模型、跟第 001 集接起來</span></summary><div class="body">
     <ul>
-      <li><a href="https://github.com/n4ze3m/tiny-voca#community">tiny-voca 社群清單</a>：一個月內有 40 多個語言與 App，包括兩個中文版（tiny-voca-zh）。</li>
+      <li><a href="https://github.com/n4ze3m/tiny-voca#community">tiny-voca 社群清單</a>：一個月內近 50 個社群語言版（約 30 種語言）與一串 App，包括兩個中文版（tiny-voca-zh）。</li>
       <li><a href="https://huggingface.co/n4ze3m/tiny-voca">模型卡</a>：訓練資料、9.56 美元的成本拆解、排行榜成績。</li>
       <li>跨集組合：<a href="../ep-001-ocria-nano/">第 001 集「截表」</a>把截圖讀成表格；兩個接起來，就能把一張英文投影片截圖直接念成旁白。</li>
     </ul></div></details>

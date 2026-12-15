@@ -93,7 +93,7 @@
  {
   "runId": "20261215-0946",
   "startedAt": "2026-12-15T09:46:01+08:00",
-  "endedAt": "2026-12-15T10:14:38+08:00",
+  "endedAt": "2026-12-15T10:20:39+08:00",
   "status": "ok",
   "episode": "ep-003",
   "note": "",
@@ -105,7 +105,9 @@
    "register": "pass",
    "build": "pass",
    "review": "pass",
-   "design": "pass"
+   "design": "pass",
+   "publish": "pass",
+   "live": "pass"
   },
   "review": {
    "content": {
@@ -118,19 +120,19 @@
      "新穎與價值": 4,
      "原創與有趣": 4
     },
-    "rounds": 2,
-    "mustFix": 2,
-    "fixed": 4
+    "rounds": 3,
+    "mustFix": 4,
+    "fixed": 6
    },
    "design": {
     "verdict": "revise",
     "scores": {
-     "一眼抓重點": 3,
+     "一眼抓重點": 4,
      "設計與完成度": 4
     },
-    "rounds": 2,
-    "mustFix": 8,
-    "fixed": 4
+    "rounds": 3,
+    "mustFix": 10,
+    "fixed": 5
    }
   }
  }

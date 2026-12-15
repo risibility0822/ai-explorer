@@ -13,7 +13,7 @@
 | E5 | article | Satyajit Ghana：Three small TTS models | https://ai.satyajit.si/articles/tiny-tts-roundup | 2026-11-16（11-23 更新） | 用 Whisper 回聽幾乎全對；適合「瀏覽器分頁或手機」裡要一個清楚英文聲音的情況 |
 | E6 | competitor | ElevenLabs 價目 | https://elevenlabs.io/pricing | 2026-12-15 讀 | 1 字元＝1 點數；免費 10k 點數沒有商用授權，Starter 每月 6 美元 30k |
 | E7 | competitor | Narakeet 價目 | https://www.narakeet.com/docs/pricing/ | 2026-12-15 讀 | 6 美元 30 分鐘（每分鐘 0.2 美元）；免費帳號不能商用 |
-| E8 | dependents | tiny-voca README 社群清單 | https://github.com/n4ze3m/tiny-voca#community | 2026-12-06 | 一個月內 40 多個語言移植與 App：CopySpeech、Tiny Reader（網頁朗讀）、OpenAI 相容伺服器，大家想把它接進自己的工具 |
+| E8 | dependents | tiny-voca README 社群清單 | https://github.com/n4ze3m/tiny-voca#community | 2026-12-06 | 一個月內近 50 個社群語言版（約 30 種語言）與 App：CopySpeech、Tiny Reader（網頁朗讀）、OpenAI 相容伺服器，大家想把它接進自己的工具 |
 
 ## 需求整理
 

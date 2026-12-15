@@ -45,6 +45,16 @@ def check(page):
     cap = page.locator("#demoCap .demo-line").inner_text()
     assert " " in cap.strip() and len(cap.split()) >= 2, f"字幕條的字之間要有空格：{cap!r}"
     log.append(f"字幕條（2 秒處）：{cap}")
+    with page.expect_download() as d0:
+        page.locator("#dlSrt").click()
+    srt0 = Path(d0.value.path()).read_text(encoding="utf-8")
+    assert "$499." in srt0, f"字幕要照講稿原本的寫法顯示 $499：{srt0[:300]}"
+    wave = page.evaluate("""() => { const c = document.querySelector('#demoWave'); if (c.hidden) return null;
+      const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let ink = 0; const rows = new Set();
+      for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 0) { ink++; rows.add(Math.floor(i / 4 / c.width)); }
+      return { ink, rows: rows.size, h: c.height }; }""")
+    assert wave and wave["rows"] > wave["h"] * 0.5, f"生成後聲波應該畫出來（不是一條平線）：{wave}"
+    log.append(f"字幕照原文顯示 $499；聲波佔 {wave['rows']}/{wave['h']} 列")
     log.append(f"預設範例：{r0['seconds']:.1f} 秒聲音，算了 {r0['compute']:.1f} 秒，{r0['cues']} 條字幕")
 
     page.locator("#demo [data-sample]", has_text="科技新聞").click()
