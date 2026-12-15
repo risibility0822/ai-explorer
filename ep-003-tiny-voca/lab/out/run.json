@@ -1,0 +1,4796 @@
+{
+ "summary": {
+  "node": "v26.15.0",
+  "loadMs": 313,
+  "sentences": 60,
+  "audioSeconds": 215.9,
+  "computeSeconds": 30.6,
+  "timesRealTime": 7.1,
+  "allAligned": true,
+  "date": "2026-12-15T02:09:40.609Z"
+ },
+ "rows": [
+  {
+   "id": "p01",
+   "kind": "plain",
+   "voice": "M2",
+   "text": "Welcome back to the channel. Today we are going to build a tiny weather station.",
+   "seconds": 4.542666666666666,
+   "ms": 638.225013,
+   "rtf": 7.117656898644094,
+   "aligned": true,
+   "guessed": [],
+   "words": [
+    {
+     "text": "welcome",
+     "guessed": false,
+     "start": 0.224,
+     "end": 0.597
+    },
+    {
+     "text": "back",
+     "guessed": false,
+     "start": 0.597,
+     "end": 0.832
+    },
+    {
+     "text": "to",
+     "guessed": false,
+     "start": 0.832,
+     "end": 0.928
+    },
+    {
+     "text": "the",
+     "guessed": false,
+     "start": 0.928,
+     "end": 1.045
+    },
+    {
+     "text": "channel",
+     "guessed": false,
+     "start": 1.045,
+     "end": 1.451
+    },
+    {
+     "text": "today",
+     "guessed": false,
+     "start": 1.914,
+     "end": 2.223
+    },
+    {
+     "text": "we",
+     "guessed": false,
+     "start": 2.223,
+     "end": 2.351
+    },
+    {
+     "text": "are",
+     "guessed": false,
+     "start": 2.351,
+     "end": 2.469
+    },
+    {
+     "text": "going",
+     "guessed": false,
+     "start": 2.469,
+     "end": 2.693
+    },
+    {
+     "text": "to",
+     "guessed": false,
+     "start": 2.693,
+     "end": 2.831
+    },
+    {
+     "text": "build",
+     "guessed": false,
+     "start": 2.831,
+     "end": 3.055
+    },
+    {
+     "text": "a",
+     "guessed": false,
+     "start": 3.055,
+     "end": 3.151
+    },
+    {
+     "text": "tiny",
+     "guessed": false,
+     "start": 3.151,
+     "end": 3.525
+    },
+    {
+     "text": "weather",
+     "guessed": false,
+     "start": 3.525,
+     "end": 3.781
+    },
+    {
+     "text": "station",
+     "guessed": false,
+     "start": 3.781,
+     "end": 4.261
+    }
+   ]
+  },
+  {
+   "id": "p02",
+   "kind": "plain",
+   "voice": "M2",
+   "text": "First, cut the wood into four equal pieces and sand the edges.",
+   "seconds": 3.738,
+   "ms": 526.2829849999999,
+   "rtf": 7.102642697065345,
+   "aligned": true,
+   "guessed": [],
+   "words": [
+    {
+     "text": "first",
+     "guessed": false,
+     "start": 0.224,
+     "end": 0.629
+    },
+    {
+     "text": "cut",
+     "guessed": false,
+     "start": 0.8,
+     "end": 0.96
+    },
+    {
+     "text": "the",
+     "guessed": false,
+     "start": 0.96,
+     "end": 1.067
+    },
+    {
+     "text": "wood",
+     "guessed": false,
+     "start": 1.067,
+     "end": 1.248
+    },
+    {
+     "text": "into",
+     "guessed": false,
+     "start": 1.248,
+     "end": 1.483
+    },
+    {
+     "text": "four",
+     "guessed": false,
+     "start": 1.483,
+     "end": 1.749
+    },
+    {
+     "text": "equal",
+     "guessed": false,
+     "start": 1.749,
+     "end": 2.037
+    },
+    {
+     "text": "pieces",
+     "guessed": false,
+     "start": 2.037,
+     "end": 2.475
+    },
+    {
+     "text": "and",
+     "guessed": false,
+     "start": 2.475,
+     "end": 2.603
+    },
+    {
+     "text": "sand",
+     "guessed": false,
+     "start": 2.603,
+     "end": 2.901
+    },
+    {
+     "text": "the",
+     "guessed": false,
+     "start": 2.901,
+     "end": 3.019
+    },
+    {
+     "text": "edges",
+     "guessed": false,
+     "start": 3.019,
+     "end": 3.435
+    }
+   ]
+  },
+  {
+   "id": "p03",
+   "kind": "plain",
+   "voice": "M2",
+   "text": "If you only remember one thing from this video, remember to save your work often.",
+   "seconds": 4.058,
+   "ms": 593.2166889999999,
+   "rtf": 6.840670660902462,
+   "aligned": true,
+   "guessed": [],
+   "words": [
+    {
+     "text": "if",
+     "guessed": false,
+     "start": 0.203,
+     "end": 0.331
+    },
+    {
+     "text": "you",
+     "guessed": false,
+     "start": 0.331,
+     "end": 0.491
+    },
+    {
+     "text": "only",
+     "guessed": false,
+     "start": 0.491,
+     "end": 0.747
+    },
+    {
+     "text": "remember",
+     "guessed": false,
+     "start": 0.747,
+     "end": 1.163
+    },
+    {
+     "text": "one",
+     "guessed": false,
+     "start": 1.163,
+     "end": 1.387
+    },
+    {
+     "text": "thing",
+     "guessed": false,
+     "start": 1.387,
+     "end": 1.579
+    },
+    {
+     "text": "from",
+     "guessed": false,
+     "start": 1.579,
+     "end": 1.728
+    },
+    {
+     "text": "this",
+     "guessed": false,
+     "start": 1.728,
+     "end": 1.931
+    },
+    {
+     "text": "video",
+     "guessed": false,
+     "start": 1.931,
+     "end": 2.368
+    },
+    {
+     "text": "remember",
+     "guessed": false,
+     "start": 2.368,
+     "end": 2.72
+    },
+    {
+     "text": "to",
+     "guessed": false,
+     "start": 2.72,
+     "end": 2.837
+    },
+    {
+     "text": "save",
+     "guessed": false,
+     "start": 2.837,
+     "end": 3.104
+    },
+    {
+     "text": "your",
+     "guessed": false,
+     "start": 3.104,
+     "end": 3.243
+    },
+    {
+     "text": "work",
+     "guessed": false,
+     "start": 3.243,
+     "end": 3.477
+    },
+    {
+     "text": "often",
+     "guessed": false,
+     "start": 3.477,
+     "end": 3.808
+    }
+   ]
+  },
+  {
+   "id": "p04",
+   "kind": "plain",
+   "voice": "M2",
+   "text": "The battery lasts about two days, which is longer than I expected.",
+   "seconds": 3.780666666666667,
+   "ms": 538.7286630000003,
+   "rtf": 7.017756667360883,
+   "aligned": true,
+   "guessed": [],
+   "words": [
+    {
+     "text": "the",
+     "guessed": false,
+     "start": 0.203,
+     "end": 0.331
+    },
+    {
+     "text": "battery",
+     "guessed": false,
+     "start": 0.331,
+     "end": 0.736
+    },
+    {
+     "text": "lasts",
+     "guessed": false,
+     "start": 0.736,
+     "end": 1.056
+    },
+    {
+     "text": "about",
+     "guessed": false,
+     "start": 1.056,
+     "end": 1.323
+    },
+    {
+     "text": "two",
+     "guessed": false,
+     "start": 1.323,
+     "end": 1.547
+    },
+    {
+     "text": "days",
+     "guessed": false,
+     "start": 1.547,
+     "end": 1.984
+    },
+    {
+     "text": "which",
+     "guessed": false,
+     "start": 1.984,
+     "end": 2.133
+    },
+    {
+     "text": "is",
+     "guessed": false,
+     "start": 2.133,
+     "end": 2.293
+    },
+    {
+     "text": "longer",
+     "guessed": false,
+     "start": 2.293,
+     "end": 2.645
+    },
+    {
+     "text": "than",
+     "guessed": false,
+     "start": 2.645,
+     "end": 2.784
+    },
+    {
+     "text": "i",
+     "guessed": false,
+     "start": 2.784,
+     "end": 2.88
+    },
+    {
+     "text": "expected",
+     "guessed": false,
+     "start": 2.88,
+     "end": 3.477
+    }
+   ]
+  },
+  {
+   "id": "p05",
+   "kind": "plain",
+   "voice": "M2",
+   "text": "Let me know in the comments what you want to see next week.",
+   "seconds": 2.8953333333333333,
+   "ms": 391.99779899999976,
+   "rtf": 7.386095893189785,
+   "aligned": true,
+   "guessed": [],
+   "words": [
+    {
+     "text": "let",
+     "guessed": false,
+     "start": 0.213,
+     "end": 0.395
+    },
+    {
+     "text": "me",
+     "guessed": false,
+     "start": 0.395,
+     "end": 0.544
+    },
+    {
+     "text": "know",
+     "guessed": false,
+     "start": 0.544,
+     "end": 0.725
+    },
+    {
+     "text": "in the",
+     "guessed": false,
+     "start": 0.725,
+     "end": 0.896
+    },
+    {
+     "text": "comments",
+     "guessed": false,
+     "start": 0.896,
+     "end": 1.301
+    },
+    {
+     "text": "what",
+     "guessed": false,
+     "start": 1.301,
+     "end": 1.451
+    },
+    {
+     "text": "you",
+     "guessed": false,
+     "start": 1.451,
+     "end": 1.557
+    },
+    {
+     "text": "want",
+     "guessed": false,
+     "start": 1.557,
+     "end": 1.717
+    },
+    {
+     "text": "to",
+     "guessed": false,
+     "start": 1.717,
+     "end": 1.824
+    },
+    {
+     "text": "see",
+     "guessed": false,
+     "start": 1.824,
+     "end": 2.016
+    },
+    {
+     "text": "next",
+     "guessed": false,
+     "start": 2.016,
+     "end": 2.293
+    },
+    {
+     "text": "week",
+     "guessed": false,
+     "start": 2.293,
+     "end": 2.592
+    }
+   ]
+  },
+  {
+   "id": "p06",
+   "kind": "plain",
+   "voice": "M2",
+   "text": "This recipe takes thirty minutes and serves four people.",
+   "seconds": 3.194,
+   "ms": 433.99619600000005,
+   "rtf": 7.35951151055711,
+   "aligned": true,
+   "guessed": [],
+   "words": [
+    {
+     "text": "this",
+     "guessed": false,
+     "start": 0.203,
+     "end": 0.437
+    },
+    {
+     "text": "recipe",
+     "guessed": false,
+     "start": 0.437,
+     "end": 0.853
+    },
+    {
+     "text": "takes",
+     "guessed": false,
+     "start": 0.853,
+     "end": 1.184
+    },
+    {
+     "text": "thirty",
+     "guessed": false,
+     "start": 1.184,
+     "end": 1.461
+    },
+    {
+     "text": "minutes",
+     "guessed": false,
+     "start": 1.461,
+     "end": 1.781
+    },
+    {
+     "text": "and",
+     "guessed": false,
+     "start": 1.781,
+     "end": 1.909
+    },
+    {
+     "text": "serves",
+     "guessed": false,
+     "start": 1.909,
+     "end": 2.293
+    },
+    {
+     "text": "four",
+     "guessed": false,
+     "start": 2.293,
+     "end": 2.507
+    },
+    {
+     "text": "people",
+     "guessed": false,
+     "start": 2.507,
+     "end": 2.901
+    }
+   ]
+  },
+  {
+   "id": "p07",
+   "kind": "plain",
+   "voice": "M2",
+   "text": "Turn the oven down a little if the top starts to burn.",
+   "seconds": 3.0126666666666666,
+   "ms": 401.28045199999997,
+   "rtf": 7.507633755024446,
+   "aligned": true,
+   "guessed": [],
+   "words": [
+    {
+     "text": "turn",
+     "guessed": false,
+     "start": 0.213,
+     "end": 0.448
+    },
+    {
+     "text": "the",
+     "guessed": false,
+     "start": 0.448,
+     "end": 0.597
+    },
+    {
+     "text": "oven",
+     "guessed": false,
+     "start": 0.597,
+     "end": 0.821
+    },
+    {
+     "text": "down",
+     "guessed": false,
+     "start": 0.821,
+     "end": 1.045
+    },
+    {
+     "text": "a",
+     "guessed": false,
+     "start": 1.045,
+     "end": 1.131
+    },
+    {
+     "text": "little",
+     "guessed": false,
+     "start": 1.131,
+     "end": 1.387
+    },
+    {
+     "text": "if",
+     "guessed": false,
+     "start": 1.387,
+     "end": 1.504
+    },
+    {
+     "text": "the",
+     "guessed": false,
+     "start": 1.504,
+     "end": 1.611
+    },
+    {
+     "text": "top",
+     "guessed": false,
+     "start": 1.611,
+     "end": 1.877
+    },
+    {
+     "text": "starts",
+     "guessed": false,
+     "start": 1.877,
+     "end": 2.24
+    },
+    {
+     "text": "to",
+     "guessed": false,
+     "start": 2.24,
+     "end": 2.368
+    },
+    {
+     "text": "burn",
+     "guessed": false,
+     "start": 2.368,
+     "end": 2.72
+    }
+   ]
+  },
+  {
+   "id": "p08",
+   "kind": "plain",
+   "voice": "M2",
+   "text": "Our team shipped the new version on Monday morning.",
+   "seconds": 2.703333333333333,
+   "ms": 354.269945,
+   "rtf": 7.630715987870021,
+   "aligned": true,
+   "guessed": [],
+   "words": [
+    {
+     "text": "our",
+     "guessed": false,
+     "start": 0.245,
+     "end": 0.416
+    },
+    {
+     "text": "team",
+     "guessed": false,
+     "start": 0.416,
+     "end": 0.693
+    },
+    {
+     "text": "shipped",
+     "guessed": false,
+     "start": 0.693,
+     "end": 0.939
+    },
+    {
+     "text": "the",
+     "guessed": false,
+     "start": 0.939,
+     "end": 1.045
+    },
+    {
+     "text": "new",
+     "guessed": false,
+     "start": 1.045,
+     "end": 1.237
+    },
+    {
+     "text": "version",
+     "guessed": false,
+     "start": 1.237,
+     "end": 1.557
+    },
+    {
+     "text": "on",
+     "guessed": false,
+     "start": 1.557,
+     "end": 1.707
+    },
+    {
+     "text": "monday",
+     "guessed": false,
+     "start": 1.707,
+     "end": 2.016
+    },
+    {
+     "text": "morning",
+     "guessed": false,
+     "start": 2.016,
+     "end": 2.4
+    }
+   ]
+  },
+  {
+   "id": "p09",
+   "kind": "plain",
+   "voice": "M2",
+   "text": "Please read the safety notes before you plug anything in.",
+   "seconds": 2.9166666666666665,
+   "ms": 385.0548119999994,
+   "rtf": 7.574679177536602,
+   "aligned": true,
+   "guessed": [],
+   "words": [
+    {
+     "text": "please",
+     "guessed": false,
+     "start": 0.171,
+     "end": 0.48
+    },
+    {
+     "text": "read",
+     "guessed": false,
+     "start": 0.48,
+     "end": 0.661
+    },
+    {
+     "text": "the",
+     "guessed": false,
+     "start": 0.661,
+     "end": 0.768
+    },
+    {
+     "text": "safety",
+     "guessed": false,
+     "start": 0.768,
+     "end": 1.163
+    },
+    {
+     "text": "notes",
+     "guessed": false,
+     "start": 1.163,
+     "end": 1.429
+    },
+    {
+     "text": "before",
+     "guessed": false,
+     "start": 1.429,
+     "end": 1.696
+    },
+    {
+     "text": "you",
+     "guessed": false,
+     "start": 1.696,
+     "end": 1.824
+    },
+    {
+     "text": "plug",
+     "guessed": false,
+     "start": 1.824,
+     "end": 2.091
+    },
+    {
+     "text": "anything",
+     "guessed": false,
+     "start": 2.091,
+     "end": 2.443
+    },
+    {
+     "text": "in",
+     "guessed": false,
+     "start": 2.443,
+     "end": 2.667
+    }
+   ]
+  },
+  {
+   "id": "p10",
+   "kind": "plain",
+   "voice": "M2",
+   "text": "Thanks for watching, and see you in the next one.",
+   "seconds": 2.5966666666666667,
+   "ms": 331.3920870000002,
+   "rtf": 7.835632679626008,
+   "aligned": true,
+   "guessed": [],
+   "words": [
+    {
+     "text": "thanks",
+     "guessed": false,
+     "start": 0.181,
+     "end": 0.469
+    },
+    {
+     "text": "for",
+     "guessed": false,
+     "start": 0.469,
+     "end": 0.619
+    },
+    {
+     "text": "watching",
+     "guessed": false,
+     "start": 0.619,
+     "end": 1.131
+    },
+    {
+     "text": "and",
+     "guessed": false,
+     "start": 1.131,
+     "end": 1.259
+    },
+    {
+     "text": "see",
+     "guessed": false,
+     "start": 1.259,
+     "end": 1.461
+    },
+    {
+     "text": "you",
+     "guessed": false,
+     "start": 1.461,
+     "end": 1.589
+    },
+    {
+     "text": "in the",
+     "guessed": false,
+     "start": 1.589,
+     "end": 1.771
+    },
+    {
+     "text": "next",
+     "guessed": false,
+     "start": 1.771,
+     "end": 2.048
+    },
+    {
+     "text": "one",
+     "guessed": false,
+     "start": 2.048,
+     "end": 2.315
+    }
+   ]
+  },
+  {
+   "id": "n01",
+   "kind": "numbers",
+   "voice": "M2",
+   "text": "The kit costs $49.99 and ships on March 3rd, 2027.",
+   "seconds": 5.252666666666666,
+   "ms": 881.4477939999997,
+   "rtf": 5.959135302648075,
+   "aligned": true,
+   "guessed": [],
+   "words": [
+    {
+     "text": "the",
+     "guessed": false,
+     "start": 0.213,
+     "end": 0.32
+    },
+    {
+     "text": "kit",
+     "guessed": false,
+     "start": 0.32,
+     "end": 0.544
+    },
+    {
+     "text": "costs",
+     "guessed": false,
+     "start": 0.544,
+     "end": 0.939
+    },
+    {
+     "text": "forty",
+     "guessed": false,
+     "start": 0.939,
+     "end": 1.216
+    },
+    {
+     "text": "nine",
+     "guessed": false,
+     "start": 1.216,
+     "end": 1.493
+    },
+    {
+     "text": "dollars",
+     "guessed": false,
+     "start": 1.493,
+     "end": 1.877
+    },
+    {
+     "text": "and",
+     "guessed": false,
+     "start": 1.877,
+     "end": 2.005
+    },
+    {
+     "text": "ninety",
+     "guessed": false,
+     "start": 2.005,
+     "end": 2.293
+    },
+    {
+     "text": "nine",
+     "guessed": false,
+     "start": 2.293,
+     "end": 2.539
+    },
+    {
+     "text": "cents",
+     "guessed": false,
+     "start": 2.539,
+     "end": 2.827
+    },
+    {
+     "text": "and",
+     "guessed": false,
+     "start": 2.827,
+     "end": 2.965
+    },
+    {
+     "text": "ships",
+     "guessed": false,
+     "start": 2.965,
+     "end": 3.275
+    },
+    {
+     "text": "on",
+     "guessed": false,
+     "start": 3.275,
+     "end": 3.435
+    },
+    {
+     "text": "march",
+     "guessed": false,
+     "start": 3.435,
+     "end": 3.755
+    },
+    {
+     "text": "third",
+     "guessed": false,
+     "start": 3.755,
+     "end": 4
+    },
+    {
+     "text": "twenty",
+     "guessed": false,
+     "start": 4,
+     "end": 4.309
+    },
+    {
+     "text": "twenty",
+     "guessed": false,
+     "start": 4.309,
+     "end": 4.619
+    },
+    {
+     "text": "seven",
+     "guessed": false,
+     "start": 4.619,
+     "end": 4.981
+    }
+   ]
+  },
+  {
+   "id": "n02",
+   "kind": "numbers",
+   "voice": "M2",
+   "text": "We tested it at 3:30 pm with a 12 V supply and 2.5 A of current.",
+   "seconds": 4.954,
+   "ms": 865.9715930000002,
+   "rtf": 5.7207419273856,
+   "aligned": true,
+   "guessed": [],
+   "words": [
+    {
+     "text": "we",
+     "guessed": false,
+     "start": 0.203,
+     "end": 0.331
+    },
+    {
+     "text": "tested",
+     "guessed": false,
+     "start": 0.331,
+     "end": 0.715
+    },
+    {
+     "text": "it",
+     "guessed": false,
+     "start": 0.715,
+     "end": 0.811
+    },
+    {
+     "text": "at",
+     "guessed": false,
+     "start": 0.811,
+     "end": 0.949
+    },
+    {
+     "text": "three",
+     "guessed": false,
+     "start": 0.949,
+     "end": 1.216
+    },
+    {
+     "text": "thirty",
+     "guessed": false,
+     "start": 1.216,
+     "end": 1.536
+    },
+    {
+     "text": "pm",
+     "guessed": false,
+     "start": 1.536,
+     "end": 1.888
+    },
+    {
+     "text": "with",
+     "guessed": false,
+     "start": 1.888,
+     "end": 2.005
+    },
+    {
+     "text": "a",
+     "guessed": false,
+     "start": 2.005,
+     "end": 2.101
+    },
+    {
+     "text": "twelve",
+     "guessed": false,
+     "start": 2.101,
+     "end": 2.475
+    },
+    {
+     "text": "volts",
+     "guessed": false,
+     "start": 2.475,
+     "end": 2.763
+    },
+    {
+     "text": "supply",
+     "guessed": false,
+     "start": 2.763,
+     "end": 3.328
+    },
+    {
+     "text": "and",
+     "guessed": false,
+     "start": 3.328,
+     "end": 3.445
+    },
+    {
+     "text": "two",
+     "guessed": false,
+     "start": 3.445,
+     "end": 3.659
+    },
+    {
+     "text": "point",
+     "guessed": false,
+     "start": 3.659,
+     "end": 3.925
+    },
+    {
+     "text": "five",
+     "guessed": false,
+     "start": 3.925,
+     "end": 4.16
+    },
+    {
+     "text": "a",
+     "guessed": false,
+     "start": 4.16,
+     "end": 4.224
+    },
+    {
+     "text": "of",
+     "guessed": false,
+     "start": 4.224,
+     "end": 4.352
+    },
+    {
+     "text": "current",
+     "guessed": false,
+     "start": 4.352,
+     "end": 4.704
+    }
+   ]
+  },
+  {
+   "id": "n03",
+   "kind": "numbers",
+   "voice": "M2",
+   "text": "Chapter 3 starts on p. 45 and ends on p. 61.",
+   "seconds": 4.0473333333333334,
+   "ms": 593.2445370000005,
+   "rtf": 6.822369328170198,
+   "aligned": true,
+   "guessed": [],
+   "words": [
+    {
+     "text": "chapter",
+     "guessed": false,
+     "start": 0.235,
+     "end": 0.661
+    },
+    {
+     "text": "three",
+     "guessed": false,
+     "start": 0.661,
+     "end": 0.885
+    },
+    {
+     "text": "starts",
+     "guessed": false,
+     "start": 0.885,
+     "end": 1.227
+    },
+    {
+     "text": "on",
+     "guessed": false,
+     "start": 1.227,
+     "end": 1.365
+    },
+    {
+     "text": "page",
+     "guessed": false,
+     "start": 1.365,
+     "end": 1.728
+    },
+    {
+     "text": "forty",
+     "guessed": false,
+     "start": 1.728,
+     "end": 2.027
+    },
+    {
+     "text": "five",
+     "guessed": false,
+     "start": 2.027,
+     "end": 2.336
+    },
+    {
+     "text": "and",
+     "guessed": false,
+     "start": 2.336,
+     "end": 2.485
+    },
+    {
+     "text": "ends",
+     "guessed": false,
+     "start": 2.485,
+     "end": 2.699
+    },
+    {
+     "text": "on",
+     "guessed": false,
+     "start": 2.699,
+     "end": 2.848
+    },
+    {
+     "text": "page",
+     "guessed": false,
+     "start": 2.848,
+     "end": 3.157
+    },
+    {
+     "text": "sixty",
+     "guessed": false,
+     "start": 3.157,
+     "end": 3.541
+    },
+    {
+     "text": "one",
+     "guessed": false,
+     "start": 3.541,
+     "end": 3.776
+    }
+   ]
+  },
+  {
+   "id": "n04",
+   "kind": "numbers",
+   "voice": "M2",
+   "text": "Version 2.1 is 40% faster than version 1.8.",
+   "seconds": 4.0473333333333334,
+   "ms": 575.3064679999998,
+   "rtf": 7.035090961872056,
+   "aligned": true,
+   "guessed": [],
+   "words": [
+    {
+     "text": "version",
+     "guessed": false,
+     "start": 0.224,
+     "end": 0.64
+    },
+    {
+     "text": "two",
+     "guessed": false,
+     "start": 0.64,
+     "end": 0.843
+    },
+    {
+     "text": "point",
+     "guessed": false,
+     "start": 0.843,
+     "end": 1.067
+    },
+    {
+     "text": "one",
+     "guessed": false,
+     "start": 1.067,
+     "end": 1.248
+    },
+    {
+     "text": "is",
+     "guessed": false,
+     "start": 1.248,
+     "end": 1.419
+    },
+    {
+     "text": "forty",
+     "guessed": false,
+     "start": 1.419,
+     "end": 1.707
+    },
+    {
+     "text": "percent",
+     "guessed": false,
+     "start": 1.707,
+     "end": 2.101
+    },
+    {
+     "text": "faster",
+     "guessed": false,
+     "start": 2.101,
+     "end": 2.496
+    },
+    {
+     "text": "than",
+     "guessed": false,
+     "start": 2.496,
+     "end": 2.667
+    },
+    {
+     "text": "version",
+     "guessed": false,
+     "start": 2.667,
+     "end": 3.029
+    },
+    {
+     "text": "one",
+     "guessed": false,
+     "start": 3.029,
+     "end": 3.243
+    },
+    {
+     "text": "point",
+     "guessed": false,
+     "start": 3.243,
+     "end": 3.509
+    },
+    {
+     "text": "eight",
+     "guessed": false,
+     "start": 3.509,
+     "end": 3.755
+    }
+   ]
+  },
+  {
+   "id": "n05",
+   "kind": "numbers",
+   "voice": "M2",
+   "text": "Call us at 555-0142 before 9 am.",
+   "seconds": 3.6633333333333336,
+   "ms": 499.56325800000104,
+   "rtf": 7.333071987718772,
+   "aligned": true,
+   "guessed": [],
+   "words": [
+    {
+     "text": "call",
+     "guessed": false,
+     "start": 0.213,
+     "end": 0.416
+    },
+    {
+     "text": "us",
+     "guessed": false,
+     "start": 0.416,
+     "end": 0.533
+    },
+    {
+     "text": "at",
+     "guessed": false,
+     "start": 0.533,
+     "end": 0.683
+    },
+    {
+     "text": "five",
+     "guessed": false,
+     "start": 0.683,
+     "end": 0.939
+    },
+    {
+     "text": "five",
+     "guessed": false,
+     "start": 0.939,
+     "end": 1.216
+    },
+    {
+     "text": "five",
+     "guessed": false,
+     "start": 1.216,
+     "end": 1.6
+    },
+    {
+     "text": "oh",
+     "guessed": false,
+     "start": 1.6,
+     "end": 1.76
+    },
+    {
+     "text": "one",
+     "guessed": false,
+     "start": 1.76,
+     "end": 1.973
+    },
+    {
+     "text": "four",
+     "guessed": false,
+     "start": 1.973,
+     "end": 2.187
+    },
+    {
+     "text": "two",
+     "guessed": false,
+     "start": 2.187,
+     "end": 2.389
+    },
+    {
+     "text": "before",
+     "guessed": false,
+     "start": 2.389,
+     "end": 2.699
+    },
+    {
+     "text": "nine",
+     "guessed": false,
+     "start": 2.699,
+     "end": 2.976
+    },
+    {
+     "text": "am",
+     "guessed": false,
+     "start": 2.976,
+     "end": 3.371
+    }
+   ]
+  },
+  {
+   "id": "n06",
+   "kind": "numbers",
+   "voice": "M2",
+   "text": "The room is 4.5 m wide and 3 m long.",
+   "seconds": 3.5246666666666666,
+   "ms": 496.43665800000053,
+   "rtf": 7.099932307308907,
+   "aligned": true,
+   "guessed": [],
+   "words": [
+    {
+     "text": "the",
+     "guessed": false,
+     "start": 0.192,
+     "end": 0.309
+    },
+    {
+     "text": "room",
+     "guessed": false,
+     "start": 0.309,
+     "end": 0.544
+    },
+    {
+     "text": "is",
+     "guessed": false,
+     "start": 0.544,
+     "end": 0.715
+    },
+    {
+     "text": "four",
+     "guessed": false,
+     "start": 0.715,
+     "end": 0.928
+    },
+    {
+     "text": "point",
+     "guessed": false,
+     "start": 0.928,
+     "end": 1.195
+    },
+    {
+     "text": "five",
+     "guessed": false,
+     "start": 1.195,
+     "end": 1.483
+    },
+    {
+     "text": "meters",
+     "guessed": false,
+     "start": 1.483,
+     "end": 1.845
+    },
+    {
+     "text": "wide",
+     "guessed": false,
+     "start": 1.845,
+     "end": 2.155
+    },
+    {
+     "text": "and",
+     "guessed": false,
+     "start": 2.155,
+     "end": 2.293
+    },
+    {
+     "text": "three",
+     "guessed": false,
+     "start": 2.293,
+     "end": 2.539
+    },
+    {
+     "text": "meters",
+     "guessed": false,
+     "start": 2.539,
+     "end": 2.88
+    },
+    {
+     "text": "long",
+     "guessed": false,
+     "start": 2.88,
+     "end": 3.232
+    }
+   ]
+  },
+  {
+   "id": "x01",
+   "kind": "names",
+   "voice": "M2",
+   "text": "Muhammed Nazeem trained tiny-voca for less than ten dollars.",
+   "seconds": 3.727333333333333,
+   "ms": 535.3857989999997,
+   "rtf": 6.9619577887484,
+   "aligned": true,
+   "guessed": [
+    "nazeem",
+    "voca"
+   ],
+   "words": [
+    {
+     "text": "muhammed",
+     "guessed": false,
+     "start": 0.224,
+     "end": 0.693
+    },
+    {
+     "text": "nazeem",
+     "guessed": true,
+     "start": 0.693,
+     "end": 1.088
+    },
+    {
+     "text": "trained",
+     "guessed": false,
+     "start": 1.088,
+     "end": 1.408
+    },
+    {
+     "text": "tiny-voca",
+     "guessed": true,
+     "start": 1.408,
+     "end": 2.069
+    },
+    {
+     "text": "for",
+     "guessed": false,
+     "start": 2.069,
+     "end": 2.219
+    },
+    {
+     "text": "less",
+     "guessed": false,
+     "start": 2.219,
+     "end": 2.464
+    },
+    {
+     "text": "than",
+     "guessed": false,
+     "start": 2.464,
+     "end": 2.635
+    },
+    {
+     "text": "ten",
+     "guessed": false,
+     "start": 2.635,
+     "end": 2.901
+    },
+    {
+     "text": "dollars",
+     "guessed": false,
+     "start": 2.901,
+     "end": 3.424
+    }
+   ]
+  },
+  {
+   "id": "x02",
+   "kind": "names",
+   "voice": "M2",
+   "text": "Siobhan and Niamh flew from Dublin to Reykjavik.",
+   "seconds": 2.97,
+   "ms": 397.0307300000004,
+   "rtf": 7.480529277922637,
+   "aligned": true,
+   "guessed": [],
+   "words": [
+    {
+     "text": "siobhan",
+     "guessed": false,
+     "start": 0.171,
+     "end": 0.736
+    },
+    {
+     "text": "and",
+     "guessed": false,
+     "start": 0.736,
+     "end": 0.885
+    },
+    {
+     "text": "niamh",
+     "guessed": false,
+     "start": 0.885,
+     "end": 1.227
+    },
+    {
+     "text": "flew",
+     "guessed": false,
+     "start": 1.227,
+     "end": 1.483
+    },
+    {
+     "text": "from",
+     "guessed": false,
+     "start": 1.483,
+     "end": 1.685
+    },
+    {
+     "text": "dublin",
+     "guessed": false,
+     "start": 1.685,
+     "end": 2.016
+    },
+    {
+     "text": "to",
+     "guessed": false,
+     "start": 2.016,
+     "end": 2.144
+    },
+    {
+     "text": "reykjavik",
+     "guessed": false,
+     "start": 2.144,
+     "end": 2.667
+    }
+   ]
+  },
+  {
+   "id": "x03",
+   "kind": "names",
+   "voice": "M2",
+   "text": "We deployed it with Kubernetes, Grafana and Prometheus.",
+   "seconds": 3.386,
+   "ms": 488.79711300000054,
+   "rtf": 6.927209490290087,
+   "aligned": true,
+   "guessed": [
+    "kubernetes",
+    "grafana"
+   ],
+   "words": [
+    {
+     "text": "we",
+     "guessed": false,
+     "start": 0.192,
+     "end": 0.32
+    },
+    {
+     "text": "deployed",
+     "guessed": false,
+     "start": 0.32,
+     "end": 0.757
+    },
+    {
+     "text": "it",
+     "guessed": false,
+     "start": 0.757,
+     "end": 0.853
+    },
+    {
+     "text": "with",
+     "guessed": false,
+     "start": 0.853,
+     "end": 1.013
+    },
+    {
+     "text": "kubernetes",
+     "guessed": true,
+     "start": 1.013,
+     "end": 1.643
+    },
+    {
+     "text": "grafana",
+     "guessed": true,
+     "start": 1.803,
+     "end": 2.272
+    },
+    {
+     "text": "and",
+     "guessed": false,
+     "start": 2.272,
+     "end": 2.411
+    },
+    {
+     "text": "prometheus",
+     "guessed": false,
+     "start": 2.411,
+     "end": 3.093
+    }
+   ]
+  },
+  {
+   "id": "x04",
+   "kind": "names",
+   "voice": "M2",
+   "text": "Qwen, Mistral and DeepSeek released new models this month.",
+   "seconds": 3.3113333333333332,
+   "ms": 460.9294579999987,
+   "rtf": 7.184034944742765,
+   "aligned": true,
+   "guessed": [
+    "qwen"
+   ],
+   "words": [
+    {
+     "text": "qwen",
+     "guessed": true,
+     "start": 0.171,
+     "end": 0.533
+    },
+    {
+     "text": "mistral",
+     "guessed": false,
+     "start": 0.533,
+     "end": 0.939
+    },
+    {
+     "text": "and",
+     "guessed": false,
+     "start": 0.939,
+     "end": 1.088
+    },
+    {
+     "text": "deep-seek",
+     "guessed": false,
+     "start": 1.088,
+     "end": 1.568
+    },
+    {
+     "text": "released",
+     "guessed": false,
+     "start": 1.568,
+     "end": 1.973
+    },
+    {
+     "text": "new",
+     "guessed": false,
+     "start": 1.973,
+     "end": 2.155
+    },
+    {
+     "text": "models",
+     "guessed": false,
+     "start": 2.155,
+     "end": 2.485
+    },
+    {
+     "text": "this",
+     "guessed": false,
+     "start": 2.485,
+     "end": 2.709
+    },
+    {
+     "text": "month",
+     "guessed": false,
+     "start": 2.709,
+     "end": 3.019
+    }
+   ]
+  },
+  {
+   "id": "x05",
+   "kind": "names",
+   "voice": "M2",
+   "text": "Open the ONNX file in Netron to see the graph.",
+   "seconds": 2.9806666666666666,
+   "ms": 399.9122759999991,
+   "rtf": 7.4533012501638565,
+   "aligned": true,
+   "guessed": [
+    "netron"
+   ],
+   "words": [
+    {
+     "text": "open",
+     "guessed": false,
+     "start": 0.235,
+     "end": 0.533
+    },
+    {
+     "text": "the",
+     "guessed": false,
+     "start": 0.533,
+     "end": 0.661
+    },
+    {
+     "text": "onnx",
+     "guessed": false,
+     "start": 0.661,
+     "end": 1.163
+    },
+    {
+     "text": "file",
+     "guessed": false,
+     "start": 1.163,
+     "end": 1.429
+    },
+    {
+     "text": "in",
+     "guessed": false,
+     "start": 1.429,
+     "end": 1.568
+    },
+    {
+     "text": "netron",
+     "guessed": true,
+     "start": 1.568,
+     "end": 1.877
+    },
+    {
+     "text": "to",
+     "guessed": false,
+     "start": 1.877,
+     "end": 1.984
+    },
+    {
+     "text": "see",
+     "guessed": false,
+     "start": 1.984,
+     "end": 2.165
+    },
+    {
+     "text": "the",
+     "guessed": false,
+     "start": 2.165,
+     "end": 2.272
+    },
+    {
+     "text": "graph",
+     "guessed": false,
+     "start": 2.272,
+     "end": 2.688
+    }
+   ]
+  },
+  {
+   "id": "x06",
+   "kind": "names",
+   "voice": "M2",
+   "text": "Nguyen moved from Hanoi to Taipei last year.",
+   "seconds": 2.682,
+   "ms": 336.7044330000008,
+   "rtf": 7.965443092339665,
+   "aligned": true,
+   "guessed": [],
+   "words": [
+    {
+     "text": "nguyen",
+     "guessed": false,
+     "start": 0.203,
+     "end": 0.555
+    },
+    {
+     "text": "moved",
+     "guessed": false,
+     "start": 0.555,
+     "end": 0.832
+    },
+    {
+     "text": "from",
+     "guessed": false,
+     "start": 0.832,
+     "end": 0.992
+    },
+    {
+     "text": "hanoi",
+     "guessed": false,
+     "start": 0.992,
+     "end": 1.312
+    },
+    {
+     "text": "to",
+     "guessed": false,
+     "start": 1.312,
+     "end": 1.429
+    },
+    {
+     "text": "taipei",
+     "guessed": false,
+     "start": 1.429,
+     "end": 1.792
+    },
+    {
+     "text": "last",
+     "guessed": false,
+     "start": 1.792,
+     "end": 2.069
+    },
+    {
+     "text": "year",
+     "guessed": false,
+     "start": 2.069,
+     "end": 2.379
+    }
+   ]
+  },
+  {
+   "id": "x07",
+   "kind": "names",
+   "voice": "M2",
+   "text": "The Raspberry Pi talks to the ESP32 over Wi-Fi.",
+   "seconds": 3.5993333333333335,
+   "ms": 501.7027600000001,
+   "rtf": 7.174234667023423,
+   "aligned": true,
+   "guessed": [],
+   "words": [
+    {
+     "text": "the",
+     "guessed": false,
+     "start": 0.171,
+     "end": 0.277
+    },
+    {
+     "text": "raspberry",
+     "guessed": false,
+     "start": 0.277,
+     "end": 0.779
+    },
+    {
+     "text": "pi",
+     "guessed": false,
+     "start": 0.779,
+     "end": 1.024
+    },
+    {
+     "text": "talks",
+     "guessed": false,
+     "start": 1.024,
+     "end": 1.333
+    },
+    {
+     "text": "to",
+     "guessed": false,
+     "start": 1.333,
+     "end": 1.429
+    },
+    {
+     "text": "the",
+     "guessed": false,
+     "start": 1.429,
+     "end": 1.568
+    },
+    {
+     "text": "esp",
+     "guessed": false,
+     "start": 1.568,
+     "end": 1.995
+    },
+    {
+     "text": "thirty",
+     "guessed": false,
+     "start": 1.995,
+     "end": 2.304
+    },
+    {
+     "text": "two",
+     "guessed": false,
+     "start": 2.304,
+     "end": 2.517
+    },
+    {
+     "text": "over",
+     "guessed": false,
+     "start": 2.517,
+     "end": 2.741
+    },
+    {
+     "text": "wi-fi",
+     "guessed": false,
+     "start": 2.741,
+     "end": 3.285
+    }
+   ]
+  },
+  {
+   "id": "x08",
+   "kind": "names",
+   "voice": "M2",
+   "text": "We tried PyTorch, llama.cpp and Ollama on the same laptop.",
+   "seconds": 4.122,
+   "ms": 605.1550519999982,
+   "rtf": 6.811477465778493,
+   "aligned": true,
+   "guessed": [
+    "py",
+    "ollama"
+   ],
+   "words": [
+    {
+     "text": "we",
+     "guessed": false,
+     "start": 0.192,
+     "end": 0.32
+    },
+    {
+     "text": "tried",
+     "guessed": false,
+     "start": 0.32,
+     "end": 0.661
+    },
+    {
+     "text": "py-torch",
+     "guessed": true,
+     "start": 0.661,
+     "end": 1.248
+    },
+    {
+     "text": "llama",
+     "guessed": false,
+     "start": 1.248,
+     "end": 1.579
+    },
+    {
+     "text": "dot",
+     "guessed": false,
+     "start": 1.579,
+     "end": 1.813
+    },
+    {
+     "text": "cpp",
+     "guessed": false,
+     "start": 1.813,
+     "end": 2.368
+    },
+    {
+     "text": "and",
+     "guessed": false,
+     "start": 2.368,
+     "end": 2.496
+    },
+    {
+     "text": "ollama",
+     "guessed": true,
+     "start": 2.496,
+     "end": 2.901
+    },
+    {
+     "text": "on the",
+     "guessed": false,
+     "start": 2.901,
+     "end": 3.104
+    },
+    {
+     "text": "same",
+     "guessed": false,
+     "start": 3.104,
+     "end": 3.371
+    },
+    {
+     "text": "laptop",
+     "guessed": false,
+     "start": 3.371,
+     "end": 3.872
+    }
+   ]
+  },
+  {
+   "id": "x09",
+   "kind": "names",
+   "voice": "M2",
+   "text": "Our café in Xinyi sells boba and gua bao.",
+   "seconds": 2.8846666666666665,
+   "ms": 385.0016479999995,
+   "rtf": 7.492608620383543,
+   "aligned": true,
+   "guessed": [
+    "xinyi",
+    "boba",
+    "gua"
+   ],
+   "words": [
+    {
+     "text": "our",
+     "guessed": false,
+     "start": 0.235,
+     "end": 0.384
+    },
+    {
+     "text": "cafe",
+     "guessed": false,
+     "start": 0.384,
+     "end": 0.736
+    },
+    {
+     "text": "in",
+     "guessed": false,
+     "start": 0.736,
+     "end": 0.864
+    },
+    {
+     "text": "xinyi",
+     "guessed": true,
+     "start": 0.864,
+     "end": 1.205
+    },
+    {
+     "text": "sells",
+     "guessed": false,
+     "start": 1.205,
+     "end": 1.536
+    },
+    {
+     "text": "boba",
+     "guessed": true,
+     "start": 1.536,
+     "end": 1.856
+    },
+    {
+     "text": "and",
+     "guessed": false,
+     "start": 1.856,
+     "end": 1.984
+    },
+    {
+     "text": "gua",
+     "guessed": true,
+     "start": 1.984,
+     "end": 2.229
+    },
+    {
+     "text": "bao",
+     "guessed": false,
+     "start": 2.229,
+     "end": 2.581
+    }
+   ]
+  },
+  {
+   "id": "x10",
+   "kind": "names",
+   "voice": "M2",
+   "text": "Saoirse reviewed the pull request on GitHub.",
+   "seconds": 2.6606666666666667,
+   "ms": 344.05924400000004,
+   "rtf": 7.733164311279677,
+   "aligned": true,
+   "guessed": [
+    "saoirse"
+   ],
+   "words": [
+    {
+     "text": "saoirse",
+     "guessed": true,
+     "start": 0.203,
+     "end": 0.661
+    },
+    {
+     "text": "reviewed",
+     "guessed": false,
+     "start": 0.661,
+     "end": 0.992
+    },
+    {
+     "text": "the",
+     "guessed": false,
+     "start": 0.992,
+     "end": 1.109
+    },
+    {
+     "text": "pull",
+     "guessed": false,
+     "start": 1.109,
+     "end": 1.344
+    },
+    {
+     "text": "request",
+     "guessed": false,
+     "start": 1.344,
+     "end": 1.803
+    },
+    {
+     "text": "on",
+     "guessed": false,
+     "start": 1.803,
+     "end": 1.963
+    },
+    {
+     "text": "github",
+     "guessed": false,
+     "start": 1.963,
+     "end": 2.357
+    }
+   ]
+  },
+  {
+   "id": "x11",
+   "kind": "names",
+   "voice": "M2",
+   "text": "Huggingface hosts the weights, and Cloudflare serves the demo.",
+   "seconds": 3.546,
+   "ms": 507.2913749999989,
+   "rtf": 6.990065620571625,
+   "aligned": true,
+   "guessed": [
+    "huggingface"
+   ],
+   "words": [
+    {
+     "text": "huggingface",
+     "guessed": true,
+     "start": 0.192,
+     "end": 0.8
+    },
+    {
+     "text": "hosts",
+     "guessed": false,
+     "start": 0.8,
+     "end": 1.131
+    },
+    {
+     "text": "the",
+     "guessed": false,
+     "start": 1.131,
+     "end": 1.248
+    },
+    {
+     "text": "weights",
+     "guessed": false,
+     "start": 1.248,
+     "end": 1.696
+    },
+    {
+     "text": "and",
+     "guessed": false,
+     "start": 1.696,
+     "end": 1.824
+    },
+    {
+     "text": "cloudflare",
+     "guessed": false,
+     "start": 1.824,
+     "end": 2.379
+    },
+    {
+     "text": "serves",
+     "guessed": false,
+     "start": 2.379,
+     "end": 2.731
+    },
+    {
+     "text": "the",
+     "guessed": false,
+     "start": 2.731,
+     "end": 2.837
+    },
+    {
+     "text": "demo",
+     "guessed": false,
+     "start": 2.837,
+     "end": 3.243
+    }
+   ]
+  },
+  {
+   "id": "x12",
+   "kind": "names",
+   "voice": "M2",
+   "text": "Dr. Schmidt from Nvidia will speak after lunch.",
+   "seconds": 2.8953333333333333,
+   "ms": 382.617741,
+   "rtf": 7.567169587500474,
+   "aligned": true,
+   "guessed": [],
+   "words": [
+    {
+     "text": "doctor",
+     "guessed": false,
+     "start": 0.192,
+     "end": 0.555
+    },
+    {
+     "text": "schmidt",
+     "guessed": false,
+     "start": 0.555,
+     "end": 0.843
+    },
+    {
+     "text": "from",
+     "guessed": false,
+     "start": 0.843,
+     "end": 1.003
+    },
+    {
+     "text": "nvidia",
+     "guessed": false,
+     "start": 1.003,
+     "end": 1.472
+    },
+    {
+     "text": "will",
+     "guessed": false,
+     "start": 1.472,
+     "end": 1.611
+    },
+    {
+     "text": "speak",
+     "guessed": false,
+     "start": 1.611,
+     "end": 1.952
+    },
+    {
+     "text": "after",
+     "guessed": false,
+     "start": 1.952,
+     "end": 2.208
+    },
+    {
+     "text": "lunch",
+     "guessed": false,
+     "start": 2.208,
+     "end": 2.581
+    }
+   ]
+  },
+  {
+   "id": "h01",
+   "kind": "homographs",
+   "voice": "M2",
+   "text": "They lead the team, but the pipe is made of lead.",
+   "seconds": 2.6393333333333335,
+   "ms": 336.7401120000013,
+   "rtf": 7.83789408887921,
+   "aligned": true,
+   "guessed": [],
+   "words": [
+    {
+     "text": "they",
+     "guessed": false,
+     "start": 0.235,
+     "end": 0.395
+    },
+    {
+     "text": "lead",
+     "guessed": false,
+     "start": 0.395,
+     "end": 0.565
+    },
+    {
+     "text": "the",
+     "guessed": false,
+     "start": 0.565,
+     "end": 0.672
+    },
+    {
+     "text": "team",
+     "guessed": false,
+     "start": 0.672,
+     "end": 1.077
+    },
+    {
+     "text": "but",
+     "guessed": false,
+     "start": 1.077,
+     "end": 1.205
+    },
+    {
+     "text": "the",
+     "guessed": false,
+     "start": 1.205,
+     "end": 1.312
+    },
+    {
+     "text": "pipe",
+     "guessed": false,
+     "start": 1.312,
+     "end": 1.589
+    },
+    {
+     "text": "is",
+     "guessed": false,
+     "start": 1.589,
+     "end": 1.739
+    },
+    {
+     "text": "made",
+     "guessed": false,
+     "start": 1.739,
+     "end": 1.92
+    },
+    {
+     "text": "of",
+     "guessed": false,
+     "start": 1.92,
+     "end": 2.048
+    },
+    {
+     "text": "lead",
+     "guessed": false,
+     "start": 2.048,
+     "end": 2.347
+    }
+   ]
+  },
+  {
+   "id": "h02",
+   "kind": "homographs",
+   "voice": "M2",
+   "text": "Please record the record before you close the window.",
+   "seconds": 2.778,
+   "ms": 361.84701999999925,
+   "rtf": 7.677277541210664,
+   "aligned": true,
+   "guessed": [],
+   "words": [
+    {
+     "text": "please",
+     "guessed": false,
+     "start": 0.171,
+     "end": 0.437
+    },
+    {
+     "text": "record",
+     "guessed": false,
+     "start": 0.437,
+     "end": 0.789
+    },
+    {
+     "text": "the",
+     "guessed": false,
+     "start": 0.789,
+     "end": 0.907
+    },
+    {
+     "text": "record",
+     "guessed": false,
+     "start": 0.907,
+     "end": 1.227
+    },
+    {
+     "text": "before",
+     "guessed": false,
+     "start": 1.227,
+     "end": 1.504
+    },
+    {
+     "text": "you",
+     "guessed": false,
+     "start": 1.504,
+     "end": 1.632
+    },
+    {
+     "text": "close",
+     "guessed": false,
+     "start": 1.632,
+     "end": 1.952
+    },
+    {
+     "text": "the",
+     "guessed": false,
+     "start": 1.952,
+     "end": 2.069
+    },
+    {
+     "text": "window",
+     "guessed": false,
+     "start": 2.069,
+     "end": 2.485
+    }
+   ]
+  },
+  {
+   "id": "p01",
+   "kind": "plain",
+   "voice": "F2",
+   "text": "Welcome back to the channel. Today we are going to build a tiny weather station.",
+   "seconds": 4.969333333333333,
+   "ms": 921.9936710000002,
+   "rtf": 5.389769463323498,
+   "aligned": true,
+   "guessed": [],
+   "words": [
+    {
+     "text": "welcome",
+     "guessed": false,
+     "start": 0.267,
+     "end": 0.683
+    },
+    {
+     "text": "back",
+     "guessed": false,
+     "start": 0.683,
+     "end": 0.928
+    },
+    {
+     "text": "to",
+     "guessed": false,
+     "start": 0.928,
+     "end": 1.035
+    },
+    {
+     "text": "the",
+     "guessed": false,
+     "start": 1.035,
+     "end": 1.152
+    },
+    {
+     "text": "channel",
+     "guessed": false,
+     "start": 1.152,
+     "end": 1.611
+    },
+    {
+     "text": "today",
+     "guessed": false,
+     "start": 2.117,
+     "end": 2.447
+    },
+    {
+     "text": "we",
+     "guessed": false,
+     "start": 2.447,
+     "end": 2.575
+    },
+    {
+     "text": "are",
+     "guessed": false,
+     "start": 2.575,
+     "end": 2.693
+    },
+    {
+     "text": "going",
+     "guessed": false,
+     "start": 2.693,
+     "end": 2.938
+    },
+    {
+     "text": "to",
+     "guessed": false,
+     "start": 2.938,
+     "end": 3.077
+    },
+    {
+     "text": "build",
+     "guessed": false,
+     "start": 3.077,
+     "end": 3.311
+    },
+    {
+     "text": "a",
+     "guessed": false,
+     "start": 3.311,
+     "end": 3.407
+    },
+    {
+     "text": "tiny",
+     "guessed": false,
+     "start": 3.407,
+     "end": 3.802
+    },
+    {
+     "text": "weather",
+     "guessed": false,
+     "start": 3.802,
+     "end": 4.069
+    },
+    {
+     "text": "station",
+     "guessed": false,
+     "start": 4.069,
+     "end": 4.655
+    }
+   ]
+  },
+  {
+   "id": "p02",
+   "kind": "plain",
+   "voice": "F2",
+   "text": "First, cut the wood into four equal pieces and sand the edges.",
+   "seconds": 4.0473333333333334,
+   "ms": 684.3115639999996,
+   "rtf": 5.914459942303906,
+   "aligned": true,
+   "guessed": [],
+   "words": [
+    {
+     "text": "first",
+     "guessed": false,
+     "start": 0.267,
+     "end": 0.683
+    },
+    {
+     "text": "cut",
+     "guessed": false,
+     "start": 0.896,
+     "end": 1.056
+    },
+    {
+     "text": "the",
+     "guessed": false,
+     "start": 1.056,
+     "end": 1.173
+    },
+    {
+     "text": "wood",
+     "guessed": false,
+     "start": 1.173,
+     "end": 1.365
+    },
+    {
+     "text": "into",
+     "guessed": false,
+     "start": 1.365,
+     "end": 1.621
+    },
+    {
+     "text": "four",
+     "guessed": false,
+     "start": 1.621,
+     "end": 1.92
+    },
+    {
+     "text": "equal",
+     "guessed": false,
+     "start": 1.92,
+     "end": 2.229
+    },
+    {
+     "text": "pieces",
+     "guessed": false,
+     "start": 2.229,
+     "end": 2.667
+    },
+    {
+     "text": "and",
+     "guessed": false,
+     "start": 2.667,
+     "end": 2.795
+    },
+    {
+     "text": "sand",
+     "guessed": false,
+     "start": 2.795,
+     "end": 3.093
+    },
+    {
+     "text": "the",
+     "guessed": false,
+     "start": 3.093,
+     "end": 3.243
+    },
+    {
+     "text": "edges",
+     "guessed": false,
+     "start": 3.243,
+     "end": 3.744
+    }
+   ]
+  },
+  {
+   "id": "p03",
+   "kind": "plain",
+   "voice": "F2",
+   "text": "If you only remember one thing from this video, remember to save your work often.",
+   "seconds": 4.591333333333333,
+   "ms": 707.9353609999998,
+   "rtf": 6.48552620234679,
+   "aligned": true,
+   "guessed": [],
+   "words": [
+    {
+     "text": "if",
+     "guessed": false,
+     "start": 0.309,
+     "end": 0.437
+    },
+    {
+     "text": "you",
+     "guessed": false,
+     "start": 0.437,
+     "end": 0.619
+    },
+    {
+     "text": "only",
+     "guessed": false,
+     "start": 0.619,
+     "end": 0.907
+    },
+    {
+     "text": "remember",
+     "guessed": false,
+     "start": 0.907,
+     "end": 1.312
+    },
+    {
+     "text": "one",
+     "guessed": false,
+     "start": 1.312,
+     "end": 1.547
+    },
+    {
+     "text": "thing",
+     "guessed": false,
+     "start": 1.547,
+     "end": 1.749
+    },
+    {
+     "text": "from",
+     "guessed": false,
+     "start": 1.749,
+     "end": 1.909
+    },
+    {
+     "text": "this",
+     "guessed": false,
+     "start": 1.909,
+     "end": 2.133
+    },
+    {
+     "text": "video",
+     "guessed": false,
+     "start": 2.133,
+     "end": 2.645
+    },
+    {
+     "text": "remember",
+     "guessed": false,
+     "start": 2.645,
+     "end": 3.051
+    },
+    {
+     "text": "to",
+     "guessed": false,
+     "start": 3.051,
+     "end": 3.168
+    },
+    {
+     "text": "save",
+     "guessed": false,
+     "start": 3.168,
+     "end": 3.456
+    },
+    {
+     "text": "your",
+     "guessed": false,
+     "start": 3.456,
+     "end": 3.605
+    },
+    {
+     "text": "work",
+     "guessed": false,
+     "start": 3.605,
+     "end": 3.872
+    },
+    {
+     "text": "often",
+     "guessed": false,
+     "start": 3.872,
+     "end": 4.288
+    }
+   ]
+  },
+  {
+   "id": "p04",
+   "kind": "plain",
+   "voice": "F2",
+   "text": "The battery lasts about two days, which is longer than I expected.",
+   "seconds": 4.122,
+   "ms": 595.1639709999981,
+   "rtf": 6.925822463806386,
+   "aligned": true,
+   "guessed": [],
+   "words": [
+    {
+     "text": "the",
+     "guessed": false,
+     "start": 0.309,
+     "end": 0.437
+    },
+    {
+     "text": "battery",
+     "guessed": false,
+     "start": 0.437,
+     "end": 0.864
+    },
+    {
+     "text": "lasts",
+     "guessed": false,
+     "start": 0.864,
+     "end": 1.248
+    },
+    {
+     "text": "about",
+     "guessed": false,
+     "start": 1.248,
+     "end": 1.525
+    },
+    {
+     "text": "two",
+     "guessed": false,
+     "start": 1.525,
+     "end": 1.76
+    },
+    {
+     "text": "days",
+     "guessed": false,
+     "start": 1.76,
+     "end": 2.251
+    },
+    {
+     "text": "which",
+     "guessed": false,
+     "start": 2.251,
+     "end": 2.4
+    },
+    {
+     "text": "is",
+     "guessed": false,
+     "start": 2.4,
+     "end": 2.56
+    },
+    {
+     "text": "longer",
+     "guessed": false,
+     "start": 2.56,
+     "end": 2.923
+    },
+    {
+     "text": "than",
+     "guessed": false,
+     "start": 2.923,
+     "end": 3.051
+    },
+    {
+     "text": "i",
+     "guessed": false,
+     "start": 3.051,
+     "end": 3.157
+    },
+    {
+     "text": "expected",
+     "guessed": false,
+     "start": 3.157,
+     "end": 3.797
+    }
+   ]
+  },
+  {
+   "id": "p05",
+   "kind": "plain",
+   "voice": "F2",
+   "text": "Let me know in the comments what you want to see next week.",
+   "seconds": 3.162,
+   "ms": 419.33453200000076,
+   "rtf": 7.540518985925047,
+   "aligned": true,
+   "guessed": [],
+   "words": [
+    {
+     "text": "let",
+     "guessed": false,
+     "start": 0.277,
+     "end": 0.469
+    },
+    {
+     "text": "me",
+     "guessed": false,
+     "start": 0.469,
+     "end": 0.629
+    },
+    {
+     "text": "know",
+     "guessed": false,
+     "start": 0.629,
+     "end": 0.821
+    },
+    {
+     "text": "in the",
+     "guessed": false,
+     "start": 0.821,
+     "end": 1.003
+    },
+    {
+     "text": "comments",
+     "guessed": false,
+     "start": 1.003,
+     "end": 1.472
+    },
+    {
+     "text": "what",
+     "guessed": false,
+     "start": 1.472,
+     "end": 1.621
+    },
+    {
+     "text": "you",
+     "guessed": false,
+     "start": 1.621,
+     "end": 1.739
+    },
+    {
+     "text": "want",
+     "guessed": false,
+     "start": 1.739,
+     "end": 1.92
+    },
+    {
+     "text": "to",
+     "guessed": false,
+     "start": 1.92,
+     "end": 2.037
+    },
+    {
+     "text": "see",
+     "guessed": false,
+     "start": 2.037,
+     "end": 2.261
+    },
+    {
+     "text": "next",
+     "guessed": false,
+     "start": 2.261,
+     "end": 2.56
+    },
+    {
+     "text": "week",
+     "guessed": false,
+     "start": 2.56,
+     "end": 2.859
+    }
+   ]
+  },
+  {
+   "id": "p06",
+   "kind": "plain",
+   "voice": "F2",
+   "text": "This recipe takes thirty minutes and serves four people.",
+   "seconds": 3.482,
+   "ms": 462.5216670000009,
+   "rtf": 7.528295966294684,
+   "aligned": true,
+   "guessed": [],
+   "words": [
+    {
+     "text": "this",
+     "guessed": false,
+     "start": 0.309,
+     "end": 0.555
+    },
+    {
+     "text": "recipe",
+     "guessed": false,
+     "start": 0.555,
+     "end": 1.003
+    },
+    {
+     "text": "takes",
+     "guessed": false,
+     "start": 1.003,
+     "end": 1.333
+    },
+    {
+     "text": "thirty",
+     "guessed": false,
+     "start": 1.333,
+     "end": 1.621
+    },
+    {
+     "text": "minutes",
+     "guessed": false,
+     "start": 1.621,
+     "end": 1.984
+    },
+    {
+     "text": "and",
+     "guessed": false,
+     "start": 1.984,
+     "end": 2.123
+    },
+    {
+     "text": "serves",
+     "guessed": false,
+     "start": 2.123,
+     "end": 2.517
+    },
+    {
+     "text": "four",
+     "guessed": false,
+     "start": 2.517,
+     "end": 2.731
+    },
+    {
+     "text": "people",
+     "guessed": false,
+     "start": 2.731,
+     "end": 3.179
+    }
+   ]
+  },
+  {
+   "id": "p07",
+   "kind": "plain",
+   "voice": "F2",
+   "text": "Turn the oven down a little if the top starts to burn.",
+   "seconds": 3.3113333333333332,
+   "ms": 443.85323600000265,
+   "rtf": 7.460423997749818,
+   "aligned": true,
+   "guessed": [],
+   "words": [
+    {
+     "text": "turn",
+     "guessed": false,
+     "start": 0.309,
+     "end": 0.544
+    },
+    {
+     "text": "the",
+     "guessed": false,
+     "start": 0.544,
+     "end": 0.693
+    },
+    {
+     "text": "oven",
+     "guessed": false,
+     "start": 0.693,
+     "end": 0.96
+    },
+    {
+     "text": "down",
+     "guessed": false,
+     "start": 0.96,
+     "end": 1.195
+    },
+    {
+     "text": "a",
+     "guessed": false,
+     "start": 1.195,
+     "end": 1.291
+    },
+    {
+     "text": "little",
+     "guessed": false,
+     "start": 1.291,
+     "end": 1.568
+    },
+    {
+     "text": "if",
+     "guessed": false,
+     "start": 1.568,
+     "end": 1.696
+    },
+    {
+     "text": "the",
+     "guessed": false,
+     "start": 1.696,
+     "end": 1.803
+    },
+    {
+     "text": "top",
+     "guessed": false,
+     "start": 1.803,
+     "end": 2.08
+    },
+    {
+     "text": "starts",
+     "guessed": false,
+     "start": 2.08,
+     "end": 2.453
+    },
+    {
+     "text": "to",
+     "guessed": false,
+     "start": 2.453,
+     "end": 2.581
+    },
+    {
+     "text": "burn",
+     "guessed": false,
+     "start": 2.581,
+     "end": 2.987
+    }
+   ]
+  },
+  {
+   "id": "p08",
+   "kind": "plain",
+   "voice": "F2",
+   "text": "Our team shipped the new version on Monday morning.",
+   "seconds": 2.938,
+   "ms": 371.78196399999797,
+   "rtf": 7.902481251080852,
+   "aligned": true,
+   "guessed": [],
+   "words": [
+    {
+     "text": "our",
+     "guessed": false,
+     "start": 0.331,
+     "end": 0.512
+    },
+    {
+     "text": "team",
+     "guessed": false,
+     "start": 0.512,
+     "end": 0.8
+    },
+    {
+     "text": "shipped",
+     "guessed": false,
+     "start": 0.8,
+     "end": 1.045
+    },
+    {
+     "text": "the",
+     "guessed": false,
+     "start": 1.045,
+     "end": 1.163
+    },
+    {
+     "text": "new",
+     "guessed": false,
+     "start": 1.163,
+     "end": 1.365
+    },
+    {
+     "text": "version",
+     "guessed": false,
+     "start": 1.365,
+     "end": 1.696
+    },
+    {
+     "text": "on",
+     "guessed": false,
+     "start": 1.696,
+     "end": 1.867
+    },
+    {
+     "text": "monday",
+     "guessed": false,
+     "start": 1.867,
+     "end": 2.197
+    },
+    {
+     "text": "morning",
+     "guessed": false,
+     "start": 2.197,
+     "end": 2.635
+    }
+   ]
+  },
+  {
+   "id": "p09",
+   "kind": "plain",
+   "voice": "F2",
+   "text": "Please read the safety notes before you plug anything in.",
+   "seconds": 3.3753333333333333,
+   "ms": 448.3630379999995,
+   "rtf": 7.52812575360714,
+   "aligned": true,
+   "guessed": [],
+   "words": [
+    {
+     "text": "please",
+     "guessed": false,
+     "start": 0.256,
+     "end": 0.597
+    },
+    {
+     "text": "read",
+     "guessed": false,
+     "start": 0.597,
+     "end": 0.811
+    },
+    {
+     "text": "the",
+     "guessed": false,
+     "start": 0.811,
+     "end": 0.928
+    },
+    {
+     "text": "safety",
+     "guessed": false,
+     "start": 0.928,
+     "end": 1.344
+    },
+    {
+     "text": "notes",
+     "guessed": false,
+     "start": 1.344,
+     "end": 1.632
+    },
+    {
+     "text": "before",
+     "guessed": false,
+     "start": 1.632,
+     "end": 1.931
+    },
+    {
+     "text": "you",
+     "guessed": false,
+     "start": 1.931,
+     "end": 2.08
+    },
+    {
+     "text": "plug",
+     "guessed": false,
+     "start": 2.08,
+     "end": 2.347
+    },
+    {
+     "text": "anything",
+     "guessed": false,
+     "start": 2.347,
+     "end": 2.741
+    },
+    {
+     "text": "in",
+     "guessed": false,
+     "start": 2.741,
+     "end": 3.029
+    }
+   ]
+  },
+  {
+   "id": "p10",
+   "kind": "plain",
+   "voice": "F2",
+   "text": "Thanks for watching, and see you in the next one.",
+   "seconds": 2.874,
+   "ms": 364.5149939999974,
+   "rtf": 7.884449329401305,
+   "aligned": true,
+   "guessed": [],
+   "words": [
+    {
+     "text": "thanks",
+     "guessed": false,
+     "start": 0.267,
+     "end": 0.555
+    },
+    {
+     "text": "for",
+     "guessed": false,
+     "start": 0.555,
+     "end": 0.715
+    },
+    {
+     "text": "watching",
+     "guessed": false,
+     "start": 0.715,
+     "end": 1.227
+    },
+    {
+     "text": "and",
+     "guessed": false,
+     "start": 1.227,
+     "end": 1.376
+    },
+    {
+     "text": "see",
+     "guessed": false,
+     "start": 1.376,
+     "end": 1.589
+    },
+    {
+     "text": "you",
+     "guessed": false,
+     "start": 1.589,
+     "end": 1.717
+    },
+    {
+     "text": "in the",
+     "guessed": false,
+     "start": 1.717,
+     "end": 1.92
+    },
+    {
+     "text": "next",
+     "guessed": false,
+     "start": 1.92,
+     "end": 2.219
+    },
+    {
+     "text": "one",
+     "guessed": false,
+     "start": 2.219,
+     "end": 2.56
+    }
+   ]
+  },
+  {
+   "id": "n01",
+   "kind": "numbers",
+   "voice": "F2",
+   "text": "The kit costs $49.99 and ships on March 3rd, 2027.",
+   "seconds": 5.700666666666667,
+   "ms": 930.7927540000019,
+   "rtf": 6.124528411043749,
+   "aligned": true,
+   "guessed": [],
+   "words": [
+    {
+     "text": "the",
+     "guessed": false,
+     "start": 0.341,
+     "end": 0.459
+    },
+    {
+     "text": "kit",
+     "guessed": false,
+     "start": 0.459,
+     "end": 0.683
+    },
+    {
+     "text": "costs",
+     "guessed": false,
+     "start": 0.683,
+     "end": 1.088
+    },
+    {
+     "text": "forty",
+     "guessed": false,
+     "start": 1.088,
+     "end": 1.397
+    },
+    {
+     "text": "nine",
+     "guessed": false,
+     "start": 1.397,
+     "end": 1.664
+    },
+    {
+     "text": "dollars",
+     "guessed": false,
+     "start": 1.664,
+     "end": 2.091
+    },
+    {
+     "text": "and",
+     "guessed": false,
+     "start": 2.091,
+     "end": 2.219
+    },
+    {
+     "text": "ninety",
+     "guessed": false,
+     "start": 2.219,
+     "end": 2.528
+    },
+    {
+     "text": "nine",
+     "guessed": false,
+     "start": 2.528,
+     "end": 2.795
+    },
+    {
+     "text": "cents",
+     "guessed": false,
+     "start": 2.795,
+     "end": 3.125
+    },
+    {
+     "text": "and",
+     "guessed": false,
+     "start": 3.125,
+     "end": 3.264
+    },
+    {
+     "text": "ships",
+     "guessed": false,
+     "start": 3.264,
+     "end": 3.573
+    },
+    {
+     "text": "on",
+     "guessed": false,
+     "start": 3.573,
+     "end": 3.733
+    },
+    {
+     "text": "march",
+     "guessed": false,
+     "start": 3.733,
+     "end": 4.032
+    },
+    {
+     "text": "third",
+     "guessed": false,
+     "start": 4.032,
+     "end": 4.267
+    },
+    {
+     "text": "twenty",
+     "guessed": false,
+     "start": 4.267,
+     "end": 4.597
+    },
+    {
+     "text": "twenty",
+     "guessed": false,
+     "start": 4.597,
+     "end": 4.907
+    },
+    {
+     "text": "seven",
+     "guessed": false,
+     "start": 4.907,
+     "end": 5.355
+    }
+   ]
+  },
+  {
+   "id": "n02",
+   "kind": "numbers",
+   "voice": "F2",
+   "text": "We tested it at 3:30 pm with a 12 V supply and 2.5 A of current.",
+   "seconds": 5.242,
+   "ms": 813.0099700000028,
+   "rtf": 6.4476454083336545,
+   "aligned": true,
+   "guessed": [],
+   "words": [
+    {
+     "text": "we",
+     "guessed": false,
+     "start": 0.32,
+     "end": 0.459
+    },
+    {
+     "text": "tested",
+     "guessed": false,
+     "start": 0.459,
+     "end": 0.853
+    },
+    {
+     "text": "it",
+     "guessed": false,
+     "start": 0.853,
+     "end": 0.949
+    },
+    {
+     "text": "at",
+     "guessed": false,
+     "start": 0.949,
+     "end": 1.088
+    },
+    {
+     "text": "three",
+     "guessed": false,
+     "start": 1.088,
+     "end": 1.365
+    },
+    {
+     "text": "thirty",
+     "guessed": false,
+     "start": 1.365,
+     "end": 1.664
+    },
+    {
+     "text": "pm",
+     "guessed": false,
+     "start": 1.664,
+     "end": 2.037
+    },
+    {
+     "text": "with",
+     "guessed": false,
+     "start": 2.037,
+     "end": 2.155
+    },
+    {
+     "text": "a",
+     "guessed": false,
+     "start": 2.155,
+     "end": 2.251
+    },
+    {
+     "text": "twelve",
+     "guessed": false,
+     "start": 2.251,
+     "end": 2.645
+    },
+    {
+     "text": "volts",
+     "guessed": false,
+     "start": 2.645,
+     "end": 2.933
+    },
+    {
+     "text": "supply",
+     "guessed": false,
+     "start": 2.933,
+     "end": 3.456
+    },
+    {
+     "text": "and",
+     "guessed": false,
+     "start": 3.456,
+     "end": 3.573
+    },
+    {
+     "text": "two",
+     "guessed": false,
+     "start": 3.573,
+     "end": 3.776
+    },
+    {
+     "text": "point",
+     "guessed": false,
+     "start": 3.776,
+     "end": 4.053
+    },
+    {
+     "text": "five",
+     "guessed": false,
+     "start": 4.053,
+     "end": 4.277
+    },
+    {
+     "text": "a",
+     "guessed": false,
+     "start": 4.277,
+     "end": 4.363
+    },
+    {
+     "text": "of",
+     "guessed": false,
+     "start": 4.363,
+     "end": 4.501
+    },
+    {
+     "text": "current",
+     "guessed": false,
+     "start": 4.501,
+     "end": 4.928
+    }
+   ]
+  },
+  {
+   "id": "n03",
+   "kind": "numbers",
+   "voice": "F2",
+   "text": "Chapter 3 starts on p. 45 and ends on p. 61.",
+   "seconds": 4.399333333333334,
+   "ms": 653.9828959999977,
+   "rtf": 6.726985308394593,
+   "aligned": true,
+   "guessed": [],
+   "words": [
+    {
+     "text": "chapter",
+     "guessed": false,
+     "start": 0.288,
+     "end": 0.715
+    },
+    {
+     "text": "three",
+     "guessed": false,
+     "start": 0.715,
+     "end": 0.939
+    },
+    {
+     "text": "starts",
+     "guessed": false,
+     "start": 0.939,
+     "end": 1.312
+    },
+    {
+     "text": "on",
+     "guessed": false,
+     "start": 1.312,
+     "end": 1.451
+    },
+    {
+     "text": "page",
+     "guessed": false,
+     "start": 1.451,
+     "end": 1.856
+    },
+    {
+     "text": "forty",
+     "guessed": false,
+     "start": 1.856,
+     "end": 2.187
+    },
+    {
+     "text": "five",
+     "guessed": false,
+     "start": 2.187,
+     "end": 2.496
+    },
+    {
+     "text": "and",
+     "guessed": false,
+     "start": 2.496,
+     "end": 2.667
+    },
+    {
+     "text": "ends",
+     "guessed": false,
+     "start": 2.667,
+     "end": 2.891
+    },
+    {
+     "text": "on",
+     "guessed": false,
+     "start": 2.891,
+     "end": 3.04
+    },
+    {
+     "text": "page",
+     "guessed": false,
+     "start": 3.04,
+     "end": 3.349
+    },
+    {
+     "text": "sixty",
+     "guessed": false,
+     "start": 3.349,
+     "end": 3.755
+    },
+    {
+     "text": "one",
+     "guessed": false,
+     "start": 3.755,
+     "end": 4.085
+    }
+   ]
+  },
+  {
+   "id": "n04",
+   "kind": "numbers",
+   "voice": "F2",
+   "text": "Version 2.1 is 40% faster than version 1.8.",
+   "seconds": 4.260666666666666,
+   "ms": 608.3725190000005,
+   "rtf": 7.003384494865165,
+   "aligned": true,
+   "guessed": [],
+   "words": [
+    {
+     "text": "version",
+     "guessed": false,
+     "start": 0.32,
+     "end": 0.693
+    },
+    {
+     "text": "two",
+     "guessed": false,
+     "start": 0.693,
+     "end": 0.885
+    },
+    {
+     "text": "point",
+     "guessed": false,
+     "start": 0.885,
+     "end": 1.152
+    },
+    {
+     "text": "one",
+     "guessed": false,
+     "start": 1.152,
+     "end": 1.323
+    },
+    {
+     "text": "is",
+     "guessed": false,
+     "start": 1.323,
+     "end": 1.504
+    },
+    {
+     "text": "forty",
+     "guessed": false,
+     "start": 1.504,
+     "end": 1.803
+    },
+    {
+     "text": "percent",
+     "guessed": false,
+     "start": 1.803,
+     "end": 2.197
+    },
+    {
+     "text": "faster",
+     "guessed": false,
+     "start": 2.197,
+     "end": 2.592
+    },
+    {
+     "text": "than",
+     "guessed": false,
+     "start": 2.592,
+     "end": 2.763
+    },
+    {
+     "text": "version",
+     "guessed": false,
+     "start": 2.763,
+     "end": 3.147
+    },
+    {
+     "text": "one",
+     "guessed": false,
+     "start": 3.147,
+     "end": 3.349
+    },
+    {
+     "text": "point",
+     "guessed": false,
+     "start": 3.349,
+     "end": 3.659
+    },
+    {
+     "text": "eight",
+     "guessed": false,
+     "start": 3.659,
+     "end": 3.957
+    }
+   ]
+  },
+  {
+   "id": "n05",
+   "kind": "numbers",
+   "voice": "F2",
+   "text": "Call us at 555-0142 before 9 am.",
+   "seconds": 4.0793333333333335,
+   "ms": 565.708423,
+   "rtf": 7.21101749148489,
+   "aligned": true,
+   "guessed": [],
+   "words": [
+    {
+     "text": "call",
+     "guessed": false,
+     "start": 0.363,
+     "end": 0.619
+    },
+    {
+     "text": "us",
+     "guessed": false,
+     "start": 0.619,
+     "end": 0.768
+    },
+    {
+     "text": "at",
+     "guessed": false,
+     "start": 0.768,
+     "end": 0.917
+    },
+    {
+     "text": "five",
+     "guessed": false,
+     "start": 0.917,
+     "end": 1.205
+    },
+    {
+     "text": "five",
+     "guessed": false,
+     "start": 1.205,
+     "end": 1.493
+    },
+    {
+     "text": "five",
+     "guessed": false,
+     "start": 1.493,
+     "end": 1.856
+    },
+    {
+     "text": "oh",
+     "guessed": false,
+     "start": 1.856,
+     "end": 2.048
+    },
+    {
+     "text": "one",
+     "guessed": false,
+     "start": 2.048,
+     "end": 2.293
+    },
+    {
+     "text": "four",
+     "guessed": false,
+     "start": 2.293,
+     "end": 2.517
+    },
+    {
+     "text": "two",
+     "guessed": false,
+     "start": 2.517,
+     "end": 2.731
+    },
+    {
+     "text": "before",
+     "guessed": false,
+     "start": 2.731,
+     "end": 3.051
+    },
+    {
+     "text": "nine",
+     "guessed": false,
+     "start": 3.051,
+     "end": 3.328
+    },
+    {
+     "text": "am",
+     "guessed": false,
+     "start": 3.328,
+     "end": 3.776
+    }
+   ]
+  },
+  {
+   "id": "n06",
+   "kind": "numbers",
+   "voice": "F2",
+   "text": "The room is 4.5 m wide and 3 m long.",
+   "seconds": 3.898,
+   "ms": 554.4656869999999,
+   "rtf": 7.0301915725219635,
+   "aligned": true,
+   "guessed": [],
+   "words": [
+    {
+     "text": "the",
+     "guessed": false,
+     "start": 0.32,
+     "end": 0.437
+    },
+    {
+     "text": "room",
+     "guessed": false,
+     "start": 0.437,
+     "end": 0.661
+    },
+    {
+     "text": "is",
+     "guessed": false,
+     "start": 0.661,
+     "end": 0.843
+    },
+    {
+     "text": "four",
+     "guessed": false,
+     "start": 0.843,
+     "end": 1.056
+    },
+    {
+     "text": "point",
+     "guessed": false,
+     "start": 1.056,
+     "end": 1.365
+    },
+    {
+     "text": "five",
+     "guessed": false,
+     "start": 1.365,
+     "end": 1.643
+    },
+    {
+     "text": "meters",
+     "guessed": false,
+     "start": 1.643,
+     "end": 2.048
+    },
+    {
+     "text": "wide",
+     "guessed": false,
+     "start": 2.048,
+     "end": 2.379
+    },
+    {
+     "text": "and",
+     "guessed": false,
+     "start": 2.379,
+     "end": 2.539
+    },
+    {
+     "text": "three",
+     "guessed": false,
+     "start": 2.539,
+     "end": 2.784
+    },
+    {
+     "text": "meters",
+     "guessed": false,
+     "start": 2.784,
+     "end": 3.147
+    },
+    {
+     "text": "long",
+     "guessed": false,
+     "start": 3.147,
+     "end": 3.573
+    }
+   ]
+  },
+  {
+   "id": "x01",
+   "kind": "names",
+   "voice": "F2",
+   "text": "Muhammed Nazeem trained tiny-voca for less than ten dollars.",
+   "seconds": 3.8233333333333333,
+   "ms": 530.1836980000007,
+   "rtf": 7.211337028573308,
+   "aligned": true,
+   "guessed": [
+    "nazeem",
+    "voca"
+   ],
+   "words": [
+    {
+     "text": "muhammed",
+     "guessed": false,
+     "start": 0.288,
+     "end": 0.747
+    },
+    {
+     "text": "nazeem",
+     "guessed": true,
+     "start": 0.747,
+     "end": 1.152
+    },
+    {
+     "text": "trained",
+     "guessed": false,
+     "start": 1.152,
+     "end": 1.515
+    },
+    {
+     "text": "tiny-voca",
+     "guessed": true,
+     "start": 1.515,
+     "end": 2.165
+    },
+    {
+     "text": "for",
+     "guessed": false,
+     "start": 2.165,
+     "end": 2.325
+    },
+    {
+     "text": "less",
+     "guessed": false,
+     "start": 2.325,
+     "end": 2.581
+    },
+    {
+     "text": "than",
+     "guessed": false,
+     "start": 2.581,
+     "end": 2.752
+    },
+    {
+     "text": "ten",
+     "guessed": false,
+     "start": 2.752,
+     "end": 2.997
+    },
+    {
+     "text": "dollars",
+     "guessed": false,
+     "start": 2.997,
+     "end": 3.52
+    }
+   ]
+  },
+  {
+   "id": "x02",
+   "kind": "names",
+   "voice": "F2",
+   "text": "Siobhan and Niamh flew from Dublin to Reykjavik.",
+   "seconds": 3.1086666666666667,
+   "ms": 415.9911869999996,
+   "rtf": 7.472914724673409,
+   "aligned": true,
+   "guessed": [],
+   "words": [
+    {
+     "text": "siobhan",
+     "guessed": false,
+     "start": 0.245,
+     "end": 0.789
+    },
+    {
+     "text": "and",
+     "guessed": false,
+     "start": 0.789,
+     "end": 0.939
+    },
+    {
+     "text": "niamh",
+     "guessed": false,
+     "start": 0.939,
+     "end": 1.269
+    },
+    {
+     "text": "flew",
+     "guessed": false,
+     "start": 1.269,
+     "end": 1.557
+    },
+    {
+     "text": "from",
+     "guessed": false,
+     "start": 1.557,
+     "end": 1.76
+    },
+    {
+     "text": "dublin",
+     "guessed": false,
+     "start": 1.76,
+     "end": 2.101
+    },
+    {
+     "text": "to",
+     "guessed": false,
+     "start": 2.101,
+     "end": 2.229
+    },
+    {
+     "text": "reykjavik",
+     "guessed": false,
+     "start": 2.229,
+     "end": 2.805
+    }
+   ]
+  },
+  {
+   "id": "x03",
+   "kind": "names",
+   "voice": "F2",
+   "text": "We deployed it with Kubernetes, Grafana and Prometheus.",
+   "seconds": 3.6313333333333335,
+   "ms": 510.87700699999914,
+   "rtf": 7.108038301933873,
+   "aligned": true,
+   "guessed": [
+    "kubernetes",
+    "grafana"
+   ],
+   "words": [
+    {
+     "text": "we",
+     "guessed": false,
+     "start": 0.288,
+     "end": 0.427
+    },
+    {
+     "text": "deployed",
+     "guessed": false,
+     "start": 0.427,
+     "end": 0.864
+    },
+    {
+     "text": "it",
+     "guessed": false,
+     "start": 0.864,
+     "end": 0.96
+    },
+    {
+     "text": "with",
+     "guessed": false,
+     "start": 0.96,
+     "end": 1.131
+    },
+    {
+     "text": "kubernetes",
+     "guessed": true,
+     "start": 1.131,
+     "end": 1.824
+    },
+    {
+     "text": "grafana",
+     "guessed": true,
+     "start": 1.973,
+     "end": 2.485
+    },
+    {
+     "text": "and",
+     "guessed": false,
+     "start": 2.485,
+     "end": 2.624
+    },
+    {
+     "text": "prometheus",
+     "guessed": false,
+     "start": 2.624,
+     "end": 3.339
+    }
+   ]
+  },
+  {
+   "id": "x04",
+   "kind": "names",
+   "voice": "F2",
+   "text": "Qwen, Mistral and DeepSeek released new models this month.",
+   "seconds": 3.8766666666666665,
+   "ms": 538.5367340000012,
+   "rtf": 7.198518544635914,
+   "aligned": true,
+   "guessed": [
+    "qwen"
+   ],
+   "words": [
+    {
+     "text": "qwen",
+     "guessed": true,
+     "start": 0.277,
+     "end": 0.651
+    },
+    {
+     "text": "mistral",
+     "guessed": false,
+     "start": 0.875,
+     "end": 1.344
+    },
+    {
+     "text": "and",
+     "guessed": false,
+     "start": 1.344,
+     "end": 1.504
+    },
+    {
+     "text": "deep-seek",
+     "guessed": false,
+     "start": 1.504,
+     "end": 2.016
+    },
+    {
+     "text": "released",
+     "guessed": false,
+     "start": 2.016,
+     "end": 2.475
+    },
+    {
+     "text": "new",
+     "guessed": false,
+     "start": 2.475,
+     "end": 2.656
+    },
+    {
+     "text": "models",
+     "guessed": false,
+     "start": 2.656,
+     "end": 3.019
+    },
+    {
+     "text": "this",
+     "guessed": false,
+     "start": 3.019,
+     "end": 3.243
+    },
+    {
+     "text": "month",
+     "guessed": false,
+     "start": 3.243,
+     "end": 3.573
+    }
+   ]
+  },
+  {
+   "id": "x05",
+   "kind": "names",
+   "voice": "F2",
+   "text": "Open the ONNX file in Netron to see the graph.",
+   "seconds": 3.226,
+   "ms": 423.0399940000025,
+   "rtf": 7.625756537808529,
+   "aligned": true,
+   "guessed": [
+    "netron"
+   ],
+   "words": [
+    {
+     "text": "open",
+     "guessed": false,
+     "start": 0.235,
+     "end": 0.544
+    },
+    {
+     "text": "the",
+     "guessed": false,
+     "start": 0.544,
+     "end": 0.693
+    },
+    {
+     "text": "onnx",
+     "guessed": false,
+     "start": 0.693,
+     "end": 1.291
+    },
+    {
+     "text": "file",
+     "guessed": false,
+     "start": 1.291,
+     "end": 1.568
+    },
+    {
+     "text": "in",
+     "guessed": false,
+     "start": 1.568,
+     "end": 1.717
+    },
+    {
+     "text": "netron",
+     "guessed": true,
+     "start": 1.717,
+     "end": 2.037
+    },
+    {
+     "text": "to",
+     "guessed": false,
+     "start": 2.037,
+     "end": 2.155
+    },
+    {
+     "text": "see",
+     "guessed": false,
+     "start": 2.155,
+     "end": 2.357
+    },
+    {
+     "text": "the",
+     "guessed": false,
+     "start": 2.357,
+     "end": 2.475
+    },
+    {
+     "text": "graph",
+     "guessed": false,
+     "start": 2.475,
+     "end": 2.912
+    }
+   ]
+  },
+  {
+   "id": "x06",
+   "kind": "names",
+   "voice": "F2",
+   "text": "Nguyen moved from Hanoi to Taipei last year.",
+   "seconds": 2.9486666666666665,
+   "ms": 378.6171850000028,
+   "rtf": 7.787989514175498,
+   "aligned": true,
+   "guessed": [],
+   "words": [
+    {
+     "text": "nguyen",
+     "guessed": false,
+     "start": 0.277,
+     "end": 0.693
+    },
+    {
+     "text": "moved",
+     "guessed": false,
+     "start": 0.693,
+     "end": 0.981
+    },
+    {
+     "text": "from",
+     "guessed": false,
+     "start": 0.981,
+     "end": 1.152
+    },
+    {
+     "text": "hanoi",
+     "guessed": false,
+     "start": 1.152,
+     "end": 1.472
+    },
+    {
+     "text": "to",
+     "guessed": false,
+     "start": 1.472,
+     "end": 1.589
+    },
+    {
+     "text": "taipei",
+     "guessed": false,
+     "start": 1.589,
+     "end": 1.984
+    },
+    {
+     "text": "last",
+     "guessed": false,
+     "start": 1.984,
+     "end": 2.283
+    },
+    {
+     "text": "year",
+     "guessed": false,
+     "start": 2.283,
+     "end": 2.635
+    }
+   ]
+  },
+  {
+   "id": "x07",
+   "kind": "names",
+   "voice": "F2",
+   "text": "The Raspberry Pi talks to the ESP32 over Wi-Fi.",
+   "seconds": 3.994,
+   "ms": 557.287432000001,
+   "rtf": 7.166858196794923,
+   "aligned": true,
+   "guessed": [],
+   "words": [
+    {
+     "text": "the",
+     "guessed": false,
+     "start": 0.32,
+     "end": 0.437
+    },
+    {
+     "text": "raspberry",
+     "guessed": false,
+     "start": 0.437,
+     "end": 0.949
+    },
+    {
+     "text": "pi",
+     "guessed": false,
+     "start": 0.949,
+     "end": 1.205
+    },
+    {
+     "text": "talks",
+     "guessed": false,
+     "start": 1.205,
+     "end": 1.536
+    },
+    {
+     "text": "to",
+     "guessed": false,
+     "start": 1.536,
+     "end": 1.632
+    },
+    {
+     "text": "the",
+     "guessed": false,
+     "start": 1.632,
+     "end": 1.803
+    },
+    {
+     "text": "esp",
+     "guessed": false,
+     "start": 1.803,
+     "end": 2.272
+    },
+    {
+     "text": "thirty",
+     "guessed": false,
+     "start": 2.272,
+     "end": 2.571
+    },
+    {
+     "text": "two",
+     "guessed": false,
+     "start": 2.571,
+     "end": 2.795
+    },
+    {
+     "text": "over",
+     "guessed": false,
+     "start": 2.795,
+     "end": 3.04
+    },
+    {
+     "text": "wi-fi",
+     "guessed": false,
+     "start": 3.04,
+     "end": 3.669
+    }
+   ]
+  },
+  {
+   "id": "x08",
+   "kind": "names",
+   "voice": "F2",
+   "text": "We tried PyTorch, llama.cpp and Ollama on the same laptop.",
+   "seconds": 4.676666666666667,
+   "ms": 674.847393,
+   "rtf": 6.929961818296106,
+   "aligned": true,
+   "guessed": [
+    "py",
+    "ollama"
+   ],
+   "words": [
+    {
+     "text": "we",
+     "guessed": false,
+     "start": 0.309,
+     "end": 0.448
+    },
+    {
+     "text": "tried",
+     "guessed": false,
+     "start": 0.448,
+     "end": 0.789
+    },
+    {
+     "text": "py-torch",
+     "guessed": true,
+     "start": 0.789,
+     "end": 1.419
+    },
+    {
+     "text": "llama",
+     "guessed": false,
+     "start": 1.536,
+     "end": 1.867
+    },
+    {
+     "text": "dot",
+     "guessed": false,
+     "start": 1.867,
+     "end": 2.101
+    },
+    {
+     "text": "cpp",
+     "guessed": false,
+     "start": 2.101,
+     "end": 2.731
+    },
+    {
+     "text": "and",
+     "guessed": false,
+     "start": 2.731,
+     "end": 2.859
+    },
+    {
+     "text": "ollama",
+     "guessed": true,
+     "start": 2.859,
+     "end": 3.296
+    },
+    {
+     "text": "on the",
+     "guessed": false,
+     "start": 3.296,
+     "end": 3.52
+    },
+    {
+     "text": "same",
+     "guessed": false,
+     "start": 3.52,
+     "end": 3.808
+    },
+    {
+     "text": "laptop",
+     "guessed": false,
+     "start": 3.808,
+     "end": 4.384
+    }
+   ]
+  },
+  {
+   "id": "x09",
+   "kind": "names",
+   "voice": "F2",
+   "text": "Our café in Xinyi sells boba and gua bao.",
+   "seconds": 3.1406666666666667,
+   "ms": 401.81608199999755,
+   "rtf": 7.816179608925373,
+   "aligned": true,
+   "guessed": [
+    "xinyi",
+    "boba",
+    "gua"
+   ],
+   "words": [
+    {
+     "text": "our",
+     "guessed": false,
+     "start": 0.341,
+     "end": 0.512
+    },
+    {
+     "text": "cafe",
+     "guessed": false,
+     "start": 0.512,
+     "end": 0.896
+    },
+    {
+     "text": "in",
+     "guessed": false,
+     "start": 0.896,
+     "end": 1.045
+    },
+    {
+     "text": "xinyi",
+     "guessed": true,
+     "start": 1.045,
+     "end": 1.397
+    },
+    {
+     "text": "sells",
+     "guessed": false,
+     "start": 1.397,
+     "end": 1.739
+    },
+    {
+     "text": "boba",
+     "guessed": true,
+     "start": 1.739,
+     "end": 2.069
+    },
+    {
+     "text": "and",
+     "guessed": false,
+     "start": 2.069,
+     "end": 2.197
+    },
+    {
+     "text": "gua",
+     "guessed": true,
+     "start": 2.197,
+     "end": 2.453
+    },
+    {
+     "text": "bao",
+     "guessed": false,
+     "start": 2.453,
+     "end": 2.827
+    }
+   ]
+  },
+  {
+   "id": "x10",
+   "kind": "names",
+   "voice": "F2",
+   "text": "Saoirse reviewed the pull request on GitHub.",
+   "seconds": 2.767333333333333,
+   "ms": 348.6241740000005,
+   "rtf": 7.937869888888798,
+   "aligned": true,
+   "guessed": [
+    "saoirse"
+   ],
+   "words": [
+    {
+     "text": "saoirse",
+     "guessed": true,
+     "start": 0.256,
+     "end": 0.725
+    },
+    {
+     "text": "reviewed",
+     "guessed": false,
+     "start": 0.725,
+     "end": 1.077
+    },
+    {
+     "text": "the",
+     "guessed": false,
+     "start": 1.077,
+     "end": 1.195
+    },
+    {
+     "text": "pull",
+     "guessed": false,
+     "start": 1.195,
+     "end": 1.419
+    },
+    {
+     "text": "request",
+     "guessed": false,
+     "start": 1.419,
+     "end": 1.867
+    },
+    {
+     "text": "on",
+     "guessed": false,
+     "start": 1.867,
+     "end": 2.027
+    },
+    {
+     "text": "github",
+     "guessed": false,
+     "start": 2.027,
+     "end": 2.464
+    }
+   ]
+  },
+  {
+   "id": "x11",
+   "kind": "names",
+   "voice": "F2",
+   "text": "Huggingface hosts the weights, and Cloudflare serves the demo.",
+   "seconds": 3.8873333333333333,
+   "ms": 533.9957119999999,
+   "rtf": 7.279708892743569,
+   "aligned": true,
+   "guessed": [
+    "huggingface"
+   ],
+   "words": [
+    {
+     "text": "huggingface",
+     "guessed": true,
+     "start": 0.299,
+     "end": 0.907
+    },
+    {
+     "text": "hosts",
+     "guessed": false,
+     "start": 0.907,
+     "end": 1.259
+    },
+    {
+     "text": "the",
+     "guessed": false,
+     "start": 1.259,
+     "end": 1.376
+    },
+    {
+     "text": "weights",
+     "guessed": false,
+     "start": 1.376,
+     "end": 1.899
+    },
+    {
+     "text": "and",
+     "guessed": false,
+     "start": 1.899,
+     "end": 2.037
+    },
+    {
+     "text": "cloudflare",
+     "guessed": false,
+     "start": 2.037,
+     "end": 2.645
+    },
+    {
+     "text": "serves",
+     "guessed": false,
+     "start": 2.645,
+     "end": 3.019
+    },
+    {
+     "text": "the",
+     "guessed": false,
+     "start": 3.019,
+     "end": 3.136
+    },
+    {
+     "text": "demo",
+     "guessed": false,
+     "start": 3.136,
+     "end": 3.563
+    }
+   ]
+  },
+  {
+   "id": "x12",
+   "kind": "names",
+   "voice": "F2",
+   "text": "Dr. Schmidt from Nvidia will speak after lunch.",
+   "seconds": 3.1193333333333335,
+   "ms": 403.3967139999986,
+   "rtf": 7.732669169271777,
+   "aligned": true,
+   "guessed": [],
+   "words": [
+    {
+     "text": "doctor",
+     "guessed": false,
+     "start": 0.245,
+     "end": 0.608
+    },
+    {
+     "text": "schmidt",
+     "guessed": false,
+     "start": 0.608,
+     "end": 0.917
+    },
+    {
+     "text": "from",
+     "guessed": false,
+     "start": 0.917,
+     "end": 1.077
+    },
+    {
+     "text": "nvidia",
+     "guessed": false,
+     "start": 1.077,
+     "end": 1.589
+    },
+    {
+     "text": "will",
+     "guessed": false,
+     "start": 1.589,
+     "end": 1.739
+    },
+    {
+     "text": "speak",
+     "guessed": false,
+     "start": 1.739,
+     "end": 2.091
+    },
+    {
+     "text": "after",
+     "guessed": false,
+     "start": 2.091,
+     "end": 2.4
+    },
+    {
+     "text": "lunch",
+     "guessed": false,
+     "start": 2.4,
+     "end": 2.827
+    }
+   ]
+  },
+  {
+   "id": "h01",
+   "kind": "homographs",
+   "voice": "F2",
+   "text": "They lead the team, but the pipe is made of lead.",
+   "seconds": 2.97,
+   "ms": 377.93167600000015,
+   "rtf": 7.85856330285477,
+   "aligned": true,
+   "guessed": [],
+   "words": [
+    {
+     "text": "they",
+     "guessed": false,
+     "start": 0.341,
+     "end": 0.512
+    },
+    {
+     "text": "lead",
+     "guessed": false,
+     "start": 0.512,
+     "end": 0.683
+    },
+    {
+     "text": "the",
+     "guessed": false,
+     "start": 0.683,
+     "end": 0.8
+    },
+    {
+     "text": "team",
+     "guessed": false,
+     "start": 0.8,
+     "end": 1.269
+    },
+    {
+     "text": "but",
+     "guessed": false,
+     "start": 1.269,
+     "end": 1.397
+    },
+    {
+     "text": "the",
+     "guessed": false,
+     "start": 1.397,
+     "end": 1.504
+    },
+    {
+     "text": "pipe",
+     "guessed": false,
+     "start": 1.504,
+     "end": 1.792
+    },
+    {
+     "text": "is",
+     "guessed": false,
+     "start": 1.792,
+     "end": 1.963
+    },
+    {
+     "text": "made",
+     "guessed": false,
+     "start": 1.963,
+     "end": 2.155
+    },
+    {
+     "text": "of",
+     "guessed": false,
+     "start": 2.155,
+     "end": 2.293
+    },
+    {
+     "text": "lead",
+     "guessed": false,
+     "start": 2.293,
+     "end": 2.656
+    }
+   ]
+  },
+  {
+   "id": "h02",
+   "kind": "homographs",
+   "voice": "F2",
+   "text": "Please record the record before you close the window.",
+   "seconds": 3.13,
+   "ms": 413.76676999999836,
+   "rtf": 7.564648074566289,
+   "aligned": true,
+   "guessed": [],
+   "words": [
+    {
+     "text": "please",
+     "guessed": false,
+     "start": 0.277,
+     "end": 0.587
+    },
+    {
+     "text": "record",
+     "guessed": false,
+     "start": 0.587,
+     "end": 0.96
+    },
+    {
+     "text": "the",
+     "guessed": false,
+     "start": 0.96,
+     "end": 1.077
+    },
+    {
+     "text": "record",
+     "guessed": false,
+     "start": 1.077,
+     "end": 1.419
+    },
+    {
+     "text": "before",
+     "guessed": false,
+     "start": 1.419,
+     "end": 1.717
+    },
+    {
+     "text": "you",
+     "guessed": false,
+     "start": 1.717,
+     "end": 1.867
+    },
+    {
+     "text": "close",
+     "guessed": false,
+     "start": 1.867,
+     "end": 2.197
+    },
+    {
+     "text": "the",
+     "guessed": false,
+     "start": 2.197,
+     "end": 2.315
+    },
+    {
+     "text": "window",
+     "guessed": false,
+     "start": 2.315,
+     "end": 2.805
+    }
+   ]
+  }
+ ]
+}

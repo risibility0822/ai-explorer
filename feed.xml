@@ -5,8 +5,16 @@
   <link href="https://risibility0822.github.io/ai-explorer/"/>
   <link rel="self" href="https://risibility0822.github.io/ai-explorer/feed.xml"/>
   <id>https://risibility0822.github.io/ai-explorer/</id>
-  <updated>2026-12-14T09:23:33+08:00</updated>
+  <updated>2026-12-15T10:06:39+08:00</updated>
   <author><name>AI 探索誌</name></author>
+  <entry>
+    <title>#003｜貼一段英文講稿，瀏覽器幫你念、順便做好字幕（tiny-voca）</title>
+    <link href="https://risibility0822.github.io/ai-explorer/ep-003-tiny-voca/"/>
+    <id>https://risibility0822.github.io/ai-explorer/ep-003-tiny-voca/</id>
+    <updated>2026-12-15T10:06:39+08:00</updated>
+    <category term="語音・影像・影片"/>
+    <summary>tiny-voca 是只有 450 萬個參數、8 MB 的英文語音合成模型，能直接在瀏覽器裡跑。我們把它和它的發音字典接起來做成「念稿台」：貼講稿、先標出它可能念錯的字、改好念法，帶走配音 WAV 和字幕 SRT，文字不上傳。</summary>
+  </entry>
   <entry>
     <title>#002｜四張像素圖，在瀏覽器裡變成會轉的假 3D（sprite-stacking）</title>
     <link href="https://risibility0822.github.io/ai-explorer/ep-002-sprite-stacking/"/>

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 探索誌 #003｜貼一段英文講稿，瀏覽器幫你念、順便做好字幕（tiny-voca）</title>
+<meta name="description" content="tiny-voca 是只有 450 萬個參數、8 MB 的英文語音合成模型，能直接在瀏覽器裡跑。我們把它和它的發音字典接起來做成「念稿台」：貼講稿、先標出它可能念錯的字、改好念法，帶走配音 WAV 和字幕 SRT，文字不上傳。">
+<meta property="og:title" content="AI 探索誌 #003｜貼一段英文講稿，瀏覽器幫你念、順便做好字幕（tiny-voca）">
+<meta property="og:description" content="tiny-voca 是只有 450 萬個參數、8 MB 的英文語音合成模型，能直接在瀏覽器裡跑。我們把它和它的發音字典接起來做成「念稿台」：貼講稿、先標出它可能念錯的字、改好念法，帶走配音 WAV 和字幕 SRT，文字不上傳。">
+<meta property="og:image" content="https://risibility0822.github.io/ai-explorer/ep-003-tiny-voca/og.jpg">
+<meta property="og:url" content="https://risibility0822.github.io/ai-explorer/ep-003-tiny-voca/">
+<meta property="og:type" content="article">
+<link rel="alternate" type="application/atom+xml" title="AI 探索誌" href="../feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<!-- 系列字型（固定）：Noto Serif TC（標題）＋Noto Sans TC（內文）＋Bricolage Grotesque（大數字）。Demo 需要特別字型可以再加一個 -->
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Noto+Sans+TC:wght@400;600;700;800&family=Noto+Serif+TC:wght@700;800&family=Archivo:wght@900&family=Bodoni+Moda:ital,wght@0,400;1,400;1,500&display=swap" rel="stylesheet">
+<!-- 系列骨架（固定，不要覆寫）：版面、字型、30 秒看懂、發現、圖說、步驟圖、點子、深入區 -->
+<link rel="stylesheet" href="../assets/series.css">
+<style>
+/* palette:start — 由 ai.py palette 產生，不要手改 */
+/* SlideHelper 配色第 37 組：色1 #1b998b、色2 #2d3047、色3 #fffd82、色4 #ff9b71、色5 #e84855。重點色＝第 1 色、舞台＝第 1 色；文字與重點色只調明度過對比，底色用同色相的淡色。資料 https://slidehelper.com（主人精選 24 組） */
+:root{
+  --accent:light-dark(#008074,#1b998b);
+  --accent-ink:light-dark(#007469,#35aa9b);
+  --accent-soft:light-dark(#d3f3ed,#0a332d);
+  --stage:light-dark(#dff2ee,#1a2e2b);
+  --pal-1:light-dark(#1b998b,#1b998b);
+  --pal-1-ink:light-dark(#00776c,#2fa697);
+  --pal-1-soft:light-dark(#d3f3ed,#0a332d);
+  --pal-1-mark:light-dark(#a9f6ea,#005951);
+  --pal-2:light-dark(#2d3047,#6d728c);
+  --pal-2-ink:light-dark(#2d3047,#8f94af);
+  --pal-2-soft:light-dark(#e9eaf5,#292b35);
+  --pal-2-mark:light-dark(#dfe3fa,#2d3047);
+  --pal-3:light-dark(#918d00,#fffd82);
+  --pal-3-ink:light-dark(#6f6d00,#fffd82);
+  --pal-3-soft:light-dark(#ededd3,#2d2d11);
+  --pal-3-mark:light-dark(#fcfca4,#525001);
+  --pal-4:light-dark(#cf6f46,#ff9b71);
+  --pal-4-ink:light-dark(#aa4f24,#ff9b71);
+  --pal-4-soft:light-dark(#ffe5da,#3e2419);
+  --pal-4-mark:light-dark(#ffdcce,#753b21);
+  --pal-5:light-dark(#e84855,#e84855);
+  --pal-5-ink:light-dark(#ca273d,#ff5d67);
+  --pal-5-soft:light-dark(#ffe4e3,#3f2222);
+  --pal-5-mark:light-dark(#ffdad9,#763638);
+}
+/* palette:end */
+/* ===== 本集設計 =====
+   SUBJECT: 錄音室與字幕：講稿、聲波、一條條的字幕、念錯要重錄；行話是「念稿」「字幕條」「念法」。
+   COLOR:   SlideHelper 第 37 組。第 1 色青綠＝聲波與主要按鈕（Demo 生成後畫真的聲波）（舞台用它的淡色）；第 3 色黃＝字幕常見的黃字，只標「正在念的字」；第 5 色紅＝可能念錯的字（像錄音電平爆紅）；第 4 色橘只在發現 3 標「差 1 格」的句子；字幕條用系列的墨色底（深色模式反過來）。
+   TYPE:    系列字型；講稿與字幕用內文字型，字幕放大、黃字標目前的字。
+   LAYOUT:  product，從草稿 A 改：念稿台佔第一屏，左邊講稿與紅字，右邊播放與下載緊貼著。唯一大膽的地方：墨色底的大字幕條，跟著聲音一個字一個字亮。
+   CHECKED: 沒有側邊色條卡片、沒有漸層、沒有全大寫小標、沒有假編號、沒有淡入動畫；深色模式用系列深灰；資料一律 textContent。 */
+.demo-stage{background:var(--stage);border-radius:18px;padding:clamp(16px,3vw,28px);margin-top:8px}
+#demo [hidden]{display:none!important}
+#demo h2{margin:0 0 4px}
+#demo h3{font-size:17px;margin:0 0 6px}
+.demo-pitch{margin:0 0 12px;font-size:17px}
+.demo-grid{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.demo-grid{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}}
+.demo-pane{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+#demo textarea{width:100%;box-sizing:border-box;min-height:170px;font:inherit;font-size:16px;line-height:1.6;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical}
+#demo textarea:focus,#demo input:focus,#demo select:focus{outline:3px solid var(--pal-1);outline-offset:1px}
+.demo-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 0}
+.demo-row>span{font-size:14px;color:var(--mute)}
+#demo button,.demo-file{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:15px;cursor:pointer;display:inline-flex;align-items:center}
+#demo button:hover,.demo-file:hover{border-color:var(--pal-1)}
+#demo button:disabled{opacity:.5;cursor:not-allowed}
+#demo button.demo-main{background:var(--pal-1-ink);border-color:var(--pal-1-ink);color:var(--bg);font-weight:700}
+.demo-file input{position:absolute;width:1px;height:1px;opacity:0}
+.demo-file:focus-within{outline:3px solid var(--pal-1);outline-offset:2px}
+#demo label.demo-sel{display:inline-flex;align-items:center;gap:6px;font-size:15px;min-height:44px}
+#demo select{min-height:40px;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:4px 8px}
+.demo-count{font-size:14px;color:var(--mute);margin:6px 0 0}
+.demo-risk{margin-top:14px}
+.demo-risk p{margin:0 0 8px;font-size:15px}
+.demo-fixes{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.demo-fixes li{display:grid;grid-template-columns:minmax(0,7em) minmax(0,1fr) auto;gap:8px;align-items:center}
+.demo-fixes .w{color:var(--pal-5-ink);font-weight:700;overflow-wrap:anywhere}
+.demo-fixes input{min-height:40px;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:4px 8px;min-width:0}
+.demo-ok{color:var(--ok)}
+.demo-cap{background:var(--ink);color:var(--bg);border-radius:12px;min-height:116px;padding:16px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:clamp(20px,2.6vw,26px);line-height:1.4;font-weight:600}
+.demo-cap .demo-line{margin:0}
+.demo-cap .on{color:var(--pal-3-mark);background:transparent}
+.demo-cap .bad{text-decoration:underline wavy var(--pal-5);text-underline-offset:5px}
+.demo-cap em{font-style:normal;opacity:.85;font-size:16px;font-weight:400}
+#demo audio{width:100%;margin-top:12px}
+.demo-bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:10px}
+.demo-bar i{display:block;height:100%;width:0;background:var(--pal-1)}
+.demo-stats{font-size:14px;color:var(--mute);margin:10px 0 0}
+.demo-stats b{color:var(--ink)}
+.demo-take{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.demo-not{margin:12px 0 0;font-size:14px;color:var(--mute)}
+.demo-wave{display:block;width:100%;height:72px;margin-top:12px;border-radius:8px;background:var(--bg);border:1px solid var(--line);cursor:pointer}
+#findings h3{text-wrap:balance}
+#demoStatus{margin:8px 0 0;font-size:15px}
+#demoStatus.err{color:var(--risk)}
+/* 主線圖 */
+.scroll{overflow-x:auto}
+.tl{min-width:640px;width:100%;height:auto}
+.tl .lb{font-size:18px;font-weight:700;fill:var(--ink)}
+.tl .sm{font-size:16px;fill:var(--mute)}
+.tl .wd{fill:var(--pal-1-soft);stroke:var(--pal-1)}
+.tl .wg{fill:var(--pal-5-soft);stroke:var(--pal-5);stroke-width:2}
+.tl .wt{font-size:16px;fill:var(--ink)}
+.tl .tk{stroke:var(--mute)}
+.tl .cb{fill:var(--ink)}
+.tl .ct{font-size:18px;fill:var(--bg)}
+.tl .cy{fill:var(--pal-3-mark);font-weight:700}
+.hbars{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 4.2em;gap:6px 10px;align-items:center;font-size:15px}
+.hbars .t{height:18px;background:var(--line);border-radius:4px;overflow:hidden}
+.hbars .t i{display:block;height:100%;background:var(--pal-1)}
+.hbars .t i.bad{background:var(--pal-5)}
+.hbars .v{font-family:var(--disp);font-weight:800;text-align:right}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none}
+.chips li{font-size:14px;border-radius:999px;padding:3px 10px;border:1px solid var(--line)}
+.chips li.miss{border-color:var(--pal-5);color:var(--pal-5-ink)}
+.chips li.hit{border-color:var(--pal-1);color:var(--pal-1-ink)}
+.grid31{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:4px;max-width:520px}
+.grid31 span{aspect-ratio:1;border-radius:3px;background:var(--pal-1)}
+.grid31 span.d{background:var(--pal-4);border:2px solid var(--ink)}
+.legend{font-size:14px;color:var(--mute);margin:8px 0 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:4px;background:var(--pal-1)}
+.legend i.d{background:var(--pal-4);border:2px solid var(--ink)}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="wrap mast-wrap" data-section="header" style="padding-top:clamp(24px,4vw,48px)">
+  <p class="spine">AI 探索誌｜每集打開一個黑盒子</p>
+  <div class="mast"><p class="logo"><a href="../" aria-label="AI 探索誌首頁"><small>AI 探索誌</small>AI <br>EXPLORER</a></p><p class="no">003</p><p class="meta">2026-12-15　<br>語音・影像・影片　<br><a class="home" href="../">回首頁</a></p></div>
+  <div class="cover">
+    <div><h1>貼一段英文講稿，瀏覽器<wbr>幫你念、順便做好字幕</h1>
+    <p class="dek">8 MB 的開源語音模型 tiny-voca 能整個放進網頁。我們做了「念稿台」：先標出它會念錯的字，改好再生成，帶走配音和字幕。</p>
+    </div>
+    <!-- subject:start -->
+      <aside class="subject" aria-label="本集主角">
+        <p class="nm"><span class="lab">本集主角</span>tiny-voca</p><a class="open" href="https://github.com/n4ze3m/tiny-voca">看原始碼</a>
+        <p class="what">8 MB、能在瀏覽器裡跑的英文語音合成模型</p>
+        <p class="facts"><span><b>★ 1,033</b> GitHub 星</span><span>Apache-2.0：程式與權重都可免費商用</span></p>
+        <p class="src">n4ze3m/tiny-voca（星數 2026-12-15 查）</p>
+        <p class="also">搭配：<a href="https://github.com/n4ze3m/dizione">dizione</a>（把英文字轉成發音，查不到的字用小模型猜）、<a href="https://github.com/SYSTRAN/faster-whisper">faster-whisper（small.en）</a>（實驗用：把念出來的聲音再聽寫回文字）</p>
+        <p class="why"><b>新在哪</b>11 月 14 日才發布、9.56 美元訓練出來的小模型，一個月冒出 40 多個語言移植（2026-11-14）</p>
+      </aside>
+      <!-- subject:end -->
+    
+  </div>
+</header>
+<section class="wrap" data-section="demo" id="demo" aria-label="原型：念稿台"><div class="demo-stage">
+  <h2>念稿台：英文講稿變成配音和字幕</h2>
+  <p class="demo-pitch">給做英文短片的人：貼講稿、先改掉會念錯的字，帶走配音和字幕。全部在你的瀏覽器裡算，文字不上傳。</p>
+  <div class="demo-grid">
+    <div class="demo-pane">
+      <h3><label for="demoText">1　講稿（英文）</label></h3>
+      <textarea id="demoText" spellcheck="false" placeholder="把英文講稿貼在這裡，或按下面的範例。"></textarea>
+      <p class="demo-count" id="demoCount">還沒有講稿。</p>
+      <div class="demo-row"><span>範例：</span>
+        <button type="button" data-sample="a">咖啡機開箱短片</button>
+        <button type="button" data-sample="b">滿是專有名詞的科技新聞</button></div>
+      <div class="demo-row">
+        <label class="demo-file">開啟 .txt 檔<input type="file" id="demoFile" accept=".txt,text/plain"></label>
+        <label class="demo-sel">聲音 <select id="demoVoice"><option value="M2">男聲 M2</option><option value="F2">女聲 F2</option></select></label>
+        <label class="demo-sel">語速 <select id="demoSpeed"><option value="0.9">慢一點</option><option value="1" selected>原本</option><option value="1.1">快一點</option></select></label>
+      </div>
+      <div class="demo-risk">
+        <h3>2　可能念錯的字</h3>
+        <p id="demoRiskNote">貼上講稿後，這裡會列出發音字典裡查不到、要靠模型猜的字。</p>
+        <ul class="demo-fixes" id="demoFixes"></ul>
+      </div>
+    </div>
+    <div class="demo-pane">
+      <h3>3　生成、聽、帶走</h3>
+      <button type="button" class="demo-main" id="demoGo" disabled>生成配音與字幕</button>
+      <p id="demoStatus" role="status" aria-live="polite">正在下載 8 MB 的模型（只下載一次）…</p>
+      <div class="demo-bar" id="demoBar" hidden><i></i></div>
+      <div class="demo-cap" id="demoCap" aria-live="off"><em>字幕會在這裡跟著聲音亮起來</em></div>
+      <canvas id="demoWave" class="demo-wave" width="600" height="72" role="img" aria-label="配音的聲波，紅色是可能念錯的字，直線是目前播到的位置"></canvas>
+      <audio id="demoAudio" controls hidden></audio>
+      <p class="demo-stats" id="demoStats" hidden></p>
+      <p class="demo-not" id="demoHow">生成後：上面是聲波（紅色＝可能念錯的字），按播放，字幕會一個字一個字亮；點聲波可以跳到那裡。</p>
+      <div class="demo-take" id="demoTake" hidden>
+        <button type="button" class="demo-main" id="dlWav">下載配音 WAV</button>
+        <button type="button" id="dlSrt">下載字幕 SRT</button>
+        <button type="button" id="dlVtt">下載字幕 VTT</button>
+        <button type="button" id="demoShare">複製分享連結</button>
+      </div>
+    </div>
+  </div>
+  <p class="watch"><b>要注意</b>：紅字只抓字典裡查不到的字；一字多音它抓不到，例如 They lead the team 的 lead 被念成金屬的 lead。聲音有點電子味，女聲偏年輕（作者也這樣說）。</p>
+  <p class="demo-not">原型未做：帳號與雲端存檔、MP3（只出 WAV）、背景音樂與剪輯、把配音直接合進影片、英文以外的語言。</p>
+</div></section>
+
+<section class="wrap tldr" data-section="tldr" id="tldr">
+  <h2>30 秒看懂</h2>
+  <dl>
+    <dt>先說背景</dt><dd>影片配音常用付費的<dfn>語音合成</dfn><span class="gloss">（把文字變成人聲的程式）</span>服務，按字數收費；ElevenLabs 的免費方案不能商用（<a href="https://elevenlabs.io/pricing">價目頁</a>，12-15 讀）。</dd>
+    <dt>它是什麼</dt><dd>個人開發者 Muhammed Nazeem 11 月 14 日發布的英文語音模型，只有 450 萬個<dfn>參數</dfn><span class="gloss">（模型裡可調的數字）</span>，訓練花 9.56 美元。Apache-2.0，可以免費商用。</dd>
+    <dt>為什麼值得看</dt><dd>一個月冒出 40 多個語言的移植版，連 ESP32 這種小晶片都跑得動；作者把資料、訓練方法全部公開。</dd>
+    <dt>要注意</dt><dd>訓練資料是另一個 AI（Qwen3-TTS）念的，不是真人錄音，所以聲音最多跟它一樣自然。</dd>
+  </dl>
+</section>
+
+<section class="wrap" data-section="how" id="how">
+  <h2>先查字典、再發聲，每個音念多長順便變成字幕時間</h2>
+  <figure>
+    <div class="scroll"><svg class="tl" viewBox="0 0 900 230" role="img" aria-label="一句講稿的時間軸：Saoirse 是猜的（紅色），念了 0.20 到 0.66 秒；reviewed 0.66 到 0.99 秒……GitHub 到 2.36 秒；下面是同一句排成的一條字幕，正在念的 reviewed 亮黃色"><text x="20" y="22" class="lb">① 查發音：紅色＝字典沒有、模型猜的</text><text x="20" y="44" class="sm">每個音念幾格加起來 → 這個字念多久</text><rect x="85.0" y="56" width="144.6" height="40" rx="4" class="wg"/><text x="157.2" y="82" text-anchor="middle" class="wt">Saoirse</text><rect x="231.5" y="56" width="103.9" height="40" rx="4" class="wd"/><text x="283.5" y="82" text-anchor="middle" class="wt">reviewed</text><rect x="337.4" y="56" width="35.4" height="40" rx="4" class="wd"/><text x="355.2" y="82" text-anchor="middle" class="wt">the</text><rect x="374.9" y="56" width="73.2" height="40" rx="4" class="wd"/><text x="411.5" y="82" text-anchor="middle" class="wt">pull</text><rect x="450.1" y="56" width="144.9" height="40" rx="4" class="wd"/><text x="522.5" y="82" text-anchor="middle" class="wt">request</text><rect x="597.0" y="56" width="49.2" height="40" rx="4" class="wd"/><text x="621.6" y="82" text-anchor="middle" class="wt">on</text><rect x="648.2" y="56" width="124.1" height="40" rx="4" class="wd"/><text x="710.2" y="82" text-anchor="middle" class="wt">GitHub</text><line x1="20.0" y1="100" x2="20.0" y2="108" class="tk"/><text x="20.0" y="126" text-anchor="middle" class="sm">0 秒</text><line x1="180.0" y1="100" x2="180.0" y2="108" class="tk"/><text x="180.0" y="126" text-anchor="middle" class="sm">0.5 秒</text><line x1="340.0" y1="100" x2="340.0" y2="108" class="tk"/><text x="340.0" y="126" text-anchor="middle" class="sm">1 秒</text><line x1="500.0" y1="100" x2="500.0" y2="108" class="tk"/><text x="500.0" y="126" text-anchor="middle" class="sm">1.5 秒</text><line x1="660.0" y1="100" x2="660.0" y2="108" class="tk"/><text x="660.0" y="126" text-anchor="middle" class="sm">2 秒</text><line x1="820.0" y1="100" x2="820.0" y2="108" class="tk"/><text x="820.0" y="126" text-anchor="middle" class="sm">2.5 秒</text><line x1="20" y1="100" x2="871.2" y2="100" class="tk"/><text x="20" y="160" class="lb">② 字幕：同一句排成一條，念到哪個字就亮哪個字</text><rect x="20" y="172" width="851.2" height="44" rx="8" class="cb"/><text x="40" y="200" class="ct">00:00.20 → 00:02.36　Saoirse <tspan class="cy">reviewed</tspan> the pull request on GitHub</text></svg></div>
+    <figcaption>實測的一句（男聲）：<dfn>dizione</dfn><span class="gloss">（把英文字換成發音的字典＋猜字小模型）</span>標出猜的字；tiny-voca 回報每個<dfn>音素</dfn><span class="gloss">（英文發音的最小單位，像 s、ei）</span>念了幾格，一格 10.7 毫秒。</figcaption>
+  </figure>
+</section>
+
+<section class="wrap" data-section="findings" id="findings">
+  <h2>一般句子念得清楚，紅字才是要小心的地方</h2>
+  <div class="finding"><figure>
+    <div class="hbars" role="img" aria-label="Whisper 聽回來的比例：日常句子 115 個字 100%，字典裡查得到的字 317 個 92%，靠猜的字 13 個 46%">
+      <span>日常句子（115 字）</span><span class="t"><i style="width:100%"></i></span><span class="v">100%</span>
+      <span>字典裡有的字（317）</span><span class="t"><i style="width:92.1%"></i></span><span class="v">92%</span>
+      <span>靠猜的字（13）</span><span class="t"><i class="bad" style="width:46.2%"></i></span><span class="v">46%</span>
+    </div>
+    <ul class="chips" aria-label="13 個靠猜的字，哪些被聽回來">
+      <li class="hit">Kubernetes ✓</li><li class="hit">Grafana ✓</li><li class="hit">Netron ✓</li><li class="hit">boba ✓</li><li class="hit">Huggingface ✓</li><li class="hit">tiny-voca ✓</li>
+      <li class="miss">Nazeem ✗</li><li class="miss">Qwen ✗</li><li class="miss">PyTorch ✗</li><li class="miss">Ollama ✗</li><li class="miss">Xinyi ✗</li><li class="miss">gua ✗</li><li class="miss">Saoirse ✗</li>
+    </ul>
+    <figcaption>30 句測試稿（日常、數字、人名品牌、一字多音）用男聲念完，再用 <dfn>Whisper</dfn><span class="gloss">（OpenAI 開源的語音轉文字模型，這裡用 small.en）</span>聽寫回來，照順序比對每個字。聽不回不一定是念錯：Whisper 也可能不會拼這個名字；字典字裡沒聽回的多半在數字句（Whisper 寫成 $49.99，比對沒換算乾淨）。腳本：<a href="lab/roundtrip.py">roundtrip.py</a>，原始輸出 <a href="lab/out/roundtrip.json">roundtrip.json</a>。</figcaption></figure>
+    <div><h3>靠猜的字只聽回 13 個裡的 6 個，日常句子 115 個字全對：先改紅字最划算</h3></div></div>
+  <div class="finding"><figure>
+    <div class="hbars" role="img" aria-label="我們算的字幕開始時間跟 Whisper 估的差距：中位數 51 毫秒，九成在 192 毫秒內，最多 348 毫秒">
+      <span>一半的字差不到</span><span class="t"><i style="width:14.7%"></i></span><span class="v">51 ms</span>
+      <span>九成的字差不到</span><span class="t"><i style="width:55.2%"></i></span><span class="v">192 ms</span>
+      <span>差最多的字</span><span class="t"><i style="width:100%"></i></span><span class="v">348 ms</span>
+    </div>
+    <figcaption>226 個兩邊都認得的字，比「開始念」的時間跟 Whisper 估的差多少。Whisper 的時間也是估的，這是互相對照、不是標準答案。</figcaption></figure>
+    <div><h3>字幕時間直接用模型算，不用再把聲音轉回文字：一半的字只差 0.05 秒，九成在 0.2 秒內</h3></div></div>
+  <div class="finding"><figure>
+    <div class="grid31" role="img" aria-label="每格是一句：31 句裡 25 句每個音的長度完全一樣，6 句各有 1 個音差 0.01 秒">
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span>
+    </div>
+    <p class="legend">每格＝一句。<i></i>每個音的長度都一樣　<i class="d"></i>有 1 個音差 1 格（0.01 秒）</p>
+    <figcaption>網頁版把模型裡的數字從 32 位元壓成 8 位元。同一串音分別給兩版算（官方檔用 onnxruntime 跑），比每個音念幾格，一共 1578 個音。腳本：<a href="lab/parity.py">parity.py</a>。</figcaption></figure>
+    <div><h3>網頁用的是壓小的 8 MB 版，會不會比較不準？31 句裡 25 句完全一樣，另外 6 句各只有一個音差 0.01 秒</h3></div></div>
+</section>
+
+<section class="wrap" data-section="gaps" id="gaps">
+  <h2>離真正的產品還差什麼</h2>
+  <ul class="gaps">
+    <li><b>改念法只能拼字硬湊</b>：要能直接填音標，或從幾個候選念法裡聽了再選。</li>
+    <li><b>只有兩個固定聲音</b>：沒有情緒、停頓、強調的控制。</li>
+    <li><b>沒有自動回聽</b>：生成後應該自動把聲音轉回文字、跟講稿比對，才抓得到一字多音念錯的地方。</li>
+  </ul>
+</section>
+
+<section class="wrap" data-section="ideas" id="ideas">
+  <h2>你可以拿它做什麼</h2>
+  <div class="idea"><h3>講稿編輯器的「先聽一遍」按鈕<span class="effort">一個週末</span></h3><p>寫部落格或電子報的人按一下就聽到全文，紅字標出可能念錯的專有名詞；不用伺服器。</p></div>
+  <div class="idea"><h3>投影片自動旁白<span class="effort">一個月</span></h3><p>英文簡報的講者備註，每頁做成一段配音和字幕；接上第 001 集的截圖讀字，沒有備註的投影片也能念。</p></div>
+  <div class="idea"><h3>App 的離線提示語音包<span class="effort">一個週末</span></h3><p>把 App 或遊戲裡幾十句英文提示一次做成 WAV，跟著 App 一起出貨，不用連網、不按字付費。</p></div>
+</section>
+
+<section class="wrap deep" id="deep" aria-label="深入">
+  <h2>想深入再展開</h2>
+  <details data-section="research" id="research"><summary><b>原型調查</b><span>8 個來源、3 個構想，為什麼選「念稿台」</span></summary><div class="body">
+    <p>完整紀錄在 <a href="lab/research/prototype.md">lab/research/prototype.md</a>。</p>
+    <table class="stack"><thead><tr><th>構想</th><th>給誰做什麼</th><th>需求／做得出來／想玩</th></tr></thead><tbody>
+      <tr><td><b>念稿台</b>（選這個）</td><td>做英文短片的人：貼講稿、先改紅字，帶走配音和字幕</td><td>4／5／4</td></tr>
+      <tr><td>通知語音包產生器</td><td>App／遊戲開發者：一串提示句一次做成 WAV</td><td>3／5／2</td></tr>
+      <tr><td>網頁朗讀書籤</td><td>一般讀者：按一下念出選取的文字</td><td>3／4／3</td></tr>
+    </tbody></table>
+    <p>需求依據：ElevenLabs 與 Narakeet 的免費方案都不能商用，付費按字元或分鐘算；andrew.ooo 的評測說外國名字和怪拼字常念錯；Satyajit Ghana 的比較文用 Whisper 回聽，一般句子幾乎全對；Hacker News 討論串裡有人嫌女聲太像小孩，也有人把它做成剪貼簿朗讀 App。</p>
+  </div></details>
+  <details data-section="run" id="run"><summary><b>實測紀錄</b><span>在沙盒裡跑了什麼、數字從哪裡來</span></summary><div class="body">
+    <p>2026-12-15 在 Colima 沙盒（4 核、5 GB、無 GPU 的隔離容器）裡實際執行。腳本與原始輸出在 <a href="https://github.com/risibility0822/ai-explorer/tree/main/ep-003-tiny-voca/lab">lab/ 資料夾</a>，clone 下來就能重跑。</p>
+    <ul>
+      <li><b>速度</b>（<a href="lab/run.mjs">run.mjs</a>）：跟網頁同一份程式（voiceover.js）在 Node 26 單執行緒跑 30 句、男女聲各一次：216 秒的聲音花 30.6 秒，約 7.1 倍速；載入模型 0.31 秒（第一次跑是 30.2 秒、0.27 秒）。60 段每一段的字數都跟音素分組對得上。網頁上的速度看你的電腦，生成後會顯示實際倍速。</li>
+      <li><b>回聽</b>（<a href="lab/roundtrip.py">roundtrip.py</a>）：faster-whisper 1.2.1、small.en、int8、4 執行緒。原始聽寫結果在 <a href="lab/out/roundtrip.json">roundtrip.json</a>：例如 Saoirse 被寫成 Sours、Qwen 寫成 QUIN、They lead the team 寫成 They led the team。</li>
+      <li><b>對答案</b>（<a href="lab/dump_ids.mjs">dump_ids.mjs</a>＋<a href="lab/parity.py">parity.py</a>）：onnxruntime 1.32.0 跑官方 onnx/model.onnx（SHA256 與模型卡相同），31 段裡 25 段每個音素長度完全相同。</li>
+      <li>原版程式：tiny-voca commit 8ecb8f2（2026-12-06）的 js/ 資料夾，原封不動放在本集 <a href="lib/tiny-voca.js">lib/</a>，附 Apache-2.0 授權；模型檔是 Hugging Face 上的 gguf/tiny-voca-js.gguf。</li>
+    </ul></div></details>
+  <details data-section="start" id="start"><summary><b>五分鐘上手</b><span>在 Node 裡把一句話念成 WAV（本集實測過）</span></summary><div class="body">
+    <div class="codehead"><span>需要 Node 18 以上，不用安裝任何套件</span><button type="button" class="copybtn" data-copy="c1">複製</button></div>
+<pre id="c1">git clone --depth=1 https://github.com/n4ze3m/tiny-voca
+cd tiny-voca/js
+curl -L -o tiny-voca.gguf https://huggingface.co/n4ze3m/tiny-voca/resolve/main/gguf/tiny-voca-js.gguf
+node say.mjs "Hello! This is tiny voca." --voice M2 --file tiny-voca.gguf --output hello.wav</pre>
+    <p>想在自己的網頁用：把 js/ 資料夾和 gguf 檔放上去，照本集的 <a href="voiceover.js">voiceover.js</a> 呼叫 <code>speakScript()</code>，它會回傳聲音和每個字的時間。</p></div></details>
+  <details data-section="limits" id="limits"><summary><b>授權、限制與替代品</b><span>可以商用；英文限定；替代品各有代價</span></summary><div class="body">
+    <p><b>授權</b>：程式與權重 Apache-2.0（讀 repo 的 LICENSE 原文）；dizione 的字典資料改自 CMU 發音字典，另附授權檔（本集附上 <a href="lib/LICENSE">tiny-voca 的授權</a>與 <a href="lib/LICENSE.cmudict">CMU 字典的授權</a>）。訓練資料是用 Qwen3-TTS 合成的聲音，作者說沒有用到真人錄音。</p>
+    <p><b>限制</b>：只有英文、兩個聲音、不能複製聲音、不能邊算邊播（念稿台是整段算完才播）；一次最多 512 個音素、32 秒，念稿台會自動在句點與逗號切開。</p>
+    <table class="stack"><thead><tr><th>選項</th><th>大小</th><th>好處</th><th>代價</th></tr></thead><tbody>
+      <tr><td>tiny-voca</td><td>8 MB（網頁版）</td><td>網頁裡就能跑、可商用</td><td>英文、兩個聲音、有電子味</td></tr>
+      <tr><td>Kokoro-82M</td><td>約 18 倍參數</td><td>聲音多、排行榜第 1（<a href="https://huggingface.co/spaces/hf-audio/open_tts_leaderboard">Open TTS Leaderboard</a>，作者引用 11-20 快照）</td><td>檔案大很多，手機網頁吃力</td></tr>
+      <tr><td>ElevenLabs</td><td>雲端</td><td>最自然、多語言、可複製聲音</td><td>按字元計費；免費方案不能商用</td></tr>
+    </tbody></table></div></details>
+  <details data-section="more" id="more"><summary><b>延伸探索與跨集組合</b><span>社群移植、其他小模型、跟第 001 集接起來</span></summary><div class="body">
+    <ul>
+      <li><a href="https://github.com/n4ze3m/tiny-voca#community">tiny-voca 社群清單</a>：一個月內有 40 多個語言與 App，包括兩個中文版（tiny-voca-zh）。</li>
+      <li><a href="https://huggingface.co/n4ze3m/tiny-voca">模型卡</a>：訓練資料、9.56 美元的成本拆解、排行榜成績。</li>
+      <li>跨集組合：<a href="../ep-001-ocria-nano/">第 001 集「截表」</a>把截圖讀成表格；兩個接起來，就能把一張英文投影片截圖直接念成旁白。</li>
+    </ul></div></details>
+  <details data-section="sources" id="sources"><summary><b>來源</b><span>12 筆，數字都標了取得日期</span></summary><div class="body"><ol class="src">
+    <li><a href="https://github.com/n4ze3m/tiny-voca">n4ze3m/tiny-voca</a>：星數 1,033、建立 2026-11-14、最後 commit 2026-12-06（GitHub API，2026-12-15 查）</li>
+    <li><a href="https://huggingface.co/n4ze3m/tiny-voca">tiny-voca 模型卡</a>：4,537,291 個參數、9.56 美元、檔案大小（2026-12-15 讀）</li>
+    <li><a href="https://github.com/n4ze3m/tiny-voca/blob/main/js/README.md">tiny-voca 純 JavaScript 版說明</a>：8 MB 單一檔案、跟 Python 版逐字對照（2026-12-15 讀）</li>
+    <li><a href="https://github.com/n4ze3m/dizione">n4ze3m/dizione</a>：Apache-2.0、星數 24（2026-12-15 查）</li>
+    <li><a href="https://news.ycombinator.com/item?id=50547122">Hacker News 討論串</a>：44 分、5 則留言（2026-12-15 讀）</li>
+    <li><a href="https://andrew.ooo/posts/tiny-voca-review-4-5m-parameter-cpu-text-to-speech/">andrew.ooo：tiny-voca review</a>（2026-11-19）</li>
+    <li><a href="https://ai.satyajit.si/articles/tiny-tts-roundup">Satyajit Ghana：Three small TTS models</a>（2026-11-16，11-23 更新）</li>
+    <li><a href="https://elevenlabs.io/pricing">ElevenLabs 價目</a>：一個字元一點、免費 1 萬點不能商用、Starter 每月 6 美元 3 萬點（2026-12-15 讀）</li>
+    <li><a href="https://www.narakeet.com/docs/pricing/">Narakeet 價目</a>：6 美元 30 分鐘、免費帳號不能商用（2026-12-15 讀）</li>
+    <li><a href="https://huggingface.co/spaces/hf-audio/open_tts_leaderboard">Open TTS Leaderboard</a>（模型卡引用的 2026-11-20 快照）</li>
+    <li><a href="https://github.com/SYSTRAN/faster-whisper">SYSTRAN/faster-whisper</a>：MIT，本集 lab 用 1.2.1 版</li>
+    <li>配色：<a href="https://slidehelper.com">SlideHelper</a> 精選配色第 37 組</li>
+  </ol></div></details>
+</section>
+<footer class="wrap">
+  <p class="folio"><span><i>003</i>AI 探索誌｜tiny-voca</span><span>每集打開一個黑盒子</span></p>
+  <p>本集由 Claude 自動選題、研究、實作，製作於 2026-12-15。</p>
+  <p><a href="https://github.com/risibility0822/ai-explorer/edit/main/feedback.md">幫這集評分或許願（feedback.md）</a>　<a href="../">回到AI 探索誌首頁</a></p>
+</footer>
+<script>
+{
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{
+  const t=document.getElementById(b.dataset.copy);if(!t)return;
+  try{await navigator.clipboard.writeText(t.textContent);b.textContent="已複製"}catch(e){b.textContent="請手動選取"}
+  setTimeout(()=>b.textContent="複製",1600)}));
+const openHash=()=>{const d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==="DETAILS")d.open=true};
+addEventListener("hashchange",openHash);openHash();
+}
+</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

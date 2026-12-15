@@ -1,0 +1,2100 @@
+{
+ "summary": {
+  "model": "faster-whisper small.en int8 (4 threads)",
+  "loadSeconds": 1.4,
+  "guessed": {
+   "words": 13,
+   "heard": 6,
+   "pct": 46.2
+  },
+  "dictionary_names_set": {
+   "words": 94,
+   "heard": 84,
+   "pct": 89.4
+  },
+  "all_not_guessed": {
+   "words": 317,
+   "heard": 292,
+   "pct": 92.1
+  },
+  "by_kind": {
+   "plain": {
+    "words": 115,
+    "heard": 115,
+    "pct": 100.0
+   },
+   "numbers": {
+    "words": 88,
+    "heard": 74,
+    "pct": 84.1
+   },
+   "names": {
+    "words": 107,
+    "heard": 90,
+    "pct": 84.1
+   },
+   "homographs": {
+    "words": 20,
+    "heard": 19,
+    "pct": 95.0
+   }
+  },
+  "missed_not_guessed": [
+   [
+    "n01",
+    "dollars"
+   ],
+   [
+    "n01",
+    "and"
+   ],
+   [
+    "n01",
+    "ninety"
+   ],
+   [
+    "n01",
+    "cents"
+   ],
+   [
+    "n01",
+    "and"
+   ],
+   [
+    "n01",
+    "third"
+   ],
+   [
+    "n01",
+    "twenty"
+   ],
+   [
+    "n02",
+    "thirty"
+   ],
+   [
+    "n02",
+    "volts"
+   ],
+   [
+    "n02",
+    "a"
+   ],
+   [
+    "n05",
+    "five"
+   ],
+   [
+    "n05",
+    "oh"
+   ],
+   [
+    "n05",
+    "four"
+   ],
+   [
+    "n05",
+    "am"
+   ],
+   [
+    "x01",
+    "muhammed"
+   ],
+   [
+    "x01",
+    "dollars"
+   ],
+   [
+    "x02",
+    "siobhan"
+   ],
+   [
+    "x02",
+    "niamh"
+   ],
+   [
+    "x04",
+    "deep-seek"
+   ],
+   [
+    "x08",
+    "llama"
+   ],
+   [
+    "x08",
+    "dot"
+   ],
+   [
+    "x09",
+    "bao"
+   ],
+   [
+    "x10",
+    "pull"
+   ],
+   [
+    "x12",
+    "doctor"
+   ],
+   [
+    "h01",
+    "lead"
+   ]
+  ],
+  "missed_guessed": [
+   [
+    "x01",
+    "nazeem"
+   ],
+   [
+    "x04",
+    "qwen"
+   ],
+   [
+    "x08",
+    "py-torch"
+   ],
+   [
+    "x08",
+    "ollama"
+   ],
+   [
+    "x09",
+    "xinyi"
+   ],
+   [
+    "x09",
+    "gua"
+   ],
+   [
+    "x10",
+    "saoirse"
+   ]
+  ],
+  "heard_guessed": [
+   [
+    "x01",
+    "tiny-voca"
+   ],
+   [
+    "x03",
+    "kubernetes"
+   ],
+   [
+    "x03",
+    "grafana"
+   ],
+   [
+    "x05",
+    "netron"
+   ],
+   [
+    "x09",
+    "boba"
+   ],
+   [
+    "x11",
+    "huggingface"
+   ]
+  ],
+  "timing": {
+   "pairs": 226,
+   "medianMs": 51,
+   "p90Ms": 192,
+   "maxMs": 348
+  },
+  "date": "2026-12-15T02:10:27Z"
+ },
+ "sentences": [
+  {
+   "id": "p01",
+   "kind": "plain",
+   "text": "Welcome back to the channel. Today we are going to build a tiny weather station.",
+   "whisper": "Welcome back to the channel. Today we are going to build a tiny weather station.",
+   "words": [
+    {
+     "text": "welcome",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "back",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "to",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "the",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "channel",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "today",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "we",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "are",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "going",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "to",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "build",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "a",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "tiny",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "weather",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "station",
+     "guessed": false,
+     "heard": true
+    }
+   ]
+  },
+  {
+   "id": "p02",
+   "kind": "plain",
+   "text": "First, cut the wood into four equal pieces and sand the edges.",
+   "whisper": "First, cut the wood into four equal pieces and sand the edges.",
+   "words": [
+    {
+     "text": "first",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "cut",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "the",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "wood",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "into",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "four",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "equal",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "pieces",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "and",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "sand",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "the",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "edges",
+     "guessed": false,
+     "heard": true
+    }
+   ]
+  },
+  {
+   "id": "p03",
+   "kind": "plain",
+   "text": "If you only remember one thing from this video, remember to save your work often.",
+   "whisper": "If you only remember one thing from this video, remember to save your work often.",
+   "words": [
+    {
+     "text": "if",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "you",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "only",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "remember",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "one",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "thing",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "from",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "this",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "video",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "remember",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "to",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "save",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "your",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "work",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "often",
+     "guessed": false,
+     "heard": true
+    }
+   ]
+  },
+  {
+   "id": "p04",
+   "kind": "plain",
+   "text": "The battery lasts about two days, which is longer than I expected.",
+   "whisper": "The battery lasts about two days, which is longer than I expected.",
+   "words": [
+    {
+     "text": "the",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "battery",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "lasts",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "about",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "two",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "days",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "which",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "is",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "longer",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "than",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "i",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "expected",
+     "guessed": false,
+     "heard": true
+    }
+   ]
+  },
+  {
+   "id": "p05",
+   "kind": "plain",
+   "text": "Let me know in the comments what you want to see next week.",
+   "whisper": "Let me know in the comments what you want to see next week.",
+   "words": [
+    {
+     "text": "let",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "me",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "know",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "in the",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "comments",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "what",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "you",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "want",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "to",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "see",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "next",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "week",
+     "guessed": false,
+     "heard": true
+    }
+   ]
+  },
+  {
+   "id": "p06",
+   "kind": "plain",
+   "text": "This recipe takes thirty minutes and serves four people.",
+   "whisper": "This recipe takes 30 minutes and serves 4 people.",
+   "words": [
+    {
+     "text": "this",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "recipe",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "takes",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "thirty",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "minutes",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "and",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "serves",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "four",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "people",
+     "guessed": false,
+     "heard": true
+    }
+   ]
+  },
+  {
+   "id": "p07",
+   "kind": "plain",
+   "text": "Turn the oven down a little if the top starts to burn.",
+   "whisper": "Turn the oven down a little if the top starts to burn.",
+   "words": [
+    {
+     "text": "turn",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "the",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "oven",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "down",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "a",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "little",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "if",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "the",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "top",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "starts",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "to",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "burn",
+     "guessed": false,
+     "heard": true
+    }
+   ]
+  },
+  {
+   "id": "p08",
+   "kind": "plain",
+   "text": "Our team shipped the new version on Monday morning.",
+   "whisper": "Our team shipped the new version on Monday morning.",
+   "words": [
+    {
+     "text": "our",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "team",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "shipped",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "the",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "new",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "version",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "on",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "monday",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "morning",
+     "guessed": false,
+     "heard": true
+    }
+   ]
+  },
+  {
+   "id": "p09",
+   "kind": "plain",
+   "text": "Please read the safety notes before you plug anything in.",
+   "whisper": "Please read the safety notes before you plug anything in.",
+   "words": [
+    {
+     "text": "please",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "read",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "the",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "safety",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "notes",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "before",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "you",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "plug",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "anything",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "in",
+     "guessed": false,
+     "heard": true
+    }
+   ]
+  },
+  {
+   "id": "p10",
+   "kind": "plain",
+   "text": "Thanks for watching, and see you in the next one.",
+   "whisper": "Thanks for watching and see you in the next one.",
+   "words": [
+    {
+     "text": "thanks",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "for",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "watching",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "and",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "see",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "you",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "in the",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "next",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "one",
+     "guessed": false,
+     "heard": true
+    }
+   ]
+  },
+  {
+   "id": "n01",
+   "kind": "numbers",
+   "text": "The kit costs $49.99 and ships on March 3rd, 2027.",
+   "whisper": "The kit costs $49.99 in ships on March 3, 2027.",
+   "words": [
+    {
+     "text": "the",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "kit",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "costs",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "forty",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "nine",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "dollars",
+     "guessed": false,
+     "heard": false
+    },
+    {
+     "text": "and",
+     "guessed": false,
+     "heard": false
+    },
+    {
+     "text": "ninety",
+     "guessed": false,
+     "heard": false
+    },
+    {
+     "text": "nine",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "cents",
+     "guessed": false,
+     "heard": false
+    },
+    {
+     "text": "and",
+     "guessed": false,
+     "heard": false
+    },
+    {
+     "text": "ships",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "on",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "march",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "third",
+     "guessed": false,
+     "heard": false
+    },
+    {
+     "text": "twenty",
+     "guessed": false,
+     "heard": false
+    },
+    {
+     "text": "twenty",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "seven",
+     "guessed": false,
+     "heard": true
+    }
+   ]
+  },
+  {
+   "id": "n02",
+   "kind": "numbers",
+   "text": "We tested it at 3:30 pm with a 12 V supply and 2.5 A of current.",
+   "whisper": "We tested it at 3.30 pm with a 12-volt supply and 2.5 of current.",
+   "words": [
+    {
+     "text": "we",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "tested",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "it",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "at",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "three",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "thirty",
+     "guessed": false,
+     "heard": false
+    },
+    {
+     "text": "pm",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "with",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "a",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "twelve",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "volts",
+     "guessed": false,
+     "heard": false
+    },
+    {
+     "text": "supply",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "and",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "two",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "point",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "five",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "a",
+     "guessed": false,
+     "heard": false
+    },
+    {
+     "text": "of",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "current",
+     "guessed": false,
+     "heard": true
+    }
+   ]
+  },
+  {
+   "id": "n03",
+   "kind": "numbers",
+   "text": "Chapter 3 starts on p. 45 and ends on p. 61.",
+   "whisper": "Chapter 3 starts on page 45 and ends on page 61.",
+   "words": [
+    {
+     "text": "chapter",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "three",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "starts",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "on",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "page",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "forty",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "five",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "and",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "ends",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "on",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "page",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "sixty",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "one",
+     "guessed": false,
+     "heard": true
+    }
+   ]
+  },
+  {
+   "id": "n04",
+   "kind": "numbers",
+   "text": "Version 2.1 is 40% faster than version 1.8.",
+   "whisper": "Version 2.1 is 40% faster than version 1.8.",
+   "words": [
+    {
+     "text": "version",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "two",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "point",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "one",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "is",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "forty",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "percent",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "faster",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "than",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "version",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "one",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "point",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "eight",
+     "guessed": false,
+     "heard": true
+    }
+   ]
+  },
+  {
+   "id": "n05",
+   "kind": "numbers",
+   "text": "Call us at 555-0142 before 9 am.",
+   "whisper": "Call us at 555-0142 before 9 a.m.",
+   "words": [
+    {
+     "text": "call",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "us",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "at",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "five",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "five",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "five",
+     "guessed": false,
+     "heard": false
+    },
+    {
+     "text": "oh",
+     "guessed": false,
+     "heard": false
+    },
+    {
+     "text": "one",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "four",
+     "guessed": false,
+     "heard": false
+    },
+    {
+     "text": "two",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "before",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "nine",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "am",
+     "guessed": false,
+     "heard": false
+    }
+   ]
+  },
+  {
+   "id": "n06",
+   "kind": "numbers",
+   "text": "The room is 4.5 m wide and 3 m long.",
+   "whisper": "The room is 4.5 meters wide and 3 meters long.",
+   "words": [
+    {
+     "text": "the",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "room",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "is",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "four",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "point",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "five",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "meters",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "wide",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "and",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "three",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "meters",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "long",
+     "guessed": false,
+     "heard": true
+    }
+   ]
+  },
+  {
+   "id": "x01",
+   "kind": "names",
+   "text": "Muhammed Nazeem trained tiny-voca for less than ten dollars.",
+   "whisper": "Mohammed Nazim trained tiny VOCA for less than $10.",
+   "words": [
+    {
+     "text": "muhammed",
+     "guessed": false,
+     "heard": false
+    },
+    {
+     "text": "nazeem",
+     "guessed": true,
+     "heard": false
+    },
+    {
+     "text": "trained",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "tiny-voca",
+     "guessed": true,
+     "heard": true
+    },
+    {
+     "text": "for",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "less",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "than",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "ten",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "dollars",
+     "guessed": false,
+     "heard": false
+    }
+   ]
+  },
+  {
+   "id": "x02",
+   "kind": "names",
+   "text": "Siobhan and Niamh flew from Dublin to Reykjavik.",
+   "whisper": "Xiaoban and Niam flew from Dublin to Reykjavik.",
+   "words": [
+    {
+     "text": "siobhan",
+     "guessed": false,
+     "heard": false
+    },
+    {
+     "text": "and",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "niamh",
+     "guessed": false,
+     "heard": false
+    },
+    {
+     "text": "flew",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "from",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "dublin",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "to",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "reykjavik",
+     "guessed": false,
+     "heard": true
+    }
+   ]
+  },
+  {
+   "id": "x03",
+   "kind": "names",
+   "text": "We deployed it with Kubernetes, Grafana and Prometheus.",
+   "whisper": "We deployed it with Kubernetes, Grafana and Prometheus.",
+   "words": [
+    {
+     "text": "we",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "deployed",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "it",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "with",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "kubernetes",
+     "guessed": true,
+     "heard": true
+    },
+    {
+     "text": "grafana",
+     "guessed": true,
+     "heard": true
+    },
+    {
+     "text": "and",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "prometheus",
+     "guessed": false,
+     "heard": true
+    }
+   ]
+  },
+  {
+   "id": "x04",
+   "kind": "names",
+   "text": "Qwen, Mistral and DeepSeek released new models this month.",
+   "whisper": "QUIN Mistral and DeepSeek released new models this month.",
+   "words": [
+    {
+     "text": "qwen",
+     "guessed": true,
+     "heard": false
+    },
+    {
+     "text": "mistral",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "and",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "deep-seek",
+     "guessed": false,
+     "heard": false
+    },
+    {
+     "text": "released",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "new",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "models",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "this",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "month",
+     "guessed": false,
+     "heard": true
+    }
+   ]
+  },
+  {
+   "id": "x05",
+   "kind": "names",
+   "text": "Open the ONNX file in Netron to see the graph.",
+   "whisper": "Open the ONNX file in Netron to see the graph.",
+   "words": [
+    {
+     "text": "open",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "the",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "onnx",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "file",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "in",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "netron",
+     "guessed": true,
+     "heard": true
+    },
+    {
+     "text": "to",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "see",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "the",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "graph",
+     "guessed": false,
+     "heard": true
+    }
+   ]
+  },
+  {
+   "id": "x06",
+   "kind": "names",
+   "text": "Nguyen moved from Hanoi to Taipei last year.",
+   "whisper": "Nguyen moved from Hanoi to Taipei last year.",
+   "words": [
+    {
+     "text": "nguyen",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "moved",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "from",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "hanoi",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "to",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "taipei",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "last",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "year",
+     "guessed": false,
+     "heard": true
+    }
+   ]
+  },
+  {
+   "id": "x07",
+   "kind": "names",
+   "text": "The Raspberry Pi talks to the ESP32 over Wi-Fi.",
+   "whisper": "The Raspberry Pi talks to the ESP32 over Wi-Fi.",
+   "words": [
+    {
+     "text": "the",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "raspberry",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "pi",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "talks",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "to",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "the",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "esp",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "thirty",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "two",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "over",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "wi-fi",
+     "guessed": false,
+     "heard": true
+    }
+   ]
+  },
+  {
+   "id": "x08",
+   "kind": "names",
+   "text": "We tried PyTorch, llama.cpp and Ollama on the same laptop.",
+   "whisper": "We tried PyTorch lama.cpp and Olama on the same laptop.",
+   "words": [
+    {
+     "text": "we",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "tried",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "py-torch",
+     "guessed": true,
+     "heard": false
+    },
+    {
+     "text": "llama",
+     "guessed": false,
+     "heard": false
+    },
+    {
+     "text": "dot",
+     "guessed": false,
+     "heard": false
+    },
+    {
+     "text": "cpp",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "and",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "ollama",
+     "guessed": true,
+     "heard": false
+    },
+    {
+     "text": "on the",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "same",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "laptop",
+     "guessed": false,
+     "heard": true
+    }
+   ]
+  },
+  {
+   "id": "x09",
+   "kind": "names",
+   "text": "Our café in Xinyi sells boba and gua bao.",
+   "whisper": "Our cafe in Zinni sells boba and guabao.",
+   "words": [
+    {
+     "text": "our",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "cafe",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "in",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "xinyi",
+     "guessed": true,
+     "heard": false
+    },
+    {
+     "text": "sells",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "boba",
+     "guessed": true,
+     "heard": true
+    },
+    {
+     "text": "and",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "gua",
+     "guessed": true,
+     "heard": false
+    },
+    {
+     "text": "bao",
+     "guessed": false,
+     "heard": false
+    }
+   ]
+  },
+  {
+   "id": "x10",
+   "kind": "names",
+   "text": "Saoirse reviewed the pull request on GitHub.",
+   "whisper": "Sours reviewed the poll request on GitHub.",
+   "words": [
+    {
+     "text": "saoirse",
+     "guessed": true,
+     "heard": false
+    },
+    {
+     "text": "reviewed",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "the",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "pull",
+     "guessed": false,
+     "heard": false
+    },
+    {
+     "text": "request",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "on",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "github",
+     "guessed": false,
+     "heard": true
+    }
+   ]
+  },
+  {
+   "id": "x11",
+   "kind": "names",
+   "text": "Huggingface hosts the weights, and Cloudflare serves the demo.",
+   "whisper": "HuggingFace hosts the weights and CloudFlare serves the demo.",
+   "words": [
+    {
+     "text": "huggingface",
+     "guessed": true,
+     "heard": true
+    },
+    {
+     "text": "hosts",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "the",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "weights",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "and",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "cloudflare",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "serves",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "the",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "demo",
+     "guessed": false,
+     "heard": true
+    }
+   ]
+  },
+  {
+   "id": "x12",
+   "kind": "names",
+   "text": "Dr. Schmidt from Nvidia will speak after lunch.",
+   "whisper": "Dr. Schmidt from NVIDIA will speak after lunch.",
+   "words": [
+    {
+     "text": "doctor",
+     "guessed": false,
+     "heard": false
+    },
+    {
+     "text": "schmidt",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "from",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "nvidia",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "will",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "speak",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "after",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "lunch",
+     "guessed": false,
+     "heard": true
+    }
+   ]
+  },
+  {
+   "id": "h01",
+   "kind": "homographs",
+   "text": "They lead the team, but the pipe is made of lead.",
+   "whisper": "They led the team but the pipe is made of lead.",
+   "words": [
+    {
+     "text": "they",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "lead",
+     "guessed": false,
+     "heard": false
+    },
+    {
+     "text": "the",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "team",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "but",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "the",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "pipe",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "is",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "made",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "of",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "lead",
+     "guessed": false,
+     "heard": true
+    }
+   ]
+  },
+  {
+   "id": "h02",
+   "kind": "homographs",
+   "text": "Please record the record before you close the window.",
+   "whisper": "Please record the record before you close the window.",
+   "words": [
+    {
+     "text": "please",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "record",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "the",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "record",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "before",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "you",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "close",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "the",
+     "guessed": false,
+     "heard": true
+    },
+    {
+     "text": "window",
+     "guessed": false,
+     "heard": true
+    }
+   ]
+  }
+ ]
+}

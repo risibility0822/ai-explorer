@@ -1,0 +1,6 @@
+# 沙盒 lab 用（python3.12，2026-12-15 安裝）
+faster-whisper==1.2.1
+num2words==0.5.14
+onnxruntime==1.32.0
+numpy==2.5.5
+ctranslate2==4.9.3
