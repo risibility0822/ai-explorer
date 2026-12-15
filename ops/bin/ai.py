@@ -1528,12 +1528,15 @@ def cmd_review(a):
     if rep_.get("verdict") not in ("pass", "revise") or not isinstance(rep_.get("scores"), dict): die("審查 JSON 要有 verdict（pass/revise）和 scores")
     data = load(p, {}) or {}
     rounds = data.setdefault(a.kind, [])
+    if a.fixed and rounds and all(rounds[-1].get(f) == rep_.get(f, [] if f != "verdict" else None) for f in ("verdict", "must_fix", "should_fix")):
+        last = rounds[-1]; last["fixed"] = last.get("fixed", []) + a.fixed; last["fixedAt"] = iso(); save(p, data)
+        return ok(f"已在 {a.kind} 第 {len(rounds)} 輪記下 {len(a.fixed)} 條修正（共 {len(last['fixed'])} 條；must_fix {len(last['must_fix'])} 條）")
     rounds.append({"round": len(rounds) + 1, "at": iso(), "verdict": rep_["verdict"], "scores": rep_["scores"],
                    "must_fix": rep_.get("must_fix", []), "should_fix": rep_.get("should_fix", []), "fixed": a.fixed or []})
     if rep_.get("plan_check"): rounds[-1]["plan_check"] = rep_["plan_check"]
     p.parent.mkdir(parents=True, exist_ok=True); save(p, data)
     ok(f"已存 {p.relative_to(ROOT)}：{a.kind} 第 {len(rounds)} 輪 {rep_['verdict']}（{'、'.join(f'{k} {v}' for k, v in rep_['scores'].items())}）")
-    if (rep_["verdict"] == "revise" or rep_.get("must_fix")) and not a.fixed: print("修完 must_fix 後：`ai.py review " + a.kind + " <同一份 JSON> --fixed \"修了什麼\" …`，或再審一輪後存新的 JSON")
+    if (rep_["verdict"] == "revise" or rep_.get("must_fix")) and not a.fixed: print("修完 must_fix 後：`ai.py review " + a.kind + " <同一份 JSON> --fixed \"修了什麼\" …`（每條 must_fix 各一條），或再審一輪後存新的 JSON")
 
 def _review_summary(c):
     p = _review_path(c); d = load(p, {}) if p and p.exists() else {}
@@ -1541,7 +1544,7 @@ def _review_summary(c):
     for k in ("content", "design"):
         if d.get(k):
             last = d[k][-1]; out[k] = {"verdict": last["verdict"], "scores": last["scores"], "rounds": len(d[k]),
-                                       "mustFix": sum(len(r.get("must_fix", [])) for r in d[k]), "fixed": len(last.get("fixed", []))}
+                                       "mustFix": len(last.get("must_fix", [])), "shouldFix": len(last.get("should_fix", [])), "fixed": len(last.get("fixed", []))}
     return out
 
 def record_run(status, note=""):
@@ -1564,6 +1567,7 @@ def cmd_finish(a):
         r = rv.get(k)
         if not r: missing.append(f"{label}（把審查員的 JSON 存進來：`ai.py review {k} <檔案>`）"); continue
         if r["verdict"] == "revise" and not r["fixed"]: missing.append(f"{label}是 revise：修完 must_fix 後用 `ai.py review {k} <檔案> --fixed \"…\"` 記錄修了什麼（或再審一輪）")
+        if r["verdict"] == "revise" and 0 < r["fixed"] < r["mustFix"]: missing.append(f"{label}最後一輪有 {r['mustFix']} 條 must_fix，--fixed 只記了 {r['fixed']} 條：每條 must_fix 各寫一條（沒修的寫「未修：原因」）")
         step("review" if k == "content" else "design", "pass", note=((a.review if k == "content" else a.design) or "")[:200] or json.dumps(r, ensure_ascii=False)[:200])
     if missing and not a.force: die("還有步驟沒通過：" + "、".join(missing))
     record_run("ok", a.note or ""); set_cur(phase="finished"); ok("已寫入 data/runs.json。下一步：`ai.py publish`")
@@ -1699,7 +1703,7 @@ def main():
     for name, fn in (("check", cmd_check), ("qa", cmd_qa), ("register", cmd_register)):
         p = sp.add_parser(name); p.add_argument("ep", nargs="?"); p.set_defaults(f=fn)
     sp.add_parser("build").set_defaults(f=cmd_build)
-    p = sp.add_parser("review", help="把審查員回傳的 JSON 存進 lab/review.json"); p.add_argument("kind", choices=["content", "design"]); p.add_argument("file", help="JSON 檔（- 代表 stdin）"); p.add_argument("--fixed", nargs="*", help="修了哪些 must_fix"); p.set_defaults(f=cmd_review)
+    p = sp.add_parser("review", help="把審查員回傳的 JSON 存進 lab/review.json"); p.add_argument("kind", choices=["content", "design"]); p.add_argument("file", help="JSON 檔（- 代表 stdin）"); p.add_argument("--fixed", nargs="*", help="每條 must_fix 各寫一條修了什麼（照順序；沒修的寫「未修：原因」），should_fix 另寫"); p.set_defaults(f=cmd_review)
     p = sp.add_parser("finish"); p.add_argument("--note"); p.add_argument("--review"); p.add_argument("--design", help="設計審查員（ai-design-reviewer）通過的摘要"); p.add_argument("--force", action="store_true"); p.set_defaults(f=cmd_finish)
     p = sp.add_parser("publish"); p.add_argument("--force", action="store_true"); p.set_defaults(f=cmd_publish)
     p = sp.add_parser("abort"); p.add_argument("--reason", required=True); p.set_defaults(f=cmd_abort)

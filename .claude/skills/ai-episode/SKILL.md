@@ -122,7 +122,7 @@ meta.json 的 `demoSource` 必填：`{"kind": "vendor-example|free-web|side-by-s
 
 **備案**：30 分鐘內原型的核心（開源專案在瀏覽器裡跑起來）做不起來，就縮小原型（少一個功能，流程照樣走到底）；還是不行就降級（見 2b，一週最多一次）或換題。
 
-**lab/ 必須有**：本集實際執行過的所有腳本、原始輸出（json／txt／圖片）、鎖定版本的 `package.json` 或 `requirements.txt`、`README.md`（每個檔案的用途、怎麼重跑），以及 `qa_check.py`。`qa_check.py` 要真的操作 Demo（點按鈕、輸入文字）並用 assert 檢查結果，參考 `ep-001-rembg/lab/qa_check.py`。原型要用範例資料把整個流程走完一次，能下載的就用 `page.expect_download()` 檢查下載的檔案。不要放 node_modules、第三方 repo 的副本、超過 20 MB 的檔案、符號連結、任何金鑰。
+**lab/ 必須有**：本集實際執行過的所有腳本、原始輸出（json／txt／圖片）、鎖定版本的 `package.json` 或 `requirements.txt`、`README.md`（每個檔案的用途、怎麼重跑），以及 `qa_check.py`。`qa_check.py` 要真的操作 Demo（點按鈕、輸入文字）並用 assert 檢查結果：`ai.py new` 會放一份骨架（`check(page)` 函式），`ai.py qa` 在桌機畫面呼叫它、`ai.py live` 在線上網址再跑一次。寫法參考 `ep-002-sprite-stacking/lab/qa_check.py`（上傳自己的檔案、下載後跟原版輸出逐像素比對）。原型要用範例資料把整個流程走完一次，能下載的就用 `page.expect_download()` 檢查下載的檔案。不要放 node_modules、第三方 repo 的副本、超過 20 MB 的檔案、符號連結、任何金鑰。
 
 有文字輸入框的 Demo 要處理中文輸入法：選字期間（compositionstart → compositionend）不送出。
 
@@ -159,8 +159,8 @@ python3 ops/bin/ai.py qa        # 真實 Chromium：桌機／手機／深色、J
 2. **用 Read 打開截圖親眼看**：`.run/qa/<slug>/desktop.png`、`mobile.png`、`mobile-dark.png`、`desktop-full.png`。看有沒有破版、字太小、對比不足、空白太多、內容重疊。
 3. **獨立審查**：用 Agent 工具啟動 `ai-reviewer` subagent（沒有的話用 general-purpose、model 設為 "opus"，並把 `.claude/agents/ai-reviewer.md` 的內容當作指示），告訴它本集資料夾名稱。它不會改檔案，會回傳 JSON 判定。
 4. **設計審查**（跟第 3 步同時啟動，兩個 subagent 平行跑）：用 Agent 工具啟動 `ai-design-reviewer`（沒有的話用 general-purpose、model 設為 "opus"，並把 `.claude/agents/ai-design-reviewer.md` 的內容當作指示）。它只看讀起來與看起來怎樣：3 秒抓重點、版型有沒有讓這期內容更清楚、主線是不是太長、像不像模板、手機好不好用。
-5. 兩份審查的 `must_fix` 全部修掉，重跑 check／qa；`verdict` 是 `revise` 時修完再審一次，最多兩輪。第二輪還沒過，就把剩下的問題寫進頁面的 limits 區，並在最後訊息加 ⚠️。
-6. **把兩份審查的 JSON 存進 repo**：審查員的回覆存成暫存檔，跑 `ai.py review content <檔>`、`ai.py review design <檔>`（寫進 `lab/review.json`，每一輪都留）；修完 must_fix 後用 `--fixed "修了什麼" …` 再存一次（或存第二輪的 JSON）。`finish` 會讀這個檔，沒有就擋。
+5. 兩份審查的 `must_fix` 全部修掉，`should_fix` 能修的也修（第一輪沒處理的 should_fix，第二輪通常會被再提一次）；重跑 check／qa。`verdict` 是 `revise` 時修完再審一次，最多兩輪。第二輪還沒過，就把剩下的問題寫進頁面的 limits 區，並在最後訊息加 ⚠️。
+6. **把兩份審查的 JSON 存進 repo**：審查員的回覆存成暫存檔，跑 `ai.py review content <檔>`、`ai.py review design <檔>`（寫進 `lab/review.json`，每一輪都留）；修完後用同一份 JSON 加 `--fixed` 再存一次（不會多算一輪，只把修正記在那一輪上；或存第二輪的 JSON）。`--fixed` **每個 must_fix 各寫一條**，照順序，沒修的寫「未修：原因」；should_fix 修了哪些另外寫一條。最後一輪是 revise 時，`finish` 會檢查 `--fixed` 的條數不少於 must_fix。`finish` 會讀這個檔，沒有就擋。
 
 ## 6. 發布與線上檢查 ⏱ 20 分
 
