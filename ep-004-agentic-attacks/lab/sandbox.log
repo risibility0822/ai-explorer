@@ -79,3 +79,4 @@ EOF
 [2026-12-16 09:49] exit 0（0 秒，ai-explorer-box:2，網路開）$ echo "nameserver 1.1.1.1" > /etc/resolv.conf 2>/dev/null || echo cannot-write; python3 -c "import socket;print(socket.gethostbyname(\"pypi.org\"))"
 [2026-12-16 09:50] exit 0（9 秒，ai-explorer-box:2，網路開）$ echo "nameserver 1.1.1.1" > /etc/resolv.conf; pip install -q -r lab/requirements.txt 2>&1 | grep -v WARNING | tail -2; python3 lab/parity.py | tail -12
 [2026-12-16 09:50] exit 0（9 秒，ai-explorer-box:2，網路開）$ echo "nameserver 1.1.1.1" > /etc/resolv.conf; pip install -q -r lab/requirements.txt 2>&1 | grep -v WARNING | tail -2; python3 lab/parity.py | tail -25; python3 lab/stats.py | tail -3; python3 lab/indicator_fp.py | tail -6
+[2026-12-16 09:55] exit 0（9 秒，ai-explorer-box:2，網路開）$ echo "nameserver 1.1.1.1" > /etc/resolv.conf; pip install -q -r lab/requirements.txt; python3 lab/parity.py | tail -5; python3 lab/stats.py | tail -3; python3 lab/indicator_fp.py | tail -3

@@ -99,8 +99,9 @@
       if (r.host) ev["cs-host"] = r.host;
       const ua = first("User-Agent"), ref = first("Referer");
       if (typeof o.status === "number") ev["sc-status"] = o.status;
-      if (ref != null) ev["cs-referer"] = ref;
-      if (ua != null) { ev["cs-user-agent"] = ua; ev["c-useragent"] = ua; }
+      // 沒有 Referer／User-Agent 標頭：combined 日誌這種情況寫 "-"，這裡也一樣，欄位才算「有」
+      ev["cs-referer"] = ref != null ? ref : "-";
+      ev["cs-user-agent"] = ev["c-useragent"] = ua != null ? ua : "-";
       return ev;
     }
     if (fmt === "sigma_jsonl") {

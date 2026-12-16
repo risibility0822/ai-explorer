@@ -89,7 +89,7 @@ def check(page):
 
     # 4. nginx 片段
     snip = page.locator("#demoSnippet").text_content()
-    pat = "~*^" + re.sub(r"[^A-Za-z0-9 _/:,=-]", ".", ua) + "$"
+    pat = "~*^" + re.sub(r"[^A-Za-z0-9 _/:,=-]", lambda m: r"\." if m.group(0) == "." else ".", ua) + "$"   # 「.」寫成 \.，其他特殊字元換成 .
     assert f'"{pat}" 1;' in snip, f"nginx 片段要含命中的 UA（{pat}）：{snip}"
     assert "map $http_user_agent $aad_block" in snip and "return 403" in snip and "e442c32" in snip and "起點" in snip, f"片段的結構不對：{snip}"
     assert page.locator("#cpNginx").is_enabled(), "有 UA 命中時，複製 nginx 片段的按鈕要能按"
@@ -109,6 +109,15 @@ def check(page):
     assert page.locator("#cpNginx").is_disabled() and '"~*' not in page.locator("#demoSnippet").text_content(), "一般流量不能產生封鎖片段"
     assert page.locator("#demoOut .demo-hit").count() == page.locator(".demo-clues .demo-hit").count(), "只有線索區可以有項目"
     log.append("Cyberduck、Windows Chrome 143、/auth/callback/google：標出 0 行、沒有封鎖片段（信心低的只進線索）")
+
+    # 4c. Caddy JSON：標頭裡沒有 Referer 也沒關係，欄位算「有」，所以可檢查 61/62（只缺請求標頭那 1 條），不是 59
+    caddy = "\n".join(json.dumps({"ts": 1797242400.0 + i, "status": 200, "request": {"client_ip": f"192.0.2.7{i}", "method": "GET", "host": "www.example.org", "uri": "/", "headers": {"User-Agent": ["Mozilla/5.0"]}}}) for i in range(2))
+    n = page.evaluate("window.__demo.runs")
+    page.locator("#demoText").fill(caddy)
+    _done(page, n)
+    s = _sum(page)
+    assert page.evaluate("__demo.result.fmt") == "caddy_json" and s[3].startswith("61 / 62"), f"沒有 Referer 的 Caddy 日誌應該是 61 / 62：{s}"
+    log.append(f"Caddy JSON（兩行都沒有 Referer）：{s[3].splitlines()[0]}")
 
     # 5a. 輸入法選字中不執行；結束後才執行
     n = page.evaluate("window.__demo.runs")

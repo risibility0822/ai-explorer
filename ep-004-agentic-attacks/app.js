@@ -323,9 +323,9 @@ function csvOf(R) {
 
 // nginx：只放「證據就是 User-Agent 本身」的：只看 User-Agent 的規則命中的那串，和高、中信心的 User-Agent 指標。
 // 一般瀏覽器長相（Mozilla/5.0 (…）的 UA 一律不放：擋它會擋到所有用同一版瀏覽器的訪客。線索不放。
-// 為了不用處理 nginx 設定檔的跳脫規則，UA 裡不是英數字、空白、_ / : , = - 的字元都換成 "." 通配（比原文稍寬、但不會破壞設定檔）
+// 為了不用處理 nginx 設定檔的跳脫規則：UA 裡的「.」寫成 \.，其他不是英數字、空白、_ / : , = - 的字元換成 "." 通配（比原文稍寬、但不會破壞設定檔）
 const BROWSERISH = /^Mozilla\/5\.0 \(/;
-const ngxPattern = (ua, anchor) => "~*" + (anchor ? "^" : "") + ua.split(/[^\x00-\x7f]+/).map(p => p.replace(/[^A-Za-z0-9 _\/:,=-]/g, ".")).join(".*") + (anchor ? "$" : "");
+const ngxPattern = (ua, anchor) => "~*" + (anchor ? "^" : "") + ua.split(/[^\x00-\x7f]+/).map(p => p.replace(/[^A-Za-z0-9 _\/:,=-]/g, c => (c === "." ? "\\." : "."))).join(".*") + (anchor ? "$" : "");
 function nginxSnippet(R) {
   const seen = new Map();   // pattern → 為什麼
   const put = (pat, why) => { if (!seen.has(pat) && seen.size < 100) seen.set(pat, why.replace(/\s+/g, " ")); };
@@ -341,7 +341,7 @@ function nginxSnippet(R) {
     }
   }
   const commit = S.rules.commit.slice(0, 7);
-  const head = [`# 起點而已，貼進去之前請逐行檢查：命中只是線索，可能誤擋。`, `# 由日誌健檢依 ThreatDefence/agentic-attack-detections（MIT）規則 commit ${commit} 產生，只用到這份日誌裡命中的 User-Agent；一般瀏覽器的 UA 與線索不放。`];
+  const head = [`# 起點而已，貼進去之前請逐行檢查：命中不等於被入侵，可能誤擋。`, `# 由日誌健檢依 ThreatDefence/agentic-attack-detections（MIT）規則 commit ${commit} 產生，只用到這份日誌裡命中的 User-Agent；一般瀏覽器的 UA 與線索不放。`];
   if (!seen.size) return { count: 0, text: head.join("\n") + "\n# 這份日誌沒有可以做成 User-Agent 封鎖的命中。\n" };
   const body = [...seen].map(([pat, why]) => `    "${pat}" 1;   # ${why}`);
   const text = [...head, "# 放在 http { } 裡：", "map $http_user_agent $aad_block {", "    default 0;", ...body, "}", "# 放在 server { } 裡：", "if ($aad_block) { return 403; }", ""].join("\n");
