@@ -1,0 +1,532 @@
+{
+ "commit": "e442c326c34e39e79a8e9d7ac1d089be1b9694ac",
+ "webserverRules": 62,
+ "coverageByFormat": {
+  "combined": {
+   "fieldsPresent": [
+    "c-ip",
+    "c-uri",
+    "c-useragent",
+    "cs-method",
+    "cs-referer",
+    "cs-uri-query",
+    "cs-uri-stem",
+    "cs-user-agent",
+    "sc-status",
+    "time"
+   ],
+   "checkable": 59,
+   "of": 62,
+   "notCheckable": [
+    {
+     "id": "11753424-03dd-59b0-8909-a8e0a05c313f",
+     "title": "ARTEX Probe Marker in HTTP Request",
+     "missing": [
+      "cs-headers"
+     ]
+    },
+    {
+     "id": "83ba063b-98da-53ee-9f54-9c7e42f01b9d",
+     "title": "Blitz Strike Scan Markers in Web Logs",
+     "missing": [
+      "cs-host"
+     ]
+    },
+    {
+     "id": "af595a98-eec8-5530-a2b4-5bbf124f69e3",
+     "title": "numasec Probe Markers in Web Server Logs",
+     "missing": [
+      "cs-host"
+     ]
+    }
+   ]
+  },
+  "common": {
+   "fieldsPresent": [
+    "c-ip",
+    "c-uri",
+    "cs-method",
+    "cs-uri-query",
+    "cs-uri-stem",
+    "sc-status",
+    "time"
+   ],
+   "checkable": 24,
+   "of": 62,
+   "notCheckable": [
+    {
+     "id": "6e8b9896-8608-56e0-96ed-a67d31fe57cb",
+     "title": "Agentic Bug Hunter Scanner Markers in Web Logs",
+     "missing": [
+      "cs-user-agent"
+     ]
+    },
+    {
+     "id": "f181a426-daa5-50b4-9928-25087e51b8ba",
+     "title": "Pensar Apex User Agent in Web Server Logs",
+     "missing": [
+      "cs-user-agent"
+     ]
+    },
+    {
+     "id": "ec205ebf-a98f-5e15-899e-76c11bda5a73",
+     "title": "ARIA-X Agent User Agent in Web Logs",
+     "missing": [
+      "cs-user-agent"
+     ]
+    },
+    {
+     "id": "351508db-04ef-4ce9-bbc4-0034eac43ddb",
+     "title": "ARTEX Norma WebFetch Code-Default User Agent in Web Logs",
+     "missing": [
+      "cs-user-agent"
+     ]
+    },
+    {
+     "id": "11753424-03dd-59b0-8909-a8e0a05c313f",
+     "title": "ARTEX Probe Marker in HTTP Request",
+     "missing": [
+      "cs-headers"
+     ]
+    },
+    {
+     "id": "9a3d3644-79ed-503c-8927-5a788028bc32",
+     "title": "ARTEX Agentic Attack Framework User Agent in Web Logs",
+     "missing": [
+      "cs-user-agent"
+     ]
+    },
+    {
+     "id": "30af23fc-7df5-52c1-aa75-b99496c0c170",
+     "title": "AutoPT Page Reader User Agent in Web Logs",
+     "missing": [
+      "cs-user-agent"
+     ]
+    },
+    {
+     "id": "83ba063b-98da-53ee-9f54-9c7e42f01b9d",
+     "title": "Blitz Strike Scan Markers in Web Logs",
+     "missing": [
+      "cs-host",
+      "cs-user-agent"
+     ]
+    },
+    {
+     "id": "09ef5599-3eed-5e0a-aaf8-2820d637992f",
+     "title": "Custom AI Agent (burp-ai-agent) Active Scanner Payload Markers in Web Logs",
+     "missing": [
+      "cs-referer"
+     ]
+    },
+    {
+     "id": "bdfb6624-6b40-502b-a893-8e545a831f47",
+     "title": "CAI fetch_url User Agent in Web Logs",
+     "missing": [
+      "cs-user-agent"
+     ]
+    },
+    {
+     "id": "8a3cdc8d-b2f4-5906-a2e7-c72f2295ffd6",
+     "title": "Clearwing Probe User Agents in Web Server Logs",
+     "missing": [
+      "cs-user-agent"
+     ]
+    },
+    {
+     "id": "102e5bea-e1f6-5239-a5b5-6fb2c6a2c680",
+     "title": "CLPZ Kit User Agents in Web Server Logs",
+     "missing": [
+      "cs-user-agent"
+     ]
+    },
+    {
+     "id": "aac966b2-6a0c-50cf-9aec-06d25d80eb99",
+     "title": "CTF Agent CTFd Client User Agent in Web Server Logs",
+     "missing": [
+      "cs-user-agent"
+     ]
+    },
+    {
+     "id": "bb0b1ef7-f434-5b67-b740-1f08fd13b4ca",
+     "title": "cyber-harness User Agent in Web Logs",
+     "missing": [
+      "cs-user-agent"
+     ]
+    },
+    {
+     "id": "ff52480b-902e-56a6-9b55-37319c1e1919",
+     "title": "Cybermes User Agents in Web Server Logs",
+     "missing": [
+      "cs-user-agent"
+     ]
+    },
+    {
+     "id": "b7dfb449-f158-50ef-bedf-fda0cfd8cb79",
+     "title": "CyberStrikeAI Webshell Manager User Agent or OS Probe in Web Logs",
+     "missing": [
+      "cs-user-agent"
+     ]
+    },
+    {
+     "id": "54477369-6333-5558-bb79-74cb818ca5fc",
+     "title": "DarkMoon Probe Markers in Web Server Logs",
+     "missing": [
+      "cs-user-agent"
+     ]
+    },
+    {
+     "id": "7b117342-950a-5245-9fb1-7421d4b987df",
+     "title": "Decepticon Markers in Web Server Logs",
+     "missing": [
+      "cs-user-agent"
+     ]
+    },
+    {
+     "id": "6456731f-41f1-5c75-b2fb-466e1995d645",
+     "title": "PentestAgent (GH05TCREW) Browser Tool User Agent in Web Logs",
+     "missing": [
+      "cs-user-agent"
+     ]
+    },
+    {
+     "id": "28d04279-5c65-57b9-a6f6-ac7a8c2fe780",
+     "title": "Guardian Screenshot User Agent in Web Logs",
+     "missing": [
+      "cs-user-agent"
+     ]
+    },
+    {
+     "id": "58bf6da7-134f-5235-9cf6-79feb0fc62c7",
+     "title": "HexStrike User Agent or XSS Probe in Web Logs",
+     "missing": [
+      "cs-user-agent"
+     ]
+    },
+    {
+     "id": "aae705ac-c538-5883-8a33-4cafc5aa96f4",
+     "title": "KaliGPT Tool User Agent in Web Server Logs",
+     "missing": [
+      "cs-user-agent"
+     ]
+    },
+    {
+     "id": "551b42bc-e87a-5189-ad7e-6dc4e9d6be2d",
+     "title": "Mitsu Page Fetch User Agent in Web Logs",
+     "missing": [
+      "cs-user-agent"
+     ]
+    },
+    {
+     "id": "9f7c116c-47dd-5a62-a547-b311f187c249",
+     "title": "Nebula Core Pairing, Tool Results or Terminal Client in Web Logs",
+     "missing": [
+      "cs-user-agent"
+     ]
+    },
+    {
+     "id": "40eb9798-d25b-5238-9307-dcefb97a4d8a",
+     "title": "NeuroSploit Scan Markers in Web Logs",
+     "missing": [
+      "cs-user-agent"
+     ]
+    },
+    {
+     "id": "af595a98-eec8-5530-a2b4-5bbf124f69e3",
+     "title": "numasec Probe Markers in Web Server Logs",
+     "missing": [
+      "cs-host",
+      "cs-user-agent"
+     ]
+    },
+    {
+     "id": "d5a3cdd4-f7ef-5aac-9e9c-e5c4192c5c1f",
+     "title": "NyxStrike User Agent or Probe Marker in Web Logs",
+     "missing": [
+      "cs-user-agent"
+     ]
+    },
+    {
+     "id": "e253f19b-59e1-5c56-8f11-27586ea847bf",
+     "title": "pentest-ai Scan Markers in Web Logs",
+     "missing": [
+      "cs-user-agent"
+     ]
+    },
+    {
+     "id": "04a9e47b-4257-59d5-81d3-4e36b9329fe9",
+     "title": "Pentest Copilot User Agent or Console API in Web Logs",
+     "missing": [
+      "cs-user-agent"
+     ]
+    },
+    {
+     "id": "46cdd0a0-1a57-57de-9695-0238ec5384fb",
+     "title": "Pentest Harness User Agent in Web Server Logs",
+     "missing": [
+      "cs-user-agent"
+     ]
+    },
+    {
+     "id": "606a22ae-bc77-58c0-88f1-c5702b6654fc",
+     "title": "PentestCode inject_probe Markers in Web Logs",
+     "missing": [
+      "cs-user-agent"
+     ]
+    },
+    {
+     "id": "2140ce24-65b4-580f-98c3-490a22135728",
+     "title": "PentesterFlow User Agents in Web Logs",
+     "missing": [
+      "cs-user-agent"
+     ]
+    },
+    {
+     "id": "bc207088-b16a-5ab8-9f53-52f394b48755",
+     "title": "Pentest Swarm AI Probe Marker in Web Logs",
+     "missing": [
+      "cs-user-agent"
+     ]
+    },
+    {
+     "id": "f9797aae-db3c-5085-a08f-5cbacd34dd85",
+     "title": "RAPTOR Web Scanner User Agent or Probe Markers in Web Logs",
+     "missing": [
+      "cs-user-agent"
+     ]
+    },
+    {
+     "id": "0e549584-b7f1-5c5a-8172-c9f4f328c970",
+     "title": "RedAmon User Agent or Canary in Web Logs",
+     "missing": [
+      "cs-referer",
+      "cs-user-agent"
+     ]
+    },
+    {
+     "id": "6a4e502c-ff5f-5909-bff7-251c78718093",
+     "title": "Vigilo Assessment Markers in Web Logs",
+     "missing": [
+      "cs-user-agent"
+     ]
+    },
+    {
+     "id": "e0695ca0-fe5f-50ca-bbcd-5223ee61e805",
+     "title": "Xalgorix Verifier Marker or Canary in Web Logs",
+     "missing": [
+      "cs-user-agent"
+     ]
+    },
+    {
+     "id": "4577e6ef-bed6-54e3-8414-5970cd3a36da",
+     "title": "AI Agent Page Reader User Agent in Web Server Logs",
+     "missing": [
+      "cs-user-agent"
+     ]
+    }
+   ]
+  },
+  "vhost_combined": {
+   "fieldsPresent": [
+    "c-ip",
+    "c-uri",
+    "c-useragent",
+    "cs-host",
+    "cs-method",
+    "cs-referer",
+    "cs-uri-query",
+    "cs-uri-stem",
+    "cs-user-agent",
+    "sc-status",
+    "time"
+   ],
+   "checkable": 61,
+   "of": 62,
+   "notCheckable": [
+    {
+     "id": "11753424-03dd-59b0-8909-a8e0a05c313f",
+     "title": "ARTEX Probe Marker in HTTP Request",
+     "missing": [
+      "cs-headers"
+     ]
+    }
+   ]
+  },
+  "caddy_json": {
+   "fieldsPresent": [
+    "c-ip",
+    "c-uri",
+    "c-useragent",
+    "cs-host",
+    "cs-method",
+    "cs-referer",
+    "cs-uri-query",
+    "cs-uri-stem",
+    "cs-user-agent",
+    "sc-status",
+    "time"
+   ],
+   "checkable": 61,
+   "of": 62,
+   "notCheckable": [
+    {
+     "id": "11753424-03dd-59b0-8909-a8e0a05c313f",
+     "title": "ARTEX Probe Marker in HTTP Request",
+     "missing": [
+      "cs-headers"
+     ]
+    }
+   ]
+  }
+ },
+ "userAgentUse": {
+  "onlyUserAgent": {
+   "count": 18,
+   "ids": [
+    "f181a426-daa5-50b4-9928-25087e51b8ba",
+    "ec205ebf-a98f-5e15-899e-76c11bda5a73",
+    "351508db-04ef-4ce9-bbc4-0034eac43ddb",
+    "9a3d3644-79ed-503c-8927-5a788028bc32",
+    "30af23fc-7df5-52c1-aa75-b99496c0c170",
+    "bdfb6624-6b40-502b-a893-8e545a831f47",
+    "8a3cdc8d-b2f4-5906-a2e7-c72f2295ffd6",
+    "102e5bea-e1f6-5239-a5b5-6fb2c6a2c680",
+    "aac966b2-6a0c-50cf-9aec-06d25d80eb99",
+    "bb0b1ef7-f434-5b67-b740-1f08fd13b4ca",
+    "ff52480b-902e-56a6-9b55-37319c1e1919",
+    "6456731f-41f1-5c75-b2fb-466e1995d645",
+    "28d04279-5c65-57b9-a6f6-ac7a8c2fe780",
+    "aae705ac-c538-5883-8a33-4cafc5aa96f4",
+    "551b42bc-e87a-5189-ad7e-6dc4e9d6be2d",
+    "46cdd0a0-1a57-57de-9695-0238ec5384fb",
+    "2140ce24-65b4-580f-98c3-490a22135728",
+    "4577e6ef-bed6-54e3-8414-5970cd3a36da"
+   ]
+  },
+  "noUserAgent": {
+   "count": 26,
+   "ids": [
+    "b7152e61-3e3f-58ff-b33d-a280df3f8cb5",
+    "a3f72892-cf08-5127-acdd-8734b1e8a83b",
+    "11753424-03dd-59b0-8909-a8e0a05c313f",
+    "8b1108e8-89db-53a6-a4e6-0486b5d4fd7d",
+    "8a442de5-2820-57d6-a30a-93394e312fd1",
+    "01e4f975-cbb0-5b94-9c7a-b863d33d116d",
+    "09ef5599-3eed-5e0a-aaf8-2820d637992f",
+    "02d84781-b039-59de-a12a-f746c2fbb153",
+    "d3b09873-eeaa-524c-b7e6-45d10fd26971",
+    "a2846ee1-3d62-5d12-a476-624ef4e4428e",
+    "68a4e040-8542-50f5-aa5b-a9c175c4b450",
+    "d7d4c728-e038-54b2-9563-9b344eec1df9",
+    "623a5eb7-7763-5e41-babe-e11d2449f969",
+    "3914c63a-0a6b-50b4-ad2b-7cc6348b4375",
+    "6ca9ddde-7760-5bbb-850b-914c664cb0e8",
+    "5d06bc04-4812-570e-bfe0-f29872dbf708",
+    "1cd244fb-bdb1-5b14-8afe-a34604dcbd43",
+    "51599b19-cba6-5663-94bb-e1dd5d0bb695",
+    "db776558-1bca-5ae6-abc9-be4454830251",
+    "5d869fd4-60e2-5f21-a676-2ddb7b511c66",
+    "ab9714e8-5e93-5834-aab2-cda9b16d810e",
+    "78ba682f-dd9b-592c-a387-3bd2c619e06b",
+    "ddedefcd-de57-50e3-85d7-7c3d37d76a70",
+    "b35adb1f-942d-5f58-9285-b6e6338ba7bd",
+    "83ea3921-fe34-58ae-b87a-c4a5773627c2",
+    "11edf1dc-e52b-55f2-9d08-db9c563701b6"
+   ]
+  },
+  "mixed": {
+   "count": 18,
+   "ids": [
+    "6e8b9896-8608-56e0-96ed-a67d31fe57cb",
+    "83ba063b-98da-53ee-9f54-9c7e42f01b9d",
+    "b7dfb449-f158-50ef-bedf-fda0cfd8cb79",
+    "54477369-6333-5558-bb79-74cb818ca5fc",
+    "7b117342-950a-5245-9fb1-7421d4b987df",
+    "58bf6da7-134f-5235-9cf6-79feb0fc62c7",
+    "9f7c116c-47dd-5a62-a547-b311f187c249",
+    "40eb9798-d25b-5238-9307-dcefb97a4d8a",
+    "af595a98-eec8-5530-a2b4-5bbf124f69e3",
+    "d5a3cdd4-f7ef-5aac-9e9c-e5c4192c5c1f",
+    "e253f19b-59e1-5c56-8f11-27586ea847bf",
+    "04a9e47b-4257-59d5-81d3-4e36b9329fe9",
+    "606a22ae-bc77-58c0-88f1-c5702b6654fc",
+    "bc207088-b16a-5ab8-9f53-52f394b48755",
+    "f9797aae-db3c-5085-a08f-5cbacd34dd85",
+    "0e549584-b7f1-5c5a-8172-c9f4f328c970",
+    "6a4e502c-ff5f-5909-bff7-251c78718093",
+    "e0695ca0-fe5f-50ca-bbcd-5223ee61e805"
+   ]
+  }
+ },
+ "frameworks": {
+  "count": 47,
+  "names": [
+   "agentic-bug-hunter",
+   "apex",
+   "aria-x",
+   "artemis",
+   "artex",
+   "autopt",
+   "autoredteam",
+   "blitzstrike",
+   "breachweave",
+   "burp-ai-agent",
+   "cai",
+   "cain",
+   "clearwing",
+   "clpz",
+   "ctf-agent",
+   "cyber-autoagent",
+   "cyber-harness",
+   "cybermes",
+   "cyberstrikeai",
+   "darkmoon",
+   "deadend-cli",
+   "decepticon",
+   "ghostcrew-pentestagent",
+   "guardian",
+   "hackingbuddygpt",
+   "hexstrike",
+   "hexstrike-redteam",
+   "kaligpt",
+   "mitsu",
+   "nebula",
+   "neurosploit",
+   "numasec",
+   "nyxstrike",
+   "openhack",
+   "pentest-agent-suite",
+   "pentest-ai",
+   "pentest-copilot",
+   "pentest-harness",
+   "pentestagent",
+   "pentestcode",
+   "pentesterflow",
+   "pentestswarm",
+   "raptor",
+   "redamon",
+   "vigilo",
+   "xalgorix",
+   "zerosecurity"
+  ]
+ },
+ "byGroup": {
+  "framework": 53,
+  "behavior": 3,
+  "general": 6
+ },
+ "ruleCountPerField": {
+  "cs-user-agent": 36,
+  "cs-uri-query": 33,
+  "cs-uri-stem": 27,
+  "cs-method": 5,
+  "cs-host": 2,
+  "cs-referer": 2,
+  "cs-headers": 1,
+  "sc-status": 1
+ },
+ "levels": {
+  "medium": 24,
+  "high": 35,
+  "low": 3
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "source": "ThreatDefence/agentic-attack-detections",
+ "commit": "e442c326c34e39e79a8e9d7ac1d089be1b9694ac",
+ "commitDate": "2026-12-15T04:07:42+00:00",
+ "frameworkFolders": 85,
+ "frameworksWithSigma": 71,
+ "sigmaRules": {
+  "total": 406,
+  "byGroup": {
+   "framework": 329,
+   "behavior": 19,
+   "general": 58
+  },
+  "webserver": 62,
+  "proxy": 53,
+  "byCategory": {
+   "process_creation": 142,
+   "file_event": 78,
+   "webserver": 62,
+   "proxy": 53,
+   "(none)": 47,
+   "dns_query": 20,
+   "registry_set": 4
+  }
+ },
+ "indicators": {
+  "rows": 1991,
+  "byType": {
+   "string": 740,
+   "ipv4": 283,
+   "file_path": 187,
+   "user_agent": 184,
+   "file_name": 126,
+   "uri_string": 92,
+   "domain": 90,
+   "docker_image": 65,
+   "url": 58,
+   "port": 39,
+   "favicon_mmh3": 37,
+   "http_header": 31,
+   "sha256": 30,
+   "md5": 20,
+   "account_name": 8,
+   "ipv6": 1
+  }
+ },
+ "fixtures": {
+  "total": 365,
+  "webserverRules": 56
+ }
+}

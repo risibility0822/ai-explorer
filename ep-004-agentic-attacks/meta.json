@@ -1,0 +1,276 @@
+{
+ "no": 4,
+ "id": "ep-004",
+ "slug": "ep-004-agentic-attacks",
+ "date": "2026-12-16",
+ "title": "把網站的存取日誌丟進瀏覽器，看 AI 攻擊 agent 有沒有來過（Agentic Attack Detections）",
+ "oneliner": "ThreatDefence 開源了專抓 AI 攻擊框架的偵測規則，但入口幾乎都是企業級平台。我們把其中 62 條網站日誌規則編好放進瀏覽器：丟進存取日誌，看哪幾行像 AI 攻擊程式留下的，帶走報告和 nginx 封鎖片段，日誌不上傳。",
+ "domain": "評測與安全",
+ "format": "單品",
+ "tier": "新星",
+ "lens": "厲害",
+ "resources": [
+  {
+   "name": "ThreatDefence/agentic-attack-detections",
+   "url": "https://github.com/ThreatDefence/agentic-attack-detections",
+   "license": "MIT",
+   "stars": "2,152（2026-12-16）",
+   "lang": "Sigma／KQL／Suricata 規則（工具 Python）",
+   "role": "main",
+   "title": "Agentic Attack Detections",
+   "what": "專抓 AI 攻擊 agent 的開源偵測規則與指標",
+   "commercial": "可免費商用；指標的出處各自標在 CSV"
+  },
+  {
+   "name": "SigmaHQ/pySigma",
+   "url": "https://github.com/SigmaHQ/pySigma",
+   "license": "LGPL-2.1",
+   "stars": "624（2026-12-16）",
+   "lang": "Python",
+   "role": "support",
+   "what": "只在沙盒裡用：把 Sigma 規則解析成條件樹"
+  }
+ ],
+ "demo": "原型「日誌健檢」：拖進或貼上 nginx／Apache／Caddy 存取日誌，瀏覽器逐行比對 62 條 Sigma 規則與 558 筆公開指標，依攻擊框架列出命中的行，下載報告 CSV、複製 nginx 封鎖片段。",
+ "highlights": [
+  "瀏覽器版跟專案自己的 pySigma 比對程式逐條對答案：官方測試 320 個事件全部一致，專案附的 12 筆乾淨流量 0 誤報",
+  "62 條裡有 26 條完全不看 User-Agent，攻擊 agent 換成瀏覽器的 UA 也還有路徑和參數特徵可抓",
+  "在一組含已知易誤報網址的 490 行常見流量測試裡，公開指標用子字串比對誤標 175 行；改成整串比對、低信心降為線索後是 0"
+ ],
+ "tags": [
+  "資安",
+  "AI agent",
+  "Sigma",
+  "存取日誌",
+  "MIT"
+ ],
+ "ideas": [
+  {
+   "title": "每週日誌體檢",
+   "pitch": "同一支比對程式放到自己的伺服器上跑，每週把命中摘要寄給自己；規則每週自動重編。",
+   "effort": "一個週末",
+   "value": "開源工具，另賣託管版給不想碰伺服器的人"
+  },
+  {
+   "title": "邊緣即時版",
+   "pitch": "把編好的規則放到 Cloudflare 的邊緣節點（請求進到網站前先經過的地方），命中就要求驗證。",
+   "effort": "一個月",
+   "value": "給小網站的平價 WAF 規則包，按月訂閱"
+  },
+  {
+   "title": "主機商的「被掃描了嗎」按鈕",
+   "pitch": "租來的雲端主機控制台本來就有存取日誌，加一顆按鈕直接跑同一批規則，把命中的來源一鍵擋掉。",
+   "effort": "一個月",
+   "value": "主機商的加值服務，降低客戶被入侵後的客服成本"
+  }
+ ],
+ "sources": [
+  "https://github.com/ThreatDefence/agentic-attack-detections",
+  "https://github.com/ThreatDefence/agentic-attack-detections/releases/tag/v2.16.0",
+  "https://github.com/ThreatDefence/agentic-attack-detections/blob/e442c326c34e39e79a8e9d7ac1d089be1b9694ac/LICENSE",
+  "https://github.com/SigmaHQ/pySigma",
+  "https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/",
+  "https://computingforgeeks.com/detect-artex-ai-pentest-traffic/",
+  "https://www.elastic.co/guide/en/security/current/potential-agentic-offensive-frameworks-user-agent.html",
+  "https://news.ycombinator.com/item?id=50846892",
+  "https://news.ycombinator.com/item?id=50849866",
+  "https://forum.cloudron.io/topic/7241/script-to-check-nginx-access-logs-for-403-404-and-check-ip-s-with-greynoise-api-then-send-to-cloudflare",
+  "https://slidehelper.com"
+ ],
+ "poolAdd": [
+  {
+   "name": "microsoft/FreeHand",
+   "url": "https://github.com/microsoft/FreeHand",
+   "domain": "Agent 與框架",
+   "why": "微軟的極簡 agent harness（MIT，12k 星，2026-11-17）：只給模型一個 bash 工具；要前沿模型才划算，沒有 API 金鑰時要找別的角度"
+  },
+  {
+   "name": "anomalyco/tear",
+   "url": "https://github.com/anomalyco/tear",
+   "domain": "寫程式的 AI",
+   "why": "給 coding agent 用的確定性模擬與模型測試（MIT，2026-12-10）；要 Bun 與原生 CLI，可在沙盒跑 tear init shop --plant-bug"
+  }
+ ],
+ "wish": null,
+ "nextHint": "下一集：換到推論與基礎設施，看一個新的推論引擎在 4 核 CPU 上到底能快多少。",
+ "layout": {
+  "kind": "product",
+  "why": "原型就是主角：丟日誌、看命中、帶走報告和封鎖片段；文章只回答「能不能信它」"
+ },
+ "novelty": {
+  "kind": "new-project",
+  "date": "2026-11-20",
+  "evidence": "https://api.github.com/repos/ThreatDefence/agentic-attack-detections（created_at 2026-11-20T00:06:24Z；v2.16.0 發布於 2026-12-11，最後 commit 2026-12-15）",
+  "why": "11 月 20 日才開的 repo，不到一個月發了 17 個版本，整理了 85 個 AI 攻擊框架的資料夾"
+ },
+ "prototype": {
+  "name": "日誌健檢",
+  "pitch": "給自架網站的人：丟進存取日誌，看哪幾行像 AI 攻擊 agent 留下的",
+  "who": "自己架網站或 API 的獨立開發者、小團隊（調查：沒有 SIEM，只有一個 access.log）",
+  "job": "確認自己的網站有沒有被 ARTEX 這類 AI 攻擊框架掃過，有的話把來源擋掉",
+  "flow": [
+   "輸入：拖進或貼上 nginx／Apache／Caddy 的存取日誌，或載入合成範例",
+   "結果：在瀏覽器裡逐行比對 62 條規則與公開指標，依攻擊框架列出命中的行",
+   "帶走：下載命中報告 CSV、複製 nginx 封鎖片段"
+  ],
+  "output": [
+   "download",
+   "copy"
+  ],
+  "notDone": [
+   "即時監控與自動封鎖",
+   "gzip 壓縮檔",
+   "Header 與 POST 內容（combined 格式沒記錄）",
+   "帳號與雲端存檔"
+  ],
+  "gaps": [
+   "攻擊 agent 換成一般瀏覽器的 User-Agent、又沒打到特徵路徑時，這份規則抓不到",
+   "只看單行，沒有「同一個 IP 十分鐘內打了 300 個 404」這種行為統計",
+   "規則會更新，原型綁在 2026-12-15 的版本，要重編才會跟上"
+  ],
+  "why": "規則是 MIT 純文字，入口卻幾乎都是企業平台（E8），最輕的教學也要改日誌格式（E3），小團隊連紅隊都請不起（E1）。編好放進瀏覽器，丟日誌就能查。",
+  "evidence": [
+   {
+    "id": "E1",
+    "type": "forum",
+    "url": "https://news.ycombinator.com/item?id=50849866",
+    "date": "2026-12-11",
+    "title": "HN：Artex 討論串，回應「請人幫你做紅隊」的留言",
+    "signal": "有人回：不是每個小公司都有錢請人做紅隊測試（推論：小團隊需要更便宜的檢查方式）"
+   },
+   {
+    "id": "E2",
+    "type": "forum",
+    "url": "https://news.ycombinator.com/item?id=50847777",
+    "date": "2026-12-11",
+    "title": "HN：獨立開發者想對自己的站跑 ARTEX",
+    "signal": "獨立開發者想對自己的正式環境跑 AI 攻擊工具，又怕弄壞（間接：大家在意自己的站）"
+   },
+   {
+    "id": "E3",
+    "type": "competitor",
+    "url": "https://computingforgeeks.com/detect-artex-ai-pentest-traffic/",
+    "date": "2026-11-28",
+    "title": "ComputingForGeeks：ARTEX Detection",
+    "signal": "最輕的做法也要先把 nginx 改成 JSON 日誌再跑獵捕腳本；要長期偵測得再架 Elasticsearch、fail2ban"
+   },
+   {
+    "id": "E4",
+    "type": "competitor",
+    "url": "https://www.elastic.co/guide/en/security/current/potential-agentic-offensive-frameworks-user-agent.html",
+    "date": "2026-12-16",
+    "title": "Elastic Security 預建規則（頁面無日期，2026-12-16 查閱）",
+    "signal": "大廠在 Elastic 裡比對 nginx／Apache 日誌的攻擊框架 UA，要先有 Elastic"
+   },
+   {
+    "id": "E5",
+    "type": "forum",
+    "url": "https://forum.cloudron.io/topic/7241/script-to-check-nginx-access-logs-for-403-404-and-check-ip-s-with-greynoise-api-then-send-to-cloudflare",
+    "date": "2022-06-20",
+    "title": "Cloudron 論壇：自己寫腳本翻 nginx 日誌",
+    "signal": "自架站的人自己寫腳本翻日誌、查 IP、送去 Cloudflare 封鎖"
+   },
+   {
+    "id": "E6",
+    "type": "article",
+    "url": "https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/",
+    "date": "2026-11-09",
+    "title": "Datadog Security Labs：On the hunt for ARTEX",
+    "signal": "真實入侵裡 UA 有時寫出工具名，有時是 curl 或瀏覽器，只看 UA 會漏"
+   },
+   {
+    "id": "E7",
+    "type": "forum",
+    "url": "https://news.ycombinator.com/item?id=50846892",
+    "date": "2026-12-11",
+    "title": "HN：Artex: AI autonomous penetration testing system",
+    "signal": "216 分、80 則留言，AI 攻擊框架是本月的話題"
+   },
+   {
+    "id": "E8",
+    "type": "other",
+    "url": "https://github.com/ThreatDefence/agentic-attack-detections#start-here",
+    "date": "2026-12-15",
+    "title": "README 的 Start here 表",
+    "signal": "入口幾乎都是 Sentinel、Splunk、Elastic、WAF 這類企業平台，只有 access.log 的人沒有入口"
+   },
+   {
+    "id": "E9",
+    "type": "issue",
+    "url": "https://github.com/ThreatDefence/agentic-attack-detections/pull/9",
+    "date": "2026-11-22",
+    "title": "PR #9：web server 欄位對到 Elastic",
+    "signal": "社群在把 web server 規則接到存取日誌上"
+   }
+  ],
+  "candidates": [
+   {
+    "name": "日誌健檢",
+    "pitch": "自架網站的人：丟進存取日誌，看哪幾行像 AI 攻擊 agent 留下的",
+    "evidence": [
+     "E1",
+     "E3",
+     "E5",
+     "E8",
+     "E6"
+    ],
+    "score": {
+     "need": 4,
+     "feasible": 5,
+     "wow": 4
+    },
+    "picked": true
+   },
+   {
+    "name": "nginx 封鎖設定產生器",
+    "pitch": "站長：勾選攻擊框架，產生 nginx 封鎖設定",
+    "evidence": [
+     "E3",
+     "E4"
+    ],
+    "score": {
+     "need": 3,
+     "feasible": 5,
+     "wow": 2
+    },
+    "picked": false
+   },
+   {
+    "name": "單行查詢器",
+    "pitch": "資安新手：貼一個 UA 或網址，看會中哪條規則",
+    "evidence": [
+     "E6",
+     "E8"
+    ],
+    "score": {
+     "need": 3,
+     "feasible": 5,
+     "wow": 3
+    },
+    "picked": false
+   }
+  ]
+ },
+ "palette": {
+  "source": "slidehelper",
+  "combo": 18,
+  "accent": 4,
+  "stage": 5,
+  "colors": [
+   "#003049",
+   "#d62828",
+   "#f77f00",
+   "#fcbf49",
+   "#eae2b7"
+  ],
+  "names": [
+   "色1",
+   "色2",
+   "色3",
+   "色4",
+   "色5"
+  ],
+  "why": "警戒色調：琥珀色＝警示膠帶與主按鈕，紅＝命中的行，深海軍藍＝日誌與終端機",
+  "url": "https://slidehelper.com"
+ }
+}

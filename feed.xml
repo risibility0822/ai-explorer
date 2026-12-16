@@ -5,8 +5,16 @@
   <link href="https://risibility0822.github.io/ai-explorer/"/>
   <link rel="self" href="https://risibility0822.github.io/ai-explorer/feed.xml"/>
   <id>https://risibility0822.github.io/ai-explorer/</id>
-  <updated>2026-12-15T10:06:39+08:00</updated>
+  <updated>2026-12-16T09:51:21+08:00</updated>
   <author><name>AI 探索誌</name></author>
+  <entry>
+    <title>#004｜把網站的存取日誌丟進瀏覽器，看 AI 攻擊 agent 有沒有來過（Agentic Attack Detections）</title>
+    <link href="https://risibility0822.github.io/ai-explorer/ep-004-agentic-attacks/"/>
+    <id>https://risibility0822.github.io/ai-explorer/ep-004-agentic-attacks/</id>
+    <updated>2026-12-16T09:51:21+08:00</updated>
+    <category term="評測與安全"/>
+    <summary>ThreatDefence 開源了專抓 AI 攻擊框架的偵測規則，但入口幾乎都是企業級平台。我們把其中 62 條網站日誌規則編好放進瀏覽器：丟進存取日誌，看哪幾行像 AI 攻擊程式留下的，帶走報告和 nginx 封鎖片段，日誌不上傳。</summary>
+  </entry>
   <entry>
     <title>#003｜貼一段英文講稿，瀏覽器幫你念、順便做好字幕（tiny-voca）</title>
     <link href="https://risibility0822.github.io/ai-explorer/ep-003-tiny-voca/"/>

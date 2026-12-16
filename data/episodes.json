@@ -197,5 +197,65 @@
   "lab": "ep-003-tiny-voca/lab",
   "thumb": "ep-003-tiny-voca/og.jpg",
   "createdAt": "2026-12-15T10:06:39+08:00"
+ },
+ {
+  "no": 4,
+  "id": "ep-004",
+  "date": "2026-12-16",
+  "title": "把網站的存取日誌丟進瀏覽器，看 AI 攻擊 agent 有沒有來過（Agentic Attack Detections）",
+  "oneliner": "ThreatDefence 開源了專抓 AI 攻擊框架的偵測規則，但入口幾乎都是企業級平台。我們把其中 62 條網站日誌規則編好放進瀏覽器：丟進存取日誌，看哪幾行像 AI 攻擊程式留下的，帶走報告和 nginx 封鎖片段，日誌不上傳。",
+  "domain": "評測與安全",
+  "format": "單品",
+  "tier": "新星",
+  "lens": "厲害",
+  "resources": [
+   {
+    "name": "ThreatDefence/agentic-attack-detections",
+    "url": "https://github.com/ThreatDefence/agentic-attack-detections",
+    "license": "MIT",
+    "stars": "2,152（2026-12-16）",
+    "lang": "Sigma／KQL／Suricata 規則（工具 Python）",
+    "role": "main",
+    "title": "Agentic Attack Detections",
+    "what": "專抓 AI 攻擊 agent 的開源偵測規則與指標",
+    "commercial": "可免費商用；指標的出處各自標在 CSV"
+   },
+   {
+    "name": "SigmaHQ/pySigma",
+    "url": "https://github.com/SigmaHQ/pySigma",
+    "license": "LGPL-2.1",
+    "stars": "624（2026-12-16）",
+    "lang": "Python",
+    "role": "support",
+    "what": "只在沙盒裡用：把 Sigma 規則解析成條件樹"
+   }
+  ],
+  "demo": "原型「日誌健檢」：拖進或貼上 nginx／Apache／Caddy 存取日誌，瀏覽器逐行比對 62 條 Sigma 規則與 558 筆公開指標，依攻擊框架列出命中的行，下載報告 CSV、複製 nginx 封鎖片段。",
+  "highlights": [
+   "瀏覽器版跟專案自己的 pySigma 比對程式逐條對答案：官方測試 320 個事件全部一致，專案附的 12 筆乾淨流量 0 誤報",
+   "62 條裡有 26 條完全不看 User-Agent，攻擊 agent 換成瀏覽器的 UA 也還有路徑和參數特徵可抓",
+   "在一組含已知易誤報網址的 490 行常見流量測試裡，公開指標用子字串比對誤標 175 行；改成整串比對、低信心降為線索後是 0"
+  ],
+  "tags": [
+   "資安",
+   "AI agent",
+   "Sigma",
+   "存取日誌",
+   "MIT"
+  ],
+  "novelty": {
+   "kind": "new-project",
+   "date": "2026-11-20",
+   "evidence": "https://api.github.com/repos/ThreatDefence/agentic-attack-detections（created_at 2026-11-20T00:06:24Z；v2.16.0 發布於 2026-12-11，最後 commit 2026-12-15）",
+   "why": "11 月 20 日才開的 repo，不到一個月發了 17 個版本，整理了 85 個 AI 攻擊框架的資料夾"
+  },
+  "prototype": {
+   "name": "日誌健檢",
+   "pitch": "給自架網站的人：丟進存取日誌，看哪幾行像 AI 攻擊 agent 留下的"
+  },
+  "path": "ep-004-agentic-attacks/",
+  "lab": "ep-004-agentic-attacks/lab",
+  "thumb": "ep-004-agentic-attacks/og.jpg",
+  "createdAt": "2026-12-16T09:51:21+08:00"
  }
 ]

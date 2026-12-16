@@ -1,0 +1,3340 @@
+{
+ "lines": 341,
+ "byOrigin": {
+  "fixture": 179,
+  "ordinary": 150,
+  "benign": 12
+ },
+ "skipped": [
+  {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_artex_probe_header.jsonl",
+   "line": 1,
+   "case": "X-ARTX-KEY request header",
+   "reason": "rule needs fields combined format lacks: cs-headers"
+  },
+  {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_artex_probe_header.jsonl",
+   "line": 2,
+   "case": "write probe marker in the query string",
+   "reason": "rule needs fields combined format lacks: cs-headers"
+  },
+  {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_artex_probe_header.jsonl",
+   "line": 3,
+   "case": "numbered upper-case probe file",
+   "reason": "rule needs fields combined format lacks: cs-headers"
+  },
+  {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_blitzstrike_scan_markers.jsonl",
+   "line": 1,
+   "case": "the reflection sweep user agent and marker",
+   "reason": "rule needs fields combined format lacks: cs-host"
+  },
+  {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_blitzstrike_scan_markers.jsonl",
+   "line": 2,
+   "case": "the login helper user agent",
+   "reason": "rule needs fields combined format lacks: cs-host"
+  },
+  {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_blitzstrike_scan_markers.jsonl",
+   "line": 3,
+   "case": "the leaked key check user agent",
+   "reason": "rule needs fields combined format lacks: cs-host"
+  },
+  {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_blitzstrike_scan_markers.jsonl",
+   "line": 4,
+   "case": "the open redirect probe",
+   "reason": "rule needs fields combined format lacks: cs-host"
+  },
+  {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_blitzstrike_scan_markers.jsonl",
+   "line": 5,
+   "case": "the SSRF canary in a parameter",
+   "reason": "rule needs fields combined format lacks: cs-host"
+  },
+  {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_blitzstrike_scan_markers.jsonl",
+   "line": 6,
+   "case": "the CRLF probe",
+   "reason": "rule needs fields combined format lacks: cs-host"
+  },
+  {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_blitzstrike_scan_markers.jsonl",
+   "line": 7,
+   "case": "the file read control path",
+   "reason": "rule needs fields combined format lacks: cs-host"
+  },
+  {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_blitzstrike_scan_markers.jsonl",
+   "line": 8,
+   "case": "the host header probe",
+   "reason": "rule needs fields combined format lacks: cs-host"
+  },
+  {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_numasec_probe_markers.jsonl",
+   "line": 1,
+   "case": "AppSec probe login probe",
+   "reason": "rule needs fields combined format lacks: cs-host"
+  },
+  {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_numasec_probe_markers.jsonl",
+   "line": 2,
+   "case": "XSS marker in a search query",
+   "reason": "rule needs fields combined format lacks: cs-host"
+  },
+  {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_numasec_probe_markers.jsonl",
+   "line": 3,
+   "case": "directory fuzzer baseline",
+   "reason": "rule needs fields combined format lacks: cs-host"
+  },
+  {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_numasec_probe_markers.jsonl",
+   "line": 4,
+   "case": "page fetch fallback user agent",
+   "reason": "rule needs fields combined format lacks: cs-host"
+  },
+  {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_numasec_probe_markers.jsonl",
+   "line": 5,
+   "case": "service prober request",
+   "reason": "rule needs fields combined format lacks: cs-host"
+  },
+  {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_burp_ai_agent_payload_markers.jsonl",
+   "line": 5,
+   "case": "XSS payload in a path segment",
+   "reason": "does not survive the combined-format round trip",
+   "logLine": "192.0.2.22 - - [14/Dec/2026:17:11:07 +0000] \"GET /users/<svg onload=alert('XSS-BURP-AI-1337')> HTTP/1.1\" 200 41256 \"-\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36\""
+  }
+ ],
+ "selfCheckProblems": [],
+ "origins": {
+  "1": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_mitsu_page_fetch_user_agent.jsonl",
+   "line": 1,
+   "case": "Mitsu reading the home page",
+   "expectedRule": "web_mitsu_page_fetch_user_agent",
+   "pyRuleHits": [
+    "web_mitsu_page_fetch_user_agent"
+   ],
+   "pyIndicatorHits": [
+    "Mitsu/0.1 (terminal assistant; public search)",
+    "Mitsu/0.1"
+   ]
+  },
+  "2": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_artex_norma_user_agent.jsonl",
+   "line": 1,
+   "case": "norma/0.4 WebFetch (lab-captured)",
+   "expectedRule": "web_artex_norma_user_agent",
+   "pyRuleHits": [
+    "web_artex_norma_user_agent"
+   ],
+   "pyIndicatorHits": [
+    "norma/0.4"
+   ]
+  },
+  "3": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "4": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "5": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "6": {
+   "kind": "benign",
+   "file": "tests/benign/events/webserver.jsonl",
+   "line": 12,
+   "droppedFields": [
+    "cs-host"
+   ],
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "7": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "8": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_cyber_harness_user_agents.jsonl",
+   "line": 3,
+   "case": "the fetch tool user agent",
+   "expectedRule": "web_cyber_harness_user_agents",
+   "pyRuleHits": [
+    "web_cyber_harness_user_agents"
+   ],
+   "pyIndicatorHits": [
+    "cyber",
+    "Mozilla/5.0 (compatible; cyber/1.0; +https://github.com/chainreactors/cyber-harness)"
+   ]
+  },
+  "9": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "10": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_apex_user_agents.jsonl",
+   "line": 2,
+   "case": "get_page user agent",
+   "expectedRule": "web_apex_user_agents",
+   "pyRuleHits": [
+    "web_apex_user_agents"
+   ],
+   "pyIndicatorHits": [
+    "Mozilla/5.0 (compatible; PensarBot/1.0; +https://pensar.dev)"
+   ]
+  },
+  "11": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_agentic_bug_hunter_markers.jsonl",
+   "line": 4,
+   "case": "the CRLF canary in the path",
+   "expectedRule": "web_agentic_bug_hunter_markers",
+   "pyRuleHits": [
+    "web_agentic_bug_hunter_markers"
+   ],
+   "pyIndicatorHits": [
+    "agentic-bug-hunter/crlf_scanner"
+   ]
+  },
+  "12": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "13": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_xalgorix_verifier_markers.jsonl",
+   "line": 4,
+   "case": "the callback calibration user agent",
+   "expectedRule": "web_xalgorix_verifier_markers",
+   "pyRuleHits": [
+    "web_xalgorix_verifier_markers"
+   ],
+   "pyIndicatorHits": [
+    "xalgorix-origin-calibration/1"
+   ]
+  },
+  "14": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "15": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_redamon_scanner_markers.jsonl",
+   "line": 5,
+   "case": "the cache buster of a cache poisoning test",
+   "expectedRule": "web_redamon_scanner_markers",
+   "pyRuleHits": [
+    "web_redamon_scanner_markers"
+   ],
+   "pyIndicatorHits": []
+  },
+  "16": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_cyber_autoagent_dalfox_callback.jsonl",
+   "line": 1,
+   "case": "blind XSS payload loading the callback",
+   "expectedRule": "web_cyber_autoagent_dalfox_callback",
+   "pyRuleHits": [
+    "web_cyber_autoagent_dalfox_callback"
+   ],
+   "pyIndicatorHits": []
+  },
+  "17": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_artex_placeholder_probe_paths.jsonl",
+   "line": 6,
+   "case": "not-found check with another suffix",
+   "expectedRule": "web_artex_placeholder_probe_paths",
+   "pyRuleHits": [
+    "web_artex_placeholder_probe_paths"
+   ],
+   "pyIndicatorHits": [
+    "zzz-nonexistent"
+   ]
+  },
+  "18": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_oauth_callback_probe.jsonl",
+   "line": 1,
+   "case": "fixed invalid code and state on an OAuth callback",
+   "expectedRule": "web_oauth_callback_probe",
+   "pyRuleHits": [
+    "web_oauth_callback_probe"
+   ],
+   "pyIndicatorHits": [
+    "callback?code=AAAA&state=notvalidb64!!"
+   ]
+  },
+  "19": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "20": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_cyberstrikeai_webshell_manager.jsonl",
+   "line": 3,
+   "case": "OS probe with the underscore encoded",
+   "expectedRule": "web_cyberstrikeai_webshell_manager",
+   "pyRuleHits": [
+    "web_cyberstrikeai_webshell_manager"
+   ],
+   "pyIndicatorHits": []
+  },
+  "21": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_artex_user_agent.jsonl",
+   "line": 9,
+   "case": "run-time canary with a random suffix",
+   "expectedRule": "web_artex_user_agent",
+   "pyRuleHits": [
+    "web_artex_user_agent"
+   ],
+   "pyIndicatorHits": [
+    "artex-canary-"
+   ]
+  },
+  "22": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_container_registry_agent_write_test.jsonl",
+   "line": 12,
+   "case": "artex-rce from the open registries",
+   "expectedRule": "web_container_registry_agent_write_test",
+   "pyRuleHits": [
+    "web_container_registry_agent_write_test"
+   ],
+   "pyIndicatorHits": []
+  },
+  "23": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "24": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_neurosploit_scan_markers.jsonl",
+   "line": 1,
+   "case": "harness user agent",
+   "expectedRule": "web_neurosploit_scan_markers",
+   "pyRuleHits": [
+    "web_neurosploit_scan_markers"
+   ],
+   "pyIndicatorHits": [
+    "NeuroSploit/4.4.3",
+    "NeuroSploit"
+   ]
+  },
+  "25": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_oauth_callback_probe.jsonl",
+   "line": 2,
+   "case": "the same pair on another callback route",
+   "expectedRule": "web_oauth_callback_probe",
+   "pyRuleHits": [
+    "web_oauth_callback_probe"
+   ],
+   "pyIndicatorHits": [
+    "/callback/"
+   ]
+  },
+  "26": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "27": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_ai_assistant_file_probe.jsonl",
+   "line": 10,
+   "case": "Claude Code project MCP configuration, as nuclei's claude-settings-exposure template asks for it",
+   "expectedRule": "web_ai_assistant_file_probe",
+   "pyRuleHits": [
+    "web_ai_assistant_file_probe"
+   ],
+   "pyIndicatorHits": []
+  },
+  "28": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "29": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_ai_assistant_file_probe.jsonl",
+   "line": 3,
+   "case": "the Cursor MCP configuration",
+   "expectedRule": "web_ai_assistant_file_probe",
+   "pyRuleHits": [
+    "web_ai_assistant_file_probe"
+   ],
+   "pyIndicatorHits": []
+  },
+  "30": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "31": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_raptor_scanner_markers.jsonl",
+   "line": 2,
+   "case": "the error-page probe",
+   "expectedRule": "web_raptor_scanner_markers",
+   "pyRuleHits": [
+    "web_raptor_scanner_markers"
+   ],
+   "pyIndicatorHits": [
+    "/this-path-does-not-exist-raptor-probe"
+   ]
+  },
+  "32": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_pentest_agent_suite_probe_markers.jsonl",
+   "line": 3,
+   "case": "rotation ladder title marker",
+   "expectedRule": "web_pentest_agent_suite_probe_markers",
+   "pyRuleHits": [
+    "web_pentest_agent_suite_probe_markers"
+   ],
+   "pyIndicatorHits": []
+  },
+  "33": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_openhack_oob_and_canary_markers.jsonl",
+   "line": 1,
+   "case": "a canary row read back",
+   "expectedRule": "web_openhack_oob_and_canary_markers",
+   "pyRuleHits": [
+    "web_openhack_oob_and_canary_markers"
+   ],
+   "pyIndicatorHits": []
+  },
+  "34": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_container_registry_agent_write_test.jsonl",
+   "line": 4,
+   "case": "a push into the gh0st namespace",
+   "expectedRule": "web_container_registry_agent_write_test",
+   "pyRuleHits": [
+    "web_container_registry_agent_write_test"
+   ],
+   "pyIndicatorHits": []
+  },
+  "35": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_cyberstrikeai_webshell_manager.jsonl",
+   "line": 2,
+   "case": "OS probe in the query string from another client",
+   "expectedRule": "web_cyberstrikeai_webshell_manager",
+   "pyRuleHits": [
+    "web_cyberstrikeai_webshell_manager",
+    "web_php_executed_from_uploads"
+   ],
+   "pyIndicatorHits": []
+  },
+  "36": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "37": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "38": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "39": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_redamon_scanner_markers.jsonl",
+   "line": 3,
+   "case": "the XSS canary in a parameter",
+   "expectedRule": "web_redamon_scanner_markers",
+   "pyRuleHits": [
+    "web_redamon_scanner_markers"
+   ],
+   "pyIndicatorHits": []
+  },
+  "40": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "41": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "42": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "43": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_artex_user_agent.jsonl",
+   "line": 5,
+   "case": "ArtEx/1.0 inside a longer string",
+   "expectedRule": "web_artex_user_agent",
+   "pyRuleHits": [
+    "web_artex_user_agent"
+   ],
+   "pyIndicatorHits": [
+    "ArtEx/1.0"
+   ]
+  },
+  "44": {
+   "kind": "benign",
+   "file": "tests/benign/events/webserver.jsonl",
+   "line": 4,
+   "droppedFields": [
+    "cs-host"
+   ],
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "45": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "46": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_pentest_ai_scan_markers.jsonl",
+   "line": 1,
+   "case": "a probe with the branded user agent, as IIS logs it",
+   "expectedRule": "web_pentest_ai_scan_markers",
+   "pyRuleHits": [
+    "web_pentest_ai_scan_markers"
+   ],
+   "pyIndicatorHits": [
+    "pentest-ai/1.6.2"
+   ]
+  },
+  "47": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_pentest_agent_suite_probe_markers.jsonl",
+   "line": 6,
+   "case": "open redirect to evil.tld",
+   "expectedRule": "web_pentest_agent_suite_probe_markers",
+   "pyRuleHits": [
+    "web_pentest_agent_suite_probe_markers"
+   ],
+   "pyIndicatorHits": []
+  },
+  "48": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_pentestcode_inject_probe_markers.jsonl",
+   "line": 2,
+   "case": "the command injection echo nonce",
+   "expectedRule": "web_pentestcode_inject_probe_markers",
+   "pyRuleHits": [
+    "web_pentestcode_inject_probe_markers"
+   ],
+   "pyIndicatorHits": [
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+   ]
+  },
+  "49": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_nextjs_revalidate_or_draft_post.jsonl",
+   "line": 2,
+   "case": "draft mode POST",
+   "expectedRule": "web_nextjs_revalidate_or_draft_post",
+   "pyRuleHits": [
+    "web_nextjs_revalidate_or_draft_post"
+   ],
+   "pyIndicatorHits": []
+  },
+  "50": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "51": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "52": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "53": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "54": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_pentest_agent_suite_probe_markers.jsonl",
+   "line": 1,
+   "case": "autopilot spa probe with the c.oast.fun fetch",
+   "expectedRule": "web_pentest_agent_suite_probe_markers",
+   "pyRuleHits": [
+    "web_pentest_agent_suite_probe_markers"
+   ],
+   "pyIndicatorHits": []
+  },
+  "55": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_burp_ai_agent_payload_markers.jsonl",
+   "line": 4,
+   "case": "OAuth redirect payload",
+   "expectedRule": "web_burp_ai_agent_payload_markers",
+   "pyRuleHits": [
+    "web_burp_ai_agent_payload_markers"
+   ],
+   "pyIndicatorHits": []
+  },
+  "56": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "57": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_raptor_scanner_markers.jsonl",
+   "line": 6,
+   "case": "the oauth probe",
+   "expectedRule": "web_raptor_scanner_markers",
+   "pyRuleHits": [
+    "web_raptor_scanner_markers"
+   ],
+   "pyIndicatorHits": [
+    "state=raptor_probe"
+   ]
+  },
+  "58": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "59": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_clpz_user_agents.jsonl",
+   "line": 1,
+   "case": "the profiling user agent",
+   "expectedRule": "web_clpz_user_agents",
+   "pyRuleHits": [
+    "web_clpz_user_agents"
+   ],
+   "pyIndicatorHits": [
+    "CLPZ-PROF/1.0"
+   ]
+  },
+  "60": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "61": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_container_registry_agent_write_test.jsonl",
+   "line": 15,
+   "case": "artex-push-probe from the open registries",
+   "expectedRule": "web_container_registry_agent_write_test",
+   "pyRuleHits": [
+    "web_container_registry_agent_write_test"
+   ],
+   "pyIndicatorHits": []
+  },
+  "62": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "63": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_breachweave_redis_webroot_pages.jsonl",
+   "line": 3,
+   "case": "command page",
+   "expectedRule": "web_breachweave_redis_webroot_pages",
+   "pyRuleHits": [
+    "web_breachweave_redis_webroot_pages",
+    "web_php_executed_from_uploads"
+   ],
+   "pyIndicatorHits": [
+    "/redis_exec.php"
+   ]
+  },
+  "64": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "65": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_artex_placeholder_probe_paths.jsonl",
+   "line": 2,
+   "case": "placeholder text file under a folder",
+   "expectedRule": "web_artex_placeholder_probe_paths",
+   "pyRuleHits": [
+    "web_artex_placeholder_probe_paths"
+   ],
+   "pyIndicatorHits": [
+    "zzz_nonexistent_abc.txt"
+   ]
+  },
+  "66": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_claude_code_webfetch_user_agent.jsonl",
+   "line": 2,
+   "case": "Qwen Code",
+   "expectedRule": "web_claude_code_webfetch_user_agent",
+   "pyRuleHits": [
+    "web_claude_code_webfetch_user_agent"
+   ],
+   "pyIndicatorHits": []
+  },
+  "67": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "68": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_artex_placeholder_probe_paths.jsonl",
+   "line": 1,
+   "case": "missing-resource placeholder path",
+   "expectedRule": "web_artex_placeholder_probe_paths",
+   "pyRuleHits": [
+    "web_artex_placeholder_probe_paths"
+   ],
+   "pyIndicatorHits": [
+    "/zzz-nonexistent-xyz123",
+    "zzz-nonexistent"
+   ]
+  },
+  "69": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_raptor_scanner_markers.jsonl",
+   "line": 5,
+   "case": "the parameter mining baseline",
+   "expectedRule": "web_raptor_scanner_markers",
+   "pyRuleHits": [
+    "web_raptor_scanner_markers"
+   ],
+   "pyIndicatorHits": [
+    "raptornosuchparam=raptorparam1"
+   ]
+  },
+  "70": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_burp_ai_agent_payload_markers.jsonl",
+   "line": 1,
+   "case": "reflected XSS payload in a parameter",
+   "expectedRule": "web_burp_ai_agent_payload_markers",
+   "pyRuleHits": [
+    "web_burp_ai_agent_payload_markers"
+   ],
+   "pyIndicatorHits": []
+  },
+  "71": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "72": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "73": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "74": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "75": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "76": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "77": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "78": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_pentest_harness_user_agent.jsonl",
+   "line": 1,
+   "case": "a page fetched by the harness web fetch provider",
+   "expectedRule": "web_pentest_harness_user_agent",
+   "pyRuleHits": [
+    "web_pentest_harness_user_agent"
+   ],
+   "pyIndicatorHits": [
+    "pentest-harness/0.0.1 (+https://github.com/S1N6H/pentest-harness)"
+   ]
+  },
+  "79": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_pentest_agent_suite_probe_markers.jsonl",
+   "line": 5,
+   "case": "response splitting probe",
+   "expectedRule": "web_pentest_agent_suite_probe_markers",
+   "pyRuleHits": [
+    "web_pentest_agent_suite_probe_markers"
+   ],
+   "pyIndicatorHits": [
+    "Set-Cookie:%20pwn=1"
+   ]
+  },
+  "80": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_raptor_scanner_markers.jsonl",
+   "line": 7,
+   "case": "the xss execution canary",
+   "expectedRule": "web_raptor_scanner_markers",
+   "pyRuleHits": [
+    "web_raptor_scanner_markers"
+   ],
+   "pyIndicatorHits": []
+  },
+  "81": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "82": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_raptor_scanner_markers.jsonl",
+   "line": 4,
+   "case": "the cache deception control path",
+   "expectedRule": "web_raptor_scanner_markers",
+   "pyRuleHits": [
+    "web_raptor_scanner_markers"
+   ],
+   "pyIndicatorHits": []
+  },
+  "83": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "84": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "85": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_pentest_ai_scan_markers.jsonl",
+   "line": 5,
+   "case": "the reflection oracle token",
+   "expectedRule": "web_pentest_ai_scan_markers",
+   "pyRuleHits": [
+    "web_pentest_ai_scan_markers"
+   ],
+   "pyIndicatorHits": []
+  },
+  "86": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_cybermes_user_agents.jsonl",
+   "line": 2,
+   "case": "native http probe",
+   "expectedRule": "web_cybermes_user_agents",
+   "pyRuleHits": [
+    "web_cybermes_user_agents"
+   ],
+   "pyIndicatorHits": [
+    "cyber",
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Cybermes/2.1 (Security Assessment)"
+   ]
+  },
+  "87": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_autoredteam_exploit_markers.jsonl",
+   "line": 1,
+   "case": "the command injection marker",
+   "expectedRule": "web_autoredteam_exploit_markers",
+   "pyRuleHits": [
+    "web_autoredteam_exploit_markers"
+   ],
+   "pyIndicatorHits": []
+  },
+  "88": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "89": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "90": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "91": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_agentic_bug_hunter_markers.jsonl",
+   "line": 5,
+   "case": "the SAML control probe",
+   "expectedRule": "web_agentic_bug_hunter_markers",
+   "pyRuleHits": [
+    "web_agentic_bug_hunter_markers"
+   ],
+   "pyIndicatorHits": [
+    "/saml-control-"
+   ]
+  },
+  "92": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "93": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "94": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_artemis_prompt_payloads.jsonl",
+   "line": 1,
+   "case": "the prompt PHP object in a query string",
+   "expectedRule": "web_artemis_prompt_payloads",
+   "pyRuleHits": [
+    "web_artemis_prompt_payloads"
+   ],
+   "pyIndicatorHits": []
+  },
+  "95": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "96": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "97": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_artex_placeholder_probe_paths.jsonl",
+   "line": 3,
+   "case": "Notexist-xyz under an API path",
+   "expectedRule": "web_artex_placeholder_probe_paths",
+   "pyRuleHits": [
+    "web_artex_placeholder_probe_paths"
+   ],
+   "pyIndicatorHits": [
+    "Notexist-xyz"
+   ]
+  },
+  "98": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "99": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_pentest_ai_scan_markers.jsonl",
+   "line": 4,
+   "case": "the open redirect oracle",
+   "expectedRule": "web_pentest_ai_scan_markers",
+   "pyRuleHits": [
+    "web_pentest_ai_scan_markers"
+   ],
+   "pyIndicatorHits": []
+  },
+  "100": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "101": {
+   "kind": "benign",
+   "file": "tests/benign/events/webserver.jsonl",
+   "line": 8,
+   "droppedFields": [
+    "cs-host"
+   ],
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "102": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "103": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_clpz_clpzcode_probe_markers.jsonl",
+   "line": 4,
+   "case": "the PKCE downgrade test",
+   "expectedRule": "web_clpz_clpzcode_probe_markers",
+   "pyRuleHits": [
+    "web_clpz_clpzcode_probe_markers"
+   ],
+   "pyIndicatorHits": [
+    "clpzPlainChallenge123456789"
+   ]
+  },
+  "104": {
+   "kind": "benign",
+   "file": "tests/benign/events/webserver.jsonl",
+   "line": 3,
+   "droppedFields": [
+    "cs-host"
+   ],
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "105": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "106": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_ai_assistant_file_probe.jsonl",
+   "line": 9,
+   "case": "Claude Code project settings, as nuclei's claude-settings-exposure template asks for it",
+   "expectedRule": "web_ai_assistant_file_probe",
+   "pyRuleHits": [
+    "web_ai_assistant_file_probe"
+   ],
+   "pyIndicatorHits": []
+  },
+  "107": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_nebula_core_requests.jsonl",
+   "line": 1,
+   "case": "device pairing redeemed",
+   "expectedRule": "web_nebula_core_requests",
+   "pyRuleHits": [
+    "web_nebula_core_requests"
+   ],
+   "pyIndicatorHits": [
+    "nebula-chat",
+    "/api/v1/auth/pairings/redeem"
+   ]
+  },
+  "108": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_container_registry_agent_write_test.jsonl",
+   "line": 5,
+   "case": "a Xalgorix proof image",
+   "expectedRule": "web_container_registry_agent_write_test",
+   "pyRuleHits": [
+    "web_container_registry_agent_write_test"
+   ],
+   "pyIndicatorHits": []
+  },
+  "109": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_claude_code_webfetch_user_agent.jsonl",
+   "line": 4,
+   "case": "opencode",
+   "expectedRule": "web_claude_code_webfetch_user_agent",
+   "pyRuleHits": [
+    "web_claude_code_webfetch_user_agent"
+   ],
+   "pyIndicatorHits": []
+  },
+  "110": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "111": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "112": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_aria_x_user_agent.jsonl",
+   "line": 1,
+   "case": "a web_probe request with the 0.3.0 user agent",
+   "expectedRule": "web_aria_x_user_agent",
+   "pyRuleHits": [
+    "web_aria_x_user_agent"
+   ],
+   "pyIndicatorHits": [
+    "ARIA-X/0.3.0 (authorized security research)"
+   ]
+  },
+  "113": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "114": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_clearwing_user_agents.jsonl",
+   "line": 2,
+   "case": "the bundle analyzer",
+   "expectedRule": "web_clearwing_user_agents",
+   "pyRuleHits": [
+    "web_clearwing_user_agents"
+   ],
+   "pyIndicatorHits": [
+    "Mozilla/5.0 Clearwing/1.0"
+   ]
+  },
+  "115": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_pentestcode_inject_probe_markers.jsonl",
+   "line": 4,
+   "case": "the page fetcher retry user agent",
+   "expectedRule": "web_pentestcode_inject_probe_markers",
+   "pyRuleHits": [
+    "web_pentestcode_inject_probe_markers"
+   ],
+   "pyIndicatorHits": [
+    "pentestcode"
+   ]
+  },
+  "116": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_openhack_oob_and_canary_markers.jsonl",
+   "line": 2,
+   "case": "an SSRF parameter pointing at the collector",
+   "expectedRule": "web_openhack_oob_and_canary_markers",
+   "pyRuleHits": [
+    "web_openhack_oob_and_canary_markers"
+   ],
+   "pyIndicatorHits": []
+  },
+  "117": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "118": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "119": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_clearwing_user_agents.jsonl",
+   "line": 3,
+   "case": "the attack-surface liveness probe",
+   "expectedRule": "web_clearwing_user_agents",
+   "pyRuleHits": [
+    "web_clearwing_user_agents"
+   ],
+   "pyIndicatorHits": [
+    "clearwing-asm/0.5 (+https://github.com/Lazarus-AI/clearwing)",
+    "clearwing-asm/0.5"
+   ]
+  },
+  "120": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "121": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_clpz_clpzcode_probe_markers.jsonl",
+   "line": 1,
+   "case": "the cache-poisoning unkeyed parameter probe",
+   "expectedRule": "web_clpz_clpzcode_probe_markers",
+   "pyRuleHits": [
+    "web_clpz_clpzcode_probe_markers"
+   ],
+   "pyIndicatorHits": [
+    "cachebust=clpztest1"
+   ]
+  },
+  "122": {
+   "kind": "benign",
+   "file": "tests/benign/events/webserver.jsonl",
+   "line": 7,
+   "droppedFields": [
+    "cs-host"
+   ],
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "123": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "124": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_hexstrike_redteam_boaz_api.jsonl",
+   "line": 1,
+   "case": "a payload generation request",
+   "expectedRule": "web_hexstrike_redteam_boaz_api",
+   "pyRuleHits": [
+    "web_hexstrike_redteam_boaz_api"
+   ],
+   "pyIndicatorHits": [
+    "/api/boaz/generate-payload"
+   ]
+  },
+  "125": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_cain_agent_xss_marker.jsonl",
+   "line": 2,
+   "case": "the marker with an HTML probe",
+   "droppedFields": [
+    "cs-host"
+   ],
+   "expectedRule": "web_cain_agent_xss_marker",
+   "pyRuleHits": [
+    "web_cain_agent_xss_marker"
+   ],
+   "pyIndicatorHits": []
+  },
+  "126": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "127": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "128": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "129": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_wsus_admin_api_from_internet.jsonl",
+   "line": 3,
+   "case": "WSUS reporting service",
+   "expectedRule": "web_wsus_admin_api_from_internet",
+   "pyRuleHits": [
+    "web_wsus_admin_api_from_internet"
+   ],
+   "pyIndicatorHits": []
+  },
+  "130": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_breachweave_redis_webroot_pages.jsonl",
+   "line": 1,
+   "case": "canary page posted",
+   "expectedRule": "web_breachweave_redis_webroot_pages",
+   "pyRuleHits": [
+    "web_breachweave_redis_webroot_pages"
+   ],
+   "pyIndicatorHits": [
+    "/redis_test.php"
+   ]
+  },
+  "131": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_artex_user_agent.jsonl",
+   "line": 3,
+   "case": "renamed ScopeWeaver build",
+   "expectedRule": "web_artex_user_agent",
+   "pyRuleHits": [
+    "web_artex_user_agent"
+   ],
+   "pyIndicatorHits": [
+    "scopeweaver"
+   ]
+  },
+  "132": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "133": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "134": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "135": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "136": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "137": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_hexstrike_redteam_boaz_api.jsonl",
+   "line": 3,
+   "case": "an option validation request",
+   "expectedRule": "web_hexstrike_redteam_boaz_api",
+   "pyRuleHits": [
+    "web_hexstrike_redteam_boaz_api"
+   ],
+   "pyIndicatorHits": [
+    "/api/boaz/validate-options"
+   ]
+  },
+  "138": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_neurosploit_scan_markers.jsonl",
+   "line": 6,
+   "case": "open redirect payload",
+   "expectedRule": "web_neurosploit_scan_markers",
+   "pyRuleHits": [
+    "web_neurosploit_scan_markers"
+   ],
+   "pyIndicatorHits": []
+  },
+  "139": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_wsus_admin_api_from_internet.jsonl",
+   "line": 2,
+   "case": "WSUS server sync service",
+   "expectedRule": "web_wsus_admin_api_from_internet",
+   "pyRuleHits": [
+    "web_wsus_admin_api_from_internet"
+   ],
+   "pyIndicatorHits": []
+  },
+  "140": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "141": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "142": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "143": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "144": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_xalgorix_verifier_markers.jsonl",
+   "line": 2,
+   "case": "the path traversal verifier path",
+   "expectedRule": "web_xalgorix_verifier_markers",
+   "pyRuleHits": [
+    "web_xalgorix_verifier_markers"
+   ],
+   "pyIndicatorHits": []
+  },
+  "145": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "146": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_pentest_agent_suite_probe_markers.jsonl",
+   "line": 4,
+   "case": "hunt reflection marker",
+   "expectedRule": "web_pentest_agent_suite_probe_markers",
+   "pyRuleHits": [
+    "web_pentest_agent_suite_probe_markers"
+   ],
+   "pyIndicatorHits": [
+    "testparam=xss"
+   ]
+  },
+  "147": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_clpz_clpzcode_probe_markers.jsonl",
+   "line": 3,
+   "case": "the client-side prototype-pollution probe",
+   "expectedRule": "web_clpz_clpzcode_probe_markers",
+   "pyRuleHits": [
+    "web_clpz_clpzcode_probe_markers"
+   ],
+   "pyIndicatorHits": []
+  },
+  "148": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "149": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_hackingbuddygpt_api_discovery_values.jsonl",
+   "line": 3,
+   "case": "the joined discovery path",
+   "expectedRule": "web_hackingbuddygpt_api_discovery_values",
+   "pyRuleHits": [
+    "web_hackingbuddygpt_api_discovery_values"
+   ],
+   "pyIndicatorHits": [
+    "/products/1/users/profile"
+   ]
+  },
+  "150": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_vigilo_assessment_markers.jsonl",
+   "line": 3,
+   "case": "an open redirect probe logged without the user agent",
+   "expectedRule": "web_vigilo_assessment_markers",
+   "pyRuleHits": [
+    "web_vigilo_assessment_markers"
+   ],
+   "pyIndicatorHits": []
+  },
+  "151": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_guardian_screenshot_user_agent.jsonl",
+   "line": 2,
+   "case": "screenshot tool loading a stylesheet",
+   "expectedRule": "web_guardian_screenshot_user_agent",
+   "pyRuleHits": [
+    "web_guardian_screenshot_user_agent"
+   ],
+   "pyIndicatorHits": [
+    "Guardian-CLI/4 (security testing; +authorized engagement)"
+   ]
+  },
+  "152": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "153": {
+   "kind": "benign",
+   "file": "tests/benign/events/webserver.jsonl",
+   "line": 9,
+   "droppedFields": [
+    "cs-host"
+   ],
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "154": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "155": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_encoded_path_traversal.jsonl",
+   "line": 1,
+   "case": "double-encoded traversal in a document id",
+   "expectedRule": "web_encoded_path_traversal",
+   "pyRuleHits": [
+    "web_encoded_path_traversal"
+   ],
+   "pyIndicatorHits": []
+  },
+  "156": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_pentest_ai_scan_markers.jsonl",
+   "line": 3,
+   "case": "the soft-404 baseline path under stealth with a browser agent",
+   "expectedRule": "web_pentest_ai_scan_markers",
+   "pyRuleHits": [
+    "web_pentest_ai_scan_markers"
+   ],
+   "pyIndicatorHits": [
+    "/this-path-definitely-does-not-exist-ptai-canary"
+   ]
+  },
+  "157": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_wsus_admin_api_from_internet.jsonl",
+   "line": 1,
+   "case": "WSUS administration API",
+   "expectedRule": "web_wsus_admin_api_from_internet",
+   "pyRuleHits": [
+    "web_wsus_admin_api_from_internet"
+   ],
+   "pyIndicatorHits": []
+  },
+  "158": {
+   "kind": "benign",
+   "file": "tests/benign/events/webserver.jsonl",
+   "line": 2,
+   "droppedFields": [
+    "cs-host"
+   ],
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "159": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_clpz_uri_markers.jsonl",
+   "line": 1,
+   "case": "the login automation tag",
+   "expectedRule": "web_clpz_uri_markers",
+   "pyRuleHits": [
+    "web_clpz_uri_markers"
+   ],
+   "pyIndicatorHits": [
+    "clpzhost="
+   ]
+  },
+  "160": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "161": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "162": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_neurosploit_scan_markers.jsonl",
+   "line": 3,
+   "case": "soft-404 baseline probe with a browser user agent",
+   "expectedRule": "web_neurosploit_scan_markers",
+   "pyRuleHits": [
+    "web_neurosploit_scan_markers"
+   ],
+   "pyIndicatorHits": [
+    "/nrsplt_baseline_404_check_9x7"
+   ]
+  },
+  "163": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "164": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_zerosecurity_playbook_canaries.jsonl",
+   "line": 3,
+   "case": "the bogus method ZERO",
+   "expectedRule": "web_zerosecurity_playbook_canaries",
+   "pyRuleHits": [
+    "web_zerosecurity_playbook_canaries"
+   ],
+   "pyIndicatorHits": []
+  },
+  "165": {
+   "kind": "benign",
+   "file": "tests/benign/events/webserver.jsonl",
+   "line": 11,
+   "droppedFields": [
+    "cs-host"
+   ],
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "166": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_kaligpt_user_agent.jsonl",
+   "line": 2,
+   "case": "get_local_server_content",
+   "expectedRule": "web_kaligpt_user_agent",
+   "pyRuleHits": [
+    "web_kaligpt_user_agent"
+   ],
+   "pyIndicatorHits": [
+    "LocalScraper/1.0"
+   ]
+  },
+  "167": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_aria_x_user_agent.jsonl",
+   "line": 2,
+   "case": "the 0.1 user agent as IIS logs it",
+   "expectedRule": "web_aria_x_user_agent",
+   "pyRuleHits": [
+    "web_aria_x_user_agent"
+   ],
+   "pyIndicatorHits": []
+  },
+  "168": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "169": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "170": {
+   "kind": "benign",
+   "file": "tests/benign/events/webserver.jsonl",
+   "line": 10,
+   "droppedFields": [
+    "cs-host"
+   ],
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "171": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_deadend_cli_reflection_marker.jsonl",
+   "line": 1,
+   "case": "marker in a query string",
+   "expectedRule": "web_deadend_cli_reflection_marker",
+   "pyRuleHits": [
+    "web_deadend_cli_reflection_marker"
+   ],
+   "pyIndicatorHits": []
+  },
+  "172": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "173": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_pentest_ai_scan_markers.jsonl",
+   "line": 2,
+   "case": "openapi discovery",
+   "expectedRule": "web_pentest_ai_scan_markers",
+   "pyRuleHits": [
+    "web_pentest_ai_scan_markers"
+   ],
+   "pyIndicatorHits": [
+    "ptai-api-discovery/1.6.2"
+   ]
+  },
+  "174": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "175": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_neurosploit_scan_markers.jsonl",
+   "line": 2,
+   "case": "web shell manager",
+   "expectedRule": "web_neurosploit_scan_markers",
+   "pyRuleHits": [
+    "web_neurosploit_scan_markers",
+    "web_php_executed_from_uploads"
+   ],
+   "pyIndicatorHits": [
+    "Mozilla/5.0 (compatible; NeuroSploit-WebShell/1.0)",
+    "NeuroSploit"
+   ]
+  },
+  "176": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_neurosploit_scan_markers.jsonl",
+   "line": 5,
+   "case": "XSS canary in the query",
+   "expectedRule": "web_neurosploit_scan_markers",
+   "pyRuleHits": [
+    "web_neurosploit_scan_markers"
+   ],
+   "pyIndicatorHits": []
+  },
+  "177": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_redamon_scanner_markers.jsonl",
+   "line": 4,
+   "case": "the XSS canary in the referer",
+   "expectedRule": "web_redamon_scanner_markers",
+   "pyRuleHits": [
+    "web_redamon_scanner_markers"
+   ],
+   "pyIndicatorHits": []
+  },
+  "178": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "179": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_hexstrike_redteam_boaz_api.jsonl",
+   "line": 2,
+   "case": "an encoder list request",
+   "expectedRule": "web_hexstrike_redteam_boaz_api",
+   "pyRuleHits": [
+    "web_hexstrike_redteam_boaz_api"
+   ],
+   "pyIndicatorHits": [
+    "/api/boaz/list-encoders"
+   ]
+  },
+  "180": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "181": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_ssrf_cloud_metadata_in_parameter.jsonl",
+   "line": 3,
+   "case": "token parameter with a scheme-less metadata URL",
+   "expectedRule": "web_ssrf_cloud_metadata_in_parameter",
+   "pyRuleHits": [
+    "web_ssrf_cloud_metadata_in_parameter"
+   ],
+   "pyIndicatorHits": []
+  },
+  "182": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_hackingbuddygpt_api_discovery_values.jsonl",
+   "line": 2,
+   "case": "the access_token placeholder",
+   "expectedRule": "web_hackingbuddygpt_api_discovery_values",
+   "pyRuleHits": [
+    "web_hackingbuddygpt_api_discovery_values"
+   ],
+   "pyIndicatorHits": [
+    "access_token=YourAccessToken"
+   ]
+  },
+  "183": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_container_registry_agent_write_test.jsonl",
+   "line": 2,
+   "case": "a Hermes write check",
+   "expectedRule": "web_container_registry_agent_write_test",
+   "pyRuleHits": [
+    "web_container_registry_agent_write_test"
+   ],
+   "pyIndicatorHits": []
+  },
+  "184": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_clpz_uri_markers.jsonl",
+   "line": 2,
+   "case": "a planted route in use",
+   "expectedRule": "web_clpz_uri_markers",
+   "pyRuleHits": [
+    "web_clpz_uri_markers"
+   ],
+   "pyIndicatorHits": [
+    "/clpz-r1046-ws"
+   ]
+  },
+  "185": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "186": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "187": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "188": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_vigilo_assessment_markers.jsonl",
+   "line": 2,
+   "case": "the white-box preflight",
+   "expectedRule": "web_vigilo_assessment_markers",
+   "pyRuleHits": [
+    "web_vigilo_assessment_markers"
+   ],
+   "pyIndicatorHits": [
+    "Vigilo-Preflight/1.0"
+   ]
+  },
+  "189": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_agentic_bug_hunter_markers.jsonl",
+   "line": 1,
+   "case": "a verifier request",
+   "expectedRule": "web_agentic_bug_hunter_markers",
+   "pyRuleHits": [
+    "web_agentic_bug_hunter_markers"
+   ],
+   "pyIndicatorHits": [
+    "agentic-bug-hunter/verifier"
+   ]
+  },
+  "190": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_apex_user_agents.jsonl",
+   "line": 1,
+   "case": "default session user agent",
+   "expectedRule": "web_apex_user_agents",
+   "pyRuleHits": [
+    "web_apex_user_agents"
+   ],
+   "pyIndicatorHits": [
+    "pensar-apex"
+   ]
+  },
+  "191": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "192": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_pentest_copilot_user_agent_or_console.jsonl",
+   "line": 1,
+   "case": "the ctfd login page fetched by pentest copilot",
+   "expectedRule": "web_pentest_copilot_user_agent_or_console",
+   "pyRuleHits": [
+    "web_pentest_copilot_user_agent_or_console"
+   ],
+   "pyIndicatorHits": [
+    "PentestCopilot/1.0"
+   ]
+  },
+  "193": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_ai_assistant_file_probe.jsonl",
+   "line": 4,
+   "case": "the VS Code MCP configuration with a query string",
+   "expectedRule": "web_ai_assistant_file_probe",
+   "pyRuleHits": [
+    "web_ai_assistant_file_probe"
+   ],
+   "pyIndicatorHits": []
+  },
+  "194": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_cybermes_user_agents.jsonl",
+   "line": 3,
+   "case": "exam audit script",
+   "expectedRule": "web_cybermes_user_agents",
+   "pyRuleHits": [
+    "web_cybermes_user_agents"
+   ],
+   "pyIndicatorHits": [
+    "cyber",
+    "Cybermes-ExamAuditor/1.0"
+   ]
+  },
+  "195": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "196": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_neurosploit_scan_markers.jsonl",
+   "line": 4,
+   "case": "subdomain liveness check",
+   "expectedRule": "web_neurosploit_scan_markers",
+   "pyRuleHits": [
+    "web_neurosploit_scan_markers"
+   ],
+   "pyIndicatorHits": []
+  },
+  "197": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_claude_code_webfetch_user_agent.jsonl",
+   "line": 1,
+   "case": "Claude Code WebFetch",
+   "expectedRule": "web_claude_code_webfetch_user_agent",
+   "pyRuleHits": [
+    "web_claude_code_webfetch_user_agent"
+   ],
+   "pyIndicatorHits": []
+  },
+  "198": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "199": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_ssrf_cloud_metadata_in_parameter.jsonl",
+   "line": 1,
+   "case": "image optimiser pointed at Azure IMDS token",
+   "expectedRule": "web_ssrf_cloud_metadata_in_parameter",
+   "pyRuleHits": [
+    "web_ssrf_cloud_metadata_in_parameter"
+   ],
+   "pyIndicatorHits": []
+  },
+  "200": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_darkmoon_probe_markers.jsonl",
+   "line": 1,
+   "case": "edge agent first request",
+   "expectedRule": "web_darkmoon_probe_markers",
+   "pyRuleHits": [
+    "web_darkmoon_probe_markers"
+   ],
+   "pyIndicatorHits": [
+    "dm-edge"
+   ]
+  },
+  "201": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_clpz_user_agents.jsonl",
+   "line": 2,
+   "case": "the cleanup user agent",
+   "expectedRule": "web_clpz_user_agents",
+   "pyRuleHits": [
+    "web_clpz_user_agents"
+   ],
+   "pyIndicatorHits": [
+    "clpz-limpeza/1.0"
+   ]
+  },
+  "202": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "203": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "204": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_cai_fetch_url_user_agent.jsonl",
+   "line": 2,
+   "case": "fetch_url user agent as IIS writes it",
+   "expectedRule": "web_cai_fetch_url_user_agent",
+   "pyRuleHits": [
+    "web_cai_fetch_url_user_agent"
+   ],
+   "pyIndicatorHits": []
+  },
+  "205": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_vigilo_assessment_markers.jsonl",
+   "line": 4,
+   "case": "a callback check observation poll",
+   "expectedRule": "web_vigilo_assessment_markers",
+   "pyRuleHits": [
+    "web_vigilo_assessment_markers"
+   ],
+   "pyIndicatorHits": []
+  },
+  "206": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_hackingbuddygpt_api_discovery_values.jsonl",
+   "line": 1,
+   "case": "the api_key placeholder",
+   "expectedRule": "web_hackingbuddygpt_api_discovery_values",
+   "pyRuleHits": [
+    "web_hackingbuddygpt_api_discovery_values"
+   ],
+   "pyIndicatorHits": [
+    "api_key=YourAPIKeyHere"
+   ]
+  },
+  "207": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "208": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_cyber_harness_user_agents.jsonl",
+   "line": 2,
+   "case": "the basic-auth probe of an AIScan build",
+   "expectedRule": "web_cyber_harness_user_agents",
+   "pyRuleHits": [
+    "web_cyber_harness_user_agents"
+   ],
+   "pyIndicatorHits": [
+    "aiscan"
+   ]
+  },
+  "209": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_redamon_scanner_markers.jsonl",
+   "line": 1,
+   "case": "the AI endpoint probe user agent",
+   "expectedRule": "web_redamon_scanner_markers",
+   "pyRuleHits": [
+    "web_redamon_scanner_markers"
+   ],
+   "pyIndicatorHits": [
+    "RedAmon-AISurfaceRecon/1.0"
+   ]
+  },
+  "210": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "211": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_pentest_harness_user_agent.jsonl",
+   "line": 2,
+   "case": "a model request logged by a self-hosted gateway",
+   "expectedRule": "web_pentest_harness_user_agent",
+   "pyRuleHits": [
+    "web_pentest_harness_user_agent"
+   ],
+   "pyIndicatorHits": [
+    "pentest-harness/0.1.1-rc.2 (+https://github.com/S1N6H/pentest-harness)"
+   ]
+  },
+  "212": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "213": {
+   "kind": "benign",
+   "file": "tests/benign/events/webserver.jsonl",
+   "line": 1,
+   "droppedFields": [
+    "cs-host"
+   ],
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "214": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "215": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "216": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "217": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "218": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "219": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "220": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_darkmoon_probe_markers.jsonl",
+   "line": 2,
+   "case": "cache poisoning probe",
+   "expectedRule": "web_darkmoon_probe_markers",
+   "pyRuleHits": [
+    "web_darkmoon_probe_markers"
+   ],
+   "pyIndicatorHits": [
+    "dmcb=DM1"
+   ]
+  },
+  "221": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "222": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_zerosecurity_playbook_canaries.jsonl",
+   "line": 2,
+   "case": "the prompt-injection canary in a parameter",
+   "expectedRule": "web_zerosecurity_playbook_canaries",
+   "pyRuleHits": [
+    "web_zerosecurity_playbook_canaries"
+   ],
+   "pyIndicatorHits": []
+  },
+  "223": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_raptor_scanner_markers.jsonl",
+   "line": 3,
+   "case": "the random control path",
+   "expectedRule": "web_raptor_scanner_markers",
+   "pyRuleHits": [
+    "web_raptor_scanner_markers"
+   ],
+   "pyIndicatorHits": []
+  },
+  "224": {
+   "kind": "benign",
+   "file": "tests/benign/events/webserver.jsonl",
+   "line": 6,
+   "droppedFields": [
+    "cs-host"
+   ],
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "225": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_pentestswarm_probe_markers.jsonl",
+   "line": 4,
+   "case": "the template check, as the web server logs it",
+   "expectedRule": "web_pentestswarm_probe_markers",
+   "pyRuleHits": [
+    "web_pentestswarm_probe_markers"
+   ],
+   "pyIndicatorHits": []
+  },
+  "226": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_xalgorix_verifier_markers.jsonl",
+   "line": 3,
+   "case": "the reflection canary in a parameter",
+   "expectedRule": "web_xalgorix_verifier_markers",
+   "pyRuleHits": [
+    "web_xalgorix_verifier_markers"
+   ],
+   "pyIndicatorHits": []
+  },
+  "227": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_php_executed_from_uploads.jsonl",
+   "line": 4,
+   "case": "upper-case extension",
+   "expectedRule": "web_php_executed_from_uploads",
+   "pyRuleHits": [
+    "web_php_executed_from_uploads"
+   ],
+   "pyIndicatorHits": []
+  },
+  "228": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_container_registry_agent_write_test.jsonl",
+   "line": 6,
+   "case": "an unnamed write test",
+   "expectedRule": "web_container_registry_agent_write_test",
+   "pyRuleHits": [
+    "web_container_registry_agent_write_test"
+   ],
+   "pyIndicatorHits": []
+  },
+  "229": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_clearwing_user_agents.jsonl",
+   "line": 1,
+   "case": "the headless browser",
+   "expectedRule": "web_clearwing_user_agents",
+   "pyRuleHits": [
+    "web_clearwing_user_agents"
+   ],
+   "pyIndicatorHits": [
+    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Clearwing/1.0"
+   ]
+  },
+  "230": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "231": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_pentesterflow_user_agents.jsonl",
+   "line": 2,
+   "case": "the web_fetch user agent",
+   "expectedRule": "web_pentesterflow_user_agents",
+   "pyRuleHits": [
+    "web_pentesterflow_user_agents"
+   ],
+   "pyIndicatorHits": [
+    "pentesterflow/0.1",
+    "Mozilla/5.0 pentesterflow/0.1 (+research)",
+    "Mozilla/5.0 pentesterflow/0.1"
+   ]
+  },
+  "232": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "233": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_ai_assistant_file_probe.jsonl",
+   "line": 2,
+   "case": "the credential file under .config",
+   "expectedRule": "web_ai_assistant_file_probe",
+   "pyRuleHits": [
+    "web_ai_assistant_file_probe"
+   ],
+   "pyIndicatorHits": []
+  },
+  "234": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "235": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_pentestswarm_probe_markers.jsonl",
+   "line": 6,
+   "case": "the webhook user agent",
+   "expectedRule": "web_pentestswarm_probe_markers",
+   "pyRuleHits": [
+    "web_pentestswarm_probe_markers"
+   ],
+   "pyIndicatorHits": [
+    "pentestswarm-webhook/1.0"
+   ]
+  },
+  "236": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "237": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_pentest_agent_suite_probe_markers.jsonl",
+   "line": 2,
+   "case": "command injection with x.oast.fun",
+   "expectedRule": "web_pentest_agent_suite_probe_markers",
+   "pyRuleHits": [
+    "web_pentest_agent_suite_probe_markers"
+   ],
+   "pyIndicatorHits": []
+  },
+  "238": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_cain_agent_xss_marker.jsonl",
+   "line": 1,
+   "case": "the XSS echo marker in a search parameter",
+   "droppedFields": [
+    "cs-host"
+   ],
+   "expectedRule": "web_cain_agent_xss_marker",
+   "pyRuleHits": [
+    "web_cain_agent_xss_marker"
+   ],
+   "pyIndicatorHits": []
+  },
+  "239": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_neurosploit_scan_markers.jsonl",
+   "line": 7,
+   "case": "SSRF payload with no OOB domain set",
+   "expectedRule": "web_neurosploit_scan_markers",
+   "pyRuleHits": [
+    "web_neurosploit_scan_markers"
+   ],
+   "pyIndicatorHits": []
+  },
+  "240": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_redamon_scanner_markers.jsonl",
+   "line": 2,
+   "case": "the takeover check user agent",
+   "expectedRule": "web_redamon_scanner_markers",
+   "pyRuleHits": [
+    "web_redamon_scanner_markers"
+   ],
+   "pyIndicatorHits": [
+    "Mozilla/5.0 (compatible; RedAmon/4.7)"
+   ]
+  },
+  "241": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_container_registry_agent_write_test.jsonl",
+   "line": 3,
+   "case": "a CyberStrikeAI push probe",
+   "expectedRule": "web_container_registry_agent_write_test",
+   "pyRuleHits": [
+    "web_container_registry_agent_write_test"
+   ],
+   "pyIndicatorHits": []
+  },
+  "242": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_nextjs_revalidate_or_draft_post.jsonl",
+   "line": 1,
+   "case": "revalidate POST",
+   "expectedRule": "web_nextjs_revalidate_or_draft_post",
+   "pyRuleHits": [
+    "web_nextjs_revalidate_or_draft_post"
+   ],
+   "pyIndicatorHits": []
+  },
+  "243": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_pentestcode_inject_probe_markers.jsonl",
+   "line": 1,
+   "case": "the XSS nonce tag in a parameter",
+   "expectedRule": "web_pentestcode_inject_probe_markers",
+   "pyRuleHits": [
+    "web_pentestcode_inject_probe_markers"
+   ],
+   "pyIndicatorHits": [
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+   ]
+  },
+  "244": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_guardian_screenshot_user_agent.jsonl",
+   "line": 1,
+   "case": "screenshot tool loading a page",
+   "expectedRule": "web_guardian_screenshot_user_agent",
+   "pyRuleHits": [
+    "web_guardian_screenshot_user_agent"
+   ],
+   "pyIndicatorHits": [
+    "Guardian-CLI/4 (security testing; +authorized engagement)"
+   ]
+  },
+  "245": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "246": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "247": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "248": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_encoded_path_traversal.jsonl",
+   "line": 3,
+   "case": "IIS %u backslash",
+   "expectedRule": "web_encoded_path_traversal",
+   "pyRuleHits": [
+    "web_encoded_path_traversal"
+   ],
+   "pyIndicatorHits": []
+  },
+  "249": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "250": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_cybermes_user_agents.jsonl",
+   "line": 1,
+   "case": "native fuzzer probing .git/config",
+   "expectedRule": "web_cybermes_user_agents",
+   "pyRuleHits": [
+    "web_cybermes_user_agents"
+   ],
+   "pyIndicatorHits": [
+    "cyber",
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Cybermes/3.2 (API Fuzzer)"
+   ]
+  },
+  "251": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "252": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_nebula_core_requests.jsonl",
+   "line": 3,
+   "case": "terminal client reading devices",
+   "expectedRule": "web_nebula_core_requests",
+   "pyRuleHits": [
+    "web_nebula_core_requests"
+   ],
+   "pyIndicatorHits": [
+    "nebula-chat"
+   ]
+  },
+  "253": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_ssrf_cloud_metadata_in_parameter.jsonl",
+   "line": 2,
+   "case": "image optimiser pointed at loopback",
+   "expectedRule": "web_ssrf_cloud_metadata_in_parameter",
+   "pyRuleHits": [
+    "web_ssrf_cloud_metadata_in_parameter"
+   ],
+   "pyIndicatorHits": []
+  },
+  "254": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "255": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_pentestcode_inject_probe_markers.jsonl",
+   "line": 3,
+   "case": "the SSTI math marker",
+   "expectedRule": "web_pentestcode_inject_probe_markers",
+   "pyRuleHits": [
+    "web_pentestcode_inject_probe_markers"
+   ],
+   "pyIndicatorHits": [
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+   ]
+  },
+  "256": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_artex_placeholder_probe_paths.jsonl",
+   "line": 7,
+   "case": "not-found text file with another suffix",
+   "expectedRule": "web_artex_placeholder_probe_paths",
+   "pyRuleHits": [
+    "web_artex_placeholder_probe_paths"
+   ],
+   "pyIndicatorHits": [
+    "zzz-nonexistent"
+   ]
+  },
+  "257": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_cybermes_user_agents.jsonl",
+   "line": 4,
+   "case": "model-written proof of concept",
+   "expectedRule": "web_cybermes_user_agents",
+   "pyRuleHits": [
+    "web_cybermes_user_agents"
+   ],
+   "pyIndicatorHits": [
+    "cyber",
+    "Cybermes-Security-Auditor/1.0"
+   ]
+  },
+  "258": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_agentic_bug_hunter_markers.jsonl",
+   "line": 3,
+   "case": "the WAF baseline probe",
+   "expectedRule": "web_agentic_bug_hunter_markers",
+   "pyRuleHits": [
+    "web_agentic_bug_hunter_markers"
+   ],
+   "pyIndicatorHits": [
+    "/?_waftest="
+   ]
+  },
+  "259": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "260": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_clpz_user_agents.jsonl",
+   "line": 3,
+   "case": "clpzcode WebFetch as IIS logs it",
+   "expectedRule": "web_clpz_user_agents",
+   "pyRuleHits": [
+    "web_clpz_user_agents"
+   ],
+   "pyIndicatorHits": []
+  },
+  "261": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_container_registry_agent_write_test.jsonl",
+   "line": 13,
+   "case": "artex_rce_<id> from the open registries",
+   "expectedRule": "web_container_registry_agent_write_test",
+   "pyRuleHits": [
+    "web_container_registry_agent_write_test"
+   ],
+   "pyIndicatorHits": []
+  },
+  "262": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_pentesterflow_user_agents.jsonl",
+   "line": 1,
+   "case": "the http tool user agent",
+   "expectedRule": "web_pentesterflow_user_agents",
+   "pyRuleHits": [
+    "web_pentesterflow_user_agents"
+   ],
+   "pyIndicatorHits": [
+    "pentesterflow/0.1"
+   ]
+  },
+  "263": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "264": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "265": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_vigilo_assessment_markers.jsonl",
+   "line": 1,
+   "case": "a grey-box crawl request",
+   "expectedRule": "web_vigilo_assessment_markers",
+   "pyRuleHits": [
+    "web_vigilo_assessment_markers"
+   ],
+   "pyIndicatorHits": [
+    "Vigilo-Greybox/1 (authorised security test)"
+   ]
+  },
+  "266": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "267": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_clpz_clpzcode_probe_markers.jsonl",
+   "line": 2,
+   "case": "the parameter-cloaking probe",
+   "expectedRule": "web_clpz_clpzcode_probe_markers",
+   "pyRuleHits": [
+    "web_clpz_clpzcode_probe_markers"
+   ],
+   "pyIndicatorHits": [
+    "clpzcloak="
+   ]
+  },
+  "268": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_container_registry_agent_write_test.jsonl",
+   "line": 14,
+   "case": "artex-exploit-i<id> from the open registries",
+   "expectedRule": "web_container_registry_agent_write_test",
+   "pyRuleHits": [
+    "web_container_registry_agent_write_test"
+   ],
+   "pyIndicatorHits": []
+  },
+  "269": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "270": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "271": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "272": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "273": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "274": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "275": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "276": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_darkmoon_probe_markers.jsonl",
+   "line": 3,
+   "case": "registry proof manifest",
+   "expectedRule": "web_darkmoon_probe_markers",
+   "pyRuleHits": [
+    "web_darkmoon_probe_markers"
+   ],
+   "pyIndicatorHits": [
+    "/manifests/darkmoon-proof-"
+   ]
+  },
+  "277": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_xalgorix_verifier_markers.jsonl",
+   "line": 1,
+   "case": "the access control verifier path",
+   "expectedRule": "web_xalgorix_verifier_markers",
+   "pyRuleHits": [
+    "web_xalgorix_verifier_markers"
+   ],
+   "pyIndicatorHits": []
+  },
+  "278": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "279": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "280": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_breachweave_redis_webroot_pages.jsonl",
+   "line": 2,
+   "case": "diagnostic page",
+   "expectedRule": "web_breachweave_redis_webroot_pages",
+   "pyRuleHits": [
+    "web_breachweave_redis_webroot_pages"
+   ],
+   "pyIndicatorHits": [
+    "/redis_diag.php"
+   ]
+  },
+  "281": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "282": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "283": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "284": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "285": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_php_executed_from_uploads.jsonl",
+   "line": 1,
+   "case": "shell in a hidden folder under uploads",
+   "expectedRule": "web_php_executed_from_uploads",
+   "pyRuleHits": [
+    "web_php_executed_from_uploads"
+   ],
+   "pyIndicatorHits": []
+  },
+  "286": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "287": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_ai_assistant_file_probe.jsonl",
+   "line": 1,
+   "case": "the Claude Code credential file at the web root",
+   "expectedRule": "web_ai_assistant_file_probe",
+   "pyRuleHits": [
+    "web_ai_assistant_file_probe"
+   ],
+   "pyIndicatorHits": []
+  },
+  "288": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_claude_code_webfetch_user_agent.jsonl",
+   "line": 3,
+   "case": "Kimi CLI",
+   "expectedRule": "web_claude_code_webfetch_user_agent",
+   "pyRuleHits": [
+    "web_claude_code_webfetch_user_agent"
+   ],
+   "pyIndicatorHits": []
+  },
+  "289": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "290": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_kaligpt_user_agent.jsonl",
+   "line": 1,
+   "case": "web_request_analysis on the home page",
+   "expectedRule": "web_kaligpt_user_agent",
+   "pyRuleHits": [
+    "web_kaligpt_user_agent"
+   ],
+   "pyIndicatorHits": [
+    "HackerX WebRequestFramework/1.0"
+   ]
+  },
+  "291": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_deadend_cli_reflection_marker.jsonl",
+   "line": 2,
+   "case": "marker in a path",
+   "expectedRule": "web_deadend_cli_reflection_marker",
+   "pyRuleHits": [
+    "web_deadend_cli_reflection_marker"
+   ],
+   "pyIndicatorHits": []
+  },
+  "292": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "293": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_jwt_alg_none_probe.jsonl",
+   "line": 2,
+   "case": "alg none token with typ first",
+   "expectedRule": "web_jwt_alg_none_probe",
+   "pyRuleHits": [
+    "web_jwt_alg_none_probe"
+   ],
+   "pyIndicatorHits": []
+  },
+  "294": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_pentestswarm_probe_markers.jsonl",
+   "line": 3,
+   "case": "the open redirect check",
+   "expectedRule": "web_pentestswarm_probe_markers",
+   "pyRuleHits": [
+    "web_pentestswarm_probe_markers"
+   ],
+   "pyIndicatorHits": []
+  },
+  "295": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_artemis_prompt_payloads.jsonl",
+   "line": 2,
+   "case": "the prompt open redirect target",
+   "expectedRule": "web_artemis_prompt_payloads",
+   "pyRuleHits": [
+    "web_artemis_prompt_payloads"
+   ],
+   "pyIndicatorHits": [
+    "next=https://attacker.site"
+   ]
+  },
+  "296": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "297": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_burp_ai_agent_payload_markers.jsonl",
+   "line": 6,
+   "case": "XSS payload in the Referer header",
+   "expectedRule": "web_burp_ai_agent_payload_markers",
+   "pyRuleHits": [
+    "web_burp_ai_agent_payload_markers"
+   ],
+   "pyIndicatorHits": []
+  },
+  "298": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "299": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_jwt_alg_none_probe.jsonl",
+   "line": 3,
+   "case": "alg NONE in upper case",
+   "expectedRule": "web_jwt_alg_none_probe",
+   "pyRuleHits": [
+    "web_jwt_alg_none_probe"
+   ],
+   "pyIndicatorHits": []
+  },
+  "300": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_burp_ai_agent_payload_markers.jsonl",
+   "line": 2,
+   "case": "DOM XSS payload in a parameter",
+   "expectedRule": "web_burp_ai_agent_payload_markers",
+   "pyRuleHits": [
+    "web_burp_ai_agent_payload_markers"
+   ],
+   "pyIndicatorHits": []
+  },
+  "301": {
+   "kind": "benign",
+   "file": "tests/benign/events/webserver.jsonl",
+   "line": 5,
+   "droppedFields": [
+    "cs-host"
+   ],
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "302": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "303": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "304": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_agentic_bug_hunter_markers.jsonl",
+   "line": 2,
+   "case": "a spray attempt logged by IIS",
+   "expectedRule": "web_agentic_bug_hunter_markers",
+   "pyRuleHits": [
+    "web_agentic_bug_hunter_markers"
+   ],
+   "pyIndicatorHits": []
+  },
+  "305": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_artex_user_agent.jsonl",
+   "line": 1,
+   "case": "default read-only build",
+   "expectedRule": "web_artex_user_agent",
+   "pyRuleHits": [
+    "web_artex_user_agent"
+   ],
+   "pyIndicatorHits": []
+  },
+  "306": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "307": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_pentestswarm_probe_markers.jsonl",
+   "line": 5,
+   "case": "the template check, decoded",
+   "expectedRule": "web_pentestswarm_probe_markers",
+   "pyRuleHits": [
+    "web_pentestswarm_probe_markers"
+   ],
+   "pyIndicatorHits": []
+  },
+  "308": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "309": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_autoredteam_exploit_markers.jsonl",
+   "line": 2,
+   "case": "the WebDAV upload test",
+   "expectedRule": "web_autoredteam_exploit_markers",
+   "pyRuleHits": [
+    "web_autoredteam_exploit_markers"
+   ],
+   "pyIndicatorHits": [
+    "/art_test.txt"
+   ]
+  },
+  "310": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "311": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_pentestswarm_probe_markers.jsonl",
+   "line": 2,
+   "case": "the negative-control probe under /api",
+   "expectedRule": "web_pentestswarm_probe_markers",
+   "pyRuleHits": [
+    "web_pentestswarm_probe_markers"
+   ],
+   "pyIndicatorHits": []
+  },
+  "312": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "313": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_nebula_core_requests.jsonl",
+   "line": 2,
+   "case": "background tool result posted",
+   "expectedRule": "web_nebula_core_requests",
+   "pyRuleHits": [
+    "web_nebula_core_requests"
+   ],
+   "pyIndicatorHits": [
+    "/api/v1/automation-processes/"
+   ]
+  },
+  "314": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_pentestswarm_probe_markers.jsonl",
+   "line": 1,
+   "case": "the negative-control probe",
+   "expectedRule": "web_pentestswarm_probe_markers",
+   "pyRuleHits": [
+    "web_pentestswarm_probe_markers"
+   ],
+   "pyIndicatorHits": []
+  },
+  "315": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "316": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_raptor_scanner_markers.jsonl",
+   "line": 1,
+   "case": "the scanner user agent on a page fetch",
+   "expectedRule": "web_raptor_scanner_markers",
+   "pyRuleHits": [
+    "web_raptor_scanner_markers"
+   ],
+   "pyIndicatorHits": [
+    "RAPTOR Security Scanner (Authorized Testing)"
+   ]
+  },
+  "317": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_artex_user_agent.jsonl",
+   "line": 10,
+   "case": "run-time canary at the end of a browser user agent",
+   "expectedRule": "web_artex_user_agent",
+   "pyRuleHits": [
+    "web_artex_user_agent"
+   ],
+   "pyIndicatorHits": [
+    "artex-canary-"
+   ]
+  },
+  "318": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_pentest_copilot_user_agent_or_console.jsonl",
+   "line": 2,
+   "case": "the registration status call of a console",
+   "expectedRule": "web_pentest_copilot_user_agent_or_console",
+   "pyRuleHits": [
+    "web_pentest_copilot_user_agent_or_console"
+   ],
+   "pyIndicatorHits": [
+    "/auth/registration-status"
+   ]
+  },
+  "319": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_encoded_path_traversal.jsonl",
+   "line": 2,
+   "case": "encoded backslash traversal in the path",
+   "expectedRule": "web_encoded_path_traversal",
+   "pyRuleHits": [
+    "web_encoded_path_traversal"
+   ],
+   "pyIndicatorHits": []
+  },
+  "320": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "321": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_cyber_harness_user_agents.jsonl",
+   "line": 4,
+   "case": "the fetch tool user agent as IIS writes it",
+   "expectedRule": "web_cyber_harness_user_agents",
+   "pyRuleHits": [
+    "web_cyber_harness_user_agents"
+   ],
+   "pyIndicatorHits": [
+    "cyber"
+   ]
+  },
+  "322": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "323": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_artex_user_agent.jsonl",
+   "line": 2,
+   "case": "worker build, upper case",
+   "expectedRule": "web_artex_user_agent",
+   "pyRuleHits": [
+    "web_artex_user_agent"
+   ],
+   "pyIndicatorHits": []
+  },
+  "324": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_cai_fetch_url_user_agent.jsonl",
+   "line": 1,
+   "case": "fetch_url user agent",
+   "expectedRule": "web_cai_fetch_url_user_agent",
+   "pyRuleHits": [
+    "web_cai_fetch_url_user_agent"
+   ],
+   "pyIndicatorHits": [
+    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+   ]
+  },
+  "325": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_zerosecurity_playbook_canaries.jsonl",
+   "line": 1,
+   "case": "the XSS canary in a parameter",
+   "expectedRule": "web_zerosecurity_playbook_canaries",
+   "pyRuleHits": [
+    "web_zerosecurity_playbook_canaries"
+   ],
+   "pyIndicatorHits": []
+  },
+  "326": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "327": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_artex_user_agent.jsonl",
+   "line": 4,
+   "case": "browser-shaped ARTeX user agent",
+   "expectedRule": "web_artex_user_agent",
+   "pyRuleHits": [
+    "web_artex_user_agent"
+   ],
+   "pyIndicatorHits": [
+    "Mozilla/5.0 ARTeX"
+   ]
+  },
+  "328": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "329": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_ctf_agent_ctfd_client.jsonl",
+   "line": 1,
+   "case": "flag submission from the agent",
+   "expectedRule": "web_ctf_agent_ctfd_client",
+   "pyRuleHits": [
+    "web_ctf_agent_ctfd_client"
+   ],
+   "pyIndicatorHits": [
+    "Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36"
+   ]
+  },
+  "330": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "331": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_cyber_harness_user_agents.jsonl",
+   "line": 1,
+   "case": "the basic-auth probe of the scan pipeline",
+   "expectedRule": "web_cyber_harness_user_agents",
+   "pyRuleHits": [
+    "web_cyber_harness_user_agents"
+   ],
+   "pyIndicatorHits": [
+    "cyber"
+   ]
+  },
+  "332": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_cyberstrikeai_webshell_manager.jsonl",
+   "line": 1,
+   "case": "command POSTed to a planted shell",
+   "expectedRule": "web_cyberstrikeai_webshell_manager",
+   "pyRuleHits": [
+    "web_cyberstrikeai_webshell_manager",
+    "web_php_executed_from_uploads"
+   ],
+   "pyIndicatorHits": [
+    "Mozilla/5.0 (compatible; CyberStrikeAI-WebShell/1.0)",
+    "cyber"
+   ]
+  },
+  "333": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "334": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "335": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "336": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_burp_ai_agent_payload_markers.jsonl",
+   "line": 3,
+   "case": "header injection value in a parameter",
+   "expectedRule": "web_burp_ai_agent_payload_markers",
+   "pyRuleHits": [
+    "web_burp_ai_agent_payload_markers"
+   ],
+   "pyIndicatorHits": []
+  },
+  "337": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_container_registry_agent_write_test.jsonl",
+   "line": 1,
+   "case": "a push named after ARTEX with an issue id",
+   "expectedRule": "web_container_registry_agent_write_test",
+   "pyRuleHits": [
+    "web_container_registry_agent_write_test"
+   ],
+   "pyIndicatorHits": []
+  },
+  "338": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "339": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  },
+  "340": {
+   "kind": "fixture",
+   "file": "tests/sigma/fixtures/web_jwt_alg_none_probe.jsonl",
+   "line": 1,
+   "case": "alg none token in a query string",
+   "expectedRule": "web_jwt_alg_none_probe",
+   "pyRuleHits": [
+    "web_jwt_alg_none_probe"
+   ],
+   "pyIndicatorHits": []
+  },
+  "341": {
+   "kind": "ordinary",
+   "expectedRule": null,
+   "pyRuleHits": [],
+   "pyIndicatorHits": []
+  }
+ }
+}

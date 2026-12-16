@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 探索誌 #004｜把網站的存取日誌丟進瀏覽器，看 AI 攻擊 agent 有沒有來過（Agentic Attack Detections）</title>
+<meta name="description" content="ThreatDefence 開源了專抓 AI 攻擊框架的偵測規則，但入口幾乎都是企業級平台。我們把其中 62 條網站日誌規則編好放進瀏覽器：丟進存取日誌，看哪幾行像 AI 攻擊程式留下的，帶走報告和 nginx 封鎖片段，日誌不上傳。">
+<meta property="og:title" content="AI 探索誌 #004｜把網站的存取日誌丟進瀏覽器，看 AI 攻擊 agent 有沒有來過（Agentic Attack Detections）">
+<meta property="og:description" content="ThreatDefence 開源了專抓 AI 攻擊框架的偵測規則，但入口幾乎都是企業級平台。我們把其中 62 條網站日誌規則編好放進瀏覽器：丟進存取日誌，看哪幾行像 AI 攻擊程式留下的，帶走報告和 nginx 封鎖片段，日誌不上傳。">
+<meta property="og:image" content="https://risibility0822.github.io/ai-explorer/ep-004-agentic-attacks/og.jpg">
+<meta property="og:url" content="https://risibility0822.github.io/ai-explorer/ep-004-agentic-attacks/">
+<meta property="og:type" content="article">
+<link rel="alternate" type="application/atom+xml" title="AI 探索誌" href="../feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<!-- 系列字型（固定）：Noto Serif TC（標題）＋Noto Sans TC（內文）＋Bricolage Grotesque（大數字）。Demo 需要特別字型可以再加一個 -->
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Noto+Sans+TC:wght@400;600;700;800&family=Noto+Serif+TC:wght@700;800&family=Archivo:wght@900&family=Bodoni+Moda:ital,wght@0,400;1,400;1,500&display=swap" rel="stylesheet">
+<!-- 系列骨架（固定，不要覆寫）：版面、字型、30 秒看懂、發現、圖說、步驟圖、點子、深入區 -->
+<link rel="stylesheet" href="../assets/series.css">
+<style>
+/* palette:start — 由 ai.py palette 產生，不要手改 */
+/* SlideHelper 配色第 18 組：色1 #003049、色2 #d62828、色3 #f77f00、色4 #fcbf49、色5 #eae2b7。重點色＝第 4 色、舞台＝第 5 色；文字與重點色只調明度過對比，底色用同色相的淡色。資料 https://slidehelper.com（主人精選 24 組） */
+:root{
+  --accent:light-dark(#966a00,#fcbf49);
+  --accent-ink:light-dark(#865f00,#fcbf49);
+  --accent-soft:light-dark(#f8e9d2,#37290f);
+  --stage:light-dark(#f0eedf,#2c2a1b);
+  --pal-1:light-dark(#003049,#4c7793);
+  --pal-1-ink:light-dark(#003049,#6c99b6);
+  --pal-1-soft:light-dark(#deeef9,#1d2e38);
+  --pal-1-mark:light-dark(#cbeaff,#003049);
+  --pal-2:light-dark(#d62828,#da2c2b);
+  --pal-2-ink:light-dark(#ce1d20,#ff5b51);
+  --pal-2-soft:light-dark(#ffe4e0,#3f221f);
+  --pal-2-mark:light-dark(#ffdbd6,#773731);
+  --pal-3:light-dark(#d56c00,#f77f00);
+  --pal-3-ink:light-dark(#a55200,#f77f00);
+  --pal-3-soft:light-dark(#ffe6d6,#3d2515);
+  --pal-3-mark:light-dark(#ffddc7,#723e15);
+  --pal-4:light-dark(#b28000,#fcbf49);
+  --pal-4-ink:light-dark(#8a6100,#fcbf49);
+  --pal-4-soft:light-dark(#f8e9d2,#37290f);
+  --pal-4-mark:light-dark(#ffe0ac,#654700);
+  --pal-5:light-dark(#918961,#eae2b7);
+  --pal-5-ink:light-dark(#716943,#eae2b7);
+  --pal-5-soft:light-dark(#eeecdd,#2e2c1d);
+  --pal-5-mark:light-dark(#ebe6c6,#554e27);
+}
+/* palette:end */
+/* ===== 本集設計（先讀 frontend-design、visual-explainer、eli5-method 與 ai-episode/design.md）=====
+   SUBJECT: 存取日誌與警戒標示：一行一行的 access.log、命中的行標紅、琥珀色的警示標示；行話是「日誌」「命中」「封鎖」「掃過」。
+   COLOR:   SlideHelper 第 18 組（警戒色調）。第 4 色琥珀＝警示標示：主按鈕、虛線投放區、圖 2 要看的那一塊；展開的日誌行裡命中的片段用紅淡底標出；要注意用系列的中性淡底（不跟琥珀混）；第 2 色紅＝命中的行與嚴重度；第 1 色深海軍藍＝日誌與終端機（命中項目的框線、圖 1、圖 3 的條）；第 5 色米色＝Demo 舞台。
+   TYPE:    系列字型；日誌行與 User-Agent 用內文字型，行號與摘要數字用 Bricolage 數字。
+   LAYOUT:  product，從草稿 A 改：原型佔第一屏（輸入在左、結果在右，手機上結果緊貼輸入下面），文章只回答「能不能信它」。唯一大膽的地方：結果裡紅色的大數字「標出幾行」。其他地方安靜、整齊。
+   CHECKED: 沒有側邊色條卡片、沒有漸層、沒有全大寫小標、沒有假編號、沒有淡入動畫；深色模式用系列深灰；日誌內容一律 textContent。 */
+/* ↓ Demo 自己的元素（用 #demo 或 .demo-* 開頭的選擇器） */
+.demo-stage{background:var(--stage);border-radius:18px;padding-top:18px;padding-bottom:20px;padding-left:16px;padding-right:16px;margin-top:8px}
+@media(min-width:700px){.demo-stage{padding-top:26px;padding-bottom:28px;padding-left:28px;padding-right:28px}}
+#demo{padding-top:16px}
+#demo [hidden]{display:none!important}
+#demo h2{margin:0 0 4px}
+#demo h3{font-size:20px;margin:0 0 8px}
+.demo-pitch{margin:0 0 14px;font-size:17px}
+.demo-grid{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.demo-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}.demo-grid>.demo-pane:first-child{position:sticky;top:16px}}
+.demo-pane{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.demo-drop{display:grid;gap:2px;justify-items:center;text-align:center;padding:18px 12px;border:2px dashed var(--accent);border-radius:12px;background:var(--accent-soft);cursor:pointer;position:relative}
+.demo-drop b{font-size:17px}
+.demo-drop span{font-size:14px;color:var(--mute)}
+.demo-drop input{position:absolute;width:1px;height:1px;opacity:0}
+.demo-drop:focus-within,.demo-drop.over{outline:3px solid var(--accent);outline-offset:2px}
+.demo-drop.over{background:var(--accent-soft)}
+.demo-lab{display:block;margin:12px 0 4px;font-size:15px;color:var(--mute)}
+#demo textarea{width:100%;min-height:120px;font:inherit;font-size:15px;line-height:1.5;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical;overflow-wrap:anywhere}
+#demo textarea:focus{outline:3px solid var(--accent);outline-offset:1px}
+.demo-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 0}
+#demo button{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:15px;cursor:pointer;display:inline-flex;align-items:center}
+#demo button:hover:not(:disabled){border-color:var(--accent)}
+#demo button:disabled{opacity:.5;cursor:not-allowed}
+#demo button.demo-main{background:var(--accent-ink);border-color:var(--accent-ink);color:var(--bg);font-weight:700}
+.demo-fmt{margin:12px 0 0;font-size:15px}
+.demo-fmt b{color:var(--accent-ink)}
+#demoStatus{margin:6px 0 0;font-size:15px;min-height:1.5em}
+#demoStatus.err{color:var(--risk)}
+.demo-bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:10px}
+.demo-bar i{display:block;height:100%;width:0;background:var(--accent)}
+.demo-priv{margin:10px 0 0;font-size:14px;color:var(--mute)}
+.demo-where{margin:0 0 10px;padding:0;list-style:none;display:grid;gap:6px;font-size:15px}
+.demo-where li{display:grid;grid-template-columns:minmax(0,5.5em) minmax(0,1fr);gap:8px}
+.demo-where b{color:var(--mute);font-weight:600}
+.demo-where code{font-size:14px;overflow-wrap:anywhere}
+.demo-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 10px;margin:0 0 12px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+.demo-sum .big{grid-column:1/-1;padding-bottom:4px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.demo-sum>div{padding:8px 0}
+.demo-sum dt{font-size:14px;color:var(--mute);margin:0}
+.demo-sum dd{margin:0;font-family:var(--disp);font-weight:800;font-size:26px;line-height:1.2;font-variant-numeric:tabular-nums}
+.demo-sum .big dd{font-size:clamp(56px,9vw,64px);line-height:1.05}
+.demo-sum .big dd small{display:inline;font-size:20px;margin-left:6px}
+.demo-sum dd small{display:block;font-family:var(--font);font-weight:400;font-size:14px;line-height:1.3;color:var(--mute)}
+.demo-verdict{margin:0 0 12px;font-size:16px;max-width:none}
+.demo-verdict b{font-weight:700}
+.demo-take{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.demo-snip{margin:0 0 4px}
+.demo-snip summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:15px;color:var(--mute)}
+.demo-snip pre{max-height:240px;font-size:13px}
+.demo-grp{margin:18px 0 0}
+.demo-grp>h4{margin:0 0 2px;font-family:var(--head);font-size:18px;line-height:1.4;word-break:keep-all}
+.demo-grp>p{margin:0 0 8px;font-size:14px;color:var(--mute);max-width:none}
+.demo-hit{border-top:1px solid var(--line);padding:2px 0 4px;margin:0}
+.demo-hit>summary{cursor:pointer;list-style:none;position:relative;padding-right:30px;padding-top:8px;min-height:44px}
+.demo-hit>summary::-webkit-details-marker{display:none}
+.demo-hit>summary::after{content:"＋";position:absolute;right:0;top:6px;color:var(--accent-ink);font-size:20px;line-height:1.3}
+.demo-hit[open]>summary::after{content:"－"}
+.demo-hit[open]>summary{margin-bottom:6px}
+.demo-hit p.meta{margin:0 0 4px}
+.demo-hit h5{margin:0;font-size:16px;line-height:1.45;font-weight:700;overflow-wrap:anywhere}
+.demo-hit .sub{margin:0;font-size:14px;line-height:1.4;color:var(--mute);max-width:none;overflow-wrap:anywhere}
+.demo-hit .meta{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;margin:2px 0 4px;font-size:14px;color:var(--mute)}
+.demo-hit .meta a{color:var(--ink)}
+.demo-hit .why{margin:0 0 6px;font-size:14px;color:var(--mute);max-width:none;overflow-wrap:anywhere}
+.demo-lv{font-weight:700;color:var(--mute)}
+.demo-lv.high,.demo-lv.critical{color:var(--risk)}
+.demo-lv.medium{color:var(--warn)}
+.demo-lines{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.demo-lines li{border-top:1px solid var(--line);padding-top:6px;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.demo-lines .h{display:flex;flex-wrap:wrap;gap:0 12px;color:var(--mute)}
+.demo-lines .ln{font-family:var(--disp);font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.demo-lines .rq{display:block}
+.demo-lines .ua{display:block;color:var(--mute)}
+.demo-lines mark{background:var(--pal-2-soft);color:inherit;border-radius:3px;padding:0 2px}
+.demo-more{margin-top:6px}
+.demo-clues{margin-top:20px;border-top:1px solid var(--line)}
+.demo-clues>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;list-style:none;position:relative;padding-right:30px}
+.demo-clues>summary::-webkit-details-marker,.demo-skip summary::-webkit-details-marker{display:none}
+.demo-clues>summary::after,.demo-skip summary::after{content:"＋";position:absolute;right:0;color:var(--accent-ink);font-size:20px}
+.demo-clues[open]>summary::after,.demo-skip[open] summary::after{content:"－"}
+.demo-clues>p{font-size:14px;color:var(--mute);max-width:none;margin:0 0 6px}
+.demo-more-note{font-size:14px;color:var(--mute)}
+.demo-skip{margin:16px 0 0;font-size:14px}
+.demo-skip summary{cursor:pointer;min-height:44px;display:flex;align-items:center;list-style:none;position:relative;padding-right:30px}
+.demo-skip ul{margin:4px 0 0;padding-left:1.2em;max-height:200px;overflow:auto}
+.demo-not{margin:12px 0 0;font-size:14px;color:var(--mute);max-width:none}
+.demo-not b{color:var(--ink)}
+@media(max-width:600px){#demo h2{font-size:21px}.demo-pitch{font-size:16px;margin-bottom:8px}.demo-stage{padding-top:12px}#demo h3{font-size:18px;margin-bottom:6px}.demo-drop{padding-top:10px;padding-bottom:10px}.demo-pane{border-style:none;background:transparent;padding-top:0;padding-right:0;padding-bottom:0;padding-left:0}.demo-sum dd{font-size:22px}.demo-sum .big dd{font-size:56px}.demo-where li{grid-template-columns:minmax(0,1fr)}.demo-where b{font-size:14px}}
+
+.demo-sum .hot dd{color:var(--pal-2-ink)}
+/* 主線：為什麼做這個、發現的圖、要注意 */
+.why p{max-width:62ch}
+.fx{display:grid;gap:10px;margin:0}
+.fx .r{display:grid;grid-template-columns:minmax(0,7em) minmax(0,1fr) 3.6em;gap:10px;align-items:center;font-size:15px;line-height:1.35}
+.fx .t{height:20px;border-radius:4px;background:var(--tint);overflow:hidden}
+.fx .t i{display:block;height:100%;background:var(--pal-1)}
+.fx .r.hi .t i{background:var(--accent)}
+.fx .v{text-align:right;font-family:var(--disp);font-weight:800;font-variant-numeric:tabular-nums}
+.fx .r.dim .t i{background:light-dark(var(--pal-5),var(--pal-5-mark))}
+.stk{display:flex;gap:3px;height:60px;margin:0}
+.stk b{display:flex;align-items:center;justify-content:center;border-radius:6px;font-family:var(--disp);font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
+.stk .a{flex:18;background:var(--pal-5-soft);color:var(--pal-5-ink);border:2px solid var(--pal-5)}
+.stk .b{flex:18;background:var(--pal-1-soft);color:var(--pal-1-ink);border:2px solid var(--pal-1)}
+.stk .c{flex:26;background:var(--accent);color:var(--bg);border:2px solid var(--accent)}
+.lg{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:4px;font-size:15px}
+.lg li{display:grid;grid-template-columns:16px minmax(0,1fr);gap:8px;align-items:start}
+.lg i{width:16px;height:16px;border-radius:4px;margin-top:5px;border:2px solid var(--pal-5);background:var(--pal-5-soft)}
+.lg i.b{border-color:var(--pal-1);background:var(--pal-1-soft)}
+.lg i.c{border-color:var(--accent);background:var(--accent)}
+.pv{display:grid;gap:16px}
+.pv p{margin:0;max-width:none}
+.pv .l{font-size:15px;margin-bottom:4px}
+.pv .t{display:flex;gap:3px;height:22px}
+.pv .t span{border-radius:4px}
+.pv .full{flex:1;background:var(--pal-1)}
+.pv .sq{flex:1;border:2px solid var(--pal-1);background:var(--bg)}
+.pv .hit{flex:179;background:var(--pal-2)}
+.pv .no{flex:162;background:var(--pal-1-soft);border:2px solid var(--pal-1)}
+.pv .v{font-size:14px;color:var(--mute);margin-top:4px}
+.pv .v b{color:var(--ink);font-family:var(--disp);font-weight:800}
+.caution ul{background:var(--tint);border-radius:10px;padding:16px 20px 8px 38px}
+.caution ul,.gaps ul{margin:0;padding-left:1.2em;max-width:62ch}
+.caution ul{padding-left:38px}
+.caution li,.gaps li{margin:0 0 8px}
+.idea .effort{font-size:14px}
+.deep .body ul{padding-left:1.2em}
+.nw{white-space:nowrap}
+.deep .body h3{font-size:20px;margin:20px 0 6px}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="wrap mast-wrap" data-section="header" style="padding-top:clamp(24px,4vw,48px)">
+  <p class="spine">AI 探索誌｜每集打開一個黑盒子</p>
+  <div class="mast"><p class="logo"><a href="../" aria-label="AI 探索誌首頁"><small>AI 探索誌</small>AI <br>EXPLORER</a></p><p class="no">004</p><p class="meta">2026-12-16　<br>評測與安全　<br><a class="home" href="../">回首頁</a></p></div>
+  <div class="cover">
+    <div><h1>網站被 AI 攻擊 agent 掃過嗎？<wbr>把存取日誌<wbr>丟進瀏覽器<wbr>就知道</h1>
+    <p class="dek">把網站的存取日誌丟進來，幾秒看出哪幾行像 AI 攻擊程式留下的；日誌不離開你的電腦。</p>
+    </div>
+    <!-- subject:start -->
+      <aside class="subject" aria-label="本集主角">
+        <p class="nm"><span class="lab">本集主角</span>Agentic Attack Detections</p><a class="open" href="https://github.com/ThreatDefence/agentic-attack-detections">看原始碼</a>
+        <p class="what">專抓 AI 攻擊 agent 的開源偵測規則與指標</p>
+        <p class="facts"><span><b>★ 2,152</b> GitHub 星</span><span>MIT：可免費商用；指標的出處各自標在 CSV</span></p>
+        <p class="src">ThreatDefence/agentic-attack-detections（星數 2026-12-16 查）</p>
+        <p class="also">搭配：<a href="https://github.com/SigmaHQ/pySigma">pySigma</a>（只在沙盒裡用：把 Sigma 規則解析成條件樹）</p>
+        <p class="why"><b>新在哪</b>11 月 20 日才開的 repo，不到一個月發了 17 個版本，整理了 85 個 AI 攻擊框架的資料夾（2026-11-20）</p>
+      </aside>
+      <!-- subject:end -->
+    
+    
+    
+    
+    
+    
+    
+  </div>
+</header>
+
+<section class="wrap" data-section="demo" id="demo" aria-label="原型：日誌健檢"><div class="demo-stage">
+  <h2>日誌健檢：AI 攻擊 agent 有沒有來過</h2>
+  <p class="demo-pitch">給自架網站的人：丟進存取日誌，帶走命中的報告和封鎖設定片段。</p>
+  <div class="demo-grid">
+    <div class="demo-pane">
+      <h3>1　放進你的存取日誌</h3>
+      <label class="demo-drop" id="demoDrop"><input type="file" id="demoFile" accept=".log,.txt,.json,.jsonl,text/plain,application/json"><b>把日誌檔拖到這裡</b><span>或按這裡選檔案（.log、.txt、.json）</span></label>
+      <div class="demo-row"><button type="button" class="demo-main" id="demoSample">載入範例（合成日誌）</button><button type="button" id="demoClear">清除</button></div>
+      <label class="demo-lab" for="demoText">或把幾行日誌貼在這裡</label>
+      <textarea id="demoText" spellcheck="false" autocomplete="off" placeholder="192.0.2.7 - - [14/Dec/2026:09:00:00 +0000] &quot;GET / HTTP/1.1&quot; 200 512 &quot;-&quot; &quot;Mozilla/5.0&quot;"></textarea>
+      <p class="demo-fmt" id="demoFmt">還沒有日誌。</p>
+      <div class="demo-bar" id="demoBar" role="progressbar" aria-label="檢查進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><i></i></div>
+      <p id="demoStatus" role="status" aria-live="polite"></p>
+    </div>
+    <div class="demo-pane">
+      <h3 id="demoResultHead">2　結果</h3>
+      <div id="demoEmpty">
+        <p>還沒有結果。放進日誌就會開始檢查；沒有日誌可以先按「載入範例」看看長什麼樣子（範例是合成的，不是真的攻擊）。</p>
+        <p>存取日誌通常在這些地方（nginx、Apache、Caddy 是三種最常見的網站伺服器程式）：</p>
+        <ul class="demo-where">
+          <li><b>nginx</b><span><code>/var/log/nginx/access.log</code></span></li>
+          <li><b>Apache</b><span><code>/var/log/apache2/access.log</code>（有些系統是 <code>/var/log/httpd/access_log</code>）</span></li>
+          <li><b>Caddy</b><span>設定 <code>log</code> 之後寫出的 JSON 檔</span></li>
+        </ul>
+      </div>
+      <div id="demoOut" hidden>
+        <dl class="demo-sum" id="demoSum"></dl>
+        <p class="demo-verdict" id="demoVerdict"></p>
+        <div class="demo-take">
+          <button type="button" class="demo-main" id="dlCsv">下載報告 CSV</button>
+          <button type="button" id="cpNginx">複製 nginx 封鎖片段</button>
+        </div>
+        <details class="demo-snip" id="demoSnipWrap"><summary>看 nginx 封鎖片段的內容</summary><pre id="demoSnippet"></pre></details>
+        <div id="demoHits"></div>
+        <details class="demo-skip" id="demoSkipped"><summary id="demoSkipSum"></summary><div id="demoSkipBody"></div></details>
+      </div>
+    </div>
+  </div>
+  <p class="demo-not"><b>原型未做</b>：即時監控（只讀你丟進來的檔案）、自動封鎖（只產生片段給你自己檢查）、壓縮檔（.gz，先解壓縮）、帳號與雲端存檔、瀏覽器附帶的資訊和送出的表單內容（nginx 預設日誌不記這些，需要這些欄位的規則會標成「無法檢查」）。</p>
+</div></section>
+
+<section class="wrap why" data-section="why" id="why">
+  <h2>為什麼做這個</h2>
+  <p><dfn>AI 攻擊 agent</dfn><span class="gloss">（會自己上網、一個網址一個網址試漏洞的 AI 程式，例如 ARTEX）</span>掃網站時，會在<dfn>存取日誌</dfn><span class="gloss">（伺服器替每個請求記下的一行：誰（連線來源的 IP 位址）、什麼時候、要哪個網址、自稱什麼瀏覽器）</span>裡留下痕跡。ThreatDefence 把這些痕跡整理成偵測規則，但這份開源規則原本只接得上企業用的監控系統，自架網站的人手上只有存取日誌。</p>
+  <p>所以我們把 62 條網站日誌規則和<dfn>公開指標</dfn><span class="gloss">（資安公司公開通報過的攻擊程式名稱、網址片段和 IP 位址）</span>搬進瀏覽器：一行符合其中一條，就叫<dfn>命中</dfn><span class="gloss">（這一行像攻擊程式留下的）</span>。</p>
+</section>
+
+<section class="wrap" data-section="findings" id="findings">
+  <h2>能不能信它？</h2>
+  <div class="finding"><figure>
+    <div class="fx" role="img" aria-label="四種日誌格式能檢查的規則條數，滿分 62：Apache 含網域 61、Caddy 61、nginx 預設 59、最舊格式 24">
+      <div class="r"><span>Apache<br>（含網域）</span><span class="t"><i style="width:98.4%"></i></span><span class="v">61</span></div>
+      <div class="r"><span>Caddy</span><span class="t"><i style="width:98.4%"></i></span><span class="v">61</span></div>
+      <div class="r hi"><span>nginx 預設</span><span class="t"><i style="width:95.2%"></i></span><span class="v">59</span></div>
+      <div class="r dim"><span>最舊格式<br>（沒記瀏覽器）</span><span class="t"><i style="width:38.7%"></i></span><span class="v">24</span></div>
+    </div>
+    <figcaption>日誌裡要有規則需要的欄位才能查。nginx 預設格式沒記網域和請求附帶的其他資訊，3 條規則標「無法檢查」，不算成「沒命中」；最舊的格式連 <dfn>User-Agent</dfn><span class="gloss">（每個請求自報身分的那串字，像「我是 Chrome」「我是 curl」）</span>都沒記，只剩 24 條。</figcaption>
+  </figure><div><h3>一般的 nginx 日誌，能查 62 條裡的 59 條</h3></div></div>
+  <div class="finding"><figure>
+    <div class="stk" role="img" aria-label="62 條規則依看不看自報名稱（User-Agent）分三塊：只看 18 條、自報名稱加上要的網址 18 條、完全不看 26 條"><b class="a">18</b><b class="b">18</b><b class="c">26</b></div>
+    <ul class="lg"><li><i></i><span>只看自報名稱（User-Agent）</span></li><li><i class="b"></i><span>自報名稱加上要的網址</span></li><li><i class="c"></i><span>完全不看自報名稱</span></li></ul>
+    <figcaption>資安公司 Datadog 追 ARTEX 的報告說，攻擊者的 User-Agent 有時寫出工具名，有時只是 curl（命令列下載工具）或一般瀏覽器（<a class="nw" href="https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/">2026-11-09</a>）。名字可以隨手換，要哪些網址的特徵比較難換。</figcaption>
+  </figure><div><h3>攻擊程式改掉自報名稱，還有 26 條規則抓得到</h3></div></div>
+  <div class="finding"><figure>
+    <div class="pv">
+      <div><p class="l">官方測試事件 320 個</p><div class="t" aria-hidden="true"><span class="full"></span></div><p class="v"><b>320／320</b> 跟官方 Python 版一致</p></div>
+      <div><p class="l">正常訪客的請求 12 筆</p><div class="t" aria-hidden="true"><span class="sq"></span><span class="sq"></span><span class="sq"></span><span class="sq"></span><span class="sq"></span><span class="sq"></span><span class="sq"></span><span class="sq"></span><span class="sq"></span><span class="sq"></span><span class="sq"></span><span class="sq"></span></div><p class="v"><b>0</b> 筆命中（瀏覽器版和官方 Python 版都是 0）</p></div>
+      <div><p class="l">合成範例日誌 341 行</p><div class="t" aria-hidden="true"><span class="hit"></span><span class="no"></span></div><p class="v">兩邊都標出同樣 <b>179</b> 行</p></div>
+    </div>
+    <figcaption>「官方測試」是專案附的測試事件，含故意做得很像、但不該命中的案例；官方 Python 版是專案自己寫的比對程式。這個結果只涵蓋 62 條規則，正常請求也只有專案附的 12 筆；公開指標的誤報測試在實測紀錄。</figcaption>
+  </figure><div><h3>跟官方測試逐條對答案：<span class="nw">320／320</span> 一致，正常訪客的請求 0 筆被錯標</h3></div></div>
+</section>
+
+<section class="wrap caution" data-section="caution" id="caution">
+  <h2>要注意</h2>
+  <ul>
+    <li>這是「事後翻日誌」：命中不等於被入侵，沒命中也不代表安全。</li>
+    <li>標成「一般攻擊手法」的規則，任何攻擊者都會觸發，不一定是 AI。</li>
+    <li>IP 比對只是線索：報告裡的位址可能早就換人用了，別只憑 IP 封鎖。</li>
+    <li>公開指標比的是字串，只用 49 個常見瀏覽器與工具測過誤報；封鎖前先看一遍。</li>
+  </ul>
+</section>
+
+<section class="wrap gaps" data-section="gaps" id="gaps">
+  <h2>離真正的產品還差什麼</h2>
+  <ul>
+    <li>攻擊 agent 換成一般瀏覽器的 User-Agent、又沒打到特徵路徑時，這份規則抓不到。</li>
+    <li>只看單行，不會統計「同一個 IP 十分鐘內打了 300 次找不到頁面（404）」這種行為。</li>
+    <li>規則會更新，原型綁在 2026-12-15 的版本，要重編才會跟上。</li>
+  </ul>
+</section>
+
+<section class="wrap" data-section="ideas" id="ideas">
+  <h2>你可以拿它做什麼</h2>
+  <div class="idea"><h3>每週日誌體檢<span class="effort">一個週末</span></h3><p>同一支比對程式放到自己的伺服器上跑，每週把命中摘要寄給自己。</p></div>
+  <div class="idea"><h3>邊緣即時版<span class="effort">一個月</span></h3><p>把編好的規則放到 Cloudflare 的邊緣節點（請求進到網站前先經過的地方），請求進來就比對，命中就要求驗證。</p></div>
+  <div class="idea"><h3>主機商的「被掃描了嗎」按鈕<span class="effort">一個月</span></h3><p>共享主機或租來的雲端主機的控制台本來就有存取日誌，加一顆按鈕直接跑同一批規則，把命中的 IP 一鍵加進防火牆。</p></div>
+</section>
+
+<section class="wrap deep" id="deep" aria-label="深入">
+  <h2>想深入再展開</h2>
+  <details data-section="research" id="research"><summary><b>原型調查</b><span>9 個來源、三個構想，為什麼選「日誌健檢」</span></summary><div class="body">
+    <p>動工前先上網找：誰需要、現在怎麼做。完整紀錄在 <a href="lab/research/prototype.md">lab/research/prototype.md</a>。</p>
+    <ol class="src">
+<li><b>E1</b>（討論區，2026-12-11）<a href="https://news.ycombinator.com/item?id=50849866">HN：Artex 討論串，回應「請人幫你做紅隊」的留言</a>：有人回：不是每個小公司都有錢請人做紅隊測試。小團隊需要更便宜的檢查方式</li>
+<li><b>E2</b>（討論區，2026-12-11）<a href="https://news.ycombinator.com/item?id=50847777">HN：獨立開發者想對自己的站跑 ARTEX</a>：獨立開發者想對自己的正式環境跑 AI 攻擊工具，又怕弄壞（間接：大家在意自己的站）</li>
+<li><b>E3</b>（現有做法，2026-11-28）<a href="https://computingforgeeks.com/detect-artex-ai-pentest-traffic/">ComputingForGeeks：ARTEX Detection</a>：最輕的做法也要先把 nginx 改成 JSON 日誌再跑獵捕腳本；要長期偵測得再架 Elasticsearch、fail2ban</li>
+<li><b>E4</b>（現有做法，2026-12-16）<a href="https://www.elastic.co/guide/en/security/current/potential-agentic-offensive-frameworks-user-agent.html">Elastic Security 預建規則（頁面無日期，2026-12-16 查閱）</a>：大廠在 Elastic 裡比對 nginx／Apache 日誌的攻擊框架 UA，要先有 Elastic</li>
+<li><b>E5</b>（討論區，2022-06-20）<a href="https://forum.cloudron.io/topic/7241/script-to-check-nginx-access-logs-for-403-404-and-check-ip-s-with-greynoise-api-then-send-to-cloudflare">Cloudron 論壇：自己寫腳本翻 nginx 日誌</a>：自架站的人自己寫腳本翻日誌、查 IP、送去 Cloudflare 封鎖</li>
+<li><b>E6</b>（文章，2026-11-09）<a href="https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/">Datadog Security Labs：On the hunt for ARTEX</a>：真實入侵裡 UA 有時寫出工具名，有時是 curl 或瀏覽器，只看 UA 會漏</li>
+<li><b>E7</b>（討論區，2026-12-11）<a href="https://news.ycombinator.com/item?id=50846892">HN：Artex: AI autonomous penetration testing system</a>：216 分、80 則留言，AI 攻擊框架是本月的話題</li>
+<li><b>E8</b>（其他，2026-12-15）<a href="https://github.com/ThreatDefence/agentic-attack-detections#start-here">README 的 Start here 表</a>：幾乎每個入口都是 Sentinel、Splunk、Elastic、Suricata／Zeek、WAF 或 CloudWatch 這類企業平台，只有 access.log 的人沒有入口</li>
+<li><b>E9</b>（Issue，2026-11-22）<a href="https://github.com/ThreatDefence/agentic-attack-detections/pull/9">PR #9：web server 欄位對到 Elastic</a>：社群在把 web server 規則接到存取日誌上</li>
+    </ol>
+    <h3>三個構想</h3>
+    <ol class="src">
+<li><b>日誌健檢</b>（選了這個）：自架網站的人：丟進存取日誌，看哪幾行像 AI 攻擊 agent 留下的。需求 5、做得到 5、驚喜 4（各 5 分），依據 E1、E3、E5、E8、E6</li>
+<li><b>nginx 封鎖設定產生器</b>：站長：勾選攻擊框架，產生 nginx 封鎖設定。需求 3、做得到 5、驚喜 2（各 5 分），依據 E3、E4</li>
+<li><b>單行查詢器</b>：資安新手：貼一個 UA 或網址，看會中哪條規則。需求 3、做得到 5、驚喜 3（各 5 分），依據 E6、E8</li>
+    </ol>
+  </div></details>
+  <details data-section="run" id="run"><summary><b>實測紀錄</b><span>沙盒環境、規則怎麼數出來的、對答案與大檔壓力測試</span></summary><div class="body">
+    <p>2026-12-16 在 Colima 沙盒（4 核、5 GB、無 GPU 的隔離容器）裡實際執行。腳本與原始輸出在 <a href="https://github.com/risibility0822/ai-explorer/tree/main/ep-004-agentic-attacks/lab">lab/ 資料夾</a>，clone 下來就能重跑。</p>
+    <ul>
+      <li>分工：規則與指標全部來自 agentic-attack-detections。我們在沙盒裡用 pySigma 把 62 條 webserver 規則解析成 JSON 條件樹（lab/compile_rules.py）；瀏覽器裡的 engine.js 照 Sigma 的比對方式逐行判斷，再比公開報告裡的 User-Agent、網址特徵和 IP。</li>
+      <li>環境：Colima 容器 ai-explorer-box:2，Python 3.12，pySigma 2.5.0、PyYAML 6.0.5，Node（容器內建）。</li>
+      <li>規則來源：ThreatDefence/agentic-attack-detections commit e442c326（2026-12-15）。全部 406 條 Sigma 規則裡，webserver 類 62 條、proxy 類 53 條（proxy 描述的是攻擊者自己機器往外連的流量，跟你的訪客日誌無關，所以不收）。指標 1,991 筆裡留下日誌看得到的三種：User-Agent 184、網址特徵 91（丟掉 1 筆短於 6 字的）、IPv4 283。</li>
+      <li>腳本：lab/inventory.py（統計）、lab/compile_rules.py（pySigma 轉成 data/rules.json）、lab/make_sample.py（合成範例日誌）、lab/parity.py（JS 與 Python 對答案）、lab/stats.py（圖 1、圖 2 的數字）、lab/indicator_fp.py（指標誤報測試）、lab/qa_check.py（瀏覽器互動測試）、lab/bench_large.py（大檔壓力測試）。原始輸出在 lab/out/。重跑方式見 lab/README.md。</li>
+      <li>專案自己的測試 tests/sigma/run_tests.py 在同一個容器裡跑：PASS（411 條規則、2,019 個事件）。</li>
+      <li>大檔壓力測試（lab/bench_large.py，真的 Chromium 打開本頁，用目前出貨的 engine.js 單次量測）：50 MB、302,808 行的日誌，9.4 秒掃完，主執行緒最長一次卡約 0.4 秒，畫面沒有凍結。機器是 Apple M2；輸出在 lab/out/bench.json。</li>
+      <li>公開指標的誤報測試（lab/indicator_fp.py，在沙盒用 node 跑 engine.js；558 筆指標＝User-Agent 184、網址特徵 91、IPv4 283）：49 個常見 User-Agent（Chrome 143、Firefox 146、Safari 18、Edge 143 在 Windows、macOS、Android、iOS，Googlebot、Bingbot、GPTBot、ClaudeBot、PerplexityBot、curl、Cyberduck、Postman 等）× 10 個常見網址，共 490 行。修正前（子字串比對、不分信心）算標出 187 次、涉及 175 行，主要是 /callback/、/api/updates、/beacon、Windows Chrome 143 的 UA、Cyberduck 的 UA 中了「cyber」；修正後標出 0 次、線索 177 次。規則是：上游寫明要整串相等的 6 筆 User-Agent 指標改成整串比對；網址指標要信心「高」、User-Agent 指標要信心不是「低」才算標出，其餘只算線索。第二輪審查後另外留一組沒調過的測試（/api/beacon, /tasks?session_id=, /__mcp/health, /_access/login 這 4 個網址 × 同一批 User-Agent，共 196 行）：舊邏輯標出 261 次，第一輪的規則還標出 196 次，現在 0 次標出、257 次線索。62 條規則在這批流量上命中 0 次。反向對照：還算標出的 201 筆指標拿自己的值當請求，201 筆都標得出來（另有 74 筆降成線索）。輸出在 lab/out/indicator-fp.json。</li>
+    </ul>
+  </div></details>
+  <details data-section="start" id="start"><summary><b>五分鐘上手</b><span>自己重編規則、跟官方測試對答案的指令</span></summary><div class="body">
+    <p>這些指令在 2026-12-16 實際跑過。第三方程式（clone、pySigma）只在沙盒容器裡跑；放進網頁的只有編好的 JSON 和 engine.js。</p>
+    <div class="codehead"><span>在這個 repo 根目錄執行</span><button type="button" class="copybtn" data-copy="c1">複製</button></div>
+    <pre id="c1">python3 ops/bin/ai.py sandbox run -- &#x27;git clone --depth=50 https://github.com/ThreatDefence/agentic-attack-detections src/aad &amp;&amp; git -C src/aad checkout e442c326c34e39e79a8e9d7ac1d089be1b9694ac&#x27;
+W=&quot;$(python3 ops/bin/ai.py sandbox path)&quot;; cp -R ep-004-agentic-attacks/lab ep-004-agentic-attacks/engine.js &quot;$W/&quot;; mkdir -p &quot;$W/data&quot; &quot;$W/samples&quot;
+python3 ops/bin/ai.py sandbox run -- &#x27;pip install -q -r lab/requirements.txt &amp;&amp; python3 lab/inventory.py &amp;&amp; python3 lab/compile_rules.py &amp;&amp; python3 lab/make_sample.py&#x27;
+python3 ops/bin/ai.py sandbox run -- &#x27;pip install -q -r lab/requirements.txt &amp;&amp; python3 lab/parity.py &amp;&amp; python3 lab/stats.py&#x27;
+python3 ops/bin/ai.py sandbox pull data/rules.json data/rules.json   # 其餘輸出同樣用 sandbox pull 帶回</pre>
+  </div></details>
+  <details data-section="limits" id="limits"><summary><b>授權、限制與替代品</b><span>MIT 可商用；跟其他做法比，它只要一個 access.log</span></summary><div class="body">
+    <p>規則與工具是 MIT（<a href="https://github.com/ThreatDefence/agentic-attack-detections/blob/e442c326c34e39e79a8e9d7ac1d089be1b9694ac/LICENSE">LICENSE 原文</a>，© 2026 ThreatDefence Pty Ltd and contributors），可免費商用；指標 CSV 每一筆都標了出處（Datadog、FBI、Microsoft…），引用時一併標明。<a href="https://github.com/SigmaHQ/pySigma">pySigma</a> 是 LGPL-2.1，只在沙盒裡用來編譯，沒有放進網頁。</p>
+    <div class="scroll"><table class="stack"><thead><tr><th>做法</th><th>要先有什麼</th><th>適合誰</th></tr></thead><tbody>
+      <tr><td><a href="https://www.elastic.co/guide/en/security/current/potential-agentic-offensive-frameworks-user-agent.html">Elastic Security 預建規則</a>（Potential Agentic Offensive Frameworks User Agent）</td><td>Elastic Security，日誌送進 Elasticsearch</td><td>已經用 Elastic 的團隊</td></tr>
+      <tr><td><a href="https://computingforgeeks.com/detect-artex-ai-pentest-traffic/">ComputingForGeeks 的 ARTEX 偵測教學</a></td><td>把 nginx 改成 JSON 日誌、跑只用 Python 標準函式庫的獵捕腳本；長期偵測再加 Elasticsearch、fail2ban</td><td>願意改 nginx 日誌格式、跑 Python 腳本的人</td></tr>
+      <tr><td>本專案的 waf/ 規則（Cloudflare、AWS WAF、Azure WAF）</td><td>網站已經在這些 WAF 後面</td><td>想在邊緣直接擋的人</td></tr>
+      <tr><td>日誌健檢（本集原型）</td><td>一個 access.log 和瀏覽器</td><td>想先看看有沒有被掃過的人</td></tr>
+    </tbody></table></div>
+  </div></details>
+  <details data-section="more" id="more"><summary><b>延伸探索與跨集組合</b><span>不分框架的行為規則；跟第 001 集同一個思路</span></summary><div class="body">
+    <ul>
+      <li>專案的 behaviors/、general/ 資料夾：不分框架的 AI agent 行為規則。</li>
+      <li><a href="../ep-001-ocria-nano/">第 001 集</a>也是同樣的思路：把工具搬進瀏覽器，檔案不用上傳。</li>
+    </ul>
+  </div></details>
+  <details data-section="sources" id="sources"><summary><b>來源</b><span>11 筆，數字都標了取得日期</span></summary><div class="body"><ol class="src">
+    <li><a href="https://github.com/ThreatDefence/agentic-attack-detections">ThreatDefence/agentic-attack-detections</a>：MIT、星數 2,152、commit e442c32（2026-12-15）（2026-12-16 讀）</li>
+    <li><a href="https://github.com/ThreatDefence/agentic-attack-detections/releases/tag/v2.16.0">v2.16.0 發行頁</a>：發布於 2026-12-11（2026-12-16 讀）</li>
+    <li><a href="https://github.com/ThreatDefence/agentic-attack-detections/blob/e442c326c34e39e79a8e9d7ac1d089be1b9694ac/LICENSE">LICENSE 原文</a>：MIT，commit e442c32（2026-12-16 讀）</li>
+    <li><a href="https://github.com/SigmaHQ/pySigma">SigmaHQ/pySigma</a>：LGPL-2.1、星數 624（2026-12-16 查）</li>
+    <li><a href="https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/">Datadog Security Labs：On the hunt for ARTEX</a>（2026-11-09）</li>
+    <li><a href="https://computingforgeeks.com/detect-artex-ai-pentest-traffic/">ComputingForGeeks：ARTEX Detection</a>（2026-11-28）</li>
+    <li><a href="https://www.elastic.co/guide/en/security/current/potential-agentic-offensive-frameworks-user-agent.html">Elastic Security 預建規則</a>（2026-12-16 讀）</li>
+    <li><a href="https://news.ycombinator.com/item?id=50846892">Hacker News：Artex: AI autonomous penetration testing system</a>：216 分、80 則留言（2026-12-11）</li>
+    <li><a href="https://news.ycombinator.com/item?id=50849866">Hacker News：Artex 討論串留言</a>（2026-12-11）</li>
+    <li><a href="https://forum.cloudron.io/topic/7241/script-to-check-nginx-access-logs-for-403-404-and-check-ip-s-with-greynoise-api-then-send-to-cloudflare">Cloudron 論壇：自己寫腳本翻 nginx 日誌</a>（2022-06-20）</li>
+    <li>配色：參考 <a href="https://slidehelper.com">SlideHelper</a> 配色第 18 組</li>
+  </ol></div></details>
+</section>
+
+<footer class="wrap">
+  <p class="folio"><span><i>004</i>AI 探索誌｜Agentic Attack Detections</span><span>每集打開一個黑盒子</span></p>
+  <p>本集由 Claude 自動選題、研究、實作，製作於 2026-12-16。</p>
+  <p><a href="https://github.com/risibility0822/ai-explorer/edit/main/feedback.md">幫這集評分或許願（feedback.md）</a>　<a href="../">回到AI 探索誌首頁</a></p>
+</footer>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+<script>
+{
+// 共用小工具：複製按鈕、網址帶 # 時自動展開收合區
+document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{
+  const t=document.getElementById(b.dataset.copy);if(!t)return;
+  try{await navigator.clipboard.writeText(t.textContent);b.textContent="已複製"}catch(e){b.textContent="請手動選取"}
+  setTimeout(()=>b.textContent="複製",1600)}));
+const openHash=()=>{const d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==="DETAILS")d.open=true};
+addEventListener("hashchange",openHash);openHash();
+}
+</script>
+</body>
+</html>

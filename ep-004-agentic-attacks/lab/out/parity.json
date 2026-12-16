@@ -1,0 +1,29 @@
+{
+ "commit": "e442c326c34e39e79a8e9d7ac1d089be1b9694ac",
+ "rules": 62,
+ "fixtures": {
+  "cases": 320,
+  "js_eq_expected": 320,
+  "py_eq_expected": 320,
+  "js_eq_py": 320,
+  "positive_cases": 196
+ },
+ "benign": {
+  "events": 12,
+  "js_hits": 0,
+  "py_hits": 0,
+  "agree": 12
+ },
+ "sample": {
+  "lines": 341,
+  "nonblank": 341,
+  "parsed": 341,
+  "format": "combined",
+  "js_hit_lines": 179,
+  "py_hit_lines": 179,
+  "js_hits": 183,
+  "py_hits": 183,
+  "agree_lines": 341
+ },
+ "disagreements": []
+}

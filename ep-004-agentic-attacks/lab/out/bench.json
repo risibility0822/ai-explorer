@@ -1,0 +1,17 @@
+{
+ "fileBytes": 52430184,
+ "fileMB": 50.0,
+ "linesWritten": 302808,
+ "scanSeconds": 9.4,
+ "longestMainThreadTaskMs": 396,
+ "result": {
+  "lines": 302808,
+  "flagged": 158952,
+  "hits": 249528,
+  "truncated": true,
+  "checked": 59
+ },
+ "chromium": "160.0.8195.19",
+ "machine": "macOS-15.4.1-arm64-arm-64bit-Mach-O",
+ "note": "壓縮前的純文字日誌；時間含讀檔、解析、檢查與畫面。"
+}

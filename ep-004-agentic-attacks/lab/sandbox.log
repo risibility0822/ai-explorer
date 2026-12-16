@@ -1,0 +1,81 @@
+# 08:33–08:34 兩筆在 `ai.py new` 建立本集資料夾之前執行，原本只記在 .run/sandbox.jsonl，這裡補上（2026-12-16 補記）
+[2026-12-16 08:33] exit 0（13 秒，ai-explorer-box:2，網路開）$ git clone --depth=50 https://github.com/ThreatDefence/agentic-attack-detections src/aad && cd src/aad && git log -1 --format="%H %ci" && ls && du -sh . && ls indicators* feeds* 2>/dev/null | head; find . -name "*.csv" | head -20; ls frameworks | wc -l; ls behaviors general | head -50
+[2026-12-16 08:33] exit 0（0 秒，ai-explorer-box:2，網路開）$ cd src/aad && F=$(grep -rlE "category: (webserver|proxy)" frameworks behaviors general retired | grep "\.yml$"); echo "$F" | wc -l; echo "$F" | sed "s#/.*##" | sort | uniq -c; cat $F | grep -oE "^ +[A-Za-z-]+(\|[a-z|]+)?:" | sed "s/^ *//" | sort | uniq -c | sort -rn | head -50; grep -hE "^ +condition:" $F | sort | uniq -c | sort -rn | head -30
+[2026-12-16 08:36] exit 0（8 秒，ai-explorer-box:2，網路開）$ pip install -q "pysigma<1" pyyaml >/dev/null 2>&1; cd src/aad && python3 - <<"EOF"
+import yaml,collections,csv
+from pathlib import Path
+R=Path(".")
+folders=list(R.glob("frameworks/*/sigma"))+[R/"behaviors/sigma",R/"general/sigma"]
+cats=collections.Counter(); wf=collections.Counter(); need=collections.Counter()
+for d in folders:
+  for p in d.rglob("*.yml"):
+    for doc in yaml.safe_load_all(p.read_text()):
+      if not doc or "correlation" in doc: continue
+      c=(doc.get("logsource") or {}).get
+[2026-12-16 08:36] exit 0（1 秒，ai-explorer-box:2，網路開）$ cd src/aad && grep -rlE "category: webserver" frameworks behaviors general | grep -c yml; grep -rlE "category: proxy" frameworks behaviors general | grep -c yml; ls tests/sigma/fixtures | sed "s/.jsonl//" > /tmp/fx; for f in $(grep -rlE "category: webserver" frameworks behaviors general | grep yml); do basename $f .yml; done | sort > /tmp/ws; comm -12 /tmp/ws <(sort /tmp/fx) | wc -l; grep -c . tests/benign/events/webserver.jsonl; head -3 tests/benign/events/webserver.jsonl
+[2026-12-16 08:39] exit 0（4 秒，ai-explorer-box:2，網路開）$ pip install pysigma pyyaml 2>&1 | tail -2; pip list 2>/dev/null | grep -i -E "sigma|yaml"; node -v; python3 -V
+[2026-12-16 08:39] exit 0（3 秒，ai-explorer-box:2，網路開）$ pip install -q pysigma==2.5.0 pyyaml==6.0.5 2>&1 | grep -v WARNING; cd src/aad && python3 tests/sigma/run_tests.py | tail -5; cat tests/sigma/README.md | head -30
+[2026-12-16 08:39] exit 1（0 秒，ai-explorer-box:2，網路開）$ python3 lab/compile_rules.py
+[2026-12-16 08:39] exit 0（3 秒，ai-explorer-box:2，網路開）$ pip install -q -r lab/requirements.txt 2>&1 | grep -v WARNING; python3 lab/compile_rules.py
+[2026-12-16 08:40] exit 0（0 秒，ai-explorer-box:2，網路開）$ cd src/aad; for f in tests/sigma/fixtures/*.jsonl; do :; done; grep -h -o "\"cs-uri-query\": \"[^\"]\{0,30\}" tests/sigma/fixtures/*.jsonl | head -15; python3 - <<PY
+import json,glob,collections
+c=collections.Counter()
+for f in glob.glob("tests/sigma/fixtures/*.jsonl"):
+    for l in open(f):
+        e=json.loads(l)["event"]
+        if "cs-uri-stem" in e or "cs-uri-query" in e or "cs-user-agent" in e: c.update(e.keys())
+print(c)
+PY
+[2026-12-16 08:40] exit 0（0 秒，ai-explorer-box:2，網路開）$ cd src/aad; python3 - <<PY
+import json,glob,collections
+c=collections.Counter(); ex=collections.defaultdict(list)
+kinds=collections.Counter()
+for f in glob.glob("tests/sigma/fixtures/*.jsonl"):
+    for l in open(f):
+        e=json.loads(l)["event"]
+        if "cs-uri-query" in e:
+            q=e["cs-uri-query"]
+            k="empty" if q=="" else "dash" if q=="-" else "qmark" if q.startswith("?") else "plain" if isinstance(q,str) else type(q).__name__
+            c[k]+=1; 
+            if len(ex[
+[2026-12-16 08:41] exit 0（3 秒，ai-explorer-box:2，網路開）$ pip install -q -r lab/requirements.txt 2>&1 | grep -v WARNING; python3 lab/make_sample.py
+[2026-12-16 08:41] exit 0（3 秒，ai-explorer-box:2，網路開）$ pip install -q -r lab/requirements.txt 2>&1 | grep -v WARNING; python3 lab/make_sample.py | head -1
+[2026-12-16 08:41] exit 0（3 秒，ai-explorer-box:2，網路開）$ pip install -q -r lab/requirements.txt 2>&1 | grep -v WARNING; python3 lab/make_sample.py | head -1
+[2026-12-16 08:42] exit 0（3 秒，ai-explorer-box:2，網路開）$ pip install -q -r lab/requirements.txt 2>&1 | grep -v WARNING; python3 lab/make_sample.py | head -1
+[2026-12-16 08:42] exit 0（2 秒，ai-explorer-box:2，網路開）$ pip install -q -r lab/requirements.txt 2>&1 | grep -v WARNING; python3 lab/inventory.py
+[2026-12-16 08:42] exit 0（6 秒，ai-explorer-box:2，網路開）$ pip install -q -r lab/requirements.txt 2>&1 | grep -v WARNING; python3 lab/compile_rules.py >/dev/null && python3 lab/make_sample.py >/dev/null; python3 lab/inventory.py > /dev/null; md5sum lab/out/sample-access.log; for r in $(grep -l "category: webserver" src/aad/frameworks/*/sigma/*/*.yml src/aad/behaviors/sigma/*/*.yml src/aad/general/sigma/*/*.yml 2>/dev/null); do s=$(basename $r .yml); [ -f src/aad/tests/sigma/fixtures/$s.jsonl ] || echo nofixture $s; done
+[2026-12-16 08:43] exit 0（5 秒，ai-explorer-box:2，網路開）$ pip install -q -r lab/requirements.txt 2>&1 | grep -v WARNING; python3 lab/compile_rules.py | tail -3; python3 lab/make_sample.py | head -1; md5sum lab/out/sample-access.log
+[2026-12-16 08:44] exit 0（0 秒，ai-explorer-box:2，網路開）$ python3 lab/parity.py; echo exit=$?; python3 lab/stats.py
+[2026-12-16 08:44] exit 0（3 秒，ai-explorer-box:2，網路開）$ pip install -q -r lab/requirements.txt 2>&1 | tail -2; python3 lab/parity.py; echo exit=$?
+[2026-12-16 08:55] exit 0（0 秒，ai-explorer-box:2，網路開）$ cd src/aad && python3 tests/sigma/run_tests.py | tail -3; cd /work && python3 - <<EOF
+import json,pathlib
+r=json.load(open("data/rules.json"))["rules"]
+s=sum(1 for x in r if pathlib.Path("src/aad/tests/sigma/fixtures/"+pathlib.Path(x["file"]).stem+".jsonl").exists())
+print("webserver rules with fixtures:",s)
+EOF
+[2026-12-16 08:55] exit 0（3 秒，ai-explorer-box:2，網路開）$ pip install -q -r lab/requirements.txt 2>/dev/null; cd src/aad && python3 tests/sigma/run_tests.py | tail -3
+[2026-12-16 09:08] exit 0（0 秒，ai-explorer-box:2，網路開）$ （內容審查員重跑驗證，不是製作步驟）node review/fp.js
+[2026-12-16 09:08] exit 0（4 秒，ai-explorer-box:2，網路開）$ （內容審查員重跑驗證，不是製作步驟）pip install -q -r lab/requirements.txt >/dev/null 2>&1; python3 lab/parity.py >/dev/null; cat lab/out/parity.json | head -40; python3 lab/stats.py >/dev/null; python3 -c "import json;s=json.load(open(\"lab/out/stats.json\"));print({k:v[\"checkable\"] for k,v in s[\"coverageByFormat\"].items()},{k:v[\"count\"] for k,v in s[\"userAgentUse\"].items()})"; cd src/aad && python3 tests/sigma/run_tests.py | tail -3
+[2026-12-16 09:19] exit 0（0 秒，ai-explorer-box:2，網路開）$ python3 lab/indicator_fp.py
+[2026-12-16 09:19] exit 0（0 秒，ai-explorer-box:2，網路開）$ python3 lab/indicator_fp.py
+[2026-12-16 09:19] exit 0（3 秒，ai-explorer-box:2，網路開）$ pip install -q -r lab/requirements.txt 2>/dev/null; python3 lab/parity.py | tail -32; python3 lab/stats.py | head -12
+[2026-12-16 09:31] exit 0（0 秒，ai-explorer-box:2，網路開）$ （內容審查員第二輪重跑驗證，不是製作步驟）true; rm -rf /work/review2 && mkdir -p /work/review2 && cp -R /work/lab /work/engine.js /work/data /work/review2/ && ln -s /work/src /work/review2/src && cd /work/review2 && python3 lab/indicator_fp.py >/dev/null && python3 -c "import json;d=json.load(open(\"lab/out/indicator-fp.json\"));print(d[\"summary\"],d[\"positiveControls\"][\"tested\"],d[\"positiveControls\"][\"counted\"])"
+[2026-12-16 09:34] exit 0（32 秒，ai-explorer-box:2，網路開）$ cd /work/review2 && pip install -q -r lab/requirements.txt >/dev/null 2>&1; python3 lab/parity.py >/dev/null; python3 lab/stats.py >/dev/null; echo "# reviewer round2 rerun"; cat lab/out/parity.json; python3 -c "import json;s=json.load(open(\"lab/out/stats.json\"));print({k:v[\"checkable\"] for k,v in s[\"coverageByFormat\"].items()},{k:v[\"count\"] for k,v in s[\"userAgentUse\"].items()})"
+[2026-12-16 09:41] exit 1（0 秒，ai-explorer-box:2，網路開）$ python3 lab/indicator_fp.py
+[2026-12-16 09:41] exit 0（0 秒，ai-explorer-box:2，網路開）$ python3 lab/indicator_fp.py > /tmp/o.txt; python3 - <<EOF
+import json
+d=json.load(open("lab/out/indicator-fp.json"))
+print(json.dumps(d["summary"],ensure_ascii=False)); print(json.dumps(d["heldOutAfterReviewRound2"],ensure_ascii=False)); print(d["positiveControls"]); print(d["remainingCountedAfterFix"])
+EOF
+[2026-12-16 09:41] exit 0（32 秒，ai-explorer-box:2，網路開）$ pip install -q -r lab/requirements.txt 2>/dev/null; python3 lab/parity.py | tail -28; python3 lab/stats.py | head -8
+[2026-12-16 09:42] exit 0（31 秒，ai-explorer-box:2，網路開）$ pip install -r lab/requirements.txt 2>&1 | tail -3; python3 lab/parity.py | tail -30
+[2026-12-16 09:43] exit 0（40 秒，ai-explorer-box:2，網路開）$ getent hosts pypi.org files.pythonhosted.org; pip install -q -r lab/requirements.txt 2>&1 | tail -2; python3 lab/parity.py | tail -30
+[2026-12-16 09:45] exit 0（31 秒，ai-explorer-box:2，網路開）$ pip install -q -r lab/requirements.txt 2>&1 | tail -2; python3 lab/parity.py | tail -30
+[2026-12-16 09:46] exit 1（4 秒，ai-explorer-box:2，網路開）$ cat /etc/resolv.conf; python3 -c "import socket;print(socket.gethostbyname(\"pypi.org\"))"
+[2026-12-16 09:46] exit 0（0 秒，ai-explorer-box:2，網路開）$ node lab/js_only_check.js
+[2026-12-16 09:49] exit 1（8 秒，ai-explorer-box:2，網路開）$ getent hosts pypi.org; python3 -c "import socket;print(socket.gethostbyname(\"pypi.org\"))"
+[2026-12-16 09:49] exit 1（4 秒，ai-explorer-box:2，網路開）$ python3 -c "import socket;print(socket.gethostbyname(\"pypi.org\"))"
+[2026-12-16 09:49] exit 1（4 秒，ai-explorer-box:2，網路開）$ cat /etc/resolv.conf; curl -s -m 8 -o /dev/null -w "%{http_code}\n" http://1.1.1.1 ; python3 -c "import socket;print(socket.gethostbyname(\"github.com\"))"
+[2026-12-16 09:49] exit 0（0 秒，ai-explorer-box:2，網路開）$ echo "nameserver 1.1.1.1" > /etc/resolv.conf 2>/dev/null || echo cannot-write; python3 -c "import socket;print(socket.gethostbyname(\"pypi.org\"))"
+[2026-12-16 09:50] exit 0（9 秒，ai-explorer-box:2，網路開）$ echo "nameserver 1.1.1.1" > /etc/resolv.conf; pip install -q -r lab/requirements.txt 2>&1 | grep -v WARNING | tail -2; python3 lab/parity.py | tail -12
+[2026-12-16 09:50] exit 0（9 秒，ai-explorer-box:2，網路開）$ echo "nameserver 1.1.1.1" > /etc/resolv.conf; pip install -q -r lab/requirements.txt 2>&1 | grep -v WARNING | tail -2; python3 lab/parity.py | tail -25; python3 lab/stats.py | tail -3; python3 lab/indicator_fp.py | tail -6

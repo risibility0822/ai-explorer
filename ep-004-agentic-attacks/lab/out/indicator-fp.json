@@ -1,0 +1,177 @@
+{
+ "uaList": [
+  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36",
+  "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36",
+  "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36",
+  "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Mobile Safari/537.36",
+  "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/143.0.0.0 Mobile/15E148 Safari/604.1",
+  "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:146.0) Gecko/20100101 Firefox/146.0",
+  "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:146.0) Gecko/20100101 Firefox/146.0",
+  "Mozilla/5.0 (X11; Linux x86_64; rv:146.0) Gecko/20100101 Firefox/146.0",
+  "Mozilla/5.0 (Android 14; Mobile; rv:146.0) Gecko/146.0 Firefox/146.0",
+  "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) FxiOS/146.0 Mobile/15E148 Safari/605.1.15",
+  "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15",
+  "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1",
+  "Mozilla/5.0 (iPad; CPU OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1",
+  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36 Edg/143.0.0.0",
+  "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36 Edg/143.0.0.0",
+  "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Mobile Safari/537.36 EdgA/143.0.0.0",
+  "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 EdgiOS/143.0.0.0 Mobile/15E148 Safari/605.1.15",
+  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36 OPR/120.0.0.0",
+  "Mozilla/5.0 (Linux; Android 14; SM-S928B) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/27.0 Chrome/143.0.0.0 Mobile Safari/537.36",
+  "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+  "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+  "Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)",
+  "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; GPTBot/1.2; +https://openai.com/gptbot)",
+  "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; ClaudeBot/1.0; +claudebot@anthropic.com)",
+  "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)",
+  "Mozilla/5.0 (compatible; DuckDuckBot-Https/1.1; https://duckduckgo.com/duckduckbot)",
+  "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_5) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.4 Safari/605.1.15 (Applebot/0.1; +http://www.apple.com/go/applebot)",
+  "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)",
+  "Twitterbot/1.0",
+  "LinkedInBot/1.0 (compatible; Mozilla/5.0; Apache-HttpClient +http://www.linkedin.com)",
+  "Slackbot-LinkExpanding 1.0 (+https://api.slack.com/robots)",
+  "Mozilla/5.0 (compatible; Discordbot/2.0; +https://discordapp.com)",
+  "WhatsApp/2.23.20.0",
+  "Mozilla/5.0 (compatible; UptimeRobot/2.0; http://www.uptimerobot.com/)",
+  "Mozilla/5.0 (compatible; AhrefsBot/7.0; +http://ahrefs.com/robot/)",
+  "Mozilla/5.0 (compatible; SemrushBot/7~bl; +http://www.semrush.com/bot.html)",
+  "GitHub-Hookshot/a1b2c3d",
+  "curl/8.7.1",
+  "Wget/1.21.4",
+  "python-requests/2.32.3",
+  "Go-http-client/2.0",
+  "Cyberduck/9.0.3.42104 (Mac OS X/15.1) (arm64)",
+  "Transmit/5.10.4",
+  "PostmanRuntime/7.43.0",
+  "okhttp/4.12.0",
+  "axios/1.7.7",
+  "node-fetch/1.0 (+https://github.com/bitinn/node-fetch)",
+  "Apache-HttpClient/4.5.14 (Java/17.0.9)",
+  "Lighthouse"
+ ],
+ "paths": [
+  "/",
+  "/auth/callback/google",
+  "/oauth/callback",
+  "/api/updates",
+  "/beacon",
+  "/wp-login.php",
+  "/robots.txt",
+  "/favicon.ico",
+  "/.well-known/security.txt",
+  "/sitemap.xml"
+ ],
+ "format": "combined",
+ "uaByPath": {
+  "uas": 49,
+  "paths": 10,
+  "lines": 490
+ },
+ "summary": [
+  {
+   "set": "上游乾淨流量",
+   "events": 12,
+   "checkableRules": 62,
+   "ruleHits": 0,
+   "ruleHitLines": 0,
+   "before": {
+    "countedHits": 0,
+    "countedLines": 0,
+    "clueHits": 0,
+    "distinctCountedIndicators": 0
+   },
+   "after": {
+    "countedHits": 0,
+    "countedLines": 0,
+    "clueHits": 0,
+    "distinctCountedIndicators": 0
+   }
+  },
+  {
+   "set": "49 個常見 User-Agent × 10 個網址",
+   "events": 490,
+   "checkableRules": 59,
+   "ruleHits": 0,
+   "ruleHitLines": 0,
+   "before": {
+    "countedHits": 187,
+    "countedLines": 175,
+    "clueHits": 0,
+    "distinctCountedIndicators": 5
+   },
+   "after": {
+    "countedHits": 0,
+    "countedLines": 0,
+    "clueHits": 177,
+    "distinctCountedIndicators": 0
+   }
+  }
+ ],
+ "positiveControls": {
+  "tested": 201,
+  "counted": 201,
+  "demoted": 74,
+  "missed": []
+ },
+ "heldOutAfterReviewRound2": {
+  "paths": [
+   "/api/beacon",
+   "/tasks?session_id=abc123",
+   "/__mcp/health",
+   "/_access/login"
+  ],
+  "lines": 196,
+  "summary": {
+   "round1Logic": {
+    "countedHits": 196,
+    "countedLines": 196,
+    "distinctCountedIndicators": 4
+   },
+   "set": "49 個 User-Agent × 4 個審查後新增的網址",
+   "events": 196,
+   "checkableRules": 59,
+   "ruleHits": 0,
+   "ruleHitLines": 0,
+   "before": {
+    "countedHits": 261,
+    "countedLines": 196,
+    "clueHits": 0,
+    "distinctCountedIndicators": 7
+   },
+   "after": {
+    "countedHits": 0,
+    "countedLines": 0,
+    "clueHits": 257,
+    "distinctCountedIndicators": 0
+   }
+  },
+  "remainingCountedAfterFix": []
+ },
+ "mostFrequentBeforeFix": [
+  {
+   "indicator": "uri_string:/callback/",
+   "lines": 49
+  },
+  {
+   "indicator": "uri_string:/api/updates",
+   "lines": 49
+  },
+  {
+   "indicator": "uri_string:/beacon",
+   "lines": 49
+  },
+  {
+   "indicator": "user_agent:Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36",
+   "lines": 30
+  },
+  {
+   "indicator": "user_agent:cyber",
+   "lines": 10
+  }
+ ],
+ "remainingCountedAfterFix": [],
+ "remainingCountedAfterFixBenign": [],
+ "sigmaRuleHitsOnCommonTraffic": [],
+ "sigmaRuleHitsOnBenign": []
+}

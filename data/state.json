@@ -1,19 +1,22 @@
 {
- "episodeCount": 3,
+ "episodeCount": 4,
  "domainCounts": {
   "模型": 1,
   "寫程式的 AI": 1,
-  "語音・影像・影片": 1
+  "語音・影像・影片": 1,
+  "評測與安全": 1
  },
  "recentDomains": [
   "模型",
   "寫程式的 AI",
-  "語音・影像・影片"
+  "語音・影像・影片",
+  "評測與安全"
  ],
  "covered": [
   "https://github.com/run-llama/liteparse",
   "https://github.com/danielwh2/sprite-stacking",
-  "https://github.com/n4ze3m/tiny-voca"
+  "https://github.com/n4ze3m/tiny-voca",
+  "https://github.com/ThreatDefence/agentic-attack-detections"
  ],
  "pool": [
   {
@@ -45,11 +48,23 @@
    "url": "https://huggingface.co/inworld/voice-isolator",
    "domain": "語音・影像・影片",
    "why": "Apache-2.0 的人聲分離模型（2026-11-14），權重 256 MB；若有更小的 ONNX 版可做瀏覽器裡的錄音降噪"
+  },
+  {
+   "name": "microsoft/FreeHand",
+   "url": "https://github.com/microsoft/FreeHand",
+   "domain": "Agent 與框架",
+   "why": "微軟的極簡 agent harness（MIT，12k 星，2026-11-17）：只給模型一個 bash 工具；要前沿模型才划算，沒有 API 金鑰時要找別的角度"
+  },
+  {
+   "name": "anomalyco/tear",
+   "url": "https://github.com/anomalyco/tear",
+   "domain": "寫程式的 AI",
+   "why": "給 coding agent 用的確定性模擬與模型測試（MIT，2026-12-10）；要 Bun 與原生 CLI，可在沙盒跑 tear init shop --plant-bug"
   }
  ],
  "wishes": [],
  "feedback": {},
- "lastRunAt": "2026-12-15T10:20:39+08:00",
- "nextHint": "下一集：回到 AI agent，看一個新框架能不能在沙盒裡從頭跑完一件真事。",
+ "lastRunAt": "2026-12-16T09:51:21+08:00",
+ "nextHint": "下一集：換到推論與基礎設施，看一個新的推論引擎在 4 核 CPU 上到底能快多少。",
  "starNotes": []
 }

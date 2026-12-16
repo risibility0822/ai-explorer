@@ -1,0 +1,195 @@
+{
+ "content": [
+  {
+   "round": 1,
+   "at": "2026-12-16T09:16:50+08:00",
+   "verdict": "revise",
+   "scores": {
+    "正確性": 3,
+    "Demo 真實可玩": 4,
+    "原型與需求": 3,
+    "深度與洞見": 4,
+    "新穎與價值": 4,
+    "原創與有趣": 4
+   },
+   "must_fix": [
+    "指標層會誤報且沒有測試：matchIndicators 對 UA 與網址指標都用 includes()。Cyberduck 的 UA 中了 high 信心的 'cyber'，一般 OAuth 路徑 /auth/callback/google、/api/updates、/beacon 中了低信心網址指標，而且算進「標出幾行」；nginx 片段直接複製命中行的完整 UA，真的 Cyberduck 使用者會被擋。上游 CSV 有 6 筆（cyber、aiscan、numasec、pentestcode、openhack、mergen）脈絡寫明 Exact User-Agent／整個 header，/beacon 註明 common word。改法：(a) 上游寫 exact 的用整串比對；(b) 低信心網址指標比照 IP 當「線索」，不算標出的行、不進 nginx 片段；(c) qa_check.py 加 Cyberduck UA 與 /auth/callback/ 的反例；(d) 圖 3 圖說與 highlights 寫明「0 誤報」只涵蓋 62 條 Sigma 規則，558 筆指標沒有做誤報測試。",
+    "E1 斷章取義：HN 50849866 是回應「請人幫你做紅隊」，說的是付不起專業滲透測試，不是防禦或 SIEM。index.html 為什麼做這個把「HN 上有人直說不是每個小公司都付得起」接在 SIEM／Elasticsearch 後面。改 meta.prototype.evidence E1 與 prototype.md 的 signal，主線改寫成保留原脈絡或刪掉。",
+    "E2 誤讀：HN 50847777 問的是獨立開發者怎麼對自己的正式環境跑 ARTEX（自我滲透測試）。改寫 E2 的 signal，並從需求 1 的依據拿掉或寫明是間接。",
+    "E3（ComputingForGeeks）競品描述誇大：文章有只要 Python 標準函式庫的 agent-hunt.py，只要把 nginx 改成 JSON 日誌，不必 Elasticsearch、fail2ban。主線、E3 signal、替代品表都說要整套。改成準確描述，再說差別：本原型不用改日誌格式、62 條規則加 558 筆指標、日誌留在本機。",
+    "「這份規則的每一種用法都要先有 SIEM、IDS 或 WAF」太滿：Start here 表也有 YARA、威脅情資平台、CloudWatch。改成「幾乎每個入口都是 Sentinel、Splunk、Elastic、Suricata／Zeek、WAF 或 CloudWatch 這類企業平台，只有 access.log 的人沒有入口」。",
+    "lab/sandbox.log 缺 clone 與第一次探索：.run/sandbox.jsonl 有 08:33:22 的 git clone 與 08:33:57 的 grep，本集紀錄從 08:36 開始。補進 lab/sandbox.log。"
+   ],
+   "should_fix": [
+    "meta.prototype.notDone 有「帳號與雲端存檔」，頁面的「原型未做」那行沒有，補上",
+    "E7（HN 討論串）type 標 article，應是 forum；E4 的 2026-12-16 是查閱日不是發布日，要標明",
+    "結論文字「規則是社群通報的痕跡」不準：指標大多來自 FBI PSA、Datadog 與 ThreatDefence 自己讀原始碼，改成「公開報告與原始碼分析整理出的痕跡」",
+    "手機第一屏只看得到 Demo 標題，投放區和「載入範例」在折線下，考慮縮短開頭文字或把主按鈕往上移",
+    "揭露：審查員的沙盒重跑在 lab/sandbox.log 加了兩行（09:08 node review/fp.js 與 parity/stats/run_tests 重跑），並留下沙盒的 review/ 資料夾；ai.py qa 也重新產生了 og.jpg。這些不是製作步驟，請標明是審查員重跑"
+   ],
+   "fixed": [
+    "指標層：上游註明 exact 的 6 筆 UA 指標改整串比對；低信心與常見字的 UA／網址指標、所有 IP 降為「線索」，不算標出的行、不進 nginx 片段；新增 lab/indicator_fp.py（490 行常見流量：修正前 175 行誤標、修正後 0）；qa_check 加 Cyberduck、Windows Chrome 143、/auth/callback/google 反例；圖 3 圖說與要注意寫明 0 誤報的範圍",
+    "E1 改寫成原脈絡（付不起請紅隊），主線刪掉那句 HN 引用；prototype.md 同步",
+    "E2 改寫成「想對自己的站跑 ARTEX」，標為間接證據，需求 1 的依據拿掉 E2",
+    "E3 與替代品表改成準確描述：最輕的做法是 nginx 改 JSON 日誌＋標準函式庫腳本，長期偵測才加 Elasticsearch、fail2ban",
+    "主線與 E8 改成「幾乎每個入口都是企業級監控平台」",
+    "lab/sandbox.log 補上 08:33 的 clone 與探索兩筆（從 .run/sandbox.jsonl），審查員重跑的兩筆標明不是製作步驟",
+    "should_fix：原型未做補「帳號與雲端存檔」、E7 改 forum、E4 標查閱日、審查員重跑已標明；手機第一屏 dek 縮短後看得到投放區"
+   ],
+   "fixedAt": "2026-12-16T09:28:25+08:00"
+  },
+  {
+   "round": 2,
+   "at": "2026-12-16T09:38:55+08:00",
+   "verdict": "revise",
+   "scores": {
+    "正確性": 4,
+    "Demo 真實可玩": 5,
+    "原型與需求": 4,
+    "深度與洞見": 4,
+    "新穎與價值": 4,
+    "原創與有趣": 4
+   },
+   "must_fix": [
+    "第一輪 must_fix #5 沒修完：meta.json 的 oneliner、index.html 的 meta description 與 og:description 還寫「但只有 SIEM 用得到」，要改成「入口幾乎都是企業級平台」之類；prototype.md 需求 1 的「入口卻全是企業級工具」改成「幾乎都是」。"
+   ],
+   "should_fix": [
+    "highlights 第 3 條的 490 行有 4 個網址是第一輪點名才放進去的，改成「在一組含已知易誤報網址的 490 行測試裡」或拿掉比例",
+    "剩下的誤報：/api/beacon（medium）、/tasks?session_id=、/__mcp/health、/_access/login 仍會被算成標出；考慮短網址指標當線索，或加進 indicator_fp.py",
+    "替代品表 ComputingForGeeks 列「適合誰」還是「願意架一整套的人」，改成「願意改 nginx 日誌格式、跑 Python 腳本的人」",
+    "bench.json 量的是修正前的引擎，重量或註明",
+    "E1 signal 第二句是推論要標明；需求 5 建議降到 4 或補直接來源",
+    "揭露：第二輪審查員重跑在 sandbox.log 加了兩行（已標明），沙盒留下 /work/review2（含符號連結，不要 pull）；qa 重新產生 og.jpg"
+   ],
+   "fixed": [
+    "meta.oneliner、index.html 的 description 與 og:description 都改成「入口幾乎都是企業級平台」；prototype.md 需求 1 改成「幾乎都是」",
+    "should_fix：highlights 第 3 條改成「一組含已知易誤報網址的 490 行測試」；網址指標只有 high 信心且非常見字才算數，4 個審查員找到的網址加成保留集（196 行：舊邏輯全標、現在 0）；替代品表 ComputingForGeeks 的適合誰改寫；bench 用新引擎重量（9.4 秒、396 ms）；E1 標明推論、需求分數降為 4；審查員重跑已在 sandbox.log 標明"
+   ],
+   "fixedAt": "2026-12-16T09:51:16+08:00"
+  }
+ ],
+ "design": [
+  {
+   "round": 1,
+   "at": "2026-12-16T09:16:50+08:00",
+   "verdict": "revise",
+   "scores": {
+    "一眼抓重點": 3,
+    "設計與完成度": 3
+   },
+   "must_fix": [
+    "帶走的封鎖片段會擋掉一般訪客：貼入一行普通的 Windows Chrome 143 訪客日誌，結果「標出 1 行」，nginx 片段產生該 UA 的封鎖規則，等於對所有用這個版本 Chrome 的 Windows 訪客回 403。範例結果裡也有這一筆（信心：low，共 3 行）。改法：nginxSnippet 排除 confidence 為 low 的 user_agent 指標，以及一般瀏覽器格式的 UA；結果區把低信心指標收進「只是線索（信心低）」，不算進紅色的「標出幾行」。圖 3「乾淨流量 0 筆誤報」請內容審查員確認，至少在圖說加上低信心 UA 指標會誤標",
+    "新手測試不過，主線一個名詞解釋都沒有（dfn／.gloss 0 個）：(1) 白話寫出 AI 攻擊 agent 是什麼；(2) 第一次出現時用 dfn＋.gloss 解釋存取日誌、User-Agent、命中；(3) why 段的 SIEM、IDS、WAF、Elasticsearch、fail2ban 改成白話，「分工」整段移進「實測紀錄」；(4) 圖 1 列名改白話，Host／Header 改白話；圖 3「兩邊都是」改成「瀏覽器版和官方 Python 版都是 0」；點子區的 Node、Cloudflare Workers、VPS 加註或換白話。字數用 cut 清單換",
+    "做出計畫說的「唯一大膽的地方」：「標出幾行」那格橫跨整列，字級 56–64px、紅色；其他三格小一號、用 ink 色；IP 那格不要再傳 hot",
+    "圖 3 的 h3「320／320」在桌機和手機都從「320／」後面斷行，包 white-space:nowrap"
+   ],
+   "should_fix": [
+    "手機第一屏要看得到投放區或「載入範例」按鈕：dek 縮成 40 字以內的答案句，pitch 刪掉重複的隱私句",
+    "手機按「載入範例」後畫面不動，窄螢幕跑完後 scrollIntoView 到結果，或狀態寫「往下看結果」",
+    "空狀態「左邊放進日誌」改成「放進日誌就會開始檢查」",
+    "命中卡的「信心：high／low／medium」翻成「信心高／中／低」",
+    "命中卡標題是英文規則原名，每張卡加一行中文短說明，英文原名放副標",
+    "壓平卡片層次：手機上 .demo-pane 拿掉邊框和白底，或命中卡改成分隔線清單；每組先列 5 項",
+    "「標出 179 行、142 項」的「項」沒說，改成「179 行符合 142 條規則或指標」",
+    "圖 2 的 h3 改成結論：「攻擊程式改掉自報名稱，還有 26 條規則抓得到」",
+    "要注意方塊不要和投放區共用 --accent-soft 琥珀底",
+    "段落結尾只剩一兩個字：dek「電腦。」、要注意第 2 點「是 AI。」、圖 3 圖說「很小。」",
+    "桌機結果態的 .demo-sum 排成 3＋1 兩列，改成四欄一列或 1＋3"
+   ],
+   "fixed": [
+    "nginx 片段排除瀏覽器形狀的 UA 與低信心指標；低信心指標收進「只是線索（信心低）」不算進標出的行；圖 3 圖說寫明 0 誤報只涵蓋 62 條規則、指標另測",
+    "加 dfn＋.gloss：AI 攻擊 agent、存取日誌、User-Agent、命中；why 段改白話、分工段移進實測紀錄；圖 1 列名白話；圖 3 改「瀏覽器版和官方 Python 版都是 0」；點子區換白話",
+    "「標出幾行」整列 56–64px 紅色大數字，其他三格 ink 色、IP 不再標紅",
+    "320／320 包 nowrap 不斷行",
+    "should_fix：dek 縮短、pitch 刪重複隱私句；手機跑完自動捲到結果；空狀態拿掉「左邊」；信心高／中／低；命中卡加中文短說明、英文名當副標；改成分隔線清單每組 5 項、手機拿掉面板框；「符合 N 條規則或指標」；圖 2 標題寫結論；要注意改紅色淡底；孤字調整；摘要改 1＋3"
+   ],
+   "plan_check": [
+    {
+     "plan": "SUBJECT：存取日誌與警戒標示，一行一行的 access.log、命中的行標紅、琥珀色警示",
+     "result": "部分",
+     "note": "主線和第一屏都看不到「一行日誌、命中的地方標紅」這個畫面。日誌行要展開命中卡才看得到，命中卡標題又是英文規則名。圖 3 有一條紅色長條，算是唯一呼應「命中標紅」的地方"
+    },
+    {
+     "plan": "COLOR：第 18 組警戒色調；琥珀＝警示，紅＝命中與嚴重度，海軍藍＝日誌與終端機，米色＝舞台",
+     "result": "部分",
+     "note": "琥珀用得太滿：主按鈕、投放區、圖 1 的 nginx 長條、圖 2 的 26、要注意的底色全是琥珀。紅色也沒守住，「涉及幾個 IP」也是紅的（app.js 第 208 行傳了 hot）"
+    },
+    {
+     "plan": "TYPE：系列字型；行號與摘要數字用 Bricolage",
+     "result": "做到",
+     "note": ".demo-sum dd 和 .demo-lines .ln 都用 var(--disp)"
+    },
+    {
+     "plan": "LAYOUT：product、草稿 A；原型佔第一屏；唯一大膽＝紅色大數字「標出幾行」",
+     "result": "沒做到",
+     "note": "手機第一屏看不到投放區。179 在手機上是 24px、桌機 28px，跟 341、59/62 一樣大，24 個 IP 也一樣紅，沒有任何一個東西突出。桌機結果態的摘要排成 3＋1 兩列"
+    },
+    {
+     "plan": "CHECKED：沒有側邊色條、漸層、全大寫小標、假編號、淡入動畫；深色用系列深灰；日誌一律 textContent",
+     "result": "部分",
+     "note": "列出的幾項都避開了。沒列到的是三層圓角卡片"
+    }
+   ],
+   "fixedAt": "2026-12-16T09:28:25+08:00"
+  },
+  {
+   "round": 2,
+   "at": "2026-12-16T09:38:55+08:00",
+   "verdict": "revise",
+   "scores": {
+    "一眼抓重點": 3,
+    "設計與完成度": 4
+   },
+   "must_fix": [
+    "新手測試還沒過：(1) nginx 第一次出現時加「nginx、Apache、Caddy 是三種最常見的網站伺服器程式」；(2) 558 筆公開指標加「資安公司公開通報過的攻擊程式名稱、網址片段和 IP 位址」；(3) 存取日誌說明的「誰」改成「誰（連線來源的 IP 位址）」；(4) 圖 2 圖例改「自報名稱加上要的網址」，圖說改「要哪些網址的特徵」；(5) 圖 3 h3 改「正常訪客的請求 0 筆被錯標」；(6) why 段刪掉 Sentinel、Splunk、Elastic、WAF，只留「企業用的監控系統」；(7) 原型未做的「請求標頭與 POST 內容」改白話，格式提示的 combined 改「nginx／Apache 預設格式」",
+    "「線索」一詞用在兩件事：結論句第一句改成「命中不等於被入侵：請對照其他活動再判斷」，「線索」只留給信心低、沒算進標出行數的那一層",
+    "命中清單的中文標題要分得出彼此：指標與線索用比對到的字串當標題；一般攻擊手法的 6 條翻成中文；AI 助理那組寫出差別；英文原名留副標"
+   ],
+   "should_fix": [
+    "結論句中文之間多了半形空格，拿掉；結論句縮成兩句",
+    "展開命中後，日誌行裡符合的片段用 mark 標出；英文規則說明翻成中文或刪掉",
+    "「只是線索」與「缺欄位」兩個 summary 加 ＋／－ 展開記號",
+    "「CSV 裡標成 clue」改中文說明",
+    "桌機結果態左欄空一大片：左欄 sticky 或命中清單移到兩欄下面",
+    "手機第一屏看不到「載入範例」：把按鈕移到投放區正下方",
+    "深色模式圖 1 的 dim 長條改暗色",
+    "要注意的紅底跟計畫 COLOR 不一致：改計畫或改中性底",
+    "圖 3 圖說刪到只留官方測試、Python 版、樣本小"
+   ],
+   "fixed": [
+    "白話：nginx／Apache／Caddy、公開指標、誰（連線來源的 IP 位址）加註；圖 2 圖例與圖說改「自報名稱加上要的網址」；圖 3 標題改「正常訪客的請求 0 筆被錯標」；why 段拿掉產品名；原型未做與格式提示改白話",
+    "「線索」只留給低信心那層；結論句改「命中不等於被入侵：請對照其他活動再判斷。」，拿掉中英文間多餘空格",
+    "命中標題可區分：指標與線索用比對到的字串當標題，一般手法與 AI 助理的 9 條規則手寫中文標題，英文原名當副標，英文說明段落移除",
+    "should_fix：命中片段用 mark 標紅；線索與缺欄位加＋／－；CSV 說明改中文；載入範例移到投放區正下方；桌機左欄 sticky；深色圖 1 暗色長條；要注意改中性底並同步設計計畫；圖 3 圖說刪減；刪重複句；pitch 與 dek 分開。未修：桌機兩層圓角面板（保留兩欄框線，避免影響 sticky）"
+   ],
+   "plan_check": [
+    {
+     "plan": "SUBJECT：一行一行的 access.log、命中的行標紅",
+     "result": "部分",
+     "note": "展開後的日誌行，符合規則的片段沒有標紅"
+    },
+    {
+     "plan": "COLOR：琥珀＝警示、紅＝命中",
+     "result": "部分",
+     "note": "要注意改用紅淡底跟計畫不一致；深色模式圖 1 最舊格式長條最亮"
+    },
+    {
+     "plan": "TYPE：Bricolage 數字",
+     "result": "做到",
+     "note": ""
+    },
+    {
+     "plan": "LAYOUT：唯一大膽＝紅色大數字",
+     "result": "做到",
+     "note": "桌機結果態左欄空一大片"
+    },
+    {
+     "plan": "CHECKED",
+     "result": "做到",
+     "note": "命中清單已壓成分隔線清單"
+    }
+   ],
+   "fixedAt": "2026-12-16T09:51:16+08:00"
+  }
+ ]
+}
