@@ -63,3 +63,6 @@
 - 2026-12-15：canvas 的 fillStyle 讀不懂 light-dark() 和 var()，會畫成黑色：先把顏色設到元素的 style.color，再用 getComputedStyle 取回 rgb 值。
 - 2026-12-15：display:flex 的容器會吃掉 span 之間的空白文字節點，逐字亮起的字幕要包在一般 <p> 裡；字幕文字要照原稿還原，不要顯示給模型念的改念拼法或小寫。
 - 2026-12-15：faster-whisper 1.2.1 配 PyAV 16 會在 metadata_errors 出錯，沙盒裡先裝 av==15.1.0；GitHub Pages 剛部署完第一次抓大檔（8 MB gguf）可能失敗，前端要加重試。
+- 2026-12-16：Colima 容器的 DNS 可能突然失效（resolv.conf 沒有 nameserver，IP 連得到），sandbox run 指令開頭加 echo nameserver 1.1.1.1 > /etc/resolv.conf 就能在當次容器內解決，不必改主機或重啟 VM。
+- 2026-12-16：把公開 IOC 清單（User-Agent、網址片段）搬進比對器時，子字串比對會大量誤報（/callback/、/beacon、Chrome UA、Cyberduck 中 cyber）：照上游 context 的 exact 用整串比對、低／中信心只當線索，並準備一組常見 UA×常見網址的誤報測試和一組審查後才加的保留集。
+- 2026-12-16：Orca 派工時主人的 orchestrate-guard hook 會擋主 session 寫程式檔（.py/.js/.html/.css），要交給 slice-builder；meta.json、Markdown、lab/README 可以自己寫。GitHub Pages 的 app.js 有 max-age=600，live 測到舊檔時等快取過期再跑。
