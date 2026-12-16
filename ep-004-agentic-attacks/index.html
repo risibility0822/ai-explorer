@@ -343,6 +343,7 @@
       <li>專案自己的測試 tests/sigma/run_tests.py 在同一個容器裡跑：PASS（411 條規則、2,019 個事件）。</li>
       <li>大檔壓力測試（lab/bench_large.py，真的 Chromium 打開本頁，用目前出貨的 engine.js 單次量測）：50 MB、302,808 行的日誌，9.4 秒掃完，主執行緒最長一次卡約 0.4 秒，畫面沒有凍結。機器是 Apple M2；輸出在 lab/out/bench.json。</li>
       <li>公開指標的誤報測試（lab/indicator_fp.py，在沙盒用 node 跑 engine.js；558 筆指標＝User-Agent 184、網址特徵 91、IPv4 283）：49 個常見 User-Agent（Chrome 143、Firefox 146、Safari 18、Edge 143 在 Windows、macOS、Android、iOS，Googlebot、Bingbot、GPTBot、ClaudeBot、PerplexityBot、curl、Cyberduck、Postman 等）× 10 個常見網址，共 490 行。修正前（子字串比對、不分信心）算標出 187 次、涉及 175 行，主要是 /callback/、/api/updates、/beacon、Windows Chrome 143 的 UA、Cyberduck 的 UA 中了「cyber」；修正後標出 0 次、線索 177 次。規則是：上游寫明要整串相等的 6 筆 User-Agent 指標改成整串比對；網址指標要信心「高」、User-Agent 指標要信心不是「低」才算標出，其餘只算線索。第二輪審查後另外留一組沒調過的測試（/api/beacon, /tasks?session_id=, /__mcp/health, /_access/login 這 4 個網址 × 同一批 User-Agent，共 196 行）：舊邏輯標出 261 次，第一輪的規則還標出 196 次，現在 0 次標出、257 次線索。62 條規則在這批流量上命中 0 次。反向對照：還算標出的 201 筆指標拿自己的值當請求，201 筆都標得出來（另有 74 筆降成線索）。輸出在 lab/out/indicator-fp.json。</li>
+      <li>nginx 封鎖片段在沙盒用 nginx 1.24 實測：nginx -t 通過，命中的 User-Agent 回 403（不分大小寫），一般 Chrome 回 200（lab/out/nginx-snippet-test.conf）。</li>
     </ul>
   </div></details>
   <details data-section="start" id="start"><summary><b>五分鐘上手</b><span>自己重編規則、跟官方測試對答案的指令</span></summary><div class="body">
@@ -362,6 +363,9 @@ python3 ops/bin/ai.py sandbox pull data/rules.json data/rules.json   # 其餘輸
       <tr><td>本專案的 waf/ 規則（Cloudflare、AWS WAF、Azure WAF）</td><td>網站已經在這些 WAF 後面</td><td>想在邊緣直接擋的人</td></tr>
       <tr><td>日誌健檢（本集原型）</td><td>一個 access.log 和瀏覽器</td><td>想先看看有沒有被掃過的人</td></tr>
     </tbody></table></div>
+    <ul>
+      <li>本集兩輪審查都判「需修改」；第二輪的意見已照改，但沒有再送第三輪審查。桌機版 Demo 仍是兩層圓角面板。</li>
+    </ul>
   </div></details>
   <details data-section="more" id="more"><summary><b>延伸探索與跨集組合</b><span>不分框架的行為規則；跟第 001 集同一個思路</span></summary><div class="body">
     <ul>
