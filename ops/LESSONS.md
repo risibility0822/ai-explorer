@@ -66,3 +66,5 @@
 - 2026-12-16：Colima 容器的 DNS 可能突然失效（resolv.conf 沒有 nameserver，IP 連得到），sandbox run 指令開頭加 echo nameserver 1.1.1.1 > /etc/resolv.conf 就能在當次容器內解決，不必改主機或重啟 VM。
 - 2026-12-16：把公開 IOC 清單（User-Agent、網址片段）搬進比對器時，子字串比對會大量誤報（/callback/、/beacon、Chrome UA、Cyberduck 中 cyber）：照上游 context 的 exact 用整串比對、低／中信心只當線索，並準備一組常見 UA×常見網址的誤報測試和一組審查後才加的保留集。
 - 2026-12-16：Orca 派工時主人的 orchestrate-guard hook 會擋主 session 寫程式檔（.py/.js/.html/.css），要交給 slice-builder；meta.json、Markdown、lab/README 可以自己寫。GitHub Pages 的 app.js 有 max-age=600，live 測到舊檔時等快取過期再跑。
+- 2026-12-17：Game-Anything 類『規則是純 JS、訓練是 Python』的專案：把 rules.js＋kernel 逐字放進一支 engine.js，再逐行移植 train.py／policy.py／arena 取樣，就能在瀏覽器裡跟官方 Q 表逐格相同（差異 0），並把瀏覽器匯出的 model.json 丟回官方 arena 對答案；JS 訓練比 Python 子程序快約 100 倍（38 ms vs 4.9 s）。亂數打平用 Mersenne Twister 的官方 random 策略對不上，要寫明。
+- 2026-12-17：消融（拿掉一個特徵）只跑一份練習題會誤導：768 局 offset 0 的 41→56 在 5 份練習題是中位數 46→55，而 1536 局反過來；標題前先用 5 份不重疊切片、兩種訓練量確認。審查員會讀完整個郵件群組回覆串，引用討論串當『需求證據』時要如實列出回覆裡推薦的所有現成方案。
