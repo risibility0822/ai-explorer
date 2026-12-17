@@ -15,4 +15,5 @@
 | [002](ep-002-sprite-stacking/) | 2026-12-14 | 四張像素圖，在瀏覽器裡變成會轉的假 3D（sprite-stacking） | 寫程式的 AI |
 | [003](ep-003-tiny-voca/) | 2026-12-15 | 貼一段英文講稿，瀏覽器幫你念、順便做好字幕（tiny-voca） | 語音・影像・影片 |
 | [004](ep-004-agentic-attacks/) | 2026-12-16 | 把網站的存取日誌丟進瀏覽器，看 AI 攻擊 agent 有沒有來過（Agentic Attack Detections） | 評測與安全 |
+| [005](ep-005-game-anything/) | 2026-12-17 | AI 店長看得越多，不一定考得越好：在瀏覽器裡自己養一個（Game-Anything） | Agent 與框架 |
 <!-- EPISODES:END -->

@@ -1,0 +1,400 @@
+{
+  "game": {
+    "id": "env-market",
+    "version": "0.1.0",
+    "digest": "748c3b48f5dc98c60e2fcc5c8c72b628d2c38c99ed274c4c20965c6ecb306667"
+  },
+  "seats": 1,
+  "tasks": [
+    {
+      "seed": 401821,
+      "split": "heldout",
+      "difficulty": 3
+    },
+    {
+      "seed": 427373,
+      "split": "heldout",
+      "difficulty": 3
+    },
+    {
+      "seed": 415249,
+      "split": "heldout",
+      "difficulty": 3
+    },
+    {
+      "seed": 476205,
+      "split": "heldout",
+      "difficulty": 3
+    },
+    {
+      "seed": 405822,
+      "split": "heldout",
+      "difficulty": 3
+    },
+    {
+      "seed": 461587,
+      "split": "heldout",
+      "difficulty": 3
+    },
+    {
+      "seed": 429626,
+      "split": "heldout",
+      "difficulty": 3
+    },
+    {
+      "seed": 485099,
+      "split": "heldout",
+      "difficulty": 3
+    },
+    {
+      "seed": 465617,
+      "split": "heldout",
+      "difficulty": 3
+    },
+    {
+      "seed": 433788,
+      "split": "heldout",
+      "difficulty": 3
+    },
+    {
+      "seed": 478505,
+      "split": "heldout",
+      "difficulty": 3
+    },
+    {
+      "seed": 464526,
+      "split": "heldout",
+      "difficulty": 3
+    },
+    {
+      "seed": 425661,
+      "split": "heldout",
+      "difficulty": 3
+    },
+    {
+      "seed": 434385,
+      "split": "heldout",
+      "difficulty": 3
+    },
+    {
+      "seed": 447820,
+      "split": "heldout",
+      "difficulty": 3
+    },
+    {
+      "seed": 422664,
+      "split": "heldout",
+      "difficulty": 3
+    },
+    {
+      "seed": 463838,
+      "split": "heldout",
+      "difficulty": 3
+    },
+    {
+      "seed": 480087,
+      "split": "heldout",
+      "difficulty": 3
+    },
+    {
+      "seed": 463669,
+      "split": "heldout",
+      "difficulty": 3
+    },
+    {
+      "seed": 419771,
+      "split": "heldout",
+      "difficulty": 3
+    },
+    {
+      "seed": 409457,
+      "split": "heldout",
+      "difficulty": 3
+    },
+    {
+      "seed": 404663,
+      "split": "heldout",
+      "difficulty": 3
+    },
+    {
+      "seed": 420719,
+      "split": "heldout",
+      "difficulty": 3
+    },
+    {
+      "seed": 449414,
+      "split": "heldout",
+      "difficulty": 3
+    },
+    {
+      "seed": 463939,
+      "split": "heldout",
+      "difficulty": 3
+    },
+    {
+      "seed": 469924,
+      "split": "heldout",
+      "difficulty": 3
+    },
+    {
+      "seed": 460422,
+      "split": "heldout",
+      "difficulty": 3
+    },
+    {
+      "seed": 432579,
+      "split": "heldout",
+      "difficulty": 3
+    },
+    {
+      "seed": 426977,
+      "split": "heldout",
+      "difficulty": 3
+    },
+    {
+      "seed": 434647,
+      "split": "heldout",
+      "difficulty": 3
+    },
+    {
+      "seed": 498575,
+      "split": "heldout",
+      "difficulty": 3
+    },
+    {
+      "seed": 483034,
+      "split": "heldout",
+      "difficulty": 3
+    },
+    {
+      "seed": 482309,
+      "split": "heldout",
+      "difficulty": 3
+    },
+    {
+      "seed": 494213,
+      "split": "heldout",
+      "difficulty": 3
+    },
+    {
+      "seed": 402420,
+      "split": "heldout",
+      "difficulty": 3
+    },
+    {
+      "seed": 422142,
+      "split": "heldout",
+      "difficulty": 3
+    },
+    {
+      "seed": 494135,
+      "split": "heldout",
+      "difficulty": 3
+    },
+    {
+      "seed": 443987,
+      "split": "heldout",
+      "difficulty": 3
+    },
+    {
+      "seed": 462361,
+      "split": "heldout",
+      "difficulty": 3
+    },
+    {
+      "seed": 476561,
+      "split": "heldout",
+      "difficulty": 3
+    },
+    {
+      "seed": 406747,
+      "split": "heldout",
+      "difficulty": 3
+    },
+    {
+      "seed": 407565,
+      "split": "heldout",
+      "difficulty": 3
+    },
+    {
+      "seed": 481835,
+      "split": "heldout",
+      "difficulty": 3
+    },
+    {
+      "seed": 415792,
+      "split": "heldout",
+      "difficulty": 3
+    },
+    {
+      "seed": 419888,
+      "split": "heldout",
+      "difficulty": 3
+    },
+    {
+      "seed": 478579,
+      "split": "heldout",
+      "difficulty": 3
+    },
+    {
+      "seed": 457734,
+      "split": "heldout",
+      "difficulty": 3
+    },
+    {
+      "seed": 492354,
+      "split": "heldout",
+      "difficulty": 3
+    },
+    {
+      "seed": 496846,
+      "split": "heldout",
+      "difficulty": 3
+    },
+    {
+      "seed": 490172,
+      "split": "heldout",
+      "difficulty": 3
+    },
+    {
+      "seed": 419808,
+      "split": "heldout",
+      "difficulty": 3
+    },
+    {
+      "seed": 497038,
+      "split": "heldout",
+      "difficulty": 3
+    },
+    {
+      "seed": 400414,
+      "split": "heldout",
+      "difficulty": 3
+    },
+    {
+      "seed": 435195,
+      "split": "heldout",
+      "difficulty": 3
+    },
+    {
+      "seed": 477079,
+      "split": "heldout",
+      "difficulty": 3
+    },
+    {
+      "seed": 491004,
+      "split": "heldout",
+      "difficulty": 3
+    },
+    {
+      "seed": 425131,
+      "split": "heldout",
+      "difficulty": 3
+    },
+    {
+      "seed": 403929,
+      "split": "heldout",
+      "difficulty": 3
+    },
+    {
+      "seed": 410177,
+      "split": "heldout",
+      "difficulty": 3
+    },
+    {
+      "seed": 459295,
+      "split": "heldout",
+      "difficulty": 3
+    },
+    {
+      "seed": 471787,
+      "split": "heldout",
+      "difficulty": 3
+    },
+    {
+      "seed": 495586,
+      "split": "heldout",
+      "difficulty": 3
+    },
+    {
+      "seed": 486480,
+      "split": "heldout",
+      "difficulty": 3
+    },
+    {
+      "seed": 400422,
+      "split": "heldout",
+      "difficulty": 3
+    }
+  ],
+  "n": 64,
+  "policies": [
+    {
+      "id": "harness/agent-api/baselines/random-policy.py",
+      "policyId": "sha256:4c5c268e96bf7dcbc5f9926e7168b481f0201b776d9c625c33bc6468fbe4441a",
+      "entrySha256": "4cde3ef1804be7383d93ad593af01a50a4ac28ddfa49c2c368c7da17e1d3d096",
+      "modelSha256": "76acfd8143f25788cb1e4f03a0d2c2f6c510828ff1a98095d34d98ea240f0eea",
+      "scope": "entry"
+    },
+    {
+      "id": "harness/agent-api/baselines/greedy.py",
+      "policyId": "sha256:90a46e697920b941cb9d2de7a07491a15a1d1d490d9649b18bf8fb42f7babefc",
+      "entrySha256": "b99291754c838010f6e642e432e693ec67a44cccac1eb17020129220a1bab464",
+      "modelSha256": "76acfd8143f25788cb1e4f03a0d2c2f6c510828ff1a98095d34d98ea240f0eea",
+      "scope": "entry"
+    },
+    {
+      "id": "harness/agent-api/baselines/q-learning.py",
+      "policyId": "sha256:4733174c416df06af573b7b05cddf486b47713d34eaf9b85bf5989aefa9b4d81",
+      "entrySha256": "5d0803d4869bffb77d5d3f91d038c5bc5f8c2c980aeb267cb6f585b29651155e",
+      "modelSha256": "76acfd8143f25788cb1e4f03a0d2c2f6c510828ff1a98095d34d98ea240f0eea",
+      "scope": "entry"
+    }
+  ],
+  "maxSteps": 100,
+  "ratingAnchors": [
+    {
+      "name": "random",
+      "rating": 800
+    },
+    {
+      "name": "informed",
+      "rating": 1200
+    }
+  ],
+  "table": [
+    {
+      "policy": "harness/agent-api/baselines/random-policy.py",
+      "policyId": "sha256:4c5c268e96bf7dcbc5f9926e7168b481f0201b776d9c625c33bc6468fbe4441a",
+      "wins": 2,
+      "n": 64,
+      "rate": 0.03125,
+      "interval": [
+        0.008612138346171874,
+        0.10697291770958313
+      ]
+    },
+    {
+      "policy": "harness/agent-api/baselines/greedy.py",
+      "policyId": "sha256:90a46e697920b941cb9d2de7a07491a15a1d1d490d9649b18bf8fb42f7babefc",
+      "wins": 0,
+      "n": 64,
+      "rate": 0,
+      "interval": [
+        0,
+        0.05662405979280534
+      ]
+    },
+    {
+      "policy": "harness/agent-api/baselines/q-learning.py",
+      "policyId": "sha256:4733174c416df06af573b7b05cddf486b47713d34eaf9b85bf5989aefa9b4d81",
+      "wins": 41,
+      "n": 64,
+      "rate": 0.640625,
+      "interval": [
+        0.518208506097791,
+        0.7471159770854825
+      ]
+    }
+  ]
+}

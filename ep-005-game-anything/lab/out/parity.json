@@ -1,0 +1,382 @@
+{
+ "meta": {
+  "upstreamCommit": "0e13dda66d07930737231707b5ca2a9b7841c6f1",
+  "n": 768,
+  "difficulty": 3,
+  "features": "forecast:2,aged:2,fresh:3,price:3,day:7",
+  "heldoutN": 64
+ },
+ "tables": {
+  "trainMs": {
+   "python": 4886,
+   "js": 38
+  },
+  "trainingPy": {
+   "split": "train",
+   "difficulty": 3,
+   "n": 768,
+   "offset": 0,
+   "decisions": 20473,
+   "states": 332
+  },
+  "trainingJs": {
+   "split": "train",
+   "difficulty": 3,
+   "n": 768,
+   "offset": 0,
+   "decisions": 20473,
+   "states": 332
+  },
+  "q": {
+   "statesPy": 332,
+   "statesJs": 332,
+   "statesCommon": 332,
+   "entriesPy": 585,
+   "entriesJs": 585,
+   "entriesCommon": 585,
+   "maxAbsDiffValues": 0,
+   "maxAbsDiffPrior": 0,
+   "decisionsIdentical": 332,
+   "decisionsTotal": 332
+  },
+  "greedy": {
+   "statesPy": 332,
+   "statesJs": 332,
+   "statesCommon": 332,
+   "entriesPy": 585,
+   "entriesJs": 585,
+   "entriesCommon": 585,
+   "maxAbsDiffValues": 0,
+   "maxAbsDiffPrior": 0,
+   "decisionsIdentical": 332,
+   "decisionsTotal": 332
+  }
+ },
+ "seeds": {
+  "sameAsArena": true,
+  "count": 64,
+  "first5": [
+   401821,
+   427373,
+   415249,
+   476205,
+   405822
+  ]
+ },
+ "arena": {
+  "jsModel": {
+   "random-policy": {
+    "wins": 2,
+    "n": 64
+   },
+   "greedy": {
+    "wins": 0,
+    "n": 64
+   },
+   "q-learning": {
+    "wins": 41,
+    "n": 64
+   }
+  },
+  "pyModel": {
+   "random-policy": {
+    "wins": 2,
+    "n": 64
+   },
+   "greedy": {
+    "wins": 0,
+    "n": 64
+   },
+   "q-learning": {
+    "wins": 41,
+    "n": 64
+   }
+  }
+ },
+ "engine": {
+  "jsModel": {
+   "qLearning": {
+    "engine": {
+     "wins": 41,
+     "n": 64,
+     "rate": 0.640625,
+     "interval": [
+      0.518208506097791,
+      0.7471159770854825
+     ]
+    },
+    "arena": {
+     "wins": 41,
+     "n": 64
+    },
+    "gamesDisagreeing": 0
+   },
+   "greedy": {
+    "engine": {
+     "wins": 0,
+     "n": 64,
+     "rate": 0,
+     "interval": [
+      0,
+      0.05662405979280534
+     ]
+    },
+    "arena": {
+     "wins": 0,
+     "n": 64
+    },
+    "gamesDisagreeing": 0
+   },
+   "random": {
+    "engine": {
+     "wins": 0,
+     "n": 64,
+     "rate": 0,
+     "interval": [
+      0,
+      0.05662405979280534
+     ]
+    },
+    "arena": {
+     "wins": 2,
+     "n": 64
+    },
+    "gamesDisagreeing": 2
+   }
+  },
+  "pyModel": {
+   "qLearning": {
+    "engine": {
+     "wins": 41,
+     "n": 64,
+     "rate": 0.640625,
+     "interval": [
+      0.518208506097791,
+      0.7471159770854825
+     ]
+    },
+    "arena": {
+     "wins": 41,
+     "n": 64
+    },
+    "gamesDisagreeing": 0
+   },
+   "greedy": {
+    "engine": {
+     "wins": 0,
+     "n": 64,
+     "rate": 0,
+     "interval": [
+      0,
+      0.05662405979280534
+     ]
+    },
+    "arena": {
+     "wins": 0,
+     "n": 64
+    },
+    "gamesDisagreeing": 0
+   }
+  }
+ },
+ "perGame": {
+  "seeds": [
+   401821,
+   427373,
+   415249,
+   476205,
+   405822,
+   461587,
+   429626,
+   485099,
+   465617,
+   433788,
+   478505,
+   464526,
+   425661,
+   434385,
+   447820,
+   422664,
+   463838,
+   480087,
+   463669,
+   419771,
+   409457,
+   404663,
+   420719,
+   449414,
+   463939,
+   469924,
+   460422,
+   432579,
+   426977,
+   434647,
+   498575,
+   483034,
+   482309,
+   494213,
+   402420,
+   422142,
+   494135,
+   443987,
+   462361,
+   476561,
+   406747,
+   407565,
+   481835,
+   415792,
+   419888,
+   478579,
+   457734,
+   492354,
+   496846,
+   490172,
+   419808,
+   497038,
+   400414,
+   435195,
+   477079,
+   491004,
+   425131,
+   403929,
+   410177,
+   459295,
+   471787,
+   495586,
+   486480,
+   400422
+  ],
+  "arenaQ_jsModel": [
+   false,
+   false,
+   true,
+   false,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false,
+   false,
+   true,
+   false,
+   true,
+   false,
+   false,
+   true,
+   false,
+   true,
+   true,
+   false,
+   false,
+   true,
+   true,
+   false,
+   true,
+   true,
+   true,
+   false,
+   true,
+   true,
+   true,
+   false,
+   false,
+   true,
+   true,
+   false,
+   false,
+   true,
+   true,
+   false,
+   true,
+   true,
+   false,
+   true,
+   false,
+   false,
+   true,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "arenaQ_pyModel": [
+   false,
+   false,
+   true,
+   false,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false,
+   false,
+   true,
+   false,
+   true,
+   false,
+   false,
+   true,
+   false,
+   true,
+   true,
+   false,
+   false,
+   true,
+   true,
+   false,
+   true,
+   true,
+   true,
+   false,
+   true,
+   true,
+   true,
+   false,
+   false,
+   true,
+   true,
+   false,
+   false,
+   true,
+   true,
+   false,
+   true,
+   true,
+   false,
+   true,
+   false,
+   false,
+   true,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ }
+}

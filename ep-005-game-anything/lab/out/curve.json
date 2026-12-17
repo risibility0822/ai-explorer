@@ -1,0 +1,1211 @@
+{
+ "meta": {
+  "upstreamCommit": "0e13dda66d07930737231707b5ca2a9b7841c6f1",
+  "difficulty": 3,
+  "features": [
+   {
+    "field": "forecast",
+    "width": 2
+   },
+   {
+    "field": "aged",
+    "width": 2
+   },
+   {
+    "field": "fresh",
+    "width": 3
+   },
+   {
+    "field": "price",
+    "width": 3
+   },
+   {
+    "field": "day",
+    "width": 7
+   }
+  ],
+  "heldoutN": 64
+ },
+ "learning": [
+  {
+   "n": 3,
+   "runs": [
+    {
+     "offset": 0,
+     "wins": 0,
+     "ms": 2,
+     "states": 45
+    },
+    {
+     "offset": 3,
+     "wins": 0,
+     "ms": 0,
+     "states": 47
+    },
+    {
+     "offset": 6,
+     "wins": 0,
+     "ms": 1,
+     "states": 58
+    },
+    {
+     "offset": 9,
+     "wins": 0,
+     "ms": 0,
+     "states": 50
+    },
+    {
+     "offset": 12,
+     "wins": 0,
+     "ms": 0,
+     "states": 49
+    }
+   ],
+   "min": 0,
+   "median": 0,
+   "max": 0,
+   "mean": 0,
+   "msMedian": 0
+  },
+  {
+   "n": 12,
+   "runs": [
+    {
+     "offset": 0,
+     "wins": 0,
+     "ms": 1,
+     "states": 81
+    },
+    {
+     "offset": 12,
+     "wins": 0,
+     "ms": 1,
+     "states": 71
+    },
+    {
+     "offset": 24,
+     "wins": 0,
+     "ms": 0,
+     "states": 90
+    },
+    {
+     "offset": 36,
+     "wins": 0,
+     "ms": 1,
+     "states": 90
+    },
+    {
+     "offset": 48,
+     "wins": 0,
+     "ms": 0,
+     "states": 100
+    }
+   ],
+   "min": 0,
+   "median": 0,
+   "max": 0,
+   "mean": 0,
+   "msMedian": 1
+  },
+  {
+   "n": 48,
+   "runs": [
+    {
+     "offset": 0,
+     "wins": 0,
+     "ms": 2,
+     "states": 156
+    },
+    {
+     "offset": 48,
+     "wins": 8,
+     "ms": 2,
+     "states": 154
+    },
+    {
+     "offset": 96,
+     "wins": 7,
+     "ms": 3,
+     "states": 158
+    },
+    {
+     "offset": 144,
+     "wins": 1,
+     "ms": 2,
+     "states": 161
+    },
+    {
+     "offset": 192,
+     "wins": 0,
+     "ms": 2,
+     "states": 159
+    }
+   ],
+   "min": 0,
+   "median": 1,
+   "max": 8,
+   "mean": 3.2,
+   "msMedian": 2
+  },
+  {
+   "n": 192,
+   "runs": [
+    {
+     "offset": 0,
+     "wins": 18,
+     "ms": 6,
+     "states": 250
+    },
+    {
+     "offset": 192,
+     "wins": 23,
+     "ms": 6,
+     "states": 243
+    },
+    {
+     "offset": 384,
+     "wins": 30,
+     "ms": 9,
+     "states": 249
+    },
+    {
+     "offset": 576,
+     "wins": 34,
+     "ms": 8,
+     "states": 239
+    },
+    {
+     "offset": 768,
+     "wins": 22,
+     "ms": 8,
+     "states": 239
+    }
+   ],
+   "min": 18,
+   "median": 23,
+   "max": 34,
+   "mean": 25.4,
+   "msMedian": 8
+  },
+  {
+   "n": 768,
+   "runs": [
+    {
+     "offset": 0,
+     "wins": 41,
+     "ms": 25,
+     "states": 332
+    },
+    {
+     "offset": 768,
+     "wins": 46,
+     "ms": 26,
+     "states": 335
+    },
+    {
+     "offset": 1536,
+     "wins": 46,
+     "ms": 26,
+     "states": 358
+    },
+    {
+     "offset": 2304,
+     "wins": 50,
+     "ms": 24,
+     "states": 338
+    },
+    {
+     "offset": 3072,
+     "wins": 46,
+     "ms": 22,
+     "states": 351
+    }
+   ],
+   "min": 41,
+   "median": 46,
+   "max": 50,
+   "mean": 45.8,
+   "msMedian": 25
+  },
+  {
+   "n": 1536,
+   "runs": [
+    {
+     "offset": 0,
+     "wins": 60,
+     "ms": 45,
+     "states": 378
+    },
+    {
+     "offset": 1536,
+     "wins": 57,
+     "ms": 46,
+     "states": 393
+    },
+    {
+     "offset": 3072,
+     "wins": 60,
+     "ms": 54,
+     "states": 385
+    },
+    {
+     "offset": 4608,
+     "wins": 56,
+     "ms": 46,
+     "states": 375
+    },
+    {
+     "offset": 6144,
+     "wins": 61,
+     "ms": 45,
+     "states": 380
+    }
+   ],
+   "min": 56,
+   "median": 60,
+   "max": 61,
+   "mean": 58.8,
+   "msMedian": 46
+  }
+ ],
+ "baselines": {
+  "n": 768,
+  "random": {
+   "wins": 0
+  },
+  "greedy": {
+   "wins": 0
+  },
+  "qLearning": {
+   "wins": 41
+  }
+ },
+ "ablation": [
+  {
+   "label": "none",
+   "features": [],
+   "wins": 30,
+   "greedyWins": 0,
+   "states": 1,
+   "ms": 17
+  },
+  {
+   "label": "forecast",
+   "features": [
+    {
+     "field": "forecast",
+     "width": 2
+    }
+   ],
+   "wins": 0,
+   "greedyWins": 0,
+   "states": 3,
+   "ms": 15
+  },
+  {
+   "label": "aged",
+   "features": [
+    {
+     "field": "aged",
+     "width": 2
+    }
+   ],
+   "wins": 0,
+   "greedyWins": 0,
+   "states": 7,
+   "ms": 17
+  },
+  {
+   "label": "fresh",
+   "features": [
+    {
+     "field": "fresh",
+     "width": 3
+    }
+   ],
+   "wins": 0,
+   "greedyWins": 0,
+   "states": 3,
+   "ms": 22
+  },
+  {
+   "label": "price",
+   "features": [
+    {
+     "field": "price",
+     "width": 3
+    }
+   ],
+   "wins": 30,
+   "greedyWins": 0,
+   "states": 3,
+   "ms": 20
+  },
+  {
+   "label": "day",
+   "features": [
+    {
+     "field": "day",
+     "width": 7
+    }
+   ],
+   "wins": 0,
+   "greedyWins": 0,
+   "states": 3,
+   "ms": 13
+  },
+  {
+   "label": "all five",
+   "features": [
+    {
+     "field": "forecast",
+     "width": 2
+    },
+    {
+     "field": "aged",
+     "width": 2
+    },
+    {
+     "field": "fresh",
+     "width": 3
+    },
+    {
+     "field": "price",
+     "width": 3
+    },
+    {
+     "field": "day",
+     "width": 7
+    }
+   ],
+   "wins": 41,
+   "greedyWins": 0,
+   "states": 332,
+   "ms": 24
+  },
+  {
+   "label": "all but forecast",
+   "features": [
+    {
+     "field": "aged",
+     "width": 2
+    },
+    {
+     "field": "fresh",
+     "width": 3
+    },
+    {
+     "field": "price",
+     "width": 3
+    },
+    {
+     "field": "day",
+     "width": 7
+    }
+   ],
+   "wins": 56,
+   "greedyWins": 0,
+   "states": 133,
+   "ms": 22
+  }
+ ],
+ "difficulty": [
+  {
+   "difficulty": 0,
+   "rent": 10,
+   "qWins": 64,
+   "randomWins": 55,
+   "greedyWins": 0
+  },
+  {
+   "difficulty": 1,
+   "rent": 17,
+   "qWins": 64,
+   "randomWins": 33,
+   "greedyWins": 0
+  },
+  {
+   "difficulty": 2,
+   "rent": 23,
+   "qWins": 61,
+   "randomWins": 11,
+   "greedyWins": 0
+  },
+  {
+   "difficulty": 3,
+   "rent": 29,
+   "qWins": 41,
+   "randomWins": 0,
+   "greedyWins": 0
+  },
+  {
+   "difficulty": 4,
+   "rent": 35,
+   "qWins": 11,
+   "randomWins": 0,
+   "greedyWins": 0
+  },
+  {
+   "difficulty": 5,
+   "rent": 41,
+   "qWins": 0,
+   "randomWins": 0,
+   "greedyWins": 0
+  },
+  {
+   "difficulty": 6,
+   "rent": 49,
+   "qWins": 0,
+   "randomWins": 0,
+   "greedyWins": 0
+  }
+ ],
+ "crossCheck": [
+  {
+   "n": 48,
+   "jsWins": 0,
+   "pyArenaWins": 0,
+   "jsStates": 156,
+   "pyStates": 156,
+   "jsDecisions": 1368,
+   "pyDecisions": 1368
+  },
+  {
+   "n": 1536,
+   "jsWins": 60,
+   "pyArenaWins": 60,
+   "jsStates": 378,
+   "pyStates": 378,
+   "jsDecisions": 42574,
+   "pyDecisions": 42574
+  }
+ ],
+ "ablationRobust": [
+  {
+   "n": 768,
+   "sets": [
+    {
+     "label": "all five",
+     "features": [
+      {
+       "field": "forecast",
+       "width": 2
+      },
+      {
+       "field": "aged",
+       "width": 2
+      },
+      {
+       "field": "fresh",
+       "width": 3
+      },
+      {
+       "field": "price",
+       "width": 3
+      },
+      {
+       "field": "day",
+       "width": 7
+      }
+     ],
+     "runs": [
+      {
+       "offset": 0,
+       "wins": 41,
+       "states": 332
+      },
+      {
+       "offset": 768,
+       "wins": 46,
+       "states": 335
+      },
+      {
+       "offset": 1536,
+       "wins": 46,
+       "states": 358
+      },
+      {
+       "offset": 2304,
+       "wins": 50,
+       "states": 338
+      },
+      {
+       "offset": 3072,
+       "wins": 46,
+       "states": 351
+      }
+     ],
+     "min": 41,
+     "median": 46,
+     "max": 50,
+     "mean": 45.8,
+     "states": 338
+    },
+    {
+     "label": "none",
+     "features": [],
+     "runs": [
+      {
+       "offset": 0,
+       "wins": 30,
+       "states": 1
+      },
+      {
+       "offset": 768,
+       "wins": 0,
+       "states": 1
+      },
+      {
+       "offset": 1536,
+       "wins": 0,
+       "states": 1
+      },
+      {
+       "offset": 2304,
+       "wins": 30,
+       "states": 1
+      },
+      {
+       "offset": 3072,
+       "wins": 30,
+       "states": 1
+      }
+     ],
+     "min": 0,
+     "median": 30,
+     "max": 30,
+     "mean": 18,
+     "states": 1
+    },
+    {
+     "label": "all but forecast",
+     "features": [
+      {
+       "field": "aged",
+       "width": 2
+      },
+      {
+       "field": "fresh",
+       "width": 3
+      },
+      {
+       "field": "price",
+       "width": 3
+      },
+      {
+       "field": "day",
+       "width": 7
+      }
+     ],
+     "runs": [
+      {
+       "offset": 0,
+       "wins": 56,
+       "states": 133
+      },
+      {
+       "offset": 768,
+       "wins": 54,
+       "states": 134
+      },
+      {
+       "offset": 1536,
+       "wins": 55,
+       "states": 138
+      },
+      {
+       "offset": 2304,
+       "wins": 55,
+       "states": 140
+      },
+      {
+       "offset": 3072,
+       "wins": 49,
+       "states": 135
+      }
+     ],
+     "min": 49,
+     "median": 55,
+     "max": 56,
+     "mean": 53.8,
+     "states": 135
+    },
+    {
+     "label": "all but aged",
+     "features": [
+      {
+       "field": "forecast",
+       "width": 2
+      },
+      {
+       "field": "fresh",
+       "width": 3
+      },
+      {
+       "field": "price",
+       "width": 3
+      },
+      {
+       "field": "day",
+       "width": 7
+      }
+     ],
+     "runs": [
+      {
+       "offset": 0,
+       "wins": 60,
+       "states": 63
+      },
+      {
+       "offset": 768,
+       "wins": 58,
+       "states": 63
+      },
+      {
+       "offset": 1536,
+       "wins": 34,
+       "states": 63
+      },
+      {
+       "offset": 2304,
+       "wins": 45,
+       "states": 63
+      },
+      {
+       "offset": 3072,
+       "wins": 60,
+       "states": 63
+      }
+     ],
+     "min": 34,
+     "median": 58,
+     "max": 60,
+     "mean": 51.4,
+     "states": 63
+    },
+    {
+     "label": "all but fresh",
+     "features": [
+      {
+       "field": "forecast",
+       "width": 2
+      },
+      {
+       "field": "aged",
+       "width": 2
+      },
+      {
+       "field": "price",
+       "width": 3
+      },
+      {
+       "field": "day",
+       "width": 7
+      }
+     ],
+     "runs": [
+      {
+       "offset": 0,
+       "wins": 16,
+       "states": 151
+      },
+      {
+       "offset": 768,
+       "wins": 21,
+       "states": 152
+      },
+      {
+       "offset": 1536,
+       "wins": 16,
+       "states": 158
+      },
+      {
+       "offset": 2304,
+       "wins": 10,
+       "states": 154
+      },
+      {
+       "offset": 3072,
+       "wins": 12,
+       "states": 147
+      }
+     ],
+     "min": 10,
+     "median": 16,
+     "max": 21,
+     "mean": 15,
+     "states": 152
+    },
+    {
+     "label": "all but price",
+     "features": [
+      {
+       "field": "forecast",
+       "width": 2
+      },
+      {
+       "field": "aged",
+       "width": 2
+      },
+      {
+       "field": "fresh",
+       "width": 3
+      },
+      {
+       "field": "day",
+       "width": 7
+      }
+     ],
+     "runs": [
+      {
+       "offset": 0,
+       "wins": 53,
+       "states": 175
+      },
+      {
+       "offset": 768,
+       "wins": 57,
+       "states": 178
+      },
+      {
+       "offset": 1536,
+       "wins": 54,
+       "states": 175
+      },
+      {
+       "offset": 2304,
+       "wins": 49,
+       "states": 175
+      },
+      {
+       "offset": 3072,
+       "wins": 50,
+       "states": 176
+      }
+     ],
+     "min": 49,
+     "median": 53,
+     "max": 57,
+     "mean": 52.6,
+     "states": 175
+    },
+    {
+     "label": "all but day",
+     "features": [
+      {
+       "field": "forecast",
+       "width": 2
+      },
+      {
+       "field": "aged",
+       "width": 2
+      },
+      {
+       "field": "fresh",
+       "width": 3
+      },
+      {
+       "field": "price",
+       "width": 3
+      }
+     ],
+     "runs": [
+      {
+       "offset": 0,
+       "wins": 54,
+       "states": 137
+      },
+      {
+       "offset": 768,
+       "wins": 55,
+       "states": 137
+      },
+      {
+       "offset": 1536,
+       "wins": 46,
+       "states": 138
+      },
+      {
+       "offset": 2304,
+       "wins": 52,
+       "states": 135
+      },
+      {
+       "offset": 3072,
+       "wins": 50,
+       "states": 137
+      }
+     ],
+     "min": 46,
+     "median": 52,
+     "max": 55,
+     "mean": 51.4,
+     "states": 137
+    }
+   ]
+  },
+  {
+   "n": 1536,
+   "sets": [
+    {
+     "label": "all five",
+     "features": [
+      {
+       "field": "forecast",
+       "width": 2
+      },
+      {
+       "field": "aged",
+       "width": 2
+      },
+      {
+       "field": "fresh",
+       "width": 3
+      },
+      {
+       "field": "price",
+       "width": 3
+      },
+      {
+       "field": "day",
+       "width": 7
+      }
+     ],
+     "runs": [
+      {
+       "offset": 0,
+       "wins": 60,
+       "states": 378
+      },
+      {
+       "offset": 1536,
+       "wins": 57,
+       "states": 393
+      },
+      {
+       "offset": 3072,
+       "wins": 60,
+       "states": 385
+      },
+      {
+       "offset": 4608,
+       "wins": 56,
+       "states": 375
+      },
+      {
+       "offset": 6144,
+       "wins": 61,
+       "states": 380
+      }
+     ],
+     "min": 56,
+     "median": 60,
+     "max": 61,
+     "mean": 58.8,
+     "states": 380
+    },
+    {
+     "label": "none",
+     "features": [],
+     "runs": [
+      {
+       "offset": 0,
+       "wins": 0,
+       "states": 1
+      },
+      {
+       "offset": 1536,
+       "wins": 0,
+       "states": 1
+      },
+      {
+       "offset": 3072,
+       "wins": 0,
+       "states": 1
+      },
+      {
+       "offset": 4608,
+       "wins": 0,
+       "states": 1
+      },
+      {
+       "offset": 6144,
+       "wins": 0,
+       "states": 1
+      }
+     ],
+     "min": 0,
+     "median": 0,
+     "max": 0,
+     "mean": 0,
+     "states": 1
+    },
+    {
+     "label": "all but forecast",
+     "features": [
+      {
+       "field": "aged",
+       "width": 2
+      },
+      {
+       "field": "fresh",
+       "width": 3
+      },
+      {
+       "field": "price",
+       "width": 3
+      },
+      {
+       "field": "day",
+       "width": 7
+      }
+     ],
+     "runs": [
+      {
+       "offset": 0,
+       "wins": 37,
+       "states": 144
+      },
+      {
+       "offset": 1536,
+       "wins": 49,
+       "states": 143
+      },
+      {
+       "offset": 3072,
+       "wins": 56,
+       "states": 140
+      },
+      {
+       "offset": 4608,
+       "wins": 54,
+       "states": 141
+      },
+      {
+       "offset": 6144,
+       "wins": 54,
+       "states": 145
+      }
+     ],
+     "min": 37,
+     "median": 54,
+     "max": 56,
+     "mean": 50,
+     "states": 143
+    },
+    {
+     "label": "all but aged",
+     "features": [
+      {
+       "field": "forecast",
+       "width": 2
+      },
+      {
+       "field": "fresh",
+       "width": 3
+      },
+      {
+       "field": "price",
+       "width": 3
+      },
+      {
+       "field": "day",
+       "width": 7
+      }
+     ],
+     "runs": [
+      {
+       "offset": 0,
+       "wins": 46,
+       "states": 63
+      },
+      {
+       "offset": 1536,
+       "wins": 55,
+       "states": 63
+      },
+      {
+       "offset": 3072,
+       "wins": 60,
+       "states": 63
+      },
+      {
+       "offset": 4608,
+       "wins": 58,
+       "states": 63
+      },
+      {
+       "offset": 6144,
+       "wins": 40,
+       "states": 63
+      }
+     ],
+     "min": 40,
+     "median": 55,
+     "max": 60,
+     "mean": 51.8,
+     "states": 63
+    },
+    {
+     "label": "all but fresh",
+     "features": [
+      {
+       "field": "forecast",
+       "width": 2
+      },
+      {
+       "field": "aged",
+       "width": 2
+      },
+      {
+       "field": "price",
+       "width": 3
+      },
+      {
+       "field": "day",
+       "width": 7
+      }
+     ],
+     "runs": [
+      {
+       "offset": 0,
+       "wins": 25,
+       "states": 165
+      },
+      {
+       "offset": 1536,
+       "wins": 18,
+       "states": 168
+      },
+      {
+       "offset": 3072,
+       "wins": 23,
+       "states": 172
+      },
+      {
+       "offset": 4608,
+       "wins": 22,
+       "states": 159
+      },
+      {
+       "offset": 6144,
+       "wins": 27,
+       "states": 164
+      }
+     ],
+     "min": 18,
+     "median": 23,
+     "max": 27,
+     "mean": 23,
+     "states": 165
+    },
+    {
+     "label": "all but price",
+     "features": [
+      {
+       "field": "forecast",
+       "width": 2
+      },
+      {
+       "field": "aged",
+       "width": 2
+      },
+      {
+       "field": "fresh",
+       "width": 3
+      },
+      {
+       "field": "day",
+       "width": 7
+      }
+     ],
+     "runs": [
+      {
+       "offset": 0,
+       "wins": 61,
+       "states": 185
+      },
+      {
+       "offset": 1536,
+       "wins": 60,
+       "states": 184
+      },
+      {
+       "offset": 3072,
+       "wins": 59,
+       "states": 188
+      },
+      {
+       "offset": 4608,
+       "wins": 55,
+       "states": 181
+      },
+      {
+       "offset": 6144,
+       "wins": 53,
+       "states": 184
+      }
+     ],
+     "min": 53,
+     "median": 59,
+     "max": 61,
+     "mean": 57.6,
+     "states": 184
+    },
+    {
+     "label": "all but day",
+     "features": [
+      {
+       "field": "forecast",
+       "width": 2
+      },
+      {
+       "field": "aged",
+       "width": 2
+      },
+      {
+       "field": "fresh",
+       "width": 3
+      },
+      {
+       "field": "price",
+       "width": 3
+      }
+     ],
+     "runs": [
+      {
+       "offset": 0,
+       "wins": 56,
+       "states": 147
+      },
+      {
+       "offset": 1536,
+       "wins": 59,
+       "states": 142
+      },
+      {
+       "offset": 3072,
+       "wins": 57,
+       "states": 143
+      },
+      {
+       "offset": 4608,
+       "wins": 53,
+       "states": 144
+      },
+      {
+       "offset": 6144,
+       "wins": 59,
+       "states": 140
+      }
+     ],
+     "min": 53,
+     "median": 57,
+     "max": 59,
+     "mean": 56.8,
+     "states": 143
+    }
+   ]
+  }
+ ]
+}

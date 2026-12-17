@@ -1,0 +1,286 @@
+{
+ "no": 5,
+ "id": "ep-005",
+ "slug": "ep-005-game-anything",
+ "date": "2026-12-17",
+ "title": "AI 店長看得越多，不一定考得越好：在瀏覽器裡自己養一個（Game-Anything）",
+ "oneliner": "Game-Anything 把學習主題做成瀏覽器遊戲，同一份規則也給 AI 練習。我們把它的顧店訓練範例和 Q-learning 搬進瀏覽器：先自己顧店，再養 AI、在 64 局沒見過的任務考試。練 768 局時，五個數字全看贏 46 局，拿掉「預估來客」反而贏 55 局。",
+ "domain": "Agent 與框架",
+ "format": "單品",
+ "tier": "新星",
+ "lens": "好玩",
+ "resources": [
+  {
+   "name": "HKUDS/Game-Anything",
+   "url": "https://github.com/HKUDS/Game-Anything",
+   "license": "MIT",
+   "stars": "8,029（2026-12-17）",
+   "lang": "JavaScript／Python",
+   "role": "main",
+   "title": "Game-Anything",
+   "what": "讓 AI 把主題做成遊戲，也當 AI 練習場",
+   "commercial": "可免費商用；素材授權看各遊戲"
+  }
+ ],
+ "demo": "原型「AI 店長養成班」：先自己經營 Corner Market 14 天，再設定 AI 練幾局、看得到哪些數字，瀏覽器背景訓練表格式 Q-learning，在 64 局沒見過的任務考試並跟隨機、貪心比；帶走官方 ga arena 讀得懂的 model.json、考試 CSV 和分享網址。",
+ "highlights": [
+  "瀏覽器版訓練跟官方 train.py 逐格相同（332 種情況、差異 0）；匯出的 model.json 丟回官方 arena，64 局考題一樣贏 41 局",
+  "學習曲線：練 3 局、12 局全輸，192 局中位數 23 勝，768 局 46 勝，1536 局 60 勝；同樣考題亂玩 0–2 勝",
+  "練 768 局時，拿掉「新貨數」以外任何一個數字都比全看考得好（全看 46 勝、拿掉預估來客 55 勝）；練到 1536 局全看才追上（60 勝）"
+ ],
+ "tags": [
+  "AI agent",
+  "強化學習",
+  "教育遊戲",
+  "Q-learning",
+  "MIT"
+ ],
+ "ideas": [
+  {
+   "title": "AI 素養課的老師版",
+   "pitch": "老師開一個班級代碼，學生各自養 AI 店長、交出設定和考試分數，投影幕即時畫出全班的學習曲線，讓學生自己發現「看越多不一定越好」。",
+   "effort": "一個月",
+   "value": "學校按班級訂閱，或做成免費教材吸引老師用 Game-Anything 做更多課"
+  },
+  {
+   "title": "任何 Game-Anything 遊戲的訓練面板",
+   "pitch": "讀遊戲的設定檔，自動長出「AI 看得到什麼」的勾選框，Game-Anything 新做的遊戲也能馬上讓學生養 AI、考試。",
+   "effort": "一個週末",
+   "value": "開源貢獻回 Game-Anything，提高能見度"
+  },
+  {
+   "title": "「看越多越好嗎」互動講義",
+   "pitch": "把本頁「拿掉一個數字再比」做成 15 分鐘的課堂活動：學生先預測拿掉哪個數字 AI 會變強或變弱，再各自訓練驗證，最後全班對答案。",
+   "effort": "一個週末",
+   "value": "免費教材，帶流量給付費的老師版"
+  }
+ ],
+ "sources": [
+  "https://github.com/HKUDS/Game-Anything",
+  "https://github.com/HKUDS/Game-Anything/blob/0e13dda66d07930737231707b5ca2a9b7841c6f1/LICENSE",
+  "https://github.com/HKUDS/Game-Anything/releases/tag/v0.1.3",
+  "https://github.com/HKUDS/Game-Anything/blob/main/harness/agent-api/baselines/README.md",
+  "https://github.com/HKUDS/Game-Anything/issues/30",
+  "https://github.com/HKUDS/Game-Anything/issues/64",
+  "https://github.com/HKUDS/Game-Anything/issues/4",
+  "https://ai4k12.org/introduction-to-q-learning-in-python/",
+  "https://cs.stanford.edu/people/karpathy/reinforcejs/gridworld_td.html",
+  "https://arxiv.org/abs/2207.08974",
+  "https://huggingface.co/learn/deep-rl-course/unit0/introduction",
+  "https://api.github.com/repos/HKUDS/Game-Anything",
+  "https://lists.aaai.org/ai4k12/msg/21530984/",
+  "https://lists.aaai.org/ai4k12/msg/21532418/",
+  "https://www.cs.cmu.edu/~dst/TDDemo/",
+  "https://github.com/HKUDS/Game-Anything/blob/0e13dda66d07930737231707b5ca2a9b7841c6f1/assets/readme/build-learning-curve.mjs",
+  "https://lists.aaai.org/ai4k12/msg/21532339/",
+  "https://lists.aaai.org/ai4k12/msg/21531780/",
+  "https://imaginary.github.io/reinforcement-learning-2/index.html?lang=en"
+ ],
+ "poolAdd": [
+  {
+   "name": "EL4CTEO/fast-anything",
+   "url": "https://github.com/EL4CTEO/fast-anything",
+   "domain": "寫程式的 AI",
+   "why": "把慢指令 profile 後在私有副本試改、量出省下的時間（MIT／Apache-2.0，7.7k 星）；改程式要 coding agent，需找不用金鑰的角度"
+  },
+  {
+   "name": "Nanbeige/Nanbeige4.3-3B",
+   "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+   "domain": "模型",
+   "why": "2026-12-08 的 3B 文字模型（Apache-2.0），量化後可在沙盒 CPU 跑，適合做推論引擎速度對照"
+  }
+ ],
+ "wish": null,
+ "nextHint": "下一集：換到推論與基礎設施，看一個新的推論引擎在 4 核 CPU 上到底能快多少。",
+ "palette": {
+  "source": "slidehelper",
+  "combo": 9,
+  "accent": 1,
+  "stage": 2,
+  "colors": [
+   "#ed6a5a",
+   "#f4f1bb",
+   "#9bc1bc",
+   "#5ca4a9",
+   "#e6ebe0"
+  ],
+  "names": [
+   "色1",
+   "色2",
+   "色3",
+   "色4",
+   "色5"
+  ],
+  "why": "Corner Market 官方美術設定就是柿子橘、牛皮紙與青綠，跟這組的珊瑚橘、奶油黃、青綠一致",
+  "url": "https://slidehelper.com"
+ },
+ "layout": {
+  "kind": "product",
+  "why": "原型就是主角：自己玩、養 AI、考試、帶走模型；文章只回答「它怎麼學、能不能信」"
+ },
+ "novelty": {
+  "kind": "new-project",
+  "date": "2026-12-06",
+  "evidence": "https://api.github.com/repos/HKUDS/Game-Anything（created_at 2026-12-06T05:12:35Z；v0.1.3 發布於 2026-12-14，最後 commit 2026-12-16）",
+  "why": "12 月 6 日才開的 repo，11 天 8 千星、207 個 commit、25 位貢獻者，已有 22 款遊戲"
+ },
+ "trend": {
+  "kind": "dev",
+  "topic": "GitHub 近 30 天漲最快的 AI 新專案",
+  "source": "GitHub 搜尋 API（ai.py radar）",
+  "url": "https://github.com/HKUDS/Game-Anything",
+  "date": "2026-12-17",
+  "traffic": "8,029 星（建立 11 天）",
+  "why": "雷達上新專案星數第 5 名，也是榜上唯一讓 AI 當學生、遊戲當教室的專案"
+ },
+ "prototype": {
+  "name": "AI 店長養成班",
+  "pitch": "給老師和學生：先自己顧店，再養一個 AI 店長跟你比",
+  "who": "上 AI 素養課的中學老師與學生、想不寫程式就摸到強化學習的人（調查：教育者在找不太需要寫程式的教材）",
+  "job": "讓學生親眼看到 AI 怎麼從練習中學會做決定，並分辨「學會」和「背答案」",
+  "flow": [
+   "輸入：自己經營 14 天店（每天進貨、定價、開店），再設定 AI 練幾局、看得到哪些數字、房租多貴",
+   "結果：瀏覽器背景訓練 Q-learning，在 64 局沒見過的任務考試，跟你自己、亂玩、只看眼前的貪心比；同一局逐日對照 AI 怎麼做",
+   "帶走：下載官方 ga arena 讀得懂的 model.json、考試結果 CSV，複製能重現設定的分享網址"
+  ],
+  "output": [
+   "download",
+   "share-link"
+  ],
+  "notDone": [
+   "班級帳號與收集全班成績",
+   "官方線上的 22 款遊戲（本頁只有訓練範例 Corner Market）",
+   "讓寫程式的 AI 生成新遊戲（要 Claude Code、Codex、Gemini CLI 等的帳號或金鑰，本系列不開帳號，所以沒測）",
+   "讓兩個 AI 對打",
+   "其他更複雜的訓練方法"
+  ],
+  "gaps": [
+   "要有老師版：一鍵開班、收全班的設定和分數，投影出全班的學習曲線",
+   "要支援更多款遊戲，最好能接 Game-Anything 新生成的遊戲",
+   "要有引導式學習單：每一步停下來讓學生先預測再看結果"
+  ],
+  "why": "調查裡最多來源指向「老師要不寫程式就能教 AI 怎麼學」，而 Game-Anything 最特別的就是人和 AI 共用同一份規則；把它變成一堂先玩、再養、再考的課最直接。",
+  "evidence": [
+   {
+    "id": "E1",
+    "type": "issue",
+    "url": "https://github.com/HKUDS/Game-Anything/issues/30",
+    "date": "2026-12-10",
+    "title": "What's the actual use case for Game-Anything?",
+    "signal": "維護者說回饋多來自中小學老師和家長；發問者認為能自己設計實驗、看結果的互動模擬比一般練習多一層價值"
+   },
+   {
+    "id": "E2",
+    "type": "issue",
+    "url": "https://github.com/HKUDS/Game-Anything/issues/64",
+    "date": "2026-12-15",
+    "title": "Show & tell: Banjuki's Alley — a 3-part AI literacy game for classrooms",
+    "signal": "首爾教育者做 AI 素養課遊戲，第一部就是讓學生養一個小 AI、看它怎麼從資料學"
+   },
+   {
+    "id": "E3",
+    "type": "issue",
+    "url": "https://github.com/HKUDS/Game-Anything/issues/4",
+    "date": "2026-12-07",
+    "title": "请教一个问题（遊戲與學習會不會分心）",
+    "signal": "維護者說 agent 對戰的學習點是設計策略、看輸贏、分析原因、再調演算法"
+   },
+   {
+    "id": "E4",
+    "type": "forum",
+    "url": "https://lists.aaai.org/ai4k12/msg/21530984/",
+    "date": "2022-12-20",
+    "title": "[AI4K12] reinforcement learning resource for kids?",
+    "signal": "老師找不太需要寫程式的強化學習教材；回覆推薦了不插電活動、Snap! 積木教材、程式教學和格子世界模擬器，沒有經營類數字決策、能跟 AI 比同一局的"
+   },
+   {
+    "id": "E5",
+    "type": "competitor",
+    "url": "https://ai4k12.org/introduction-to-q-learning-in-python/",
+    "date": "2024-05-24",
+    "title": "Introduction to Q learning in Python",
+    "signal": "現成的高中 Q-learning 課是 Jupyter 筆記本，要先會變數、迴圈和函式"
+   },
+   {
+    "id": "E6",
+    "type": "competitor",
+    "url": "https://cs.stanford.edu/people/karpathy/reinforcejs/gridworld_td.html",
+    "date": "2026-12-17",
+    "title": "REINFORCEjs Gridworld TD（2026-12-17 讀取）",
+    "signal": "經典瀏覽器強化學習 Demo 是抽象的格子世界，參數要改程式碼，結果帶不走"
+   },
+   {
+    "id": "E7",
+    "type": "article",
+    "url": "https://arxiv.org/abs/2207.08974",
+    "date": "2022-07-18",
+    "title": "ARtonomous: Introducing Middle School Students to RL Through Virtual Robotics",
+    "signal": "實體機器人教材貴又占空間，虛擬環境讓國中生也能用強化學習訓練車子"
+   },
+   {
+    "id": "E8",
+    "type": "competitor",
+    "url": "https://huggingface.co/learn/deep-rl-course/unit0/introduction",
+    "date": "2026-12-17",
+    "title": "Hugging Face Deep RL Course",
+    "signal": "最完整的免費強化學習課，但要 Python、Colab 和帳號，對象是會寫程式的人"
+   },
+   {
+    "id": "E9",
+    "type": "other",
+    "url": "https://github.com/HKUDS/Game-Anything/blob/main/harness/agent-api/baselines/README.md",
+    "date": "2026-12-17",
+    "title": "Game-Anything Arena baselines",
+    "signal": "官方基準在沒看過的 64 個任務考試，Q-learning 64.1%、隨機 3.1%，證明學會不是背答案"
+   }
+  ],
+  "candidates": [
+   {
+    "name": "AI 店長養成班",
+    "pitch": "老師與學生：先自己顧店，再養 AI 店長，看它在沒見過的日子能不能贏你",
+    "evidence": [
+     "E2",
+     "E4",
+     "E5",
+     "E6",
+     "E3",
+     "E9"
+    ],
+    "score": {
+     "need": 4,
+     "feasible": 4,
+     "wow": 5
+    },
+    "picked": true
+   },
+   {
+    "name": "難度調音台",
+    "pitch": "給用 Game-Anything 做遊戲的人：找出 AI 贏 20–80% 的難度",
+    "evidence": [
+     "E1",
+     "E9"
+    ],
+    "score": {
+     "need": 2,
+     "feasible": 4,
+     "wow": 2
+    },
+    "picked": false
+   },
+   {
+    "name": "冠軍挑戰賽",
+    "pitch": "給玩家：在官方 showcase 關卡跟冠軍機器人比",
+    "evidence": [
+     "E3",
+     "E9"
+    ],
+    "score": {
+     "need": 2,
+     "feasible": 5,
+     "wow": 3
+    },
+    "picked": false
+   }
+  ]
+ }
+}

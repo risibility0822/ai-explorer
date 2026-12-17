@@ -5,8 +5,16 @@
   <link href="https://risibility0822.github.io/ai-explorer/"/>
   <link rel="self" href="https://risibility0822.github.io/ai-explorer/feed.xml"/>
   <id>https://risibility0822.github.io/ai-explorer/</id>
-  <updated>2026-12-16T09:51:21+08:00</updated>
+  <updated>2026-12-17T09:49:02+08:00</updated>
   <author><name>AI 探索誌</name></author>
+  <entry>
+    <title>#005｜AI 店長看得越多，不一定考得越好：在瀏覽器裡自己養一個（Game-Anything）</title>
+    <link href="https://risibility0822.github.io/ai-explorer/ep-005-game-anything/"/>
+    <id>https://risibility0822.github.io/ai-explorer/ep-005-game-anything/</id>
+    <updated>2026-12-17T09:49:02+08:00</updated>
+    <category term="Agent 與框架"/>
+    <summary>Game-Anything 把學習主題做成瀏覽器遊戲，同一份規則也給 AI 練習。我們把它的顧店訓練範例和 Q-learning 搬進瀏覽器：先自己顧店，再養 AI、在 64 局沒見過的任務考試。練 768 局時，五個數字全看贏 46 局，拿掉「預估來客」反而贏 55 局。</summary>
+  </entry>
   <entry>
     <title>#004｜把網站的存取日誌丟進瀏覽器，看 AI 攻擊 agent 有沒有來過（Agentic Attack Detections）</title>
     <link href="https://risibility0822.github.io/ai-explorer/ep-004-agentic-attacks/"/>

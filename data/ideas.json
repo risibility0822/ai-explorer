@@ -118,5 +118,35 @@
   "effort": "一個月",
   "value": "主機商的加值服務，降低客戶被入侵後的客服成本",
   "starred": false
+ },
+ {
+  "id": "ep-005-1",
+  "episode": "ep-005",
+  "no": 5,
+  "title": "AI 素養課的老師版",
+  "pitch": "老師開一個班級代碼，學生各自養 AI 店長、交出設定和考試分數，投影幕即時畫出全班的學習曲線，讓學生自己發現「看越多不一定越好」。",
+  "effort": "一個月",
+  "value": "學校按班級訂閱，或做成免費教材吸引老師用 Game-Anything 做更多課",
+  "starred": false
+ },
+ {
+  "id": "ep-005-2",
+  "episode": "ep-005",
+  "no": 5,
+  "title": "任何 Game-Anything 遊戲的訓練面板",
+  "pitch": "讀遊戲的設定檔，自動長出「AI 看得到什麼」的勾選框，Game-Anything 新做的遊戲也能馬上讓學生養 AI、考試。",
+  "effort": "一個週末",
+  "value": "開源貢獻回 Game-Anything，提高能見度",
+  "starred": false
+ },
+ {
+  "id": "ep-005-3",
+  "episode": "ep-005",
+  "no": 5,
+  "title": "「看越多越好嗎」互動講義",
+  "pitch": "把本頁「拿掉一個數字再比」做成 15 分鐘的課堂活動：學生先預測拿掉哪個數字 AI 會變強或變弱，再各自訓練驗證，最後全班對答案。",
+  "effort": "一個週末",
+  "value": "免費教材，帶流量給付費的老師版",
+  "starred": false
  }
 ]

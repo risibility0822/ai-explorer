@@ -1,0 +1,8 @@
+[2026-12-17 08:34] exit 0（139 秒，ai-explorer-box:2，網路開）$ echo nameserver 1.1.1.1 > /etc/resolv.conf; git clone --depth=200 https://github.com/HKUDS/Game-Anything src/ga && cd src/ga && git log -1 --format="%H %ci" && git log --format=%ae | sort -u | wc -l && git log --oneline | wc -l && git tag && ls && du -sh . && ls games harness harness/agent-api harness/agent-api/baselines
+[2026-12-17 08:37] exit 0（13 秒，ai-explorer-box:2，網路開）$ echo nameserver 1.1.1.1 > /etc/resolv.conf; cd src/ga && git log -1 --format="HEAD %H %ci" && node --version && python3 --version && (npm ci --ignore-scripts --no-audit --no-fund >/tmp/npm.log 2>&1; echo npm=$?; tail -3 /tmp/npm.log) && market=harness/agent-api/examples/market && mkdir -p /work/out && time python3 -B harness/agent-api/baselines/train.py "$market" --out /work/out/model-up.json --n 768 --features forecast:2,aged:2,fresh:3,price:3,day:7 && time GA_BASELINE_MODEL=/work/out/model-up.
+[2026-12-17 08:43] exit 0（0 秒，ai-explorer-box:2，網路開）$ echo nameserver 1.1.1.1 > /etc/resolv.conf; cd /work/ep5 && node smoke.cjs
+[2026-12-17 08:43] exit -13（0 秒，ai-explorer-box:2，網路開）$ echo nameserver 1.1.1.1 > /etc/resolv.conf; cd /work/ep5 && node smoke.cjs
+[2026-12-17 08:44] exit 0（8 秒，ai-explorer-box:2，網路開）$ echo nameserver 1.1.1.1 > /etc/resolv.conf; node /work/ep5/lab/parity.mjs
+[2026-12-17 08:45] exit 0（12 秒，ai-explorer-box:2，網路開）$ echo nameserver 1.1.1.1 > /etc/resolv.conf; node /work/ep5/lab/curve.mjs
+[2026-12-17 08:46] exit 0（15 秒，ai-explorer-box:2，網路開）$ echo nameserver 1.1.1.1 > /etc/resolv.conf; node /work/ep5/lab/curve.mjs
+[2026-12-17 09:08] exit 0（15 秒，ai-explorer-box:2，網路開）$ cd /work/rev5 && sed -i 's#/work/ep5/out#/work/rev5/out#' lab/curve.mjs && node lab/curve.mjs >/dev/null && echo done

@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 探索誌 #005｜AI 店長看得越多，不一定考得越好：在瀏覽器裡自己養一個（Game-Anything）</title>
+<meta name="description" content="Game-Anything 把學習主題做成瀏覽器遊戲，同一份規則也給 AI 練習。我們把它的顧店訓練範例和 Q-learning 搬進瀏覽器：先自己顧店，再養 AI、在 64 局沒見過的任務考試。練 768 局時，五個數字全看贏 46 局，拿掉「預估來客」反而贏 55 局。">
+<meta property="og:title" content="AI 探索誌 #005｜AI 店長看得越多，不一定考得越好：在瀏覽器裡自己養一個（Game-Anything）">
+<meta property="og:description" content="Game-Anything 把學習主題做成瀏覽器遊戲，同一份規則也給 AI 練習。我們把它的顧店訓練範例和 Q-learning 搬進瀏覽器：先自己顧店，再養 AI、在 64 局沒見過的任務考試。練 768 局時，五個數字全看贏 46 局，拿掉「預估來客」反而贏 55 局。">
+<meta property="og:image" content="https://risibility0822.github.io/ai-explorer/ep-005-game-anything/og.jpg">
+<meta property="og:url" content="https://risibility0822.github.io/ai-explorer/ep-005-game-anything/">
+<meta property="og:type" content="article">
+<link rel="alternate" type="application/atom+xml" title="AI 探索誌" href="../feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<!-- 系列字型（固定）：Noto Serif TC（標題）＋Noto Sans TC（內文）＋Bricolage Grotesque（大數字）。Demo 需要特別字型可以再加一個 -->
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Noto+Sans+TC:wght@400;600;700;800&family=Noto+Serif+TC:wght@700;800&family=Archivo:wght@900&family=Bodoni+Moda:ital,wght@0,400;1,400;1,500&display=swap" rel="stylesheet">
+<!-- 系列骨架（固定，不要覆寫）：版面、字型、30 秒看懂、發現、圖說、步驟圖、點子、深入區 -->
+<link rel="stylesheet" href="../assets/series.css">
+<style>
+/* palette:start — 由 ai.py palette 產生，不要手改 */
+/* SlideHelper 配色第 9 組：色1 #ed6a5a、色2 #f4f1bb、色3 #9bc1bc、色4 #5ca4a9、色5 #e6ebe0。重點色＝第 1 色、舞台＝第 2 色；文字與重點色只調明度過對比，底色用同色相的淡色。資料 https://slidehelper.com（主人精選 24 組） */
+:root{
+  --accent:light-dark(#c6473a,#ed6a5a);
+  --accent-ink:light-dark(#b7382d,#f06c5c);
+  --accent-soft:light-dark(#ffe4e0,#3f221e);
+  --stage:light-dark(#efeede,#2b2a1a);
+  --pal-1:light-dark(#e15f50,#ed6a5a);
+  --pal-1-ink:light-dark(#ba3c2f,#ed6a5a);
+  --pal-1-soft:light-dark(#ffe4e0,#3f221e);
+  --pal-1-mark:light-dark(#ffdbd5,#76382f);
+  --pal-2:light-dark(#8e8b58,#f4f1bb);
+  --pal-2-ink:light-dark(#6e6a39,#f4f1bb);
+  --pal-2-soft:light-dark(#edecda,#2e2c1a);
+  --pal-2-mark:light-dark(#f2f0c8,#534f1d);
+  --pal-3:light-dark(#6b8f8b,#9bc1bc);
+  --pal-3-ink:light-dark(#4b6f6b,#9bc1bc);
+  --pal-3-soft:light-dark(#e1eeed,#212e2d);
+  --pal-3-mark:light-dark(#cfece8,#325551);
+  --pal-4:light-dark(#4b9398,#5ca4a9);
+  --pal-4-ink:light-dark(#277278,#5ca4a9);
+  --pal-4-soft:light-dark(#d9f1f2,#163032);
+  --pal-4-mark:light-dark(#bbf0f4,#00585d);
+  --pal-5:light-dark(#868a81,#e6ebe0);
+  --pal-5-ink:light-dark(#656a60,#e6ebe0);
+  --pal-5-soft:light-dark(#eaece8,#2a2c28);
+  --pal-5-mark:light-dark(#e7eae2,#4b4f46);
+}
+/* palette:end */
+/* ===== 本集設計（先讀 frontend-design、visual-explainer、eli5-method 與 ai-episode/design.md）=====
+   SUBJECT: Corner Market 這家街角小店：貨架上的貨、價目牌、收銀機、一天一天翻的帳；行話是「進貨」「新貨／舊貨」「定價」「開店」「房租」。
+   COLOR:   SlideHelper 第 9 組。官方美術的柿子橘＝重點色（AI 店長、按鈕、標題說的那一對）；色2 奶油黃＝店面的牛皮紙舞台；色4 青綠＝新貨與「你」的現金線；色1 的框線＝舊貨；色5 灰綠＝「對照組」（亂玩、貪心、其他設定）。
+   TYPE:    系列字型；現金、賺多少、勝場用 Bricolage 大數字；逐日帳用內文字型的表格。
+   LAYOUT:  product，從草稿 A 改：原型佔第一屏（左邊顧店、右邊養 AI 與考試；手機上直接疊成一欄、不再套框），文章只回答「它怎麼學、能不能信」。唯一大膽的地方：店面舞台上那排貨（新貨實心、舊貨空心）和賺錢進度條上的 $130 目標線。其他地方安靜、整齊。
+   CHECKED: 沒有側邊色條卡片、沒有漸層、沒有全大寫小標、沒有假編號（1／2／3 真的是順序）、沒有淡入動畫；深色模式用系列深灰；顏色只用變數；訓練結果與日誌一律 textContent。 */
+/* ↓ Demo 自己的元素（用 #demo 或 .demo-* 開頭的選擇器） */
+.demo-stage{background:var(--stage);border-radius:18px;padding-top:18px;padding-bottom:20px;padding-left:16px;padding-right:16px;margin-top:8px}
+@media(min-width:700px){.demo-stage{padding-top:26px;padding-bottom:28px;padding-left:28px;padding-right:28px}}
+#demo{padding-top:16px}
+#demo [hidden]{display:none!important}
+#demo h2{margin:0 0 4px}
+#demo h3{font-size:22px;margin:0 0 8px}
+.demo-pitch{margin:0 0 10px;font-size:17px;max-width:none}
+.demo-first{margin:0 0 14px;padding:10px 14px;border-radius:10px;background:var(--bg);font-size:16px;max-width:none}
+.demo-first b{color:var(--accent-ink)}
+.demo-grid{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.demo-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}}
+.demo-col{display:grid;gap:18px;align-content:start}
+.demo-pane{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.demo-hint{margin:0 0 10px;font-size:15px;max-width:none}
+.demo-sub{margin:0 0 8px;font-size:14px;color:var(--mute);max-width:none}
+.demo-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 0}
+#demo button{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:15px;cursor:pointer;display:inline-flex;align-items:center}
+#demo button:hover:not(:disabled){border-color:var(--accent)}
+#demo button:disabled{opacity:.45;cursor:not-allowed}
+#demo button.demo-main{background:var(--accent-ink);border-color:var(--accent-ink);color:var(--bg);font-weight:700}
+#demo select{min-height:44px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:16px;max-width:100%}
+#demo select:focus-visible,#demo input:focus-visible,#demo button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.demo-bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:10px}
+.demo-bar i{display:block;height:100%;width:0;background:var(--accent)}
+.demo-not{margin:14px 0 0;font-size:14px;color:var(--mute);max-width:none}
+.demo-not b{color:var(--ink)}
+/* 第 1 步：店面 */
+.mk-head{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;margin:0 0 6px}
+.mk-head b{font-family:var(--disp);font-weight:800;font-size:24px;font-variant-numeric:tabular-nums}
+.mk-head span{font-size:15px;color:var(--mute)}
+.mk-days{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:3px;margin:0 0 10px}
+.mk-days span{height:8px;border-radius:3px;background:var(--line)}
+.mk-days span.done{background:var(--pal-5)}
+.mk-days span.now{background:var(--accent)}
+.mk-shelf{background:var(--stage);border-radius:10px;padding:10px 12px;margin:0 0 10px}
+.mk-crates{display:flex;flex-wrap:wrap;gap:5px;min-height:28px;margin:0 0 6px}
+.mk-crates i{width:28px;height:28px;border-radius:5px;border:2px solid var(--pal-1);background:transparent}
+.mk-crates i.new{border-color:var(--pal-4);background:var(--pal-4)}
+.mk-lg{margin:0;font-size:14px;color:var(--mute);max-width:none}
+.mk-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 10px;margin:0 0 10px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+.mk-stats>div{padding:6px 0}
+.mk-stats>div.wide{grid-column:1/-1;border-bottom:1px solid var(--line)}
+.mk-stats dt{font-size:14px;color:var(--mute);margin:0}
+.mk-stats dd{margin:0;font-family:var(--disp);font-weight:800;font-size:24px;line-height:1.25;font-variant-numeric:tabular-nums}
+.mk-stats dd small{font-family:var(--font);font-weight:400;font-size:14px;color:var(--mute);margin-left:6px}
+.mk-meter{margin:0 0 12px}
+.mk-meter p{margin:0 0 4px;font-size:15px;max-width:none}
+.mk-meter .t{position:relative;height:14px;border-radius:4px;background:var(--tint)}
+.mk-meter .t i{display:block;height:100%;border-radius:4px;background:var(--pal-4);width:0}
+.mk-meter .t::after{content:"";position:absolute;left:var(--ref);top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.mk-act{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:6px 10px;align-items:center;margin:0 0 8px}
+.mk-act>span{font-size:15px;color:var(--mute)}
+.mk-act>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mk-note{flex-basis:100%;font-size:14px;color:var(--mute);margin:0}
+.mk-last{margin:8px 0 0;font-size:15px;min-height:1.6em;max-width:none}
+.mk-result{margin:8px 0 0;padding:10px 14px;border-radius:10px;background:var(--stage);font-size:17px;max-width:none}
+.mk-result b{font-family:var(--disp);font-weight:800;font-size:20px}
+.mk-result.win b{color:var(--ok)}
+.mk-result.lose b{color:var(--risk)}
+.demo-log{margin:10px 0 0}
+.demo-log summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:15px;color:var(--mute)}
+/* 第 2 步：養 AI */
+.tr-f{display:grid;gap:4px;margin:0 0 12px}
+.tr-f>label,.tr-f>legend{font-size:15px;color:var(--mute)}
+fieldset.tr-f{border:0;padding:0;margin:0 0 12px;min-width:0}
+.tr-chk{display:flex;flex-wrap:wrap;gap:4px 16px}
+.tr-chk label{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:16px;cursor:pointer}
+.tr-chk input{width:32px;height:32px;margin:0;accent-color:var(--accent-ink);cursor:pointer}
+#trainMsg{margin:8px 0 0;font-size:15px;min-height:1.6em;max-width:none}
+#trainMsg.err{color:var(--risk)}
+/* 第 3 步：考試 */
+.ex-empty{margin:0;font-size:15px;max-width:none}
+.ex{display:grid;gap:12px;margin:0 0 12px}
+.ex .r{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 4.6em;gap:2px 10px;align-items:center;font-size:15px;line-height:1.35}
+.ex .t{position:relative;height:20px;border-radius:4px;background:var(--tint)}
+.ex .t i{display:block;height:100%;border-radius:4px;background:var(--pal-5)}
+.ex .r.ai .t i{background:var(--accent)}
+.ex .r.prev .t i{background:var(--pal-5)}
+.ex .t b{position:absolute;top:50%;height:2px;margin-top:-1px;background:var(--ink)}
+.ex .v{text-align:right;white-space:nowrap;font-family:var(--disp);font-weight:800;font-variant-numeric:tabular-nums;font-size:18px}
+.ex .ci{grid-column:2/-1;font-size:14px;color:var(--mute)}
+.ex-say{margin:0 0 12px;font-size:16px;max-width:none}
+.cmp-h{margin:18px 0 0;font-size:17px;font-family:var(--head)}
+.cmp{font-size:15px}
+.cmp th,.cmp td{padding:6px 6px;text-align:right;white-space:nowrap}
+.cmp th:first-child,.cmp td:first-child{text-align:left}
+.cmp thead th{text-align:right;color:var(--mute);font-weight:600}
+.cmp.det td{white-space:normal;font-size:14px}
+.cmp.det td:first-child{white-space:nowrap}
+.cmp-chart{margin:0 0 6px}
+.tk{margin:16px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.tk h4{margin:0 0 6px;font-family:var(--head);font-size:17px}
+.tk .demo-row{margin:0 0 6px}
+.tk small{display:block;font-size:14px;color:var(--mute);margin:2px 0 6px}
+#shareOut{margin:4px 0 0;font-size:14px;color:var(--mute);overflow-wrap:anywhere;max-width:none}
+@media(max-width:600px){
+  .demo-stage{padding-top:10px;padding-left:12px;padding-right:12px}
+  .demo-pane{background:transparent;border:0;border-top:2px solid var(--ink);border-radius:0;padding:12px 8px 4px}
+  .mk-head b{font-size:21px}.mk-stats dd{font-size:21px}
+  .mk-shelf,.mk-result{background:var(--bg)}
+  .ex .r{grid-template-columns:minmax(0,1fr) auto}
+  .ex .r>span:first-child{grid-column:1}
+  .ex .r>.v{grid-column:2;grid-row:1}
+  .ex .r>.t{grid-column:1/-1}
+  .ex .ci{grid-column:1/-1}
+}
+/* 主線：做了什麼、發現、要注意 */
+.how p{max-width:62ch}
+.fg{width:100%;max-width:420px;height:auto;display:block;color:var(--ink)}
+.fg text{fill:currentColor;font-family:var(--font)}
+.fg .bx{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}
+.fg .bx.you{fill:var(--accent-soft);stroke:var(--accent)}
+.fg .bx.core{fill:var(--stage);stroke:var(--ink);stroke-width:2}
+.fg .ln{fill:none;stroke:currentColor;stroke-width:1.5}
+.fg .lp{fill:none;stroke:var(--accent);stroke-width:2.5}
+.fg .sub{font-size:15px;fill:var(--mute)}
+.fg .tt{font-size:17px;font-weight:700}
+.fg .vb{font-size:15px;font-weight:700;fill:var(--accent-ink)}
+.fg .cell{fill:var(--pal-5-soft);stroke:var(--pal-5);stroke-width:1}
+.fg .cell.on{fill:var(--accent-soft);stroke:var(--accent)}
+.chart{width:100%;max-width:560px}
+.chart svg{display:block;width:100%;height:auto}
+.chart text{fill:currentColor;font-family:var(--font);font-size:13px}
+.chart .mu{fill:var(--mute)}
+.chart .gd{stroke:var(--line);stroke-width:1}
+.chart .rg{stroke:var(--pal-1);stroke-width:2.5;stroke-linecap:round}
+.chart .pt{fill:var(--pal-1)}
+.chart .md{fill:var(--accent);stroke:var(--bg);stroke-width:2}
+.chart .tr{fill:none;stroke:var(--accent);stroke-width:2}
+.chart .bl{stroke:var(--mute);stroke-width:1.5;stroke-dasharray:5 4}
+.chart .vl{font-weight:700;font-size:13px}
+.chart .wk{stroke-width:3;stroke-linecap:round}
+.chart .wk.a{stroke:var(--mute)}
+.chart .wk.b{stroke:var(--pal-5)}
+.chart .wk.hi{stroke:var(--accent)}
+.chart .dt{stroke:var(--bg);stroke-width:1.5}
+.chart .dt.a{fill:var(--mute)}
+.chart .dt.b{fill:var(--pal-5)}
+.chart .dt.hi{fill:var(--accent)}
+.chart .an{font-weight:800;font-size:15px;fill:var(--accent-ink)}
+.chart .l-you{fill:none;stroke:var(--pal-4);stroke-width:2.5}
+.chart .l-ai{fill:none;stroke:var(--accent);stroke-width:2.5}
+.chart .d-you{fill:var(--pal-4)}
+.chart .d-ai{fill:var(--accent)}
+.chart .pn{margin:6px 0 0}
+figcaption{text-wrap:pretty}
+.pull{margin:24px 0 0;padding:14px 18px;border-radius:10px;background:var(--tint);font-size:18px;font-weight:600;line-height:1.6;max-width:36em;text-wrap:balance}
+.caution ul{background:var(--tint);border-radius:10px;margin:0;padding:16px 20px 8px 38px;max-width:62ch}
+.caution li,.gaps li{margin:0 0 8px}
+.gaps ul{margin:0;padding-left:1.2em;max-width:62ch}
+.deep .body ul,.deep .body ol.n{padding-left:1.2em}
+.deep .body h3{font-size:20px;margin:20px 0 6px}
+.nw{white-space:nowrap}
+.pn{font-size:14px;color:var(--mute);max-width:none}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="wrap mast-wrap" data-section="header" style="padding-top:clamp(24px,4vw,48px)">
+  <p class="spine">AI 探索誌｜每集打開一個黑盒子</p>
+  <div class="mast"><p class="logo"><a href="../" aria-label="AI 探索誌首頁"><small>AI 探索誌</small>AI <br>EXPLORER</a></p><p class="no">005</p><p class="meta">2026-12-17　<br>Agent 與框架　<br><a class="home" href="../">回首頁</a></p></div>
+  <div class="cover">
+    <div><h1>AI 店長看得越多，<wbr>不一定考得越好：<wbr>在瀏覽器裡自己養一個</h1>
+    <p class="dek">先自己顧 14 天店，再養一個 AI 店長，看它在 64 局沒見過的日子能贏幾局。實測：練 768 局時，少給它看一個數字反而多贏近 10 局。</p>
+    </div>
+    <!-- subject:start -->
+      <aside class="subject" aria-label="本集主角">
+        <p class="nm"><span class="lab">本集主角</span>Game-Anything</p><a class="open" href="https://github.com/HKUDS/Game-Anything">看原始碼</a>
+        <p class="what">讓 AI 把主題做成遊戲，也當 AI 練習場</p>
+        <p class="facts"><span><b>★ 8,029</b> GitHub 星</span><span>MIT：可免費商用；素材授權看各遊戲</span></p>
+        <p class="src">HKUDS/Game-Anything（星數 2026-12-17 查）</p>
+        <p class="why"><b>為什麼是現在</b>雷達上新專案星數第 5 名，也是榜上唯一讓 AI 當學生、遊戲當教室的專案（GitHub 搜尋 API（ai.py radar），2026-12-17）</p>
+      </aside>
+      <!-- subject:end -->
+    
+    
+    
+  </div>
+</header>
+
+<section class="wrap" data-section="demo" id="demo" aria-label="原型：AI 店長養成班"><div class="demo-stage">
+  <h2>AI 店長養成班</h2>
+  <p class="demo-pitch">給老師和學生：先自己顧店，再養一個 AI 店長跟你比。</p>
+  <p class="demo-first" id="demoFirst"><b>先從第 1 步開始</b>：按下面的按鈕，顧完 14 天的店。<b>趕時間？</b>直接到第 2 步，取消「預估來客」後按開始訓練。</p>
+  <div class="demo-grid">
+    <div class="demo-pane" id="gamePane">
+      <h3>1　你先顧店</h3>
+      <p class="demo-hint">每天做三件事：<b>進貨</b>、<b>定價</b>、<b>開店</b>。14 天後賺到 $130 以上就贏，現金變負的就提早關店。</p>
+      <details class="demo-log"><summary>看完整規則</summary><p class="demo-hint"><b>進貨</b>：6 件或 12 件，每件成本 $5，也可以不進。<b>定價</b>：$8、$11 或 $14，不選就是 $11；要先進貨才能定價，價格越高來的客人越少。<b>開店</b>：今天沒賣完的貨明天變舊貨，舊貨再賣不掉就丟掉。每天付房租。</p></details>
+      <div class="mk-head"><b id="mkDay">第 1／14 天</b><span id="mkWx"></span><span id="mkSeed"></span></div>
+      <div class="mk-days" id="mkDays" aria-hidden="true"></div>
+      <div class="mk-shelf"><div class="mk-crates" id="mkCrates" aria-hidden="true"></div><p class="mk-lg" id="mkStock"></p></div>
+      <dl class="mk-stats" id="mkStats">
+        <div class="wide"><dt>預估來客</dt><dd><span id="mkFc">0</span><small>今天大概會來幾位客人（週末多、雨天少，實際會再上下跳）</small></dd></div>
+        <div><dt>目前價格</dt><dd id="mkPr">$11</dd></div>
+        <div><dt>現金</dt><dd id="mkCash">$180</dd></div>
+        <div><dt>今日房租</dt><dd id="mkRent">$29</dd></div>
+      </dl>
+      <div class="mk-act"><span>進貨</span><div><button type="button" data-act="h" id="actH">進 6 件（$30）</button><button type="button" data-act="f" id="actF">進 12 件（$60）</button><p class="mk-note" id="noteOrd"></p></div></div>
+      <div class="mk-act"><span>定價</span><div><button type="button" data-act="d" id="actD">定價 $8</button><button type="button" data-act="p" id="actP">定價 $14</button><p class="mk-note" id="notePri"></p></div></div>
+      <div class="mk-act"><span>開店</span><div><button type="button" class="demo-main" data-act="o" id="actO">開店</button></div></div>
+      <dl class="mk-stats mk-stats2">
+        <div><dt>新貨</dt><dd id="mkFresh">0</dd></div>
+        <div><dt>舊貨</dt><dd id="mkAged">0</dd></div>
+      </dl>
+      <div class="mk-meter"><p id="mkMeterTx">目前賺 $0，目標 $130</p><div class="t" id="mkMeter" style="--ref:86.7%" aria-hidden="true"><i></i></div></div>
+      <p class="mk-last" id="mkLast" role="status" aria-live="polite"></p>
+      <p class="mk-result" id="mkResult" hidden></p>
+      <div class="demo-row"><button type="button" id="mkNew">換一局</button><button type="button" id="mkAgain">重玩這一局</button></div>
+      <details class="demo-log" id="mkLogWrap"><summary>看逐日紀錄</summary><div class="scroll"><table class="cmp" id="mkLog"><thead><tr><th scope="col">天</th><th scope="col">進貨</th><th scope="col">定價</th><th scope="col">賣出</th><th scope="col">丟掉</th><th scope="col">收入</th><th scope="col">現金</th></tr></thead><tbody></tbody></table></div></details>
+    </div>
+    <div class="demo-col">
+      <div class="demo-pane" id="trainPane">
+        <h3>2　養你的 AI 店長</h3>
+        <p class="demo-hint"><dfn>練習</dfn><span class="gloss">（AI 在電腦裡自己顧一整局店，記下每種情況下哪個動作賺得多）</span>越多局，它記得越多。你決定它練幾局、看得到什麼。</p>
+        <div class="tr-f"><label for="selN">練幾局</label>
+          <select id="selN"><option value="3">3 局</option><option value="12">12 局</option><option value="48">48 局</option><option value="192">192 局</option><option value="768" selected>768 局（預設）</option><option value="1536">1536 局</option></select></div>
+        <fieldset class="tr-f"><legend>AI 看得到什麼</legend>
+          <div class="tr-chk" id="feats">
+            <label><input type="checkbox" value="forecast" checked>預估來客</label>
+            <label><input type="checkbox" value="aged" checked>舊貨數</label>
+            <label><input type="checkbox" value="fresh" checked>新貨數</label>
+            <label><input type="checkbox" value="price" checked>目前價格</label>
+            <label><input type="checkbox" value="day" checked>第幾天</label>
+          </div><p class="demo-sub">用預設 768 局，試試只取消「預估來客」。</p></fieldset>
+        <div class="tr-f"><label for="selD">房租難度</label>
+          <select id="selD"><option value="0">0：每天房租 $10</option><option value="1">1：每天房租 $17</option><option value="2">2：每天房租 $23</option><option value="3" selected>3：每天房租 $29（預設）</option><option value="4">4：每天房租 $35</option><option value="5">5：每天房租 $41</option><option value="6">6：每天房租 $49</option></select></div>
+        <div class="demo-row"><button type="button" class="demo-main" id="trainBtn">開始訓練</button></div>
+        <div class="demo-bar" id="trainBar" role="progressbar" aria-label="訓練進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><i></i></div>
+        <p id="trainMsg" role="status" aria-live="polite"></p>
+              </div>
+      <div class="demo-pane" id="examPane">
+        <h3>3　考試</h3>
+        <p class="demo-hint">考題是官方考試用的 64 局，AI 練習時都沒看過。每一局由一個<dfn>種子</dfn><span class="gloss">（一個數字，決定天氣和客人怎麼來；同一個種子就是同樣的一局）</span>決定。贏＝14 天賺到 $130 以上。</p>
+        <p class="demo-sub" id="abNote">這裡練的是其中一組練習局，所以是 41→56；頁首與圖 3 是 5 組的中位數 46→55。</p>
+        <p class="ex-empty" id="exEmpty">還沒有成績。先到第 2 步按「開始訓練」，AI 練完會自動考試。</p>
+        <div id="exOut" hidden>
+          <p class="demo-sub">長條上的細線是 95% 區間：只考 64 局，真正的勝率大約落在這個範圍。</p>
+          <div class="ex" id="exBars"></div>
+          <p class="ex-say" id="exSay"></p>
+        </div>
+        <div class="tk">
+          <h4>帶走</h4>
+          <div class="demo-row"><button type="button" class="demo-main" id="dlModel" disabled>下載 AI 學到的表（model.json）</button><button type="button" id="dlCsv" disabled>下載考試成績試算表（CSV）</button><button type="button" id="cpLink">複製分享網址</button></div>
+          <small>AI 學到的表（model.json）可以丟回官方工具考試（指令在下面的「五分鐘上手」）。CSV 有 64 列（種子、賺多少、贏輸、丟掉幾件；AI、亂玩、貪心各一組）。分享網址記下設定和你玩的那一局，打開就重現。</small>
+          <p id="shareOut" aria-live="polite"></p>
+        </div>
+        <div id="cmpBox" hidden>
+          <h4 class="cmp-h">同一局對照：你 vs AI</h4>
+          <p class="demo-sub" id="cmpMsg"></p>
+          <div id="cmpWrap" hidden>
+            <div class="chart cmp-chart" id="cmpChart"></div>
+            <table class="cmp" id="cmpTable"><thead><tr><th scope="col">天</th><th scope="col">你的現金</th><th scope="col">AI 的現金</th></tr></thead><tbody></tbody></table>
+            <details class="demo-log"><summary>看每天的進貨、定價、賣出、丟掉</summary><table class="cmp det" id="cmpDetail"><thead><tr><th scope="col">天</th><th scope="col">你</th><th scope="col">AI</th></tr></thead><tbody></tbody></table></details>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="demo-not" id="demoNot"><b>原型未做</b>：班級帳號與收集全班成績、官方線上的 22 款遊戲（本頁只有訓練範例 Corner Market）、讓寫程式的 AI 生成新遊戲（要 Claude Code、Codex、Gemini CLI 等的帳號或金鑰，本系列不開帳號，所以沒測）、讓兩個 AI 對打、其他更複雜的訓練方法。</p>
+</div></section>
+
+<section class="wrap how" data-section="how" id="how">
+  <h2>AI 店長靠一張表學顧店：什麼情況、做什麼、賺多少</h2>
+  <p>Game-Anything 是香港大學 HKUDS 實驗室 12 月 6 日開源的工具：你跟 Claude Code、Codex 這類寫程式的 AI 說「我想學 X」，它照一套流程做出瀏覽器遊戲。官方線上有 22 款遊戲，首發的 16 款可以讓 AI 練習，之後社群又加了幾款。人用滑鼠玩，AI 練習時照同一份規則、同一組種子玩。</p>
+  <p>原型用了它三樣東西：專案裡給 AI 練習的小範例 Corner Market 的規則（它不是那 22 款之一）、<dfn>強化學習</dfn><span class="gloss">（讓 AI 反覆試、照得分調整做法）</span>裡最簡單的 <dfn>Q-learning</dfn><span class="gloss">（把「這種情況下做這個動作賺多少」記成一張表）</span>訓練程式、官方考試的 64 局題目。</p>
+  <figure>
+    <svg class="fg" viewBox="0 0 360 524" role="img" aria-label="示意圖：AI 練習的一圈。先看目前的情況（預估來客、新貨、價格），去查那張表，挑出賺最多的動作（進貨、定價、開店），照做後得到賺多少，再把結果寫回表格。下方示意：只看一個數字，表格只有幾行；看五個數字，表格有幾百行。">
+      <rect class="bx you" x="10" y="10" width="270" height="62" rx="10"/><text class="tt" x="24" y="36">情況</text><text class="sub" x="24" y="58">預估來客 8、新貨 0、價格 $11…</text>
+      <path class="ln" d="M145 72V104"/><path class="ln" d="M139 96L145 106L151 96"/><text class="vb" x="156" y="94">去查</text>
+      <rect class="bx core" x="10" y="108" width="270" height="62" rx="10"/><text class="tt" x="24" y="134">那張表</text><text class="sub" x="24" y="156">這種情況下，哪個動作賺最多？</text>
+      <path class="ln" d="M145 170V202"/><path class="ln" d="M139 194L145 204L151 194"/><text class="vb" x="156" y="192">挑最高的</text>
+      <rect class="bx" x="10" y="206" width="270" height="62" rx="10"/><text class="tt" x="24" y="232">動作</text><text class="sub" x="24" y="254">進貨、定價、開店</text>
+      <path class="ln" d="M145 268V300"/><path class="ln" d="M139 292L145 302L151 292"/><text class="vb" x="156" y="290">照做</text>
+      <rect class="bx" x="10" y="304" width="270" height="62" rx="10"/><text class="tt" x="24" y="330">賺多少</text><text class="sub" x="24" y="352">賣出的錢，減成本和房租</text>
+      <path class="lp" d="M280 335H328V139H286"/><path class="lp" d="M294 133L284 139L294 145"/><text class="vb" x="289" y="226">寫回</text><text class="vb" x="289" y="246">表格</text>
+      <text class="tt" x="10" y="404">為什麼多看一個數字，表就變大？</text>
+      <text class="sub" x="10" y="430">只看價格</text>
+      <rect class="cell on" x="10" y="440" width="28" height="18"/><rect class="cell on" x="42" y="440" width="28" height="18"/><rect class="cell on" x="74" y="440" width="28" height="18"/>
+      <text class="sub" x="112" y="455">3 種情況</text>
+      <text class="sub" x="10" y="486">五個數字全看</text>
+      <rect class="cell on" x="10" y="494" width="9" height="9"/><rect class="cell on" x="22" y="494" width="9" height="9"/><rect class="cell on" x="34" y="494" width="9" height="9"/><rect class="cell on" x="46" y="494" width="9" height="9"/><rect class="cell on" x="58" y="494" width="9" height="9"/><rect class="cell on" x="70" y="494" width="9" height="9"/><rect class="cell on" x="82" y="494" width="9" height="9"/><rect class="cell on" x="94" y="494" width="9" height="9"/><rect class="cell on" x="106" y="494" width="9" height="9"/><rect class="cell on" x="118" y="494" width="9" height="9"/><rect class="cell on" x="130" y="494" width="9" height="9"/><rect class="cell on" x="142" y="494" width="9" height="9"/><rect class="cell on" x="154" y="494" width="9" height="9"/><rect class="cell on" x="166" y="494" width="9" height="9"/><rect class="cell on" x="178" y="494" width="9" height="9"/><rect class="cell on" x="190" y="494" width="9" height="9"/><rect class="cell on" x="202" y="494" width="9" height="9"/><rect class="cell on" x="214" y="494" width="9" height="9"/><rect class="cell on" x="226" y="494" width="9" height="9"/><rect class="cell on" x="238" y="494" width="9" height="9"/><rect class="cell on" x="250" y="494" width="9" height="9"/><rect class="cell on" x="262" y="494" width="9" height="9"/><rect class="cell on" x="274" y="494" width="9" height="9"/><rect class="cell on" x="286" y="494" width="9" height="9"/><rect class="cell on" x="298" y="494" width="9" height="9"/><rect class="cell on" x="310" y="494" width="9" height="9"/><rect class="cell on" x="322" y="494" width="9" height="9"/><rect class="cell on" x="334" y="494" width="9" height="9"/><rect class="cell on" x="10" y="506" width="9" height="9"/><rect class="cell on" x="22" y="506" width="9" height="9"/><rect class="cell on" x="34" y="506" width="9" height="9"/><rect class="cell on" x="46" y="506" width="9" height="9"/><rect class="cell on" x="58" y="506" width="9" height="9"/><rect class="cell on" x="70" y="506" width="9" height="9"/><rect class="cell on" x="82" y="506" width="9" height="9"/><rect class="cell on" x="94" y="506" width="9" height="9"/><rect class="cell on" x="106" y="506" width="9" height="9"/><rect class="cell on" x="118" y="506" width="9" height="9"/><rect class="cell on" x="130" y="506" width="9" height="9"/><rect class="cell on" x="142" y="506" width="9" height="9"/><rect class="cell on" x="154" y="506" width="9" height="9"/><rect class="cell on" x="166" y="506" width="9" height="9"/><rect class="cell on" x="178" y="506" width="9" height="9"/><rect class="cell on" x="190" y="506" width="9" height="9"/><rect class="cell on" x="202" y="506" width="9" height="9"/><rect class="cell on" x="214" y="506" width="9" height="9"/><rect class="cell on" x="226" y="506" width="9" height="9"/><rect class="cell on" x="238" y="506" width="9" height="9"/><rect class="cell on" x="250" y="506" width="9" height="9"/><rect class="cell on" x="262" y="506" width="9" height="9"/><rect class="cell on" x="274" y="506" width="9" height="9"/><rect class="cell on" x="286" y="506" width="9" height="9"/><rect class="cell on" x="298" y="506" width="9" height="9"/><rect class="cell on" x="310" y="506" width="9" height="9"/><rect class="cell on" x="322" y="506" width="9" height="9"/><rect class="cell on" x="334" y="506" width="9" height="9"/>
+      <text class="sub" x="110" y="486">練 768 局後約 338 種情況</text>
+    </svg>
+    <figcaption>示意圖：AI 不斷重複這一圈。表格每一行是一種情況，看的數字越多，行數越多，要練越久。</figcaption>
+  </figure>
+  <p class="pull">AI 學會的不是答案，而是一張「看到這種情況就這樣做」的表。</p>
+</section>
+
+<section class="wrap" data-section="findings" id="findings">
+  <h2>看得越多不一定越好，要看練了多少</h2>
+  <div class="finding"><figure>
+    <div class="chart" id="chart1"><p class="pn" id="chart1Msg">資料產生中…</p></div>
+    <figcaption id="cap1">圖表資料載入中。</figcaption>
+  </figure><div><h3 id="h3a">練得越多，AI 在沒見過的 64 局贏得越多</h3></div></div>
+  <div class="finding"><figure>
+    <div class="chart" id="chart2"><p class="pn">資料產生中…</p></div>
+    <figcaption id="cap2">圖表資料載入中。</figcaption>
+  </figure><div><h3 id="h3b">練 768 局時，拿掉任何一個數字（除了「新貨數」）都比全看考得好</h3></div></div>
+</section>
+
+<section class="wrap caution" data-section="caution" id="caution">
+  <h2>要注意</h2>
+  <ul>
+    <li>這是最簡單的強化學習（一張查表），只會這一款顧店遊戲，遇到沒見過的情況就用平均值猜。</li>
+    <li>Game-Anything 的招牌功能「讓寫程式的 AI 把任何主題做成遊戲」要有 Claude Code、Codex、Gemini CLI 等的帳號或金鑰；本系列不開帳號、不用金鑰，所以沒測。</li>
+    <li>官方說明文件的「1536 局贏 89%」跟本頁是同樣的設定，只是取 5 組不同的練習局再平均；本頁取 5 組不重疊的練習局看中位數（60／64）。同一組練習局兩邊都是 60 勝。</li>
+  </ul>
+</section>
+
+<section class="wrap gaps" data-section="gaps" id="gaps">
+  <h2>離真正的產品還差什麼</h2>
+  <ul>
+    <li>要有老師版：一鍵開班、收全班的設定和分數，投影出全班的學習曲線</li>
+    <li>要支援更多款遊戲，最好能接 Game-Anything 新生成的遊戲</li>
+    <li>要有引導式學習單：每一步停下來讓學生先預測再看結果</li>
+  </ul>
+</section>
+
+<section class="wrap" data-section="ideas" id="ideas">
+  <h2>你可以拿它做什麼</h2>
+  <div class="idea"><h3>AI 素養課的老師版<span class="effort">一個月</span></h3><p>老師開一個班級代碼，學生各自養 AI 店長、交出設定和考試分數，投影幕即時畫出全班的學習曲線，讓學生自己發現「看越多不一定越好」。</p><p class="pn">學校按班級訂閱，或做成免費教材吸引老師用 Game-Anything 做更多課</p></div>
+  <div class="idea"><h3>任何 Game-Anything 遊戲的訓練面板<span class="effort">一個週末</span></h3><p>讀遊戲的設定檔，自動長出「AI 看得到什麼」的勾選框，Game-Anything 新做的遊戲也能馬上讓學生養 AI、考試。</p><p class="pn">開源貢獻回 Game-Anything，提高能見度</p></div>
+  <div class="idea"><h3>「看越多越好嗎」互動講義<span class="effort">一個週末</span></h3><p>把本頁「拿掉一個數字再比」做成 15 分鐘的課堂活動：學生先預測拿掉哪個數字 AI 會變強或變弱，再各自訓練驗證，最後全班對答案。</p><p class="pn">免費教材，帶流量給付費的老師版</p></div>
+</section>
+
+<section class="wrap deep" id="deep" aria-label="深入">
+  <h2>想深入再展開</h2>
+  <details data-section="research" id="research"><summary><b>調查紀錄</b><span>為什麼做這個、9 個來源、三個構想</span></summary><div class="body">
+    <p><b>為什麼做這個</b>：老師在 AI4K12 群組找「不太需要寫程式」的強化學習教材；回覆推薦了不插電活動、Snap! 積木做的教材（SnAIp）、要寫程式的教學，以及免寫程式的格子世界模擬器（Imaginary.org、CMU TDDemo）（<a href="https://lists.aaai.org/ai4k12/msg/21530984/">來源</a>）——但沒有經營小店這種數字決策、能跟 AI 比同一局、模型帶得走的。首爾的老師做 AI 素養課，第一課也是「養一個小 AI」（<a href="https://github.com/HKUDS/Game-Anything/issues/64">來源</a>）。</p>
+    <p>動工前先上網找：誰需要、現在怎麼做。9 個來源（3 個 GitHub issue、1 個老師郵件群組、3 個現有教材、1 篇論文、官方基準），三個構想（AI 店長養成班、難度調音台、冠軍挑戰賽）與評分表，完整紀錄在 <a href="lab/research/prototype.md">lab/research/prototype.md</a>。</p>
+    <ol class="src">
+      <li><b>E1</b>（issue，2026-12-10）<a href="https://github.com/HKUDS/Game-Anything/issues/30">What's the actual use case for Game-Anything?</a>：維護者說回饋多來自中小學老師和家長；發問者認為能自己設計實驗、看結果的互動模擬比一般練習多一層價值</li>
+      <li><b>E2</b>（issue，2026-12-15）<a href="https://github.com/HKUDS/Game-Anything/issues/64">Banjuki's Alley — AI literacy game for classrooms</a>：首爾教育者做 AI 素養課遊戲，第一部就是讓學生養一個小 AI、看它怎麼從資料學</li>
+      <li><b>E3</b>（issue，2026-12-07）<a href="https://github.com/HKUDS/Game-Anything/issues/4">遊戲與學習會不會分心</a>：維護者說 agent 對戰的學習點是設計策略、看輸贏、分析原因、再調演算法</li>
+      <li><b>E4</b>（討論區，2022-12-20）<a href="https://lists.aaai.org/ai4k12/msg/21530984/">[AI4K12] reinforcement learning resource for kids?</a>：老師在 AI4K12 群組找「不太需要寫程式」的強化學習教材；回覆推薦了不插電活動、Snap! 積木做的教材（SnAIp）、要寫程式的教學，以及免寫程式的格子世界模擬器（Imaginary.org、CMU TDDemo）——但沒有經營小店這種數字決策、能跟 AI 比同一局、模型帶得走的。</li>
+      <li><b>E5</b>（現有教材，2024-05-24）<a href="https://ai4k12.org/introduction-to-q-learning-in-python/">Introduction to Q learning in Python</a>：現成的高中 Q-learning 課是 Jupyter 筆記本，要先會變數、迴圈和函式</li>
+      <li><b>E6</b>（現有教材，2026-12-17 讀取）<a href="https://cs.stanford.edu/people/karpathy/reinforcejs/gridworld_td.html">REINFORCEjs Gridworld TD</a>：抽象的格子世界，參數要改程式碼，結果帶不走</li>
+      <li><b>E7</b>（論文，2022-07-18）<a href="https://arxiv.org/abs/2207.08974">ARtonomous</a>：實體機器人教材貴又占空間，虛擬環境讓國中生也能用強化學習訓練車子</li>
+      <li><b>E8</b>（現有教材，2026-12-17 讀）<a href="https://huggingface.co/learn/deep-rl-course/unit0/introduction">Hugging Face Deep RL Course</a>：最完整的免費強化學習課，但要 Python、Colab 和帳號</li>
+      <li><b>E9</b>（官方基準，2026-12-17 讀）<a href="https://github.com/HKUDS/Game-Anything/blob/main/harness/agent-api/baselines/README.md">Arena baselines README</a>：在沒看過的 64 個任務考試，Q-learning 64.1%、隨機 3.1%</li>
+    </ol>
+  </div></details>
+  <details data-section="run" id="run"><summary><b>實測紀錄</b><span>沙盒環境、官方基準重跑、瀏覽器版跟官方訓練程式對答案</span></summary><div class="body">
+    <p>2026-12-17 在 Colima 沙盒（4 核、5 GB、無 GPU 的隔離容器，Node 26.15、Python 3.12.3，Game-Anything commit 0e13dda）裡實際執行。腳本與原始輸出在 <a href="https://github.com/risibility0822/ai-explorer/tree/main/ep-005-game-anything/lab">lab/ 資料夾</a>，clone 下來就能重跑。</p>
+    <ul>
+      <li>官方基準重跑（768 局、<code>--features forecast:2,aged:2,fresh:3,price:3,day:7</code>、heldout 64 局）：隨機 2/64、貪心 0/64、Q-learning 41/64，跟官方說明文件的 3.1%、0%、64.1% 一致。</li>
+      <li>瀏覽器版的 <code>engine.js</code>：規則與 kernel 逐字複製自官方，訓練器照 <code>train.py</code> 逐行改寫；下面是它跟官方 Python 版對答案的結果（讀自 <a href="lab/out/parity.json">lab/out/parity.json</a>）。</li>
+      <li>圖 2、圖 3 是在同一個容器裡用本頁的 <code>engine.js</code> 跑的，1536 局訓練約 <span id="msTrain">45</span> 毫秒；原始數字在 <a href="lab/out/curve.json">lab/out/curve.json</a>。</li>
+    </ul>
+    <div id="parityBox"><p class="pn">資料產生中…</p></div>
+    <p class="pn">「亂玩」在瀏覽器版是 0 局、官方版 2 局：兩邊的亂數產生方式不同（見 <code>engine.js</code> 檔頭說明），其餘兩個策略逐局一致。其他檔案見 <a href="lab/README.md">lab/README.md</a>、<a href="lab/sandbox.log">lab/sandbox.log</a>。</p>
+  </div></details>
+  <details data-section="start" id="start"><summary><b>五分鐘上手</b><span>自己下載官方專案，訓練並考試的指令</span></summary><div class="body">
+    <p>這些指令在 2026-12-17 於沙盒容器裡實際跑過。第三方程式只在容器裡跑，不要直接在放了私人金鑰的電腦上執行。把本頁下載的 <code>model.json</code> 放進同一個資料夾，也可以直接丟給最後一個指令考試。</p>
+    <div class="codehead"><span>需要 Node 與 Python 3</span><button type="button" class="copybtn" data-copy="c1">複製</button></div>
+    <pre id="c1">git clone https://github.com/HKUDS/Game-Anything &amp;&amp; cd Game-Anything &amp;&amp; npm ci --ignore-scripts
+market=harness/agent-api/examples/market
+python3 -B harness/agent-api/baselines/train.py &quot;$market&quot; --out model.json --n 768 \
+  --features forecast:2,aged:2,fresh:3,price:3,day:7
+GA_BASELINE_MODEL=model.json node harness/cli/ga.mjs arena &quot;$market&quot; --split heldout --n 64 \
+  --policies harness/agent-api/baselines/random-policy.py,harness/agent-api/baselines/greedy.py,harness/agent-api/baselines/q-learning.py</pre>
+  </div></details>
+  <details data-section="limits" id="limits"><summary><b>授權、限制與替代品</b><span>MIT 可商用；跟其他教材比，多了跟自己比、沒見過的考試和帶得走的表，但只有一款遊戲</span></summary><div class="body">
+    <p>程式是 MIT（<a href="https://github.com/HKUDS/Game-Anything/blob/0e13dda66d07930737231707b5ca2a9b7841c6f1/LICENSE">LICENSE 原文</a>），可免費商用；部分遊戲資料夾另有 LICENSE 與第三方素材聲明（例如 wreck-it 的 THIRD_PARTY_NOTICES），用別款遊戲前先看那個資料夾。</p>
+    <div class="scroll"><table class="stack"><thead><tr><th>教材</th><th>要先有什麼</th><th>適合誰</th></tr></thead><tbody>
+      <tr><td><a href="https://cs.stanford.edu/people/karpathy/reinforcejs/gridworld_td.html">REINFORCEjs</a></td><td>瀏覽器；要改程式碼才能調參數；抽象的格子世界</td><td>想看格子世界怎麼學的人</td></tr>
+      <tr><td><a href="https://www.cs.cmu.edu/~dst/TDDemo/">CMU TDDemo</a>（Touretzky 在<a href="https://lists.aaai.org/ai4k12/msg/21532418/">這則回覆</a>推薦）</td><td>瀏覽器、不用寫程式；抽象的格子世界，不能跟自己比</td><td>想調參數看格子世界變化的人</td></tr>
+      <tr><td><a href="https://imaginary.github.io/reinforcement-learning-2/index.html?lang=en">Imaginary.org 的線上強化學習模擬器</a>（Andreas Matt 在<a href="https://lists.aaai.org/ai4k12/msg/21532339/">這則回覆</a>推薦）</td><td>瀏覽器、不用寫程式；抽象的格子世界，不能跟自己比</td><td>想在課堂展示格子世界的老師</td></tr>
+      <tr><td>SnAIp（<a href="https://lists.aaai.org/ai4k12/msg/21531780/">AI4K12 回覆推薦</a>）</td><td>Snap! 積木，要會拖積木寫程式</td><td>國中以上</td></tr>
+      <tr><td><a href="https://huggingface.co/learn/deep-rl-course/unit0/introduction">Hugging Face Deep RL Course</a></td><td>Python、Colab、帳號</td><td>想完整學強化學習的人</td></tr>
+      <tr><td><a href="https://ai4k12.org/introduction-to-q-learning-in-python/">AI4K12 收錄的 Q-learning 課</a></td><td>Jupyter、基本程式（變數、迴圈、函式）</td><td>高中程式課</td></tr>
+      <tr><td>AI 店長養成班（本集原型）</td><td>只要瀏覽器；數字經營決策、同一局跟自己比、64 局沒見過的考試、AI 學到的表帶得走（官方工具讀得懂），但只有一款遊戲</td><td>想先玩懂「AI 怎麼學」的老師和學生</td></tr>
+    </tbody></table></div>
+  </div></details>
+  <details data-section="more" id="more"><summary><b>延伸探索與跨集組合</b><span>官方線上玩 22 款遊戲；跟第 002、004 集的關係</span></summary><div class="body">
+    <ul>
+      <li><a href="https://github.com/HKUDS/Game-Anything#games-already-on-gamehub">官方線上的 22 款遊戲</a>：可以直接玩。</li>
+      <li>Agent 訓練文件：官方專案的 <code>harness/agent-api/docs/RL_STANDARD.md</code>。</li>
+      <li><a href="../ep-002-sprite-stacking/">第 002 集 sprite-stacking</a>：另一個讓 coding agent 做遊戲素材的 skill。</li>
+      <li><a href="../ep-004-agentic-attacks/">第 004 集</a>：AI agent 的另一面：攻擊。</li>
+    </ul>
+  </div></details>
+  <details data-section="sources" id="sources"><summary><b>來源</b><span>19 筆，數字都標了取得日期</span></summary><div class="body"><ol class="src">
+    <li><a href="https://github.com/HKUDS/Game-Anything">HKUDS/Game-Anything</a>：MIT、星數 8,029（2026-12-17，GitHub API）</li>
+    <li><a href="https://api.github.com/repos/HKUDS/Game-Anything">GitHub API：專案資料</a>：建立於 2026-12-06（2026-12-17 讀）</li>
+    <li><a href="https://github.com/HKUDS/Game-Anything/blob/0e13dda66d07930737231707b5ca2a9b7841c6f1/LICENSE">LICENSE 原文</a>：MIT，commit 0e13dda（2026-12-17 讀）</li>
+    <li><a href="https://github.com/HKUDS/Game-Anything/releases/tag/v0.1.3">v0.1.3 發行頁</a>：發布於 2026-12-14</li>
+    <li><a href="https://github.com/HKUDS/Game-Anything/blob/main/harness/agent-api/baselines/README.md">官方基準 README</a>（2026-12-17 讀）</li>
+    <li><a href="https://github.com/HKUDS/Game-Anything/blob/0e13dda66d07930737231707b5ca2a9b7841c6f1/assets/readme/build-learning-curve.mjs">官方學習曲線腳本（build-learning-curve.mjs）</a>：「1536 局贏 89%」的取樣方式（commit 0e13dda）</li>
+    <li><a href="https://github.com/HKUDS/Game-Anything/issues/30">Issue #30：What's the actual use case</a>（2026-12-10）</li>
+    <li><a href="https://github.com/HKUDS/Game-Anything/issues/64">Issue #64：Banjuki's Alley</a>（2026-12-15）</li>
+    <li><a href="https://github.com/HKUDS/Game-Anything/issues/4">Issue #4：遊戲與學習會不會分心</a>（2026-12-07）</li>
+    <li><a href="https://lists.aaai.org/ai4k12/msg/21530984/">AI4K12 郵件群組：reinforcement learning resource for kids?（原始提問）</a>（2022-12-20）</li>
+    <li><a href="https://lists.aaai.org/ai4k12/msg/21532418/">AI4K12 郵件群組：同一串裡推薦 CMU TDDemo 的回覆</a></li>
+    <li><a href="https://www.cs.cmu.edu/~dst/TDDemo/">CMU TDDemo</a>（2026-12-17 讀）</li>
+    <li><a href="https://lists.aaai.org/ai4k12/msg/21532339/">AI4K12 郵件群組：推薦 Imaginary.org 的回覆</a></li>
+    <li><a href="https://lists.aaai.org/ai4k12/msg/21531780/">AI4K12 郵件群組：推薦 SnAIp 的回覆</a></li>
+    <li><a href="https://imaginary.github.io/reinforcement-learning-2/index.html?lang=en">Imaginary.org：Reinforcement Learning 2</a>（2026-12-17 讀）</li>
+    <li><a href="https://ai4k12.org/introduction-to-q-learning-in-python/">Introduction to Q learning in Python</a>（2024-05-24）</li>
+    <li><a href="https://cs.stanford.edu/people/karpathy/reinforcejs/gridworld_td.html">REINFORCEjs Gridworld TD</a>（2026-12-17 讀取）</li>
+    <li><a href="https://arxiv.org/abs/2207.08974">ARtonomous（arXiv 2207.08974）</a>（2022-07-18）</li>
+    <li><a href="https://huggingface.co/learn/deep-rl-course/unit0/introduction">Hugging Face Deep RL Course</a>（2026-12-17 讀）</li>
+    <li>配色：參考 <a href="https://slidehelper.com">SlideHelper</a> 配色第 9 組</li>
+  </ol></div></details>
+</section>
+
+<footer class="wrap">
+  <p class="folio"><span><i>005</i>AI 探索誌｜Game-Anything</span><span>每集打開一個黑盒子</span></p>
+  <p>本集由 Claude 自動選題、研究、實作，製作於 2026-12-17。</p>
+  <p><a href="https://github.com/risibility0822/ai-explorer/edit/main/feedback.md">幫這集評分或許願（feedback.md）</a>　<a href="../">回到AI 探索誌首頁</a></p>
+</footer>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+<script>
+{
+// 共用小工具：複製按鈕、網址帶 # 時自動展開收合區
+document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{
+  const t=document.getElementById(b.dataset.copy);if(!t)return;
+  try{await navigator.clipboard.writeText(t.textContent);b.textContent="已複製"}catch(e){b.textContent="請手動選取"}
+  setTimeout(()=>b.textContent="複製",1600)}));
+const openHash=()=>{const d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==="DETAILS")d.open=true};
+addEventListener("hashchange",openHash);openHash();
+}
+</script>
+</body>
+</html>

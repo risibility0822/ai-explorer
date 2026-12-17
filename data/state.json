@@ -1,22 +1,25 @@
 {
- "episodeCount": 4,
+ "episodeCount": 5,
  "domainCounts": {
   "模型": 1,
   "寫程式的 AI": 1,
   "語音・影像・影片": 1,
-  "評測與安全": 1
+  "評測與安全": 1,
+  "Agent 與框架": 1
  },
  "recentDomains": [
   "模型",
   "寫程式的 AI",
   "語音・影像・影片",
-  "評測與安全"
+  "評測與安全",
+  "Agent 與框架"
  ],
  "covered": [
   "https://github.com/run-llama/liteparse",
   "https://github.com/danielwh2/sprite-stacking",
   "https://github.com/n4ze3m/tiny-voca",
-  "https://github.com/ThreatDefence/agentic-attack-detections"
+  "https://github.com/ThreatDefence/agentic-attack-detections",
+  "https://github.com/HKUDS/Game-Anything"
  ],
  "pool": [
   {
@@ -60,11 +63,23 @@
    "url": "https://github.com/anomalyco/tear",
    "domain": "寫程式的 AI",
    "why": "給 coding agent 用的確定性模擬與模型測試（MIT，2026-12-10）；要 Bun 與原生 CLI，可在沙盒跑 tear init shop --plant-bug"
+  },
+  {
+   "name": "EL4CTEO/fast-anything",
+   "url": "https://github.com/EL4CTEO/fast-anything",
+   "domain": "寫程式的 AI",
+   "why": "把慢指令 profile 後在私有副本試改、量出省下的時間（MIT／Apache-2.0，7.7k 星）；改程式要 coding agent，需找不用金鑰的角度"
+  },
+  {
+   "name": "Nanbeige/Nanbeige4.3-3B",
+   "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+   "domain": "模型",
+   "why": "2026-12-08 的 3B 文字模型（Apache-2.0），量化後可在沙盒 CPU 跑，適合做推論引擎速度對照"
   }
  ],
  "wishes": [],
  "feedback": {},
- "lastRunAt": "2026-12-16T10:08:46+08:00",
+ "lastRunAt": "2026-12-17T09:49:02+08:00",
  "nextHint": "下一集：換到推論與基礎設施，看一個新的推論引擎在 4 核 CPU 上到底能快多少。",
  "starNotes": []
 }

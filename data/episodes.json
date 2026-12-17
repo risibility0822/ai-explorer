@@ -257,5 +257,65 @@
   "lab": "ep-004-agentic-attacks/lab",
   "thumb": "ep-004-agentic-attacks/og.jpg",
   "createdAt": "2026-12-16T09:51:21+08:00"
+ },
+ {
+  "no": 5,
+  "id": "ep-005",
+  "date": "2026-12-17",
+  "title": "AI 店長看得越多，不一定考得越好：在瀏覽器裡自己養一個（Game-Anything）",
+  "oneliner": "Game-Anything 把學習主題做成瀏覽器遊戲，同一份規則也給 AI 練習。我們把它的顧店訓練範例和 Q-learning 搬進瀏覽器：先自己顧店，再養 AI、在 64 局沒見過的任務考試。練 768 局時，五個數字全看贏 46 局，拿掉「預估來客」反而贏 55 局。",
+  "domain": "Agent 與框架",
+  "format": "單品",
+  "tier": "新星",
+  "lens": "好玩",
+  "resources": [
+   {
+    "name": "HKUDS/Game-Anything",
+    "url": "https://github.com/HKUDS/Game-Anything",
+    "license": "MIT",
+    "stars": "8,029（2026-12-17）",
+    "lang": "JavaScript／Python",
+    "role": "main",
+    "title": "Game-Anything",
+    "what": "讓 AI 把主題做成遊戲，也當 AI 練習場",
+    "commercial": "可免費商用；素材授權看各遊戲"
+   }
+  ],
+  "demo": "原型「AI 店長養成班」：先自己經營 Corner Market 14 天，再設定 AI 練幾局、看得到哪些數字，瀏覽器背景訓練表格式 Q-learning，在 64 局沒見過的任務考試並跟隨機、貪心比；帶走官方 ga arena 讀得懂的 model.json、考試 CSV 和分享網址。",
+  "highlights": [
+   "瀏覽器版訓練跟官方 train.py 逐格相同（332 種情況、差異 0）；匯出的 model.json 丟回官方 arena，64 局考題一樣贏 41 局",
+   "學習曲線：練 3 局、12 局全輸，192 局中位數 23 勝，768 局 46 勝，1536 局 60 勝；同樣考題亂玩 0–2 勝",
+   "練 768 局時，拿掉「新貨數」以外任何一個數字都比全看考得好（全看 46 勝、拿掉預估來客 55 勝）；練到 1536 局全看才追上（60 勝）"
+  ],
+  "tags": [
+   "AI agent",
+   "強化學習",
+   "教育遊戲",
+   "Q-learning",
+   "MIT"
+  ],
+  "trend": {
+   "kind": "dev",
+   "topic": "GitHub 近 30 天漲最快的 AI 新專案",
+   "source": "GitHub 搜尋 API（ai.py radar）",
+   "url": "https://github.com/HKUDS/Game-Anything",
+   "date": "2026-12-17",
+   "traffic": "8,029 星（建立 11 天）",
+   "why": "雷達上新專案星數第 5 名，也是榜上唯一讓 AI 當學生、遊戲當教室的專案"
+  },
+  "novelty": {
+   "kind": "new-project",
+   "date": "2026-12-06",
+   "evidence": "https://api.github.com/repos/HKUDS/Game-Anything（created_at 2026-12-06T05:12:35Z；v0.1.3 發布於 2026-12-14，最後 commit 2026-12-16）",
+   "why": "12 月 6 日才開的 repo，11 天 8 千星、207 個 commit、25 位貢獻者，已有 22 款遊戲"
+  },
+  "prototype": {
+   "name": "AI 店長養成班",
+   "pitch": "給老師和學生：先自己顧店，再養一個 AI 店長跟你比"
+  },
+  "path": "ep-005-game-anything/",
+  "lab": "ep-005-game-anything/lab",
+  "thumb": "ep-005-game-anything/og.jpg",
+  "createdAt": "2026-12-17T09:49:02+08:00"
  }
 ]
