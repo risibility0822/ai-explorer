@@ -1,0 +1,6 @@
+77,78c77,78
+< cpu=$(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2 | sed 's/^ //')
+< flags=" $(grep -m1 '^flags' /proc/cpuinfo | cut -d: -f2) "
+---
+> cpu=$({ grep -m1 'model name' /proc/cpuinfo || true; } | cut -d: -f2 | sed 's/^ //')
+> flags=" $({ grep -m1 '^flags' /proc/cpuinfo || true; } | cut -d: -f2) "

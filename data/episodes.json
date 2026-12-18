@@ -317,5 +317,77 @@
   "lab": "ep-005-game-anything/lab",
   "thumb": "ep-005-game-anything/og.jpg",
   "createdAt": "2026-12-17T09:49:02+08:00"
+ },
+ {
+  "no": 6,
+  "id": "ep-006",
+  "date": "2026-12-18",
+  "title": "沒 GPU 跑 AI：Xeon、Zen 4 伺服器比原版快 3 倍多，ARM 只多 3–6%（openset-llm）",
+  "oneliner": "openset-llm 改寫了 PrismML 原版的 CPU 程式，讓三值模型在沒有顯示卡的主機上跑得更快：官方在 AVX-512 量到快 3.3–3.7 倍，ARM 容器實測只快 3–6%。貼上 lscpu，「CPU 試跑單」告訴你走哪條路。",
+  "domain": "推論與基礎設施",
+  "format": "組合技",
+  "tier": "新星",
+  "lens": "商業潛力",
+  "resources": [
+   {
+    "name": "opensetlabs/openset-llm",
+    "url": "https://github.com/opensetlabs/openset-llm",
+    "license": "MIT",
+    "stars": "1.9k（2026-12-18）",
+    "lang": "C++",
+    "role": "main",
+    "title": "openset-llm",
+    "what": "讓三值模型在純 CPU 上跑更快的引擎",
+    "commercial": "程式與模型都可免費商用"
+   },
+   {
+    "name": "prism-ml/Ternary-Bonsai-2-4B-gguf",
+    "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2-4B-gguf",
+    "license": "Apache-2.0",
+    "stars": "—",
+    "lang": "GGUF",
+    "role": "support",
+    "title": "Ternary Bonsai 2",
+    "what": "權重只有 −1、0、+1 的小模型"
+   },
+   {
+    "name": "PrismML-Eng/llama.cpp",
+    "url": "https://github.com/PrismML-Eng/llama.cpp",
+    "license": "MIT",
+    "stars": "1.2k（2026-12-18）",
+    "lang": "C++",
+    "role": "support",
+    "title": "PrismML llama.cpp",
+    "what": "能讀三值格式的 llama.cpp 分支"
+   }
+  ],
+  "demo": "CPU 試跑單：貼上 lscpu（或 /proc/cpuinfo）的輸出，照 install.sh 的規則判斷加速路徑、哪些模型放得下、建議的執行緒數，列出最像你的機器實測速度，帶走安裝指令與量測回報。",
+  "highlights": [
+   "官方 27B 每秒 15–21 字；獨立評測在同樣有 AVX-512 的雲主機只量到 5–7 字",
+   "同樣比 PrismML 原版：官方在 AVX-512 快 3.3–3.7 倍，ARM 實測只快 3–6%，推測解碼反而慢 14%",
+   "4 核容器開 8 條執行緒少了 43%；有 SMT 的雲主機結果不一定，要自己量"
+  ],
+  "tags": [
+   "CPU 推論",
+   "三值模型",
+   "llama.cpp",
+   "效能",
+   "自架"
+  ],
+  "novelty": {
+   "kind": "new-project",
+   "date": "2026-11-13",
+   "evidence": "https://api.github.com/repos/opensetlabs/openset-llm",
+   "why": "11 月中才開源的純 CPU 推論引擎，12-09 剛發 0.3.8 加入 9B／4B／2B",
+   "version": "v0.3.8"
+  },
+  "prototype": {
+   "name": "CPU 試跑單",
+   "pitch": "貼上 lscpu，先知道走哪條路、選哪個模型、多快"
+  },
+  "path": "ep-006-openset-llm/",
+  "lab": "ep-006-openset-llm/lab",
+  "thumb": "ep-006-openset-llm/og.jpg",
+  "createdAt": "2026-12-18T10:34:40+08:00"
  }
 ]

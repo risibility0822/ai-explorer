@@ -1,0 +1,15 @@
+{"id": "icelake", "kind": "fast", "text": "AVX-512 VNNI + VBMI: full fast path"}
+{"id": "zen4", "kind": "fast", "text": "AVX-512 VNNI + VBMI: full fast path"}
+{"id": "cascadelake", "kind": "partial", "text": "AVX-512 VNNI without VBMI: partial fast path (slower than the full one)"}
+{"id": "skylakex", "kind": "avx2", "text": "AVX-512 without VNNI: the 256-bit kernels (not measured on this CPU class)"}
+{"id": "alderlake", "kind": "avx2", "text": "AVX2 + AVX-VNNI, no AVX-512: the 256-bit kernels (checked under an emulated CPU of this kind; not measured on one yet)"}
+{"id": "zen3", "kind": "avx2", "text": "AVX2, no AVX-512: the 256-bit kernels (0.7x of the AVX-512 path's plain decoding speed on an Ice Lake server with AVX-512 disabled)"}
+{"id": "n100", "kind": "avx2", "text": "AVX2 + AVX-VNNI, no AVX-512: the 256-bit kernels (checked under an emulated CPU of this kind; not measured on one yet)"}
+{"id": "avx2nofma", "kind": "fallback", "text": "AVX2 without FMA: the fork's own ternary kernel. It will run, slowly"}
+{"id": "sandybridge", "kind": "fallback", "text": "no AVX2: the generic kernel. It will run, slowly"}
+{"id": "avx512f_only", "kind": "fallback", "text": "no AVX2: the generic kernel. It will run, slowly"}
+{"id": "amd64", "kind": "avx2", "text": "AVX2, no AVX-512: the 256-bit kernels (0.7x of the AVX-512 path's plain decoding speed on an Ice Lake server with AVX-512 disabled)"}
+{"id": "graviton", "kind": "fallback", "text": "ARM: builds and runs on the fork's own kernel; not yet tuned or measured"}
+{"id": "arm64", "kind": "fallback", "text": "ARM: builds and runs on the fork's own kernel; not yet tuned or measured"}
+{"id": "riscv", "kind": "unsupported", "text": "riscv64 is not supported"}
+{"id": "subword", "kind": "fallback", "text": "no AVX2: the generic kernel. It will run, slowly"}

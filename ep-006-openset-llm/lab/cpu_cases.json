@@ -1,0 +1,17 @@
+[
+ {"id":"icelake","arch":"x86_64","flags":"fpu sse sse2 avx avx2 fma f16c avx512f avx512dq avx512cd avx512bw avx512vl avx512_vnni avx512vbmi avx512_vbmi2 avx512_bitalg"},
+ {"id":"zen4","arch":"x86_64","flags":"fpu sse avx avx2 fma f16c avx512f avx512dq avx512bw avx512vl avx512vbmi avx512_vnni avx512_bf16"},
+ {"id":"cascadelake","arch":"x86_64","flags":"fpu sse avx avx2 fma f16c avx512f avx512dq avx512cd avx512bw avx512vl avx512_vnni"},
+ {"id":"skylakex","arch":"x86_64","flags":"fpu sse avx avx2 fma f16c avx512f avx512dq avx512cd avx512bw avx512vl"},
+ {"id":"alderlake","arch":"x86_64","flags":"fpu sse avx avx2 fma f16c avx_vnni bmi2"},
+ {"id":"zen3","arch":"x86_64","flags":"fpu sse avx avx2 fma f16c bmi2"},
+ {"id":"n100","arch":"x86_64","flags":"fpu sse avx avx2 fma f16c avx_vnni bmi2"},
+ {"id":"avx2nofma","arch":"x86_64","flags":"fpu sse avx avx2"},
+ {"id":"sandybridge","arch":"x86_64","flags":"fpu sse sse2 avx"},
+ {"id":"avx512f_only","arch":"x86_64","flags":"fpu sse avx avx512f avx512bw"},
+ {"id":"amd64","arch":"amd64","flags":"fpu avx avx2 fma f16c"},
+ {"id":"graviton","arch":"aarch64","flags":""},
+ {"id":"arm64","arch":"arm64","flags":""},
+ {"id":"riscv","arch":"riscv64","flags":""},
+ {"id":"subword","arch":"x86_64","flags":"avx2x fmax f16cx avx512fx"}
+]

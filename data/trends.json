@@ -1,155 +1,166 @@
 {
- "updatedAt": "2026-12-17T08:31:09+08:00",
+ "updatedAt": "2026-12-18T08:31:55+08:00",
  "public": {
   "TW": {
    "source": {
     "name": "Google Trends 台灣每日熱搜",
     "url": "https://trends.google.com/trending?geo=TW",
-    "fetchedAt": "2026-12-17T08:31:09+08:00",
+    "fetchedAt": "2026-12-18T08:31:55+08:00",
     "via": "RSS"
    },
    "items": [
     {
-     "title": "台灣網紅ivan chang與李寶珠穿藏服拍寫真爭議的道歉聲明與最新後續",
+     "title": "gemini",
      "traffic": "2000+",
-     "pubDate": "Wed, 16 Dec 2026 16:00:00 -0800",
+     "pubDate": "Thu, 17 Dec 2026 15:20:00 -0800",
      "news": [
       {
-       "title": "台網紅拍藏服寫真遭轟「文化挪用」！捐款道歉止不住血 網酸：最不痛不癢的反省",
-       "url": "https://tw.news.yahoo.com/%E5%8F%B0%E7%B6%B2%E7%B4%85%E6%8B%8D%E8%97%8F%E6%9C%8D%E5%AF%AB%E7%9C%9F%E9%81%AD%E8%BD%9F-%E6%96%87%E5%8C%96%E6%8C%AA%E7%94%A8-%E6%8D%90%E6%AC%BE%E9%81%93%E6%AD%89%E6%AD%A2%E4%B8%8D%E4%BD%8F%E8%A1%80-%E7%B6%B2%E9%85%B8-%E6%9C%80%E4%B8%8D%E7%97%9B%E4%B8%8D%E7%99%A2%E7%9A%84%E5%8F%8D%E7%9C%81-075200262.html",
-       "source": "Yahoo新聞"
+       "title": "Advancing frontier cyber defense with Gemini Titanium",
+       "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+       "source": "blog.google"
       },
       {
-       "title": "赴中國拍藏服寫真遭轟文化挪用！台灣網紅深夜二度道歉「捐款無法抵銷傷害」",
-       "url": "https://ent.ltn.com.tw/news/breakingnews/5675131",
-       "source": "自由娛樂"
+       "title": "Gemini Titanium: Frontier AI for Penetration Testing",
+       "url": "https://www.wiz.io/blog/gemini-titanium-offensive-security-wiz",
+       "source": "wiz.io"
       }
      ],
      "n": 2000,
      "stock": false
     },
     {
-     "title": "群創光電",
+     "title": "76人對獨行俠",
+     "traffic": "1000+",
+     "pubDate": "Thu, 17 Dec 2026 15:20:00 -0800",
+     "news": [
+      {
+       "title": "台灣運彩AI分析》美國職籃費城76人vs達拉斯獨行俠 AI預測：76人主場很硬，他們能拿下勝利",
+       "url": "https://tw.sports.yahoo.com/news/%E5%8F%B0%E7%81%A3%E9%81%8B%E5%BD%A9ai%E5%88%86%E6%9E%90-%E7%BE%8E%E5%9C%8B%E8%81%B7%E7%B1%83%E8%B2%BB%E5%9F%8E76%E4%BA%BAvs%E9%81%94%E6%8B%89%E6%96%AF%E7%8D%A8%E8%A1%8C%E4%BF%A0-ai%E9%A0%90%E6%B8%AC-76%E4%BA%BA%E4%B8%BB%E5%A0%B4%E5%BE%88%E7%A1%AC-%E4%BB%96%E5%80%91%E8%83%BD%E6%8B%BF%E4%B8%8B%E5%8B%9D%E5%88%A9-094216556.html",
+       "source": "Yahoo運動"
+      },
+      {
+       "title": "七六人力拚終結惡夢4連敗 今日賽事預告與轉播",
+       "url": "https://sports.ltn.com.tw/news/breakingnews/5676343",
+       "source": "自由體育"
+      }
+     ],
+     "n": 1000,
+     "stock": false
+    },
+    {
+     "title": "thời tiết",
+     "traffic": "1000+",
+     "pubDate": "Thu, 17 Dec 2026 15:00:00 -0800",
+     "news": [
+      {
+       "title": "Học sinh Hà Nội có được nghỉ học khi xuất hiện rét đậm, rét hại?",
+       "url": "https://suckhoedoisong.vn/hoc-sinh-ha-noi-co-duoc-nghi-hoc-khi-xuat-hien-ret-dam-ret-hai-16926121806211533.htm",
+       "source": "Báo Sức khỏe & Đời sống"
+      },
+      {
+       "title": "Tin mưa rét Hà Nội mới nhất: Không khí lạnh bao trùm, ngày mai, Hà Nội lạnh nhất trong mùa đông 2026, thấp nhất 9 độ",
+       "url": "https://danviet.vn/tin-mua-ret-ha-noi-moi-nhat-khong-khi-lanh-bao-trum-ngay-mai-ha-noi-lanh-nhat-trong-mua-dong-2026-thap-nhat-9-do-d1483574.html",
+       "source": "Báo Dân Việt"
+      }
+     ],
+     "n": 1000,
+     "stock": false
+    },
+    {
+     "title": "京元電子",
      "traffic": "500+",
-     "pubDate": "Wed, 16 Dec 2026 15:10:00 -0800",
+     "pubDate": "Thu, 17 Dec 2026 16:00:00 -0800",
      "news": [],
      "n": 500,
      "stock": false
     },
     {
-     "title": "呂坤修",
-     "traffic": "200+",
-     "pubDate": "Wed, 16 Dec 2026 16:00:00 -0800",
-     "news": [],
-     "n": 200,
-     "stock": false
-    },
-    {
-     "title": "塞爾提克對巫師",
-     "traffic": "200+",
-     "pubDate": "Wed, 16 Dec 2026 16:00:00 -0800",
+     "title": "請告訴我美股道瓊飆升逾千點,以及輝達與超微等晶片股大漲的最新消息。",
+     "traffic": "500+",
+     "pubDate": "Thu, 17 Dec 2026 15:30:00 -0800",
      "news": [
       {
-       "title": "Regardless of past, Celtics coach Joe Mazzulla respects threat of Wizards win",
-       "url": "https://sports.yahoo.com/nba/articles/regardless-past-celtics-coach-joe-000247510.html",
-       "source": "Yahoo Sports"
-      },
-      {
-       "title": "Celtics vs. Wizards odds, NBA picks, prediction, start time: Use Polymarket promo code CBSSPORTS for $25 bonus",
-       "url": "https://www.cbssports.com/prediction/news/celtics-vs-wizards-odds-nba-picks-prediction-start-time-use-polymarket-promo-code-cbssports-for-25-bonus/",
-       "source": "CBS Sports"
-      }
-     ],
-     "n": 200,
-     "stock": false
-    },
-    {
-     "title": "暴龍對馬刺",
-     "traffic": "200+",
-     "pubDate": "Wed, 16 Dec 2026 15:50:00 -0800",
-     "news": [],
-     "n": 200,
-     "stock": false
-    },
-    {
-     "title": "資本利得",
-     "traffic": "200+",
-     "pubDate": "Wed, 16 Dec 2026 15:50:00 -0800",
-     "news": [],
-     "n": 200,
-     "stock": false
-    },
-    {
-     "title": "活塞對太陽",
-     "traffic": "100+",
-     "pubDate": "Wed, 16 Dec 2026 16:20:00 -0800",
-     "news": [
-      {
-       "title": "NBA運彩分析》12/17 活塞連敗急欲主場止血 太陽客場一條蟲難抗衡首推主勝",
-       "url": "https://tw.sports.yahoo.com/news/nba%E9%81%8B%E5%BD%A9%E5%88%86%E6%9E%90%E3%80%8B1217-%E6%B4%BB%E5%A1%9E%E9%80%A3%E6%95%97%E6%80%A5%E6%AC%B2%E4%B8%BB%E5%A0%B4%E6%AD%A2%E8%A1%80-%E5%A4%AA%E9%99%BD%E5%AE%A2%E5%A0%B4%E4%B8%80%E6%A2%9D%E8%9F%B2%E9%9B%A3%E6%8A%97%E8%A1%A1%E9%A6%96%E6%8E%A8%E4%B8%BB%E5%8B%9D-072919077.html",
-       "source": "Yahoo運動"
-      },
-      {
-       "title": "台灣運彩AI分析》美國職籃底特律活塞vs鳳凰城太陽 AI預測：活塞強勢主場要止跌！ | 麗台運動",
-       "url": "https://today.line.me/tw/v3/article/LXoZLXM",
-       "source": "LINE TODAY"
-      }
-     ],
-     "n": 100,
-     "stock": false
-    },
-    {
-     "title": "魔術對騎士",
-     "traffic": "100+",
-     "pubDate": "Wed, 16 Dec 2026 16:20:00 -0800",
-     "news": [
-      {
-       "title": "Cavs at Magic game thread",
-       "url": "https://sports.yahoo.com/nba/articles/cavs-magic-game-thread-000000003.html",
-       "source": "Yahoo Sports"
-      },
-      {
-       "title": "Cavs at Magic: preview, odds, injury report, TV",
-       "url": "https://www.cleveland.com/cavs/2026/12/cavs-at-magic-preview-odds-injury-report-tv.html",
-       "source": "Cleveland.com"
-      }
-     ],
-     "n": 100,
-     "stock": false
-    },
-    {
-     "title": "央行升息",
-     "traffic": "100+",
-     "pubDate": "Wed, 16 Dec 2026 15:50:00 -0800",
-     "news": [
-      {
-       "title": "央行明升息終結連10凍？三三會林伯豐喊「不宜」：現在AI獨強、傳產辛苦",
-       "url": "https://tw.stock.yahoo.com/news/%E5%A4%AE%E8%A1%8C%E6%98%8E%E5%8D%87%E6%81%AF%E7%B5%82%E7%B5%90%E9%80%A310%E5%87%8D%EF%BC%9F%E4%B8%89%E4%B8%89%E6%9C%83%E6%9E%97%E4%BC%AF%E8%B1%90%E5%96%8A%E3%80%8C%E4%B8%8D%E5%AE%9C%E3%80%8D%EF%BC%9A%E7%8F%BE%E5%9C%A8ai%E7%8D%A8%E5%BC%B7%E3%80%81%E5%82%B3%E7%94%A2%E8%BE%9B%E8%8B%A6-071908224.html",
+       "title": "台股今天穩了？道瓊狂飆千點、輝達暴漲近12% 美光Q1獲利暴增8倍、台指期夜盤大漲1538點",
+       "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E4%BB%8A%E5%A4%A9%E7%A9%A9%E4%BA%86-%E9%81%93%E7%93%8A%E7%8B%82%E9%A3%86%E5%8D%83%E9%BB%9E-%E8%BC%9D%E9%81%94%E6%9A%B4%E6%BC%B2%E8%BF%9112-%E7%BE%8E%E5%85%89q1%E7%8D%B2%E5%88%A9%E6%9A%B4%E5%A2%9E8%E5%80%8D-%E5%8F%B0%E6%8C%87%E6%9C%9F%E5%A4%9C%E7%9B%A4%E5%A4%A7%E6%BC%B21538%E9%BB%9E-231500715.html",
        "source": "Yahoo股市"
       },
       {
-       "title": "書劍集》尋找不升息的理由",
-       "url": "https://stock.ltn.com.tw/article/2ps9qe92ncdm",
+       "title": "美股收盤》輝達強彈近12％！道瓊飆千點 台積電ADR漲逾7％",
+       "url": "https://ec.ltn.com.tw/article/breakingnews/5676387",
+       "source": "自由財經"
+      }
+     ],
+     "n": 500,
+     "stock": false
+    },
+    {
+     "title": "溜馬對拓荒者",
+     "traffic": "200+",
+     "pubDate": "Thu, 17 Dec 2026 15:40:00 -0800",
+     "news": [],
+     "n": 200,
+     "stock": false
+    },
+    {
+     "title": "空氣品質",
+     "traffic": "200+",
+     "pubDate": "Thu, 17 Dec 2026 15:30:00 -0800",
+     "news": [],
+     "n": 200,
+     "stock": false
+    },
+    {
+     "title": "檢察官",
+     "traffic": "200+",
+     "pubDate": "Thu, 17 Dec 2026 15:00:00 -0800",
+     "news": [
+      {
+       "title": "3檢察官接受業者飲酒、招待燒進國會 法務部長說話了",
+       "url": "https://udn.com/news/story/7321/9945862",
+       "source": "UDN"
+      },
+      {
+       "title": "3檢察官疑接受三顧公司招待 法務部長：分案調查、絕不護短",
+       "url": "https://news.ltn.com.tw/news/society/breakingnews/5675633",
        "source": "自由時報"
+      }
+     ],
+     "n": 200,
+     "stock": false
+    },
+    {
+     "title": "股份",
+     "traffic": "100+",
+     "pubDate": "Thu, 17 Dec 2026 16:10:00 -0800",
+     "news": [
+      {
+       "title": "晶晨股份（688099）12月17日主力资金净买入717.70万元",
+       "url": "https://m.sohu.com/a/1116409280_115377?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334",
+       "source": "Sohu"
+      },
+      {
+       "title": "元创股份（001325）280万股限售股将于12月18日解禁，占总股本3.57%",
+       "url": "https://m.sohu.com/a/1116404022_115377?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334",
+       "source": "Sohu"
       }
      ],
      "n": 100,
      "stock": false
     },
     {
-     "title": "水晶宮對桑德蘭",
+     "title": "鄭仲茵",
      "traffic": "100+",
-     "pubDate": "Wed, 16 Dec 2026 15:00:00 -0800",
+     "pubDate": "Thu, 17 Dec 2026 15:50:00 -0800",
      "news": [
       {
-       "title": "关键球员：水晶宫前锋马特塔，两次等到曼联门前的空当",
-       "url": "https://m.dongqiudi.com/article/6761523.html",
-       "source": "懂球帝"
+       "title": "突被換角丟主持棒！8點檔女神認失業「月燒20萬」 台股賠上千萬慘況曝",
+       "url": "https://tw.news.yahoo.com/%E7%AA%81%E8%A2%AB%E6%8F%9B%E8%A7%92%E4%B8%9F%E4%B8%BB%E6%8C%81%E6%A3%92-8%E9%BB%9E%E6%AA%94%E5%A5%B3%E7%A5%9E%E8%AA%8D%E5%A4%B1%E6%A5%AD-%E6%9C%88%E7%87%9220%E8%90%AC-%E5%8F%B0%E8%82%A1%E8%B3%A0%E4%B8%8A%E5%8D%83%E8%90%AC%E6%85%98%E6%B3%81%E6%9B%9D-095500519.html",
+       "source": "Yahoo新聞"
       },
       {
-       "title": "桑德兰六人伤情更新 扎卡莱费缺阵联赛杯_足球新闻",
-       "url": "https://m.dongqiudi.com/xinwen/431699",
-       "source": "懂球帝"
+       "title": "鄭仲茵沒戲拍爆失業股票蒸發千萬親揭慘況| NOW娛樂",
+       "url": "https://www.nownews.com/video/13962",
+       "source": "NOWnews今日新聞"
       }
      ],
      "n": 100,
@@ -161,195 +172,190 @@
    "source": {
     "name": "Google Trends 美國每日熱搜",
     "url": "https://trends.google.com/trending?geo=US",
-    "fetchedAt": "2026-12-17T08:31:10+08:00",
+    "fetchedAt": "2026-12-18T08:31:55+08:00",
     "via": "RSS"
    },
    "items": [
     {
-     "title": "knicks vs pelicans",
-     "traffic": "5000+",
-     "pubDate": "Wed, 16 Dec 2026 16:10:00 -0800",
-     "news": [
-      {
-       "title": "The Knicks need ‘Wingstop’ for fuel. A ‘championship-caliber team’ depends on it",
-       "url": "https://www.nytimes.com/athletic/7865957/2026/12/16/knicks-wings-josh-hart-mikal-bridges-nba-wingstop/",
-       "source": "The New York Times"
-      },
-      {
-       "title": "New York Knicks @ New Orleans Pelicans Odds",
-       "url": "https://sportsbook.fanduel.com/basketball/nba/new-york-knicks-@-new-orleans-pelicans-36437180",
-       "source": "FanDuel Sportsbook"
-      }
-     ],
-     "n": 5000,
-     "stock": false
-    },
-    {
-     "title": "heat vs grizzlies",
+     "title": "bowl games today",
      "traffic": "2000+",
-     "pubDate": "Wed, 16 Dec 2026 16:10:00 -0800",
+     "pubDate": "Thu, 17 Dec 2026 16:10:00 -0800",
      "news": [
       {
-       "title": "Grizzlies vs Heat score updates, Cedric Coward, Giannis highlights",
-       "url": "https://sports.yahoo.com/nba/articles/grizzlies-vs-heat-score-updates-220058592.html",
-       "source": "Yahoo Sports"
+       "title": "Texas Tech would forfeit CFP game if ineligible QB Castellanos plays",
+       "url": "https://www.espn.com/college-football/story/_/id/50800050/texas-tech-forfeit-cfp-game-ineligible-castellanos-plays",
+       "source": "ESPN"
       },
       {
-       "title": "Miami Heat vs Memphis Grizzlies Prediction, Picks & Odds | NBA Wednesday",
-       "url": "https://www.sportsgambler.com/betting-tips/basketball/miami-heat-vs-memphis-grizzlies-prediction-odds-6019959/",
-       "source": "Sportsgambler"
+       "title": "Texas Tech’s Thomas Castellanos files lawsuit trying to restore eligibility, NCAA blasts ‘forum shopping’",
+       "url": "https://www.bostonglobe.com/2026/12/17/sports/texas-tech-thomas-castellanos-eligibility/",
+       "source": "The Boston Globe"
       }
      ],
      "n": 2000,
      "stock": false
     },
     {
-     "title": "kings vs thunder",
-     "traffic": "2000+",
-     "pubDate": "Wed, 16 Dec 2026 16:10:00 -0800",
-     "news": [
-      {
-       "title": "Kings vs. Thunder: Live updates, highlights for Wednesday's game",
-       "url": "https://sports.yahoo.com/nba/articles/kings-vs-thunder-live-updates-000035374.html",
-       "source": "Yahoo Sports"
-      },
-      {
-       "title": "Kings vs. Thunder Prediction, Odds and Best NBA Prop Bets for Wednesday, Dec. 16",
-       "url": "https://www.si.com/betting/kings-vs-thunder-prediction-odds-and-best-nba-prop-bets-for-wednesday-dec-16-2026",
-       "source": "Sports Illustrated"
-      }
-     ],
-     "n": 2000,
-     "stock": false
-    },
-    {
-     "title": "jazz vs bulls",
-     "traffic": "2000+",
-     "pubDate": "Wed, 16 Dec 2026 16:10:00 -0800",
-     "news": [
-      {
-       "title": "Preview: Utah Jazz Begin Road Trip Against Chicago Bulls",
-       "url": "https://www.nba.com/jazz/news/preview-utah-jazz-begin-road-trip-against-chicago-bulls",
-       "source": "NBA.com"
-      },
-      {
-       "title": "Bulls vs. Jazz Preview: How to Watch, Injury Report & Odds",
-       "url": "https://sports.yahoo.com/nba/articles/bulls-vs-jazz-preview-watch-234517901.html",
-       "source": "Yahoo Sports"
-      }
-     ],
-     "n": 2000,
-     "stock": false
-    },
-    {
-     "title": "creighton vs uconn",
+     "title": "nfl game today",
      "traffic": "1000+",
-     "pubDate": "Wed, 16 Dec 2026 16:00:00 -0800",
+     "pubDate": "Thu, 17 Dec 2026 16:10:00 -0800",
      "news": [
       {
-       "title": "No. 11 UConn to Host Creighton Wednesday",
-       "url": "https://uconnhuskies.com/news/2026/12/15/womens-basketball-no-11-uconn-to-host-creighton-wednesday",
-       "source": "University of Connecticut Athletics"
+       "title": "NFL Week 15 picks: Upset and score predictions, matchup breakdowns for every game",
+       "url": "https://www.nfl.com/news/nfl-picks-week-15-2026-nfl-season",
+       "source": "NFL.com"
       },
       {
-       "title": "3 keys to the game: UConn women's basketball team hosts Creighton",
-       "url": "https://www.ctinsider.com/sports/uconn-womens-basketball/article/uconn-vs-creighton-3-keys-to-the-game-strong-22583122.php",
-       "source": "CT Insider"
+       "title": "Two massive games and the return of Saturday football: Here’s what to watch in the NFL’s Week 15",
+       "url": "https://www.cnn.com/2026/12/17/sport/nfl-week-15-what-to-watch",
+       "source": "CNN"
       }
      ],
      "n": 1000,
      "stock": false
     },
     {
-     "title": "payton pritchard",
-     "traffic": "500+",
-     "pubDate": "Wed, 16 Dec 2026 16:10:00 -0800",
+     "title": "ruvell martin",
+     "traffic": "1000+",
+     "pubDate": "Thu, 17 Dec 2026 16:00:00 -0800",
      "news": [
       {
-       "title": "Payton Pritchard (personal) scratched, Devin Carter starts",
-       "url": "https://www.nbcsports.com/fantasy/basketball/player-news/2026-12-16/update-payton-pritchard-personal-scratched",
-       "source": "NBC Sports"
+       "title": "Green Bay Packers wide receiver Ruvell Martin scores on a touchdown pass during the second half of their Thanksgiving Day NFL football game in Detroit",
+       "url": "https://www.channel3000.com/news/shareable-stories/green-bay-packers-wide-receiver-ruvell-martin-scores-on-a-touchdown-pass-during-the-second/image_f0960e25-2ec7-5ffc-abe8-aec4bafc9373.html",
+       "source": "Channel 3000"
       },
       {
-       "title": "Raptors start IQ, Walter, Graves, Barnes, Poeltl",
-       "url": "https://www.nbcsports.com/fantasy/basketball/player-news/2026-12-16/raptors-start-iq-walter-graves-barnes-poeltl",
-       "source": "NBC Sports"
+       "title": "Green Bay Packers wide receiver Ruvell Martin scores on a touchdown pass during the second half of their Thanksgiving Day NFL football game in Detroit",
+       "url": "https://roanoke.com/sports/college/volleyball/image_49c8e5cf-fb86-5691-8a88-57f240f33056.html",
+       "source": "Roanoke Times"
+      }
+     ],
+     "n": 1000,
+     "stock": false
+    },
+    {
+     "title": "fred warner",
+     "traffic": "500+",
+     "pubDate": "Thu, 17 Dec 2026 16:20:00 -0800",
+     "news": [
+      {
+       "title": "NFL Coach of the Year odds, picks, best bets: Who has the edge between Kyle Shanahan, Todd Monken and Ben Johnson?",
+       "url": "https://www.sportsline.com/insiders/nfl-coach-of-the-year-odds-picks-best-bets-who-has-the-edge-between-kyle-shanahan-todd-monken-and-ben-johnson/",
+       "source": "SportsLine"
+      },
+      {
+       "title": "49ers are odds on favorites to reach key feat for 1st time since 1994",
+       "url": "https://sports.yahoo.com/betting/articles/49ers-odds-favorites-reach-key-193621212.html",
+       "source": "Yahoo Sports"
       }
      ],
      "n": 500,
      "stock": false
     },
     {
-     "title": "canisius vs syracuse",
+     "title": "digital disruption checklist canada",
      "traffic": "500+",
-     "pubDate": "Wed, 16 Dec 2026 16:00:00 -0800",
+     "pubDate": "Thu, 17 Dec 2026 16:10:00 -0800",
      "news": [
       {
-       "title": "Syracuse guard Aiden Tobiason will sit out Orange’s game vs. Canisius tonight",
-       "url": "https://www.syracuse.com/orangebasketball/2026/12/syracuse-guard-aiden-tobiason-will-sit-out-oranges-game-vs-canisius-tonight.html",
-       "source": "Syracuse.com"
+       "title": "Canada issues emergency checklist as it warns of AI-enabled cyberattacks",
+       "url": "https://www.cnn.com/2026/12/17/americas/canada-digital-disruption-checklist-ai-cyberattacks-latam-intl",
+       "source": "CNN"
       },
       {
-       "title": "Where to Watch: SU vs. Canisius",
-       "url": "https://www.localsyr.com/orange-nation/where-to-watch-su-vs-canisius-2/",
-       "source": "WSYR"
+       "title": "Canada’s Prime Minister Mark Carney urges preparedness for AI cyberattacks",
+       "url": "https://www.aljazeera.com/news/2026/12/17/canadas-prime-minister-mark-carney-urges-preparedness-for-ai-cyberattacks",
+       "source": "Al Jazeera"
       }
      ],
      "n": 500,
      "stock": false
     },
     {
-     "title": "alabama vs south florida",
-     "traffic": "200+",
-     "pubDate": "Wed, 16 Dec 2026 16:10:00 -0800",
+     "title": "stars vs oilers",
+     "traffic": "500+",
+     "pubDate": "Thu, 17 Dec 2026 16:10:00 -0800",
      "news": [
       {
-       "title": "Alabama vs South Florida Prediction, Picks & Odds | 16 Dec 2026",
-       "url": "https://www.sportsgambler.com/betting-tips/basketball/alabama-crimson-tide-vs-south-florida-bulls-prediction-odds-2026-12-16/",
+       "title": "Game Day Guide: Stars at Oilers",
+       "url": "https://www.nhl.com/stars/news/game-day-guide-stars-at-oilers-121726",
+       "source": "NHL.com"
+      },
+      {
+       "title": "Dallas Stars vs Edmonton Oilers Prediction, Picks & Odds | 17 Dec 2026",
+       "url": "https://www.sportsgambler.com/betting-tips/ice-hockey/dallas-stars-vs-edmonton-oilers-prediction-odds-2026-12-17/",
        "source": "Sportsgambler"
+      }
+     ],
+     "n": 500,
+     "stock": false
+    },
+    {
+     "title": "penn state volleyball roster",
+     "traffic": "500+",
+     "pubDate": "Thu, 17 Dec 2026 16:10:00 -0800",
+     "news": [
+      {
+       "title": "This Week In Happy Valley: Final Four Bound",
+       "url": "https://www.blackshoediaries.com/nitt-picks/93794/penn-state-nittany-lions-volleyball-kennedy-martin-whitney-lauenstein-ncaa-tournament-nebraska-upset-lincoln",
+       "source": "Black Shoe Diaries"
       },
       {
-       "title": "Alabama Basketball at USF: 3 Keys, How to Watch",
-       "url": "https://www.rollbamaroll.com/alabama-crimson-tide-basketball/88080/alabama-basketball-at-usf-3-keys-how-to-watch",
-       "source": "Roll 'Bama Roll"
+       "title": "Laramie alumna Alexis Stucky named All-American ahead of NCAA volleyball semis",
+       "url": "https://www.wyomingnews.com/newsletters/intro/laramie-alumna-alexis-stucky-named-all-american-ahead-of-ncaa-volleyball-semis/article_29a6c6a3-8296-47c1-a417-fca50d460466.html",
+       "source": "WyomingNews.com"
+      }
+     ],
+     "n": 500,
+     "stock": false
+    },
+    {
+     "title": "mitch dahlen",
+     "traffic": "500+",
+     "pubDate": "Thu, 17 Dec 2026 16:00:00 -0800",
+     "news": [
+      {
+       "title": "Sources: Miami is expected to hire Oregon State's Mitch Dahlen as its next offensive coordinator",
+       "url": "https://247sports.com/college/miami/article/mitch-dahlen-miami-hurricanes-football-offensive-coordinator-hired-from-oregon-state-beavers-mario-cristobal-more-294344484/",
+       "source": "247Sports"
+      },
+      {
+       "title": "Meet Mitch Dahlen: Miami's new offensive coordinator threw deep more than anyone in America in 2026",
+       "url": "https://247sports.com/college/miami/article/meet-offensive-coordinator-mitch-dahlen-miami-hurricanes-new-offensive-coordinator-threw-deep-more-than-anyone-in-america-in-2026-294503831/",
+       "source": "247Sports"
+      }
+     ],
+     "n": 500,
+     "stock": false
+    },
+    {
+     "title": "maplewood mall",
+     "traffic": "200+",
+     "pubDate": "Thu, 17 Dec 2026 16:10:00 -0800",
+     "news": [
+      {
+       "title": "Large police presence at Maplewood Mall",
+       "url": "https://kstp.com/kstp-news/top-news/large-police-presence-at-maplewood-mall-2/",
+       "source": "5 EYEWITNESS NEWS"
       }
      ],
      "n": 200,
      "stock": false
     },
     {
-     "title": "nba league pass",
+     "title": "jensen huang nvidia demand forecast",
      "traffic": "200+",
-     "pubDate": "Wed, 16 Dec 2026 16:10:00 -0800",
+     "pubDate": "Thu, 17 Dec 2026 16:10:00 -0800",
      "news": [
       {
-       "title": "Austin Reaves scores 31 as Lakers overcome more late struggles to beat Pelicans",
-       "url": "https://www.latimes.com/sports/lakers/story/2026-12-14/lakers-luka-doncic-injury-new-orleans-pelicans",
-       "source": "Los Angeles Times"
+       "title": "Jensen Huang Predicted a $1 Trillion Order Backlog for Nvidia. 9 Months Later, Here's the Scorecard.",
+       "url": "https://www.fool.com/investing/2026/12/17/jensen-huang-predicted-a-usd1-trillion-order-backlog-for-nvidia-9-months-later-here-s-the-scorecard/",
+       "source": "The Motley Fool"
       },
       {
-       "title": "Lakers 111-103 Pelicans (Dec 14, 2026) Game Recap",
-       "url": "https://www.espn.com/nba/recap/_/gameId/401910114",
-       "source": "ESPN"
-      }
-     ],
-     "n": 200,
-     "stock": false
-    },
-    {
-     "title": "is paul george playing tonight",
-     "traffic": "200+",
-     "pubDate": "Wed, 16 Dec 2026 16:00:00 -0800",
-     "news": [
-      {
-       "title": "Celtics scratch starter shortly before Wizards game with new knee injury",
-       "url": "https://www.bostonherald.com/2026/12/16/celtics-scratch-starter-shortly-before-wizards-game-with-new-knee-injury/",
-       "source": "Boston Herald"
-      },
-      {
-       "title": "Paul George warms up ahead of Washington matchup",
-       "url": "https://bvmsports.com/2026/12/14/paul-george-warms-up-ahead-of-washington-matchup/",
-       "source": "BVM Sports"
+       "title": "Micron Q1: Nvidia Just Confirmed A $390 Billion Game Changer (NASDAQ:MU)",
+       "url": "https://seekingalpha.com/article/4976721-micron-q1-nvidia-just-confirmed-a-390-billion-game-changer",
+       "source": "Seeking Alpha"
       }
      ],
      "n": 200,
@@ -363,162 +369,162 @@
    "source": {
     "name": "Hacker News：首頁與近 3 天的 AI 討論",
     "url": "https://news.ycombinator.com/",
-    "fetchedAt": "2026-12-17T08:31:29+08:00"
+    "fetchedAt": "2026-12-18T08:32:19+08:00"
    },
    "items": [
     {
-     "title": "Ask HN: How do you deal with AI anxiety?",
-     "url": "https://news.ycombinator.com/item?id=50890747",
-     "link": null,
-     "score": 676,
-     "comments": 767
+     "title": "Mistral 5 Nano and Flash",
+     "url": "https://news.ycombinator.com/item?id=50940325",
+     "link": "https://mistral.ai/news/mistral-5/",
+     "score": 882,
+     "comments": 241
     },
     {
      "title": "Gemini Titanium",
      "url": "https://news.ycombinator.com/item?id=50921547",
      "link": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
-     "score": 626,
-     "comments": 298
+     "score": 737,
+     "comments": 337
     },
     {
-     "title": "Gemini Decision 2",
-     "url": "https://news.ycombinator.com/item?id=50911482",
-     "link": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
-     "score": 607,
-     "comments": 179
-    },
-    {
-     "title": "Young viewers are losing interest in AI-made content",
-     "url": "https://news.ycombinator.com/item?id=50883914",
-     "link": "https://kidscreen.com/2026/05/04/report-young-viewers-are-rapidly-losing-interest-in-ai-made-content/",
-     "score": 586,
-     "comments": 814
-    },
-    {
-     "title": "10 years after \"stop training radiologists\", AI fails 81-93% of full CT reports",
-     "url": "https://news.ycombinator.com/item?id=50917761",
-     "link": "https://radaibench.org/articles/why-impressive-radiology-ai-scores-fall-apart-on-real-ct-reports/",
-     "score": 559,
-     "comments": 336
+     "title": "Tell HN: Opus5.5 safeguards trigger when asking about Huawei GPU, local models",
+     "url": "https://news.ycombinator.com/item?id=50933107",
+     "link": null,
+     "score": 695,
+     "comments": 322
     },
     {
      "title": "Google to pay $1B, let schools opt out of AI mode in FTC settlement",
      "url": "https://news.ycombinator.com/item?id=50921426",
      "link": "https://www.reuters.com/business/google-pay-1-billion-let-schools-opt-out-ai-mode-ftc-settlement-2026-12-16/",
-     "score": 553,
-     "comments": 222
+     "score": 617,
+     "comments": 258
     },
     {
-     "title": "AI attack tools are making margin calls on tech debt",
-     "url": "https://news.ycombinator.com/item?id=50914441",
-     "link": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
-     "score": 500,
-     "comments": 288
-    },
-    {
-     "title": "Opensky – Open-source alternative to OpenAI Skydive",
-     "url": "https://news.ycombinator.com/item?id=50920909",
-     "link": "https://github.com/saadkamal/opensky",
-     "score": 422,
-     "comments": 108
-    },
-    {
-     "title": "Allstate has been attacked almost continuously by AI tools",
-     "url": "https://news.ycombinator.com/item?id=50921788",
-     "link": "https://www.allstate.com/serviceupdate",
-     "score": 409,
-     "comments": 315
-    },
-    {
-     "title": "I don't want your goddamn Claude output",
-     "url": "https://news.ycombinator.com/item?id=50927814",
-     "link": null,
-     "score": 383,
-     "comments": 130
-    },
-    {
-     "title": "AI was cheap until we couldn't work without it",
-     "url": "https://news.ycombinator.com/item?id=50911359",
-     "link": "https://www.thepricer.org/ai-was-cheap-until-we-couldnt-work-without-it/",
-     "score": 383,
-     "comments": 432
+     "title": "Gemini Decision 2",
+     "url": "https://news.ycombinator.com/item?id=50911482",
+     "link": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+     "score": 614,
+     "comments": 184
     },
     {
      "title": "AI undermines decades of research on effective problem solving",
      "url": "https://news.ycombinator.com/item?id=50921804",
      "link": "https://www.fast.ai/posts/2026-12-09-problem-finding/",
-     "score": 355,
-     "comments": 159
+     "score": 610,
+     "comments": 260
     },
     {
-     "title": "Wait till AI turns its attention to papers in the humanities and social sciences",
-     "url": "https://news.ycombinator.com/item?id=50894420",
-     "link": "https://twitter.com/paulg/status/2132515722815316160",
-     "score": 335,
-     "comments": 584
+     "title": "Are radiologists out of a job? I tested 8 AI models to find out",
+     "url": "https://news.ycombinator.com/item?id=50917761",
+     "link": "https://radaibench.org/articles/why-impressive-radiology-ai-scores-fall-apart-on-real-ct-reports/",
+     "score": 576,
+     "comments": 347
+    },
+    {
+     "title": "Allstate has been attacked almost continuously by AI tools",
+     "url": "https://news.ycombinator.com/item?id=50921788",
+     "link": "https://www.allstate.com/serviceupdate",
+     "score": 548,
+     "comments": 402
+    },
+    {
+     "title": "AI attack tools are making margin calls on tech debt",
+     "url": "https://news.ycombinator.com/item?id=50914441",
+     "link": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
+     "score": 518,
+     "comments": 296
+    },
+    {
+     "title": "Show HN: I'm 80 and built a wisdom playground with AI",
+     "url": "https://news.ycombinator.com/item?id=50927560",
+     "link": "https://wisdomtable.ai/",
+     "score": 475,
+     "comments": 141
+    },
+    {
+     "title": "Claude Conjectures",
+     "url": "https://news.ycombinator.com/item?id=50938868",
+     "link": "https://www.anthropic.com/conjectures",
+     "score": 454,
+     "comments": 262
+    },
+    {
+     "title": "AI was cheap until we couldn't work without it",
+     "url": "https://news.ycombinator.com/item?id=50911359",
+     "link": "https://www.thepricer.org/ai-was-cheap-until-we-couldnt-work-without-it/",
+     "score": 403,
+     "comments": 456
     },
     {
      "title": "Gemini Live 1 and Gemini Live Duplex 1",
      "url": "https://news.ycombinator.com/item?id=50925298",
      "link": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
-     "score": 213,
-     "comments": 86
+     "score": 358,
+     "comments": 141
+    },
+    {
+     "title": "Mistral 5 Flash and Nano",
+     "url": "https://news.ycombinator.com/item?id=50937919",
+     "link": "https://huggingnews.com/ai/mistral-ai-releases-mistral-5-flash-and-nano-models-with-1m-context-wind-ad8fdff7",
+     "score": 307,
+     "comments": 9
     },
     {
      "title": "New DeepSeek Flash beats Sonnet 5.5 and GPT-6 Astra on our coding benchmark",
      "url": "https://news.ycombinator.com/item?id=50922254",
      "link": "https://www.requesty.ai/blog/deepseek-v4-1-flash-1214-coding-benchmark",
-     "score": 207,
-     "comments": 86
+     "score": 233,
+     "comments": 98
     },
     {
      "title": "$799-a-month water heater uses two RTX 4090s to heat your shower and run AI",
      "url": "https://news.ycombinator.com/item?id=50921838",
      "link": "https://www.techspot.com/news/114988-799-month-water-heater-uses-two-rtx-4090s.html",
-     "score": 192,
-     "comments": 182
-    },
-    {
-     "title": "DeepSeek v4.1 Flash 1214 after an hour of use",
-     "url": "https://news.ycombinator.com/item?id=50890044",
-     "link": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214",
-     "score": 190,
-     "comments": 79
+     "score": 219,
+     "comments": 226
     },
     {
      "title": "Ask HN: Why is there such glee for AI subsuming humanity?",
      "url": "https://news.ycombinator.com/item?id=50922488",
      "link": null,
-     "score": 134,
-     "comments": 214
+     "score": 166,
+     "comments": 271
     },
     {
      "title": "Brazil's Nubank will provide an MCP server for AI agents",
      "url": "https://news.ycombinator.com/item?id=50899739",
      "link": "https://nu-mcp.nubank.com.br/?lang=en",
-     "score": 132,
+     "score": 133,
      "comments": 64
     },
     {
-     "title": "Further theorems beyond the 41 dropped by Alpöge–Anon–Claude",
-     "url": "https://news.ycombinator.com/item?id=50924467",
-     "link": "https://math.mit.edu/~drew/alpoge-anon-claude/further/index.html",
-     "score": 125,
-     "comments": 78
+     "title": "AI companies said the quiet part out loud",
+     "url": "https://news.ycombinator.com/item?id=50943084",
+     "link": "https://coryalthoff.com/essays/ai-companies-finally-said-the-quiet-part-out-loud",
+     "score": 120,
+     "comments": 143
+    },
+    {
+     "title": "If AI takes all the jobs, what will people do all day?",
+     "url": "https://news.ycombinator.com/item?id=50935626",
+     "link": "https://www.economist.com/interactive/christmas-specials/2026/12/17/if-ai-takes-all-the-jobs-what-will-people-do-all-day",
+     "score": 104,
+     "comments": 273
     }
    ]
   },
   "github": {
    "source": {
-    "name": "GitHub 近 30 天 AI 新專案（2026-11-17 之後建立、依星數）",
-    "url": "https://github.com/search?q=llm+OR+agent+OR+ai+OR+model+OR+mcp+created%3A%3E2026-11-17&s=stars&o=desc&type=repositories",
-    "fetchedAt": "2026-12-17T08:31:30+08:00"
+    "name": "GitHub 近 30 天 AI 新專案（2026-11-18 之後建立、依星數）",
+    "url": "https://github.com/search?q=llm+OR+agent+OR+ai+OR+model+OR+mcp+created%3A%3E2026-11-18&s=stars&o=desc&type=repositories",
+    "fetchedAt": "2026-12-18T08:32:20+08:00"
    },
    "repos": [
     {
      "name": "wrong-nebula/sculta",
      "url": "https://github.com/wrong-nebula/sculta",
-     "stars": 29937,
+     "stars": 31282,
      "created": "2026-12-02",
      "lang": "Rust",
      "desc": "A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server",
@@ -532,12 +538,12 @@
       "rust",
       "step"
      ],
-     "delta7": null
+     "delta7": 13327
     },
     {
      "name": "walidboulanouar/freefall",
      "url": "https://github.com/walidboulanouar/freefall",
-     "stars": 18313,
+     "stars": 25832,
      "created": "2026-12-15",
      "lang": "Python",
      "desc": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
@@ -556,7 +562,7 @@
     {
      "name": "gary23w/f-ck_data_brokers",
      "url": "https://github.com/gary23w/f-ck_data_brokers",
-     "stars": 10137,
+     "stars": 10482,
      "created": "2026-11-26",
      "lang": "Python",
      "desc": "f*ck_data_brokers.py is a free, open-source Python script that sends opt-out and deletion requests to data brokers on your behalf.",
@@ -570,12 +576,12 @@
       "mcp",
       "mcp-server"
      ],
-     "delta7": null
+     "delta7": 5081
     },
     {
      "name": "alesha-pro/llm.asm",
      "url": "https://github.com/alesha-pro/llm.asm",
-     "stars": 8734,
+     "stars": 8858,
      "created": "2026-11-25",
      "lang": "Assembly",
      "desc": "Beyond Linux, CUDA, and the OS: bare-metal UEFI Ring-0 self-evolving AI OS running Qwen4-35B-A3B on a single RTX 3090 in pure x86-64 NASM & ",
@@ -589,12 +595,12 @@
       "nasm",
       "nvidia"
      ],
-     "delta7": null
+     "delta7": 1829
     },
     {
      "name": "HKUDS/Game-Anything",
      "url": "https://github.com/HKUDS/Game-Anything",
-     "stars": 8028,
+     "stars": 8218,
      "created": "2026-12-06",
      "lang": "JavaScript",
      "desc": "Game-Anything: Play Games. Learn Anything",
@@ -608,12 +614,12 @@
       "game-generation",
       "llm"
      ],
-     "delta7": null
+     "delta7": 2171
     },
     {
      "name": "EL4CTEO/fast-anything",
      "url": "https://github.com/EL4CTEO/fast-anything",
-     "stars": 7681,
+     "stars": 7780,
      "created": "2026-11-21",
      "lang": "Rust",
      "desc": "Fix the 5% that's slow. Give it the command that feels slow: it profiles the run, tries changes in a private copy and proves the time saved,",
@@ -627,12 +633,12 @@
       "ffi",
       "mcp"
      ],
-     "delta7": null
+     "delta7": 532
     },
     {
      "name": "51bodila/all-uncensored-ai",
      "url": "https://github.com/51bodila/all-uncensored-ai",
-     "stars": 7165,
+     "stars": 7425,
      "created": "2026-12-10",
      "lang": "Python",
      "desc": "Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Olla",
@@ -646,12 +652,12 @@
       "offline-ai",
       "ollama"
      ],
-     "delta7": null
+     "delta7": 4347
     },
     {
      "name": "nexu-io/opengame",
      "url": "https://github.com/nexu-io/opengame",
-     "stars": 7058,
+     "stars": 7118,
      "created": "2026-11-25",
      "lang": "TypeScript",
      "desc": "The Super Game Agent — ship your first $100K game with AI. Unity & Unreal for 20+ coding agents (Claude Code, Codex, DeepSeek) with 100+ vir",
@@ -665,12 +671,12 @@
       "deepseek-harness",
       "dsh"
      ],
-     "delta7": null
+     "delta7": 441
     },
     {
      "name": "INK-Q/agy-fast",
      "url": "https://github.com/INK-Q/agy-fast",
-     "stars": 5815,
+     "stars": 5886,
      "created": "2026-11-19",
      "lang": "TypeScript",
      "desc": "Non-invasive MCP accelerator plugin for Google Antigravity (CLI/Desktop/IDE): cuts LLM turns (-34%), token quota (-31%), and upload traffic ",
@@ -684,32 +690,32 @@
       "coding-agent",
       "context-optimization"
      ],
-     "delta7": null
+     "delta7": 518
     },
     {
      "name": "xikhar/papercraft",
      "url": "https://github.com/xikhar/papercraft",
-     "stars": 4771,
+     "stars": 4823,
      "created": "2026-11-21",
      "lang": "JavaScript",
      "desc": "Agent skill to build games, interactive scenes, web pages and animations in a handcrafted pop-up papercraft style",
      "topics": [],
-     "delta7": null
+     "delta7": 437
     },
     {
      "name": "openai/mcpfs",
      "url": "https://github.com/openai/mcpfs",
-     "stars": 4035,
+     "stars": 4060,
      "created": "2026-12-01",
      "lang": "Rust",
      "desc": "MCP Filesystem Tools",
      "topics": [],
-     "delta7": null
+     "delta7": 315
     },
     {
      "name": "clipy-recorder/clipy",
      "url": "https://github.com/clipy-recorder/clipy",
-     "stars": 3992,
+     "stars": 4015,
      "created": "2026-11-22",
      "lang": "Rust",
      "desc": "Open-source, AI-native screen recorder. Record your screen and talk; AI agents like Claude Code, Codex and Cursor get the transcript, key mo",
@@ -723,132 +729,12 @@
       "codex",
       "cursor"
      ],
-     "delta7": null
-    },
-    {
-     "name": "iamajmeena/neonclipping",
-     "url": "https://github.com/iamajmeena/neonclipping",
-     "stars": 3648,
-     "created": "2026-11-19",
-     "lang": "Python",
-     "desc": "Paste a link, get captioned 9:16 clips in ~2 min. Free, local, open-source clipping engine (audio-first, YouTube captions, local LLM).",
-     "topics": [
-      "ai-video-clipper",
-      "clipping",
-      "faster-whisper",
-      "ffmpeg",
-      "gameplay-clipper",
-      "local-llm",
-      "ollama",
-      "open-source-video-editor"
-     ],
-     "delta7": null
-    },
-    {
-     "name": "Covex-Code/covex-neuron",
-     "url": "https://github.com/Covex-Code/covex-neuron",
-     "stars": 3471,
-     "created": "2026-12-05",
-     "lang": "Python",
-     "desc": "Performance-engineered production LLM inference engine and NKI kernel stack for AWS Trainium, built on vLLM.",
-     "topics": [
-      "aws-trainium",
-      "llm-inference",
-      "mixture-of-experts",
-      "neuron-sdk",
-      "nki",
-      "pytorch",
-      "vllm"
-     ],
-     "delta7": null
-    },
-    {
-     "name": "qianyiai/KuroCat",
-     "url": "https://github.com/qianyiai/KuroCat",
-     "stars": 3463,
-     "created": "2026-11-21",
-     "lang": "TypeScript",
-     "desc": "KuroCat — Free open-source 3D/2D desktop typing cat pet & AI companion (Bongo Cat alternative, Rust/Tauri, Win/Mac/Linux/Android)",
-     "topics": [
-      "3d",
-      "ai-companion",
-      "android",
-      "bongo-cat",
-      "bongocat",
-      "claude-code",
-      "codex",
-      "cross-platform"
-     ],
-     "delta7": null
-    },
-    {
-     "name": "ibelick/skills",
-     "url": "https://github.com/ibelick/skills",
-     "stars": 3429,
-     "created": "2026-11-30",
-     "lang": "Markdown",
-     "desc": "Making things with agents.",
-     "topics": [
-      "skills"
-     ],
-     "delta7": null
-    },
-    {
-     "name": "mrnote-ai/MRNote",
-     "url": "https://github.com/mrnote-ai/MRNote",
-     "stars": 3292,
-     "created": "2026-12-02",
-     "lang": "TypeScript",
-     "desc": "There can be more than Notion, Miro and Microsoft Office. MRNote is a next-gen AI workspace that brings writing, drawing, planning and real ",
-     "topics": [
-      "ai",
-      "app",
-      "crdt",
-      "docx",
-      "editor",
-      "electron",
-      "knowledge-base",
-      "markdown"
-     ],
-     "delta7": null
-    },
-    {
-     "name": "sai2fast/zword",
-     "url": "https://github.com/sai2fast/zword",
-     "stars": 3156,
-     "created": "2026-12-07",
-     "lang": "Rust",
-     "desc": "The reverse engineering engine built for AI agents. Decompile whole binaries in seconds; every answer is backed by the original bytes.",
-     "topics": [],
-     "delta7": null
-    },
-    {
-     "name": "xikhar/pixelcore",
-     "url": "https://github.com/xikhar/pixelcore",
-     "stars": 3095,
-     "created": "2026-12-04",
-     "lang": "JavaScript",
-     "desc": "An Agent Skill for making pixel art games and animations",
-     "topics": [],
-     "delta7": null
-    },
-    {
-     "name": "RitOnchain/awesome-free-ai-apis",
-     "url": "https://github.com/RitOnchain/awesome-free-ai-apis",
-     "stars": 3042,
-     "created": "2026-12-10",
-     "lang": "Python",
-     "desc": "Curated factory of every free AI API : 89 verified providers, 458 free models & upto 200,000 free requests a month.",
-     "topics": [
-      "awesome-list",
-      "free-llm-api"
-     ],
-     "delta7": null
+     "delta7": 1560
     },
     {
      "name": "ACE-Music/ACE-Music-V1-Flash",
      "url": "https://github.com/ACE-Music/ACE-Music-V1-Flash",
-     "stars": 2940,
+     "stars": 3792,
      "created": "2026-12-11",
      "lang": "Python",
      "desc": "ACE Music V1 Flash: text to whole songs on your own computer, streamed faster than they play. A looped 2B language model, a DiT and an audio",
@@ -867,7 +753,7 @@
     {
      "name": "PopostAI/popost",
      "url": "https://github.com/PopostAI/popost",
-     "stars": 2763,
+     "stars": 3674,
      "created": "2026-11-19",
      "lang": "HTML",
      "desc": "Remake viral videos and image posts with AI agents. Turn links from 10+ platforms, including TikTok, Instagram, and YouTube, into editable p",
@@ -884,9 +770,106 @@
      "delta7": null
     },
     {
+     "name": "iamajmeena/neonclipping",
+     "url": "https://github.com/iamajmeena/neonclipping",
+     "stars": 3669,
+     "created": "2026-11-19",
+     "lang": "Python",
+     "desc": "Paste a link, get captioned 9:16 clips in ~2 min. Free, local, open-source clipping engine (audio-first, YouTube captions, local LLM).",
+     "topics": [
+      "ai-video-clipper",
+      "clipping",
+      "faster-whisper",
+      "ffmpeg",
+      "gameplay-clipper",
+      "local-llm",
+      "ollama",
+      "open-source-video-editor"
+     ],
+     "delta7": 168
+    },
+    {
+     "name": "qianyiai/KuroCat",
+     "url": "https://github.com/qianyiai/KuroCat",
+     "stars": 3488,
+     "created": "2026-11-21",
+     "lang": "TypeScript",
+     "desc": "KuroCat — Free open-source 3D/2D desktop typing cat pet & AI companion (Bongo Cat alternative, Rust/Tauri, Win/Mac/Linux/Android)",
+     "topics": [
+      "3d",
+      "ai-companion",
+      "android",
+      "bongo-cat",
+      "bongocat",
+      "claude-code",
+      "codex",
+      "cross-platform"
+     ],
+     "delta7": 205
+    },
+    {
+     "name": "ibelick/skills",
+     "url": "https://github.com/ibelick/skills",
+     "stars": 3470,
+     "created": "2026-11-30",
+     "lang": "Markdown",
+     "desc": "Making things with agents.",
+     "topics": [
+      "skills"
+     ],
+     "delta7": 460
+    },
+    {
+     "name": "Covex-Code/covex-neuron",
+     "url": "https://github.com/Covex-Code/covex-neuron",
+     "stars": 3464,
+     "created": "2026-12-05",
+     "lang": "Python",
+     "desc": "Performance-engineered production LLM inference engine and NKI kernel stack for AWS Trainium, built on vLLM.",
+     "topics": [
+      "aws-trainium",
+      "llm-inference",
+      "mixture-of-experts",
+      "neuron-sdk",
+      "nki",
+      "pytorch",
+      "vllm"
+     ],
+     "delta7": 359
+    },
+    {
+     "name": "mrnote-ai/MRNote",
+     "url": "https://github.com/mrnote-ai/MRNote",
+     "stars": 3433,
+     "created": "2026-12-02",
+     "lang": "TypeScript",
+     "desc": "There can be more than Notion, Miro and Microsoft Office. MRNote is a next-gen AI workspace that brings writing, drawing, planning and real ",
+     "topics": [
+      "ai",
+      "app",
+      "crdt",
+      "docx",
+      "editor",
+      "electron",
+      "knowledge-base",
+      "markdown"
+     ],
+     "delta7": null
+    },
+    {
+     "name": "sai2fast/zword",
+     "url": "https://github.com/sai2fast/zword",
+     "stars": 3232,
+     "created": "2026-12-07",
+     "lang": "Rust",
+     "desc": "The reverse engineering engine built for AI agents. Decompile whole binaries in seconds; every answer is backed by the original bytes.",
+     "topics": [],
+     "delta7": 845
+    },
+    {
      "name": "doorlessai/explainer-video",
      "url": "https://github.com/doorlessai/explainer-video",
-     "stars": 2692,
+     "stars": 3192,
      "created": "2026-12-06",
      "lang": "HTML",
      "desc": "Recreate the visual styles of 100+ viral YouTube 3D & animation channels (Vox, Kurzgesagt, Fern, 3Blue1Brown & more) in pure Three.js & Canv",
@@ -903,38 +886,61 @@
      "delta7": null
     },
     {
-     "name": "danielwh2/sprite-stacking",
-     "url": "https://github.com/danielwh2/sprite-stacking",
-     "stars": 2547,
+     "name": "xikhar/pixelcore",
+     "url": "https://github.com/xikhar/pixelcore",
+     "stars": 3146,
+     "created": "2026-12-04",
+     "lang": "JavaScript",
+     "desc": "An Agent Skill for making pixel art games and animations",
+     "topics": [],
+     "delta7": 657
+    },
+    {
+     "name": "RitOnchain/awesome-free-ai-apis",
+     "url": "https://github.com/RitOnchain/awesome-free-ai-apis",
+     "stars": 3141,
+     "created": "2026-12-10",
+     "lang": "Python",
+     "desc": "Curated factory of every free AI API : 89 verified providers, 458 free models & upto 200,000 free requests a month.",
+     "topics": [
+      "awesome-list",
+      "free-llm-api"
+     ],
+     "delta7": null
+    },
+    {
+     "name": "danielwh2/ply2d",
+     "url": "https://github.com/danielwh2/ply2d",
+     "stars": 2613,
      "created": "2026-11-20",
-     "lang": "HTML",
-     "desc": "Agent skill: turn four pixel art views into fake-3D sprites you can spin. Works with Claude Code, Codex, Cursor, OpenCode, Gemini CLI, Pi.",
+     "lang": "TypeScript",
+     "desc": "ply2d: zero-WebGL 2.5D pixel-art engine (6.9 KiB gzip), model importers, React components, engine adapters, and coding-agent skill.",
      "topics": [
       "agent-skills",
+      "aseprite",
+      "canvas",
       "claude-code",
       "codex",
       "cursor",
       "fake-3d",
-      "gamedev",
-      "pixel-art",
-      "sprite-stacking"
+      "game-engine"
      ],
      "delta7": null
     },
     {
      "name": "QwinkleTee/fastsh",
      "url": "https://github.com/QwinkleTee/fastsh",
-     "stars": 2513,
+     "stars": 2583,
      "created": "2026-12-06",
      "lang": "Rust",
      "desc": "Fast native Windows 10/11 command runner, smart web distiller, and MCP server in a standalone Rust .exe",
      "topics": [],
-     "delta7": null
+     "delta7": 642
     },
     {
      "name": "sol1560/Captae",
      "url": "https://github.com/sol1560/Captae",
-     "stars": 2493,
+     "stars": 2522,
      "created": "2026-11-26",
      "lang": "Rust",
      "desc": "Local media downloader and library for macOS, Windows and Linux, with a browser extension and an MCP server for AI assistants",
@@ -948,12 +954,31 @@
       "video-downloader",
       "yt-dlp"
      ],
+     "delta7": 143
+    },
+    {
+     "name": "lymvista/DeskDive",
+     "url": "https://github.com/lymvista/DeskDive",
+     "stars": 2265,
+     "created": "2026-12-15",
+     "lang": "Rust",
+     "desc": "Open-source ~17 MB Rust alternative to OpenAI Skydive for Linux, Windows & macOS. <6 ms capture, DeepSeek / Gemini Live / Ollama / any model",
+     "topics": [
+      "codex",
+      "computer-use",
+      "computer-use-agent",
+      "deepseek",
+      "desktop-agent",
+      "desktop-automation",
+      "gemini-live",
+      "gui-agent"
+     ],
      "delta7": null
     },
     {
      "name": "ThreatDefence/agentic-attack-detections",
      "url": "https://github.com/ThreatDefence/agentic-attack-detections",
-     "stars": 2193,
+     "stars": 2253,
      "created": "2026-11-20",
      "lang": "Python",
      "desc": "Detection rules, IOCs and randomized cloud decoys for AI agent attack frameworks: ARTEX, Cairn, PentAGI, HexStrike, CyberStrikeAI, Strix, He",
@@ -967,12 +992,12 @@
       "honeytokens",
       "ioc"
      ],
-     "delta7": null
+     "delta7": 355
     },
     {
      "name": "erkamyaman/sleepytoken",
      "url": "https://github.com/erkamyaman/sleepytoken",
-     "stars": 2035,
+     "stars": 2143,
      "created": "2026-12-08",
      "lang": "Rust",
      "desc": "Spends your leftover AI tokens while you sleep, turning the ideas in your notes into projects.",
@@ -991,7 +1016,7 @@
     {
      "name": "anomalyco/tear",
      "url": "https://github.com/anomalyco/tear",
-     "stars": 1961,
+     "stars": 1999,
      "created": "2026-12-10",
      "lang": "TypeScript",
      "desc": "Deterministic simulation and model-based testing. Verify your code.",
@@ -1001,17 +1026,36 @@
     {
      "name": "datawhalechina/how-agentic",
      "url": "https://github.com/datawhalechina/how-agentic",
-     "stars": 1833,
+     "stars": 1876,
      "created": "2026-12-04",
      "lang": "Python",
      "desc": "📚 《从零开始设计智能体》",
      "topics": [],
+     "delta7": 339
+    },
+    {
+     "name": "future-agi/omega",
+     "url": "https://github.com/future-agi/omega",
+     "stars": 1835,
+     "created": "2026-12-10",
+     "lang": "TypeScript",
+     "desc": "Next-generation open-source framework for long-running, self-improving autonomous AI agents and agent teams (Apache-2.0)",
+     "topics": [
+      "agent-framework",
+      "ai-agents",
+      "autonomous-agents",
+      "mcp",
+      "multi-agent",
+      "open-source",
+      "python",
+      "typescript"
+     ],
      "delta7": null
     },
     {
      "name": "facebookresearch/universal-brain",
      "url": "https://github.com/facebookresearch/universal-brain",
-     "stars": 1713,
+     "stars": 1738,
      "created": "2026-12-09",
      "lang": "Jupyter Notebook",
      "desc": "Universal Brain Model: a single foundation model for EEG, MEG, iEEG, fMRI and fNIRS",
@@ -1021,7 +1065,7 @@
     {
      "name": "seeARMS/keystone",
      "url": "https://github.com/seeARMS/keystone",
-     "stars": 1575,
+     "stars": 1587,
      "created": "2026-12-01",
      "lang": "Python",
      "desc": "A free, open-source virtual AI Key and AI Port for UniFi Protect: plain-English search, event descriptions and third-party camera detections",
@@ -1035,12 +1079,12 @@
       "license-plate-recognition",
       "local-ai"
      ],
-     "delta7": null
+     "delta7": 128
     },
     {
      "name": "EL4CTEO/rust-blender-mcp",
      "url": "https://github.com/EL4CTEO/rust-blender-mcp",
-     "stars": 1550,
+     "stars": 1580,
      "created": "2026-12-03",
      "lang": "Rust",
      "desc": "Blender MCP, in Rust. 20x faster tool calls.",
@@ -1059,27 +1103,17 @@
     {
      "name": "NebuSec/ArtexPot",
      "url": "https://github.com/NebuSec/ArtexPot",
-     "stars": 1544,
+     "stars": 1573,
      "created": "2026-11-30",
      "lang": "Python",
      "desc": "Honeypots that hack the hacking agent back",
      "topics": [],
-     "delta7": null
-    },
-    {
-     "name": "sybil-solutions/skill-distill",
-     "url": "https://github.com/sybil-solutions/skill-distill",
-     "stars": 1519,
-     "created": "2026-11-21",
-     "lang": "Python",
-     "desc": "Distill a good Claude Code / Codex session into a skill an open-weight model can follow to reproduce the task",
-     "topics": [],
-     "delta7": null
+     "delta7": 183
     },
     {
      "name": "infinitary-labs/infinitary-apps",
      "url": "https://github.com/infinitary-labs/infinitary-apps",
-     "stars": 1510,
+     "stars": 1564,
      "created": "2026-11-19",
      "lang": "TypeScript",
      "desc": "Your own AI studio with a crew of AI agents. Open-source desktop app with an iPhone and iPad companion.",
@@ -1095,9 +1129,29 @@
      "delta7": null
     },
     {
+     "name": "sybil-solutions/skill-distill",
+     "url": "https://github.com/sybil-solutions/skill-distill",
+     "stars": 1527,
+     "created": "2026-11-21",
+     "lang": "Python",
+     "desc": "Distill a good Claude Code / Codex session into a skill an open-weight model can follow to reproduce the task",
+     "topics": [],
+     "delta7": 94
+    },
+    {
+     "name": "SirilLM/siri-llm",
+     "url": "https://github.com/SirilLM/siri-llm",
+     "stars": 1521,
+     "created": "2026-12-16",
+     "lang": "JavaScript",
+     "desc": "Siri 大模型：把 Siri 的通用问答和画图改成你自己的大模型",
+     "topics": [],
+     "delta7": null
+    },
+    {
      "name": "scrolltide/ai-studio-skill",
      "url": "https://github.com/scrolltide/ai-studio-skill",
-     "stars": 1472,
+     "stars": 1517,
      "created": "2026-11-23",
      "lang": "JavaScript",
      "desc": "Free Claude skill for websites that move when you scroll: scroll films, layered parallax, self-drawing paths. Built from the real source of ",
@@ -1112,79 +1166,32 @@
       "frontend"
      ],
      "delta7": null
-    },
-    {
-     "name": "future-agi/omega",
-     "url": "https://github.com/future-agi/omega",
-     "stars": 1460,
-     "created": "2026-12-10",
-     "lang": "TypeScript",
-     "desc": "Next-generation open-source framework for long-running, self-improving autonomous AI agents and agent teams (Apache-2.0)",
-     "topics": [
-      "agent-framework",
-      "ai-agents",
-      "autonomous-agents",
-      "mcp",
-      "multi-agent",
-      "open-source",
-      "python",
-      "typescript"
-     ],
-     "delta7": null
-    },
-    {
-     "name": "Taku-OS/taku-os",
-     "url": "https://github.com/Taku-OS/taku-os",
-     "stars": 1428,
-     "created": "2026-11-18",
-     "lang": "Java",
-     "desc": "Taku OS: An Android system built for agents.",
-     "topics": [],
-     "delta7": null
-    },
-    {
-     "name": "NVlabs/nanolize",
-     "url": "https://github.com/NVlabs/nanolize",
-     "stars": 1390,
-     "created": "2026-12-04",
-     "lang": "Python",
-     "desc": "Rewrite any repo into a nano one. https://discord.com/invite/dfVuTAB4GD",
-     "topics": [
-      "ai-agents",
-      "claude-code",
-      "codex",
-      "coding-agents",
-      "llm",
-      "mcp",
-      "token-efficiency"
-     ],
-     "delta7": null
     }
    ],
    "topics": [
     {
      "name": "ai-agents",
-     "count": 11
+     "count": 10
     },
     {
      "name": "claude-code",
-     "count": 11
+     "count": 10
     },
     {
      "name": "codex",
      "count": 10
     },
     {
-     "name": "mcp",
-     "count": 6
-    },
-    {
      "name": "agent-skills",
      "count": 6
     },
     {
-     "name": "llm",
+     "name": "mcp",
      "count": 5
+    },
+    {
+     "name": "llm",
+     "count": 4
     },
     {
      "name": "3d",
@@ -1219,7 +1226,7 @@
      "count": 2
     },
     {
-     "name": "agentic-ai",
+     "name": "computer-use",
      "count": 2
     }
    ]
@@ -1228,14 +1235,14 @@
    "source": {
     "name": "Hugging Face 熱門模型",
     "url": "https://huggingface.co/models?sort=trending",
-    "fetchedAt": "2026-12-17T08:31:30+08:00"
+    "fetchedAt": "2026-12-18T08:32:20+08:00"
    },
    "models": [
     {
      "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
-     "likes": 3264,
-     "downloads": 44508,
+     "likes": 3592,
+     "downloads": 66827,
      "task": "image-text-to-text",
      "created": "2026-12-12",
      "license": "mit"
@@ -1243,89 +1250,89 @@
     {
      "id": "Qwen/Qwen4-35B-A3B",
      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
-     "likes": 10167,
-     "downloads": 355962,
+     "likes": 10424,
+     "downloads": 378565,
      "task": "image-text-to-text",
      "created": "2026-12-03",
-     "license": "apache-2.0"
-    },
-    {
-     "id": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
-     "url": "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
-     "likes": 4030,
-     "downloads": 13017502,
-     "task": "image-text-to-text",
-     "created": "2026-12-04",
-     "license": "apache-2.0"
-    },
-    {
-     "id": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
-     "url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
-     "likes": 2363,
-     "downloads": 5044120,
-     "task": "image-text-to-text",
-     "created": "2026-12-05",
      "license": "apache-2.0"
     },
     {
      "id": "ACE-Music/ACE-Music-V1-Flash",
      "url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash",
-     "likes": 982,
-     "downloads": 7849,
+     "likes": 1085,
+     "downloads": 9008,
      "task": "text-to-audio",
      "created": "2026-12-11",
      "license": "other"
     },
     {
-     "id": "ideogram-ai/Ideogram-4.6-dev",
-     "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev",
-     "likes": 1306,
-     "downloads": 8624,
-     "task": "image-to-image",
-     "created": "2026-12-01",
+     "id": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+     "url": "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+     "likes": 4213,
+     "downloads": 13846172,
+     "task": "image-text-to-text",
+     "created": "2026-12-04",
+     "license": "apache-2.0"
+    },
+    {
+     "id": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+     "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+     "likes": 771,
+     "downloads": 0,
+     "task": null,
+     "created": "2026-12-16",
      "license": "other"
+    },
+    {
+     "id": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+     "url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+     "likes": 2457,
+     "downloads": 5480647,
+     "task": "image-text-to-text",
+     "created": "2026-12-05",
+     "license": "apache-2.0"
     },
     {
      "id": "unsloth/Qwen4-35B-A3B-GGUF",
      "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
-     "likes": 4135,
-     "downloads": 33426285,
+     "likes": 4266,
+     "downloads": 34959868,
      "task": "image-text-to-text",
      "created": "2026-12-03",
      "license": "apache-2.0"
     },
     {
-     "id": "ideogram-ai/Ideogram-4.6-dev-Comfy",
-     "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy",
-     "likes": 1140,
-     "downloads": 409761,
-     "task": "image-to-image",
-     "created": "2026-12-07",
-     "license": "other"
-    },
-    {
      "id": "ukisai/Swift-Qwen4-35B-A3B",
      "url": "https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B",
-     "likes": 626,
-     "downloads": 4901,
+     "likes": 687,
+     "downloads": 5602,
      "task": "image-text-to-text",
      "created": "2026-12-07",
      "license": "apache-2.0"
     },
     {
-     "id": "Nanbeige/Nanbeige4.3-3B",
-     "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
-     "likes": 1653,
-     "downloads": 16770,
-     "task": "text-generation",
-     "created": "2026-12-08",
-     "license": "apache-2.0"
+     "id": "ideogram-ai/Ideogram-4.6-dev-Comfy",
+     "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy",
+     "likes": 1244,
+     "downloads": 431816,
+     "task": "image-to-image",
+     "created": "2026-12-07",
+     "license": "other"
+    },
+    {
+     "id": "ideogram-ai/Ideogram-4.6-dev",
+     "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev",
+     "likes": 1357,
+     "downloads": 9175,
+     "task": "image-to-image",
+     "created": "2026-12-01",
+     "license": "other"
     },
     {
      "id": "SteelmanLabs/Dexter-1-0.8B",
      "url": "https://huggingface.co/SteelmanLabs/Dexter-1-0.8B",
-     "likes": 564,
-     "downloads": 2962,
+     "likes": 626,
+     "downloads": 3645,
      "task": "robotics",
      "created": "2026-12-10",
      "license": "apache-2.0"
@@ -1333,8 +1340,8 @@
     {
      "id": "thinkingmachines/Inkling-2-Mini-Base",
      "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base",
-     "likes": 501,
-     "downloads": 7124,
+     "likes": 534,
+     "downloads": 8236,
      "task": "image-text-to-text",
      "created": "2026-12-09",
      "license": "apache-2.0"
@@ -1342,8 +1349,8 @@
     {
      "id": "Lightricks/LTX-2.5",
      "url": "https://huggingface.co/Lightricks/LTX-2.5",
-     "likes": 15962,
-     "downloads": 3327061,
+     "likes": 16134,
+     "downloads": 3390345,
      "task": "image-to-video",
      "created": "2026-07-23",
      "license": "other"
@@ -1351,65 +1358,65 @@
     {
      "id": "Cloudflare/clef-2",
      "url": "https://huggingface.co/Cloudflare/clef-2",
-     "likes": 465,
-     "downloads": 2855,
+     "likes": 516,
+     "downloads": 3436,
      "task": "image-text-to-text",
      "created": "2026-12-08",
      "license": "apache-2.0"
     },
     {
-     "id": "BILGEM-AI/Bilge-9B-base",
-     "url": "https://huggingface.co/BILGEM-AI/Bilge-9B-base",
-     "likes": 602,
-     "downloads": 6670,
+     "id": "LoyalAI/loyal-6gb",
+     "url": "https://huggingface.co/LoyalAI/loyal-6gb",
+     "likes": 403,
+     "downloads": 90204,
      "task": "text-generation",
-     "created": "2026-07-17",
-     "license": "other"
-    },
-    {
-     "id": "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",
-     "url": "https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",
-     "likes": 1407,
-     "downloads": 7272867,
-     "task": "image-text-to-text",
-     "created": "2026-12-04",
+     "created": "2026-12-16",
      "license": "apache-2.0"
     },
     {
      "id": "unsloth/DeepSeek-V4.1-Flash-1214-GGUF",
      "url": "https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF",
-     "likes": 329,
-     "downloads": 550650,
+     "likes": 391,
+     "downloads": 1021422,
      "task": "image-text-to-text",
      "created": "2026-12-14",
      "license": "mit"
+    },
+    {
+     "id": "BILGEM-AI/Bilge-9B-base",
+     "url": "https://huggingface.co/BILGEM-AI/Bilge-9B-base",
+     "likes": 658,
+     "downloads": 7510,
+     "task": "text-generation",
+     "created": "2026-07-17",
+     "license": "other"
+    },
+    {
+     "id": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+     "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+     "likes": 311,
+     "downloads": 0,
+     "task": null,
+     "created": "2026-12-16",
+     "license": "other"
     },
     {
      "id": "OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
      "url": "https://huggingface.co/OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
-     "likes": 488,
-     "downloads": 4032,
+     "likes": 559,
+     "downloads": 5347,
      "task": "image-text-to-text",
      "created": "2026-12-14",
      "license": "mit"
     },
     {
-     "id": "CohereLabs/cohere-transcribe-2.0",
-     "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0",
-     "likes": 1148,
-     "downloads": 36710,
-     "task": "automatic-speech-recognition",
-     "created": "2026-12-04",
+     "id": "Nanbeige/Nanbeige4.3-3B",
+     "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+     "likes": 1697,
+     "downloads": 18506,
+     "task": "text-generation",
+     "created": "2026-12-08",
      "license": "apache-2.0"
-    },
-    {
-     "id": "baidu/Unlimited-SVG",
-     "url": "https://huggingface.co/baidu/Unlimited-SVG",
-     "likes": 3445,
-     "downloads": 47014,
-     "task": "image-text-to-text",
-     "created": "2026-11-25",
-     "license": "mit"
     }
    ]
   },
@@ -1417,38 +1424,63 @@
    "source": {
     "name": "Hugging Face 熱門 Spaces",
     "url": "https://huggingface.co/spaces?sort=trending",
-    "fetchedAt": "2026-12-17T08:31:30+08:00"
+    "fetchedAt": "2026-12-18T08:32:21+08:00"
    },
    "items": [
     {
      "id": "harness-hub/harness-leaderboard",
      "url": "https://huggingface.co/spaces/harness-hub/harness-leaderboard",
-     "likes": 860
+     "likes": 889
     },
     {
      "id": "hugging-apps/bfs-best-face-swap",
      "url": "https://huggingface.co/spaces/hugging-apps/bfs-best-face-swap",
-     "likes": 1383
-    },
-    {
-     "id": "MiniMaxAI/minimax-h3-image",
-     "url": "https://huggingface.co/spaces/MiniMaxAI/minimax-h3-image",
-     "likes": 662
+     "likes": 1410
     },
     {
      "id": "ACE-Music/ACE-Music-V1-Flash",
      "url": "https://huggingface.co/spaces/ACE-Music/ACE-Music-V1-Flash",
-     "likes": 73
+     "likes": 91
+    },
+    {
+     "id": "MiniMaxAI/minimax-h3-image",
+     "url": "https://huggingface.co/spaces/MiniMaxAI/minimax-h3-image",
+     "likes": 676
+    },
+    {
+     "id": "Lakonik/pi-H3",
+     "url": "https://huggingface.co/spaces/Lakonik/pi-H3",
+     "likes": 544
     },
     {
      "id": "ideogram-ai/ideogram-4.6",
      "url": "https://huggingface.co/spaces/ideogram-ai/ideogram-4.6",
-     "likes": 100
+     "likes": 107
     },
     {
-     "id": "pingolito8/wan2-2-fp8da-aoti-preview-2c-finishingdoggystyle",
-     "url": "https://huggingface.co/spaces/pingolito8/wan2-2-fp8da-aoti-preview-2c-finishingdoggystyle",
-     "likes": 80
+     "id": "CohereLabs/cohere-transcribe-2.0",
+     "url": "https://huggingface.co/spaces/CohereLabs/cohere-transcribe-2.0",
+     "likes": 185
+    },
+    {
+     "id": "Daankular/qwen-image-2.1-uncensored-aio-loras",
+     "url": "https://huggingface.co/spaces/Daankular/qwen-image-2.1-uncensored-aio-loras",
+     "likes": 369
+    },
+    {
+     "id": "kandinskylab/Kandinsky-ImageSR-2.0-Demo",
+     "url": "https://huggingface.co/spaces/kandinskylab/Kandinsky-ImageSR-2.0-Demo",
+     "likes": 474
+    },
+    {
+     "id": "baidu/Unlimited-SVG",
+     "url": "https://huggingface.co/spaces/baidu/Unlimited-SVG",
+     "likes": 343
+    },
+    {
+     "id": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
+     "url": "https://huggingface.co/spaces/zerogpu-aoti/wan2-2-fp8da-aoti-faster",
+     "likes": 4033
     },
     {
      "id": "ukisai/swift-qwen4-35b-countdown",
@@ -1456,44 +1488,19 @@
      "likes": 54
     },
     {
-     "id": "baidu/Unlimited-SVG",
-     "url": "https://huggingface.co/spaces/baidu/Unlimited-SVG",
-     "likes": 337
+     "id": "Ridinthatjawn/Wan_2.2_I2V_14B_Custom_Lora",
+     "url": "https://huggingface.co/spaces/Ridinthatjawn/Wan_2.2_I2V_14B_Custom_Lora",
+     "likes": 72
     },
     {
-     "id": "Lakonik/pi-H3",
-     "url": "https://huggingface.co/spaces/Lakonik/pi-H3",
-     "likes": 524
-    },
-    {
-     "id": "CohereLabs/cohere-transcribe-2.0",
-     "url": "https://huggingface.co/spaces/CohereLabs/cohere-transcribe-2.0",
-     "likes": 176
-    },
-    {
-     "id": "Daankular/qwen-image-2.1-uncensored-aio-loras",
-     "url": "https://huggingface.co/spaces/Daankular/qwen-image-2.1-uncensored-aio-loras",
-     "likes": 349
-    },
-    {
-     "id": "kandinskylab/Kandinsky-ImageSR-2.0-Demo",
-     "url": "https://huggingface.co/spaces/kandinskylab/Kandinsky-ImageSR-2.0-Demo",
-     "likes": 467
-    },
-    {
-     "id": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
-     "url": "https://huggingface.co/spaces/zerogpu-aoti/wan2-2-fp8da-aoti-faster",
-     "likes": 4020
+     "id": "FrameAI4687/Omni-Video-Factory",
+     "url": "https://huggingface.co/spaces/FrameAI4687/Omni-Video-Factory",
+     "likes": 1795
     },
     {
      "id": "facebook/grog3d",
      "url": "https://huggingface.co/spaces/facebook/grog3d",
-     "likes": 44
-    },
-    {
-     "id": "devSuman/sumanonline-qwen-image-2.1-uncensored",
-     "url": "https://huggingface.co/spaces/devSuman/sumanonline-qwen-image-2.1-uncensored",
-     "likes": 83
+     "likes": 50
     }
    ]
   },
@@ -1501,98 +1508,98 @@
    "source": {
     "name": "Hugging Face 每日論文（依按讚數）",
     "url": "https://huggingface.co/papers/trending",
-    "fetchedAt": "2026-12-17T08:31:31+08:00"
+    "fetchedAt": "2026-12-18T08:32:21+08:00"
    },
    "items": [
     {
-     "title": "360°-JEPA: Latent Prediction Is All You Need",
-     "url": "https://huggingface.co/papers/2612.22573",
-     "upvotes": 223,
+     "title": "Embodied-SafeWorld: A Comprehensive Benchmark for Human-Centric Safety in Embodied AI",
+     "url": "https://huggingface.co/papers/2612.21936",
+     "upvotes": 192,
      "date": "2026-12-13"
     },
     {
-     "title": "HiDream Video: Advancing Physical and Causal Intelligence from Native Generation to Agentic, Programmable, and Interactive Worlds",
-     "url": "https://huggingface.co/papers/2612.22396",
-     "upvotes": 96,
-     "date": "2026-12-13"
+     "title": "What Matters Right Now? Unpacking Attention Misalignment in Multi-Turn Human-AI Interaction",
+     "url": "https://huggingface.co/papers/2612.11568",
+     "upvotes": 98,
+     "date": "2026-12-06"
     },
     {
-     "title": "Just-in-Time Worlds: An Agentic World Model That Grows Where You Go",
-     "url": "https://huggingface.co/papers/2612.22951",
-     "upvotes": 63,
-     "date": "2026-12-13"
+     "title": "Beyond Trial and Error: A Paradigm Shift toward Reliable Omni-Modal Video Generation",
+     "url": "https://huggingface.co/papers/2612.25958",
+     "upvotes": 54,
+     "date": "2026-12-15"
     },
     {
-     "title": "AV-DuplexBench: Benchmarking Interaction Dynamics in Full-Duplex Audio-Visual Dialogue",
-     "url": "https://huggingface.co/papers/2612.11004",
+     "title": "Harmonizing Past and Present: Streaming Video Understanding via Complementary On-Policy Self-Distillation",
+     "url": "https://huggingface.co/papers/2612.26075",
      "upvotes": 41,
+     "date": "2026-12-15"
+    },
+    {
+     "title": "Pull-Push Vector Quantization: Learning Every Code without Auxiliary Losses",
+     "url": "https://huggingface.co/papers/2612.21769",
+     "upvotes": 38,
      "date": "2026-12-14"
     },
     {
-     "title": "InnovatorVL-v2: A Multimodal Large Language Model for Scientific Discovery and Industry",
-     "url": "https://huggingface.co/papers/2612.21257",
-     "upvotes": 36,
-     "date": "2026-12-13"
+     "title": "AuraWorld: An Agent Harness for Self-Evolving Code to World",
+     "url": "https://huggingface.co/papers/2612.26709",
+     "upvotes": 33,
+     "date": "2026-12-15"
     },
     {
-     "title": "Sage Evolve: A Self-Evolving Framework Driven by Blackbox Dynamic Observation",
-     "url": "https://huggingface.co/papers/2612.24800",
-     "upvotes": 35,
+     "title": "Cosmos-Latent-Policy: Video Foundation Model is Action Policy Learner in Latent Space",
+     "url": "https://huggingface.co/papers/2612.23913",
+     "upvotes": 31,
      "date": "2026-12-14"
     },
     {
-     "title": "Touch in the Loop: Hierarchical Visuo-Tactile World Action Models for Contact-Rich Manipulation",
-     "url": "https://huggingface.co/papers/2612.13532",
+     "title": "BOXBOX: Recursive Harness Self-Improvement for Long-Running Performance Optimization",
+     "url": "https://huggingface.co/papers/2611.09218",
      "upvotes": 28,
-     "date": "2026-12-07"
-    },
-    {
-     "title": "Finding scientific opportunities for artificial intelligence",
-     "url": "https://huggingface.co/papers/2612.23625",
-     "upvotes": 22,
-     "date": "2026-12-14"
-    },
-    {
-     "title": "Edge-Expert VLA: Efficient Multi-View Integration for Vision-Language-Action Models",
-     "url": "https://huggingface.co/papers/2612.15996",
-     "upvotes": 17,
-     "date": "2026-12-09"
-    },
-    {
-     "title": "Hierarchical Policy Learning for Dexterous Manipulation: Status and Future",
-     "url": "https://huggingface.co/papers/2612.24999",
-     "upvotes": 14,
-     "date": "2026-12-14"
-    },
-    {
-     "title": "Anneal: Hand Pose, Camera Trajectory, and Action Language from a Single World Model for Egocentric Video",
-     "url": "https://huggingface.co/papers/2612.24835",
-     "upvotes": 12,
-     "date": "2026-12-14"
-    },
-    {
-     "title": "Delta-Softmax Attention: Unbounded Recall with Key-Selective Erasure and Constant-Memory Scaling",
-     "url": "https://huggingface.co/papers/2612.20844",
-     "upvotes": 11,
-     "date": "2026-12-12"
-    },
-    {
-     "title": "AS1Bench: Evaluating System-One Decisions Across the Agent Lifecycle",
-     "url": "https://huggingface.co/papers/2612.22634",
-     "upvotes": 10,
      "date": "2026-12-13"
     },
     {
-     "title": "TileStream: A Codec-Guided Omni Model for Offline and Streaming Video Understanding",
-     "url": "https://huggingface.co/papers/2612.24502",
-     "upvotes": 10,
+     "title": "Apriel Agent Preview: Efficient Post-Training for Enterprise Agents",
+     "url": "https://huggingface.co/papers/2612.25636",
+     "upvotes": 24,
      "date": "2026-12-14"
     },
     {
-     "title": "CertMem: Towards Reliable Long-Term Memory for LLM Agents via Certain Answers",
-     "url": "https://huggingface.co/papers/2612.24625",
-     "upvotes": 9,
-     "date": "2026-12-14"
+     "title": "VideoFoundry: A Self-Evolving Agentic Data Engine for Scalable Video Collection and Annotation",
+     "url": "https://huggingface.co/papers/2612.26190",
+     "upvotes": 18,
+     "date": "2026-12-15"
+    },
+    {
+     "title": "What Should a Planner Tell an Action Model? An Empirical Study of Context Conditioning in Vision-Language-Action Models",
+     "url": "https://huggingface.co/papers/2612.23105",
+     "upvotes": 17,
+     "date": "2026-12-13"
+    },
+    {
+     "title": "Toy Challenge: How Well Have Visual Agents Mastered Basic Action Abilities?",
+     "url": "https://huggingface.co/papers/2612.26079",
+     "upvotes": 16,
+     "date": "2026-12-15"
+    },
+    {
+     "title": "Follow the BEEP: Belief over Entities for Embodied Spatial Perception",
+     "url": "https://huggingface.co/papers/2612.14252",
+     "upvotes": 16,
+     "date": "2026-12-10"
+    },
+    {
+     "title": "DeFormer: Latent-Based Music Source Separation Beyond Four Stems",
+     "url": "https://huggingface.co/papers/2612.27220",
+     "upvotes": 14,
+     "date": "2026-12-15"
+    },
+    {
+     "title": "Lorikeet: A Unified Multimodal Model for Panoramic Photography, Perception, and Editing",
+     "url": "https://huggingface.co/papers/2612.26249",
+     "upvotes": 14,
+     "date": "2026-12-15"
     }
    ]
   },
@@ -1600,9 +1607,57 @@
    "source": {
     "name": "AI 實驗室與公司的官方消息（近 14 天）",
     "url": "",
-    "fetchedAt": "2026-12-17T08:31:37+08:00"
+    "fetchedAt": "2026-12-18T08:32:30+08:00"
    },
    "items": [
+    {
+     "lab": "OpenAI",
+     "title": "Global post-election report",
+     "url": "https://openai.com/index/global-post-election-report",
+     "date": "2026-12-18"
+    },
+    {
+     "lab": "Google AI",
+     "title": "Introducing EmbeddingGemma for Biomedicine",
+     "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+     "date": "2026-12-18"
+    },
+    {
+     "lab": "Google AI",
+     "title": "Try the new Google Finance app on iOS for real-time market data and instant insights.",
+     "url": "https://blog.google/products-and-platforms/products/search/google-finance-ios-app/",
+     "date": "2026-12-18"
+    },
+    {
+     "lab": "Hugging Face",
+     "title": "Fine-Tuning NVIDIA Nemotron 3.5 Decision for Model Handoff in Agents",
+     "url": "https://huggingface.co/blog/nvidia/nemotron-decide-handoff",
+     "date": "2026-12-18"
+    },
+    {
+     "lab": "Hugging Face",
+     "title": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
+     "url": "https://huggingface.co/blog/allenai/molmo3-vllm",
+     "date": "2026-12-18"
+    },
+    {
+     "lab": "Hugging Face",
+     "title": "Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch",
+     "url": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2",
+     "date": "2026-12-18"
+    },
+    {
+     "lab": "NVIDIA",
+     "title": "Into the Omniverse: How Developers Turn Ideas Into Simulations With Frontier AI Agents",
+     "url": "https://blogs.nvidia.com/blog/developers-simulation-frontier-ai-agents/",
+     "date": "2026-12-18"
+    },
+    {
+     "lab": "OpenAI",
+     "title": "PerfectTed is making AI everyone’s advantage",
+     "url": "https://openai.com/business/customer-stories/perfectted",
+     "date": "2026-12-17"
+    },
     {
      "lab": "Google DeepMind",
      "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
@@ -1617,6 +1672,12 @@
     },
     {
      "lab": "Google AI",
+     "title": "What artists taught us about creative tools in 2026",
+     "url": "https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026/",
+     "date": "2026-12-17"
+    },
+    {
+     "lab": "Google AI",
      "title": "Advancing frontier cyber defense with Gemini Titanium",
      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
      "date": "2026-12-17"
@@ -1625,6 +1686,18 @@
      "lab": "Google Research",
      "title": "Building planetary resilience against disease outbreaks",
      "url": "https://research.google/blog/building-planetary-resilience-against-disease-outbreaks/",
+     "date": "2026-12-17"
+    },
+    {
+     "lab": "Hugging Face",
+     "title": "Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness",
+     "url": "https://huggingface.co/blog/mapping-evaluation-ecosystem",
+     "date": "2026-12-17"
+    },
+    {
+     "lab": "Hugging Face",
+     "title": "SmolSwarm: learning to collaborate through self-distillation",
+     "url": "https://huggingface.co/blog/smolswarm",
      "date": "2026-12-17"
     },
     {
@@ -1716,30 +1789,6 @@
      "date": "2026-12-16"
     },
     {
-     "lab": "Hugging Face",
-     "title": "tokenizers v1.0.0: Faster. Correct. Everywhere.",
-     "url": "https://huggingface.co/blog/tokenizers-v1-release",
-     "date": "2026-12-16"
-    },
-    {
-     "lab": "Hugging Face",
-     "title": "NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs",
-     "url": "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model",
-     "date": "2026-12-16"
-    },
-    {
-     "lab": "OpenAI",
-     "title": "AI use is accelerating. So is the gap between companies.",
-     "url": "https://openai.com/index/enterprise-ai-in-2027",
-     "date": "2026-12-15"
-    },
-    {
-     "lab": "OpenAI",
-     "title": "How Meesho lets AI clear low-risk pull requests",
-     "url": "https://openai.com/business/customer-stories/meesho-code-review-codex",
-     "date": "2026-12-15"
-    },
-    {
      "lab": "Anthropic",
      "title": "risk report updates",
      "url": "https://www.anthropic.com/news/risk-report-updates",
@@ -1750,36 +1799,6 @@
      "lab": "Google DeepMind",
      "title": "Gemini Decision 2: A frontier decision model",
      "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
-     "date": "2026-12-15"
-    },
-    {
-     "lab": "Google AI",
-     "title": "How scientists really use AI, according to new data",
-     "url": "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/",
-     "date": "2026-12-15"
-    },
-    {
-     "lab": "Google AI",
-     "title": "3 things we learned from 60 million AI interactions",
-     "url": "https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/",
-     "date": "2026-12-15"
-    },
-    {
-     "lab": "Hugging Face",
-     "title": "Ash drives a real robot arm from an 8 GB Jetson, with skills learned in simulation",
-     "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm",
-     "date": "2026-12-15"
-    },
-    {
-     "lab": "Hugging Face",
-     "title": "Building Robust and Domain-Adapted Tabular Foundation Models",
-     "url": "https://huggingface.co/blog/ibm-research/rad-tfm",
-     "date": "2026-12-15"
-    },
-    {
-     "lab": "Hugging Face",
-     "title": "Introducing Diffusers.js: local image, video and music generation in your browser",
-     "url": "https://huggingface.co/blog/diffusersjs",
      "date": "2026-12-15"
     },
     {
@@ -1807,21 +1826,9 @@
      "date": "2026-12-11"
     },
     {
-     "lab": "Google AI",
-     "title": "New updates to SynthID Detector",
-     "url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/",
-     "date": "2026-12-11"
-    },
-    {
      "lab": "Microsoft Research",
      "title": "Research Shaping the Future of AI: Microsoft at NeurIPS 2026",
      "url": "https://www.microsoft.com/en-us/research/blog/research-shaping-the-future-of-ai-microsoft-at-neurips-2026/",
-     "date": "2026-12-11"
-    },
-    {
-     "lab": "NVIDIA",
-     "title": "Into the Omniverse: How Developers Turn Ideas Into Simulations With Frontier AI Agents",
-     "url": "https://blogs.nvidia.com/blog/developers-simulation-frontier-ai-agents/",
      "date": "2026-12-11"
     },
     {
@@ -1880,6 +1887,10 @@
   "repoStars": {
    "wrong-nebula/sculta": [
     [
+     "2026-12-18",
+     31282
+    ],
+    [
      "2026-12-17",
      29937
     ],
@@ -1934,6 +1945,10 @@
    ],
    "EL4CTEO/fast-anything": [
     [
+     "2026-12-18",
+     7780
+    ],
+    [
      "2026-12-17",
      7681
     ],
@@ -1955,6 +1970,10 @@
     ]
    ],
    "alesha-pro/llm.asm": [
+    [
+     "2026-12-18",
+     8858
+    ],
     [
      "2026-12-17",
      8734
@@ -1978,6 +1997,10 @@
    ],
    "nexu-io/opengame": [
     [
+     "2026-12-18",
+     7118
+    ],
+    [
      "2026-12-17",
      7058
     ],
@@ -1999,6 +2022,10 @@
     ]
    ],
    "HKUDS/Game-Anything": [
+    [
+     "2026-12-18",
+     8218
+    ],
     [
      "2026-12-17",
      8028
@@ -2028,6 +2055,10 @@
    ],
    "gary23w/f-ck_data_brokers": [
     [
+     "2026-12-18",
+     10482
+    ],
+    [
      "2026-12-17",
      10137
     ],
@@ -2050,6 +2081,10 @@
    ],
    "INK-Q/agy-fast": [
     [
+     "2026-12-18",
+     5886
+    ],
+    [
      "2026-12-17",
      5815
     ],
@@ -2071,6 +2106,10 @@
     ]
    ],
    "xikhar/papercraft": [
+    [
+     "2026-12-18",
+     4823
+    ],
     [
      "2026-12-17",
      4771
@@ -2108,6 +2147,10 @@
    ],
    "openai/mcpfs": [
     [
+     "2026-12-18",
+     4060
+    ],
+    [
      "2026-12-17",
      4035
     ],
@@ -2135,6 +2178,10 @@
     ]
    ],
    "iamajmeena/neonclipping": [
+    [
+     "2026-12-18",
+     3669
+    ],
     [
      "2026-12-17",
      3648
@@ -2178,6 +2225,10 @@
    ],
    "qianyiai/KuroCat": [
     [
+     "2026-12-18",
+     3488
+    ],
+    [
      "2026-12-17",
      3463
     ],
@@ -2206,6 +2257,10 @@
    ],
    "Covex-Code/covex-neuron": [
     [
+     "2026-12-18",
+     3464
+    ],
+    [
      "2026-12-17",
      3471
     ],
@@ -2227,6 +2282,10 @@
     ]
    ],
    "51bodila/all-uncensored-ai": [
+    [
+     "2026-12-18",
+     7425
+    ],
     [
      "2026-12-17",
      7165
@@ -2250,6 +2309,10 @@
    ],
    "ibelick/skills": [
     [
+     "2026-12-18",
+     3470
+    ],
+    [
      "2026-12-17",
      3429
     ],
@@ -2271,6 +2334,10 @@
     ]
    ],
    "xikhar/pixelcore": [
+    [
+     "2026-12-18",
+     3146
+    ],
     [
      "2026-12-17",
      3095
@@ -2294,6 +2361,10 @@
    ],
    "clipy-recorder/clipy": [
     [
+     "2026-12-18",
+     4015
+    ],
+    [
      "2026-12-17",
      3992
     ],
@@ -2316,6 +2387,10 @@
    ],
    "sai2fast/zword": [
     [
+     "2026-12-18",
+     3232
+    ],
+    [
      "2026-12-17",
      3156
     ],
@@ -2337,6 +2412,10 @@
     ]
    ],
    "sol1560/Captae": [
+    [
+     "2026-12-18",
+     2522
+    ],
     [
      "2026-12-17",
      2493
@@ -2398,6 +2477,10 @@
    ],
    "QwinkleTee/fastsh": [
     [
+     "2026-12-18",
+     2583
+    ],
+    [
      "2026-12-17",
      2513
     ],
@@ -2419,6 +2502,10 @@
     ]
    ],
    "ThreatDefence/agentic-attack-detections": [
+    [
+     "2026-12-18",
+     2253
+    ],
     [
      "2026-12-17",
      2193
@@ -2447,6 +2534,10 @@
     ]
    ],
    "datawhalechina/how-agentic": [
+    [
+     "2026-12-18",
+     1876
+    ],
     [
      "2026-12-17",
      1833
@@ -2484,6 +2575,10 @@
    ],
    "seeARMS/keystone": [
     [
+     "2026-12-18",
+     1587
+    ],
+    [
      "2026-12-17",
      1575
     ],
@@ -2505,6 +2600,10 @@
     ]
    ],
    "sybil-solutions/skill-distill": [
+    [
+     "2026-12-18",
+     1527
+    ],
     [
      "2026-12-17",
      1519
@@ -2542,6 +2641,10 @@
    ],
    "NebuSec/ArtexPot": [
     [
+     "2026-12-18",
+     1573
+    ],
+    [
      "2026-12-17",
      1544
     ],
@@ -2576,6 +2679,10 @@
    ],
    "mrnote-ai/MRNote": [
     [
+     "2026-12-18",
+     3433
+    ],
+    [
      "2026-12-17",
      3292
     ],
@@ -2593,6 +2700,10 @@
     ]
    ],
    "RitOnchain/awesome-free-ai-apis": [
+    [
+     "2026-12-18",
+     3141
+    ],
     [
      "2026-12-17",
      3042
@@ -2612,6 +2723,10 @@
    ],
    "ACE-Music/ACE-Music-V1-Flash": [
     [
+     "2026-12-18",
+     3792
+    ],
+    [
      "2026-12-17",
      2940
     ],
@@ -2630,6 +2745,10 @@
    ],
    "anomalyco/tear": [
     [
+     "2026-12-18",
+     1999
+    ],
+    [
      "2026-12-17",
      1961
     ],
@@ -2647,6 +2766,10 @@
     ]
    ],
    "facebookresearch/universal-brain": [
+    [
+     "2026-12-18",
+     1738
+    ],
     [
      "2026-12-17",
      1713
@@ -2680,6 +2803,10 @@
    ],
    "EL4CTEO/rust-blender-mcp": [
     [
+     "2026-12-18",
+     1580
+    ],
+    [
      "2026-12-17",
      1550
     ],
@@ -2697,6 +2824,10 @@
     ]
    ],
    "scrolltide/ai-studio-skill": [
+    [
+     "2026-12-18",
+     1517
+    ],
     [
      "2026-12-17",
      1472
@@ -2716,6 +2847,10 @@
    ],
    "erkamyaman/sleepytoken": [
     [
+     "2026-12-18",
+     2143
+    ],
+    [
      "2026-12-17",
      2035
     ],
@@ -2730,6 +2865,10 @@
    ],
    "walidboulanouar/freefall": [
     [
+     "2026-12-18",
+     25832
+    ],
+    [
      "2026-12-17",
      18313
     ],
@@ -2740,6 +2879,10 @@
    ],
    "doorlessai/explainer-video": [
     [
+     "2026-12-18",
+     3192
+    ],
+    [
      "2026-12-17",
      2692
     ],
@@ -2749,6 +2892,10 @@
     ]
    ],
    "infinitary-labs/infinitary-apps": [
+    [
+     "2026-12-18",
+     1564
+    ],
     [
      "2026-12-17",
      1510
@@ -2776,11 +2923,19 @@
    ],
    "PopostAI/popost": [
     [
+     "2026-12-18",
+     3674
+    ],
+    [
      "2026-12-17",
      2763
     ]
    ],
    "future-agi/omega": [
+    [
+     "2026-12-18",
+     1835
+    ],
     [
      "2026-12-17",
      1460
@@ -2791,6 +2946,24 @@
      "2026-12-17",
      1428
     ]
+   ],
+   "danielwh2/ply2d": [
+    [
+     "2026-12-18",
+     2613
+    ]
+   ],
+   "lymvista/DeskDive": [
+    [
+     "2026-12-18",
+     2265
+    ]
+   ],
+   "SirilLM/siri-llm": [
+    [
+     "2026-12-18",
+     1521
+    ]
    ]
   }
  },
@@ -2799,69 +2972,69 @@
    "source": {
     "name": "Bluesky 熱門話題",
     "url": "https://bsky.app/search",
-    "fetchedAt": "2026-12-17T08:31:10+08:00",
+    "fetchedAt": "2026-12-18T08:31:56+08:00",
     "via": "API"
    },
    "items": [
     {
-     "title": "National parks allow guns in visitor centers",
-     "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/1fc09de34b73"
-    },
-    {
-     "title": "Trump says Putin wants deal",
-     "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/0d2190e27300"
-    },
-    {
-     "title": "Avengers: Doomsday anticipation",
+     "title": "Avengers: Doomsday reviews",
      "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/d97df5adec52"
     },
     {
-     "title": "Anna's Archive announces likely shutdown",
-     "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/7d790ab36722"
+     "title": "Logos better than Oreo's new logo",
+     "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/d78179f884ed"
     },
     {
-     "title": "Sam Altman proposes AI token income",
-     "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/fc689fc8ac42"
+     "title": "Epstein files release",
+     "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/01222edc9c98"
     },
     {
-     "title": "Trump bans visas for trans rights supporters",
-     "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/a8a6278df600"
+     "title": "Elder millennials meme",
+     "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/63e7baf5793b"
     },
     {
-     "title": "Randall Munroe's \"Internet Friends\" comic",
-     "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/13aff805f7e2"
+     "title": "Paradox makes AI use mandatory",
+     "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/f8dcb2aa33eb"
     },
     {
-     "title": "Booker, Padilla urge ICE training",
-     "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/0d1d91282962"
+     "title": "Trump claims big-city crime wave",
+     "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/60f87c09f5cc"
     },
     {
-     "title": "Google FTC AI mode case",
-     "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/3e17c12cecd3"
+     "title": "Happiest moments leaving a movie theater",
+     "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/3e0785292793"
     },
     {
-     "title": "Mega Man anniversary special",
-     "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/5d6b897beef7"
+     "title": "Senators question Howard Lutnick",
+     "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/1adf8c1917e7"
     },
     {
-     "title": "Media blackout of Trump's naps",
-     "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/fc724f937317"
+     "title": "Dune: Part Three hits theaters",
+     "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/1105fb9fea75"
     },
     {
      "title": "Arrest warrant for Border Patrol agent",
      "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/a7fcc7269bd7"
     },
     {
-     "title": "ICE testimony in federal courts",
-     "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/9185f274d1c2"
+     "title": "Burnham's council housing plan",
+     "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/929bdb51ef06"
     },
     {
-     "title": "HBO: Skip Potter premiere",
-     "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/86fa01d810c3"
+     "title": "Bluesky launches post editing beta",
+     "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/751b390d9951"
     },
     {
-     "title": "Supreme Court weighs Carroll defamation appeal",
-     "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/cb2a03a7a56b"
+     "title": "Six Republicans cast no votes",
+     "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/88143b379c53"
+    },
+    {
+     "title": "Andy Ogles House ethics case",
+     "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/72f333ac6e5e"
+    },
+    {
+     "title": "US population growth hits record low",
+     "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/d5e1bd1e1bf7"
     }
    ]
   }

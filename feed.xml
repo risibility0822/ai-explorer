@@ -5,8 +5,16 @@
   <link href="https://risibility0822.github.io/ai-explorer/"/>
   <link rel="self" href="https://risibility0822.github.io/ai-explorer/feed.xml"/>
   <id>https://risibility0822.github.io/ai-explorer/</id>
-  <updated>2026-12-17T09:49:02+08:00</updated>
+  <updated>2026-12-18T10:34:40+08:00</updated>
   <author><name>AI 探索誌</name></author>
+  <entry>
+    <title>#006｜沒 GPU 跑 AI：Xeon、Zen 4 伺服器比原版快 3 倍多，ARM 只多 3–6%（openset-llm）</title>
+    <link href="https://risibility0822.github.io/ai-explorer/ep-006-openset-llm/"/>
+    <id>https://risibility0822.github.io/ai-explorer/ep-006-openset-llm/</id>
+    <updated>2026-12-18T10:34:40+08:00</updated>
+    <category term="推論與基礎設施"/>
+    <summary>openset-llm 改寫了 PrismML 原版的 CPU 程式，讓三值模型在沒有顯示卡的主機上跑得更快：官方在 AVX-512 量到快 3.3–3.7 倍，ARM 容器實測只快 3–6%。貼上 lscpu，「CPU 試跑單」告訴你走哪條路。</summary>
+  </entry>
   <entry>
     <title>#005｜AI 店長看得越多，不一定考得越好：在瀏覽器裡自己養一個（Game-Anything）</title>
     <link href="https://risibility0822.github.io/ai-explorer/ep-005-game-anything/"/>

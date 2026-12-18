@@ -1,0 +1,18 @@
+measuring: 6 prompts x 128 tokens per row (a few minutes)...
+......
+......
+......
+
+**openset-llm quick check** (`bench/quick.sh`, commit e817f14, 2026-12-18)
+
+- CPU: , ? cores / 4 threads (run with --threads 4)
+- SIMD: none of avx2 / avx512
+- RAM: 5.8 GiB, Linux 6.8.0-47-generic
+
+| setting | decode tok/s, median [min–max] | prompt tok/s, median | server mode |
+|---|---|---|---|
+| ./serve --model 4b | 15.14 [14.76–15.58] | 27.6 | model: 4b, speculation: off, streams: 1, ctx: 4096, thinking: off, resume: on |
+| ./serve --model 4b --no-spec | 15.14 [13.92–15.62] | 27.5 | model: 4b, speculation: off, streams: 1, ctx: 4096, thinking: off, resume: on |
+| ./serve --model 4b --spec | 12.98 [10.20–14.22] | 26.9 | model: 4b, speculation: on, streams: 1, ctx: 4096, thinking: off, resume: on, 78 % of drafts accepted |
+
+6 prompts x 128 tokens, greedy, one run. Speed depends on the text and on what else the machine is doing.

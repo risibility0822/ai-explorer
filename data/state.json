@@ -1,25 +1,28 @@
 {
- "episodeCount": 5,
+ "episodeCount": 6,
  "domainCounts": {
   "模型": 1,
   "寫程式的 AI": 1,
   "語音・影像・影片": 1,
   "評測與安全": 1,
-  "Agent 與框架": 1
+  "Agent 與框架": 1,
+  "推論與基礎設施": 1
  },
  "recentDomains": [
   "模型",
   "寫程式的 AI",
   "語音・影像・影片",
   "評測與安全",
-  "Agent 與框架"
+  "Agent 與框架",
+  "推論與基礎設施"
  ],
  "covered": [
   "https://github.com/run-llama/liteparse",
   "https://github.com/danielwh2/sprite-stacking",
   "https://github.com/n4ze3m/tiny-voca",
   "https://github.com/ThreatDefence/agentic-attack-detections",
-  "https://github.com/HKUDS/Game-Anything"
+  "https://github.com/HKUDS/Game-Anything",
+  "https://github.com/opensetlabs/openset-llm"
  ],
  "pool": [
   {
@@ -75,11 +78,23 @@
    "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
    "domain": "模型",
    "why": "2026-12-08 的 3B 文字模型（Apache-2.0），量化後可在沙盒 CPU 跑，適合做推論引擎速度對照"
+  },
+  {
+   "name": "EmbeddingGemma for Biomedicine",
+   "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+   "domain": "模型",
+   "why": "2026-12-18 發布的醫學向量模型；等社群出 ONNX 版，可做瀏覽器裡的論文語意搜尋"
+  },
+  {
+   "name": "hyperionaidev/smolmaxxing",
+   "url": "https://github.com/hyperionaidev/smolmaxxing",
+   "domain": "推論與基礎設施",
+   "why": "給小裝置的 llama.cpp 分支（MIT，2026-11-04）；可跟本集 ARM 實測並排"
   }
  ],
  "wishes": [],
  "feedback": {},
- "lastRunAt": "2026-12-17T09:49:02+08:00",
- "nextHint": "下一集：換到推論與基礎設施，看一個新的推論引擎在 4 核 CPU 上到底能快多少。",
+ "lastRunAt": "2026-12-18T10:34:40+08:00",
+ "nextHint": "下一集換到 AI 產品：挑一個本週發布、不用登入就能試的新工具，看它實際能幫誰省下什麼。",
  "starNotes": []
 }

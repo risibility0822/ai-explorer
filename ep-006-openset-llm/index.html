@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 探索誌 #006｜沒 GPU 跑 AI：Xeon、Zen 4 伺服器比原版快 3 倍多，ARM 只多 3–6%（openset-llm）</title>
+<meta name="description" content="openset-llm 讓三值模型在一般 CPU 上跑得更快，但加速只寫給 x86 新指令集：ARM 容器實測只快 3–6%。貼上 lscpu，「CPU 試跑單」告訴你走哪條路、選哪個模型、執行緒設幾條。">
+<meta property="og:title" content="AI 探索誌 #006｜沒 GPU 跑 AI：Xeon、Zen 4 伺服器比原版快 3 倍多，ARM 只多 3–6%（openset-llm）">
+<meta property="og:description" content="openset-llm 讓三值模型在一般 CPU 上跑得更快，但加速只寫給 x86 新指令集：ARM 容器實測只快 3–6%。貼上 lscpu，「CPU 試跑單」告訴你走哪條路、選哪個模型、執行緒設幾條。">
+<meta property="og:image" content="https://risibility0822.github.io/ai-explorer/ep-006-openset-llm/og.jpg">
+<meta property="og:url" content="https://risibility0822.github.io/ai-explorer/ep-006-openset-llm/">
+<meta property="og:type" content="article">
+<link rel="alternate" type="application/atom+xml" title="AI 探索誌" href="../feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<!-- 系列字型（固定）：Noto Serif TC（標題）＋Noto Sans TC（內文）＋Bricolage Grotesque（大數字）。Demo 需要特別字型可以再加一個 -->
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Noto+Sans+TC:wght@400;600;700;800&family=Noto+Serif+TC:wght@700;800&family=Archivo:wght@900&family=Bodoni+Moda:ital,wght@0,400;1,400;1,500&display=swap" rel="stylesheet">
+<!-- 系列骨架（固定，不要覆寫）：版面、字型、30 秒看懂、發現、圖說、步驟圖、點子、深入區 -->
+<link rel="stylesheet" href="../assets/series.css">
+<style>
+/* palette:start — 由 ai.py palette 產生，不要手改 */
+/* SlideHelper 配色第 122 組：色1 #324472、色2 #2693a1、色3 #efa517、色4 #e86d1f、色5 #a41410。重點色＝第 1 色、舞台＝第 3 色；文字與重點色只調明度過對比，底色用同色相的淡色。資料 https://slidehelper.com（主人精選 24 組） */
+:root{
+  --accent:light-dark(#324472,#6f85b7);
+  --accent-ink:light-dark(#324472,#8097ca);
+  --accent-soft:light-dark(#e2ebff,#232b3e);
+  --stage:light-dark(#f6ecde,#31281a);
+  --pal-1:light-dark(#324472,#5d71a3);
+  --pal-1-ink:light-dark(#324472,#7d93c6);
+  --pal-1-soft:light-dark(#e2ebff,#232b3e);
+  --pal-1-mark:light-dark(#d9e5ff,#324472);
+  --pal-2:light-dark(#2693a1,#2693a1);
+  --pal-2-ink:light-dark(#007481,#38a1af);
+  --pal-2-soft:light-dark(#d3f2f7,#0a3136);
+  --pal-2-mark:light-dark(#acf3fd,#005861);
+  --pal-3:light-dark(#b87d00,#efa517);
+  --pal-3-ink:light-dark(#8e5f00,#efa517);
+  --pal-3-soft:light-dark(#f9e9d2,#38280f);
+  --pal-3-mark:light-dark(#ffdfb3,#684500);
+  --pal-4:light-dark(#df640f,#e86d1f);
+  --pal-4-ink:light-dark(#ae4b00,#eb7023);
+  --pal-4-soft:light-dark(#ffe5d9,#3e2417);
+  --pal-4-mark:light-dark(#ffdccc,#743c1d);
+  --pal-5:light-dark(#a41410,#cc4135);
+  --pal-5-ink:light-dark(#a41410,#f36656);
+  --pal-5-soft:light-dark(#ffe4e0,#3f221e);
+  --pal-5-mark:light-dark(#ffdbd5,#763830);
+}
+/* palette:end */
+/* ===== 本集設計（先讀 frontend-design、visual-explainer、eli5-method 與 ai-episode/design.md）=====
+   SUBJECT: CPU 的世界：lscpu 印出來的那一長串 flags、核心與執行緒、free -m 的記憶體、官方 issue 裡貼量測回報的那張表；行話是「走哪條路」「幾核幾緒」「字/秒」。
+   COLOR:   SlideHelper 第 122 組（CPU 封裝）。色1 深藍＝晶片基板與伺服器，當重點色，也是「官方」數字；色2 青＝獨立評測；色3 金＝針腳接點，是 Demo 的舞台，也是「社群」數字；色4 橘＝本集自己在沙盒量的數字；色5 紅＝記憶體不夠被砍（OOM）。
+   TYPE:    系列字型；指令與貼上的 lscpu 用等寬字（它們本來就是終端機文字），其他用內文字型。
+   LAYOUT:  product，從草稿 A 改：試跑單佔第一屏，左邊貼 lscpu、右邊出結果（手機疊成一欄，按「看結果」會自動捲到結果）；文章只回答「這些數字能信多少」。唯一大膽的地方：滿版的速度比圖，長條從 PrismML 原版＝1× 那條線起算，官方的 3 倍多旁邊是 ARM 的 1.03×、1.06×。其他地方安靜、整齊。
+   CHECKED: 沒有側邊色條卡片、沒有漸層、沒有全大寫小標、沒有假編號（發現區沒有 01／02）、沒有淡入動畫；深色模式用系列深灰；顏色只用變數，圖用形狀加顏色（◆▲■★）；使用者貼上的字一律 textContent 或 esc()。 */
+/* ↓ Demo 自己的元素（用 #demo 或 .demo-* 開頭的選擇器） */
+.demo-stage{background:var(--stage);border-radius:18px;padding-top:18px;padding-bottom:20px;padding-left:16px;padding-right:16px;margin-top:8px}
+@media(min-width:700px){.demo-stage{padding-top:26px;padding-bottom:28px;padding-left:28px;padding-right:28px}}
+#demo{padding-top:16px}
+#demo [hidden]{display:none!important}
+#demo h2{margin:0 0 4px}
+#demo h3{font-size:20px;margin:0 0 8px}
+.demo-pitch{margin:0 0 12px;font-size:16px;max-width:none}
+.demo-grid{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.demo-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}}
+.demo-pane{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px;scroll-margin-top:12px}
+.demo-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 0}
+#demo button{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:15px;cursor:pointer;display:inline-flex;align-items:center}
+#demo button:hover:not(:disabled){border-color:var(--accent)}
+#demo button:disabled{opacity:.5;cursor:not-allowed}
+#demo button.demo-main{background:var(--accent-ink);border-color:var(--accent-ink);color:var(--bg);font-weight:700}
+#demo select{min-height:44px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:16px;max-width:100%}
+#demo textarea{display:block;width:100%;min-height:190px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:14px/1.5 var(--mono);resize:vertical;white-space:pre;overflow:auto}
+#demo select:focus-visible,#demo textarea:focus-visible,#demo button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#demo label{display:block;font-size:15px;line-height:1.55;margin:0 0 6px}
+#demo label.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+.demo-help{font-size:14px;color:var(--mute)}
+.demo-ex{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px}
+.demo-exl{font-size:15px;color:var(--mute);margin-inline-end:2px}
+#demo .demo-ex button{font-size:14px;padding:6px 10px}
+#demo .demo-ex button[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);font-weight:700}
+.rs-extag{margin:0 0 12px;padding:6px 12px;border-radius:8px;background:var(--accent-soft);font-size:14px;max-width:none}
+.rs-why{margin-top:4px;font-size:14px}
+.rs-why summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--mute)}
+.rs-why summary::before{content:"▸";margin-inline-end:8px}
+.rs-why[open] summary::before{content:"▾"}
+.rs-why p{margin:0;color:var(--mute);max-width:none}
+.rs-cur{display:inline-block;margin-top:8px;font-size:13px;color:var(--mute)}
+#demo code{font-size:14px;padding:1px 4px;border-radius:4px;background:var(--tint)}
+.demo-msg{margin:8px 0 0;font-size:15px;min-height:1.6em;max-width:none}
+.demo-msg.err{color:var(--risk)}
+.demo-not{margin:14px 0 0;font-size:14px;color:var(--mute);max-width:none}
+.demo-not b{color:var(--ink)}
+.rs-empty{margin:0;font-size:16px;max-width:none;color:var(--mute)}
+#result{display:flex;flex-direction:column}
+.rs-warn{margin:0 0 14px;padding:10px 14px 10px 30px;border-radius:10px;background:var(--tint);font-size:15px}
+.rs-warn li{margin:0 0 4px}
+.rs-block{margin:0 0 20px}
+.rs-path{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;align-items:start}
+.rs-sym{font-size:34px;line-height:1.1;font-family:var(--font)}
+.rs-path[data-kind=fast] .rs-sym{color:var(--ok)}
+.rs-path[data-kind=partial] .rs-sym,.rs-path[data-kind=avx2] .rs-sym,.rs-path[data-kind=fallback] .rs-sym{color:var(--warn)}
+.rs-path[data-kind=unsupported] .rs-sym{color:var(--mute)}
+.rs-big{margin:0 0 4px;font-family:var(--head);font-weight:700;font-size:19px;line-height:1.5;max-width:none}
+.rs-note{margin:6px 0 0;font-size:14px;color:var(--mute);max-width:none}
+.rs-flags{margin:8px 0 0;max-width:none}
+.rs-flag{white-space:nowrap;display:inline-block;margin:0 6px 6px 0;padding:2px 10px;border-radius:999px;border:1px solid var(--line);font-size:13px;line-height:1.7}
+.rs-flag.on{border-color:var(--ok);font-weight:700}
+.rs-flag.off{color:var(--mute)}
+.rs-en{margin-top:6px;font-size:14px}
+.rs-en summary,.rs-more summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--mute)}
+.rs-en summary::before,.rs-more summary::before{content:"▸";margin-inline-end:8px}
+.rs-en[open] summary::before,.rs-more[open] summary::before{content:"▾"}
+.rs-en p{margin:0;color:var(--mute);overflow-wrap:anywhere;max-width:none}
+.rs-thr{margin:0 0 6px;font-size:16px;max-width:none}
+.rs-alert{margin:8px 0 0;padding:10px 14px;border-radius:10px;background:var(--tint);font-size:15px;max-width:none}
+.rs-tbl{font-size:15px}
+.rs-tbl th{font-size:14px;color:var(--mute);font-weight:600}
+.rs-tbl td:nth-child(2){min-width:9.5em}
+.rs-tbl td:nth-child(3){min-width:15em}
+.rs-tbl tr.is-sel td{background:var(--accent-soft)}
+.rs-more{margin-top:8px}
+.rs-more summary{font-size:15px}
+.rs-tag{display:inline-block;margin-inline-start:6px;padding:0 8px;border-radius:999px;background:var(--accent-ink);color:var(--bg);font-size:13px;font-weight:700;line-height:1.7}
+.rs-ok{font-weight:700}
+.rs-no{color:var(--pal-5-ink);font-weight:700}
+.rs-chips{display:grid;gap:6px}
+.rs-chip{display:block;padding:6px 10px;border-radius:8px;border:1px solid var(--pal-1);background:var(--pal-1-soft);text-decoration:none;color:var(--ink);font-size:14px;line-height:1.45}
+.rs-chip:hover{text-decoration:underline}
+.rs-chip.s2{border-color:var(--pal-2);background:var(--pal-2-soft)}
+.rs-chip.s3{border-color:var(--pal-3);background:var(--pal-3-soft)}
+.rs-chip.s4{border-color:var(--pal-4);background:var(--pal-4-soft)}
+.rs-chip b{font-family:var(--disp);font-weight:800;font-size:17px;font-variant-numeric:tabular-nums;margin-inline-end:8px}
+.rs-chip .tg{font-weight:700;white-space:nowrap}
+.rs-chip small{display:block;font-size:13px;color:var(--mute)}
+.rs-none{font-size:14px;color:var(--mute)}
+#demo .rs-pick{margin-top:6px;white-space:nowrap}
+#cmdOut,#reportOut{font-size:13px;white-space:pre;overflow-x:auto}
+.rs-take .codehead{margin-top:10px}
+.rs-priv{margin:10px 0 0;font-size:14px;color:var(--mute);max-width:none}
+@media(max-width:600px){
+  #demo{padding-top:6px}
+  .demo-stage{padding-top:10px;padding-left:12px;padding-right:12px;margin-top:0}
+  .demo-pitch{font-size:15px;margin-bottom:8px}
+  .demo-help{display:none}
+  .demo-pane{background:transparent;border:0;border-top:2px solid var(--ink);border-radius:0;padding:12px 8px 4px}
+  #demo textarea{min-height:130px}
+  .demo-pane{padding-top:8px}
+  #inPane{border-top:0;padding-top:0}
+  #demo h2{font-size:21px;margin-bottom:2px}
+  .rs-big{font-size:18px}
+  #takeBlock{order:3}
+  #modelBlock{order:4}
+}
+/* 主線：圖 */
+.hb{width:100%;max-width:640px}
+.hb.big{max-width:none}
+.hb svg{display:block;width:100%;height:auto;color:var(--ink)}
+.hb text{fill:currentColor;font-family:var(--font);font-size:13px}
+.hb.big text{font-size:15px}
+.hb .mu{fill:var(--mute)}
+.hb .gt{font-weight:700;font-size:14px}
+.hb .vl,.hb .dn,.hb .rt{font-weight:700;font-variant-numeric:tabular-nums;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.hb.big .vl{font-size:17px}
+.hb .bg{fill:var(--tint)}
+.hb .b1{fill:var(--pal-1)}.hb .b2{fill:var(--pal-2)}.hb .b3{fill:var(--pal-3)}.hb .b4{fill:var(--pal-4)}
+.hb .bm{fill:var(--mute)}
+.hb .gl{stroke:var(--line);stroke-width:1}
+.hb .ln-a{fill:none;stroke:var(--pal-4);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.hb .ln-m{fill:none;stroke:var(--mute);stroke-width:2;stroke-dasharray:5 4;stroke-linecap:round}
+.hb .dt-a{fill:var(--pal-4);stroke:var(--bg);stroke-width:2}
+.hb .dt-m{fill:var(--bg);stroke:var(--mute);stroke-width:2}
+.hb .rf{stroke:var(--ink);stroke-width:2;stroke-dasharray:6 4}
+.hb .rt{fill:var(--ink)}
+.hb .dn{fill:var(--pal-4-ink);font-size:14px}
+.pn{font-size:14px;color:var(--mute);max-width:none}
+.nw{white-space:nowrap}
+.cmp td.n,.cmp th.n{text-align:right}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="wrap mast-wrap" data-section="header" style="padding-top:clamp(24px,4vw,48px)">
+  <p class="spine">AI 探索誌｜每集打開一個黑盒子</p>
+  <div class="mast"><p class="logo"><a href="../" aria-label="AI 探索誌首頁"><small>AI 探索誌</small>AI <br>EXPLORER</a></p><p class="no">006</p><p class="meta">2026-12-18　<br>推論與基礎設施　<br><a class="home" href="../">回首頁</a></p></div>
+  <div class="cover">
+    <div><h1>沒 GPU 跑 AI：<wbr>Xeon、Zen 4 伺服器<wbr>比原版快 <span class="nw">3 倍多</span>，<wbr>ARM 只多 <span class="nw">3–6%</span><wbr><span class="nw">（openset-llm）</span></h1>
+    <p class="dek"><span class="nw">openset-llm</span> 改寫了 PrismML 原版的 CPU 程式，讓<dfn>三值模型</dfn><span class="gloss">（每個權重——模型裡的數字——只能是 −1、0、+1）</span>在沒有顯示卡的主機上跑更快；快多少，要看你的 CPU。</p>
+      <!-- 本集主角卡：填好 meta.json 後跑 `ai.py card` 自動插在這裡（名字、連結、星數、授權），不要手寫 --></div>
+    <!-- subject:start -->
+      <aside class="subject" aria-label="本集主角">
+        <p class="nm"><span class="lab">本集主角</span>openset-llm</p><a class="open" href="https://github.com/opensetlabs/openset-llm">看原始碼</a>
+        <p class="what">讓三值模型在純 CPU 上跑更快的引擎</p>
+        <p class="facts"><span><b>★ 約 1,900</b> GitHub 星</span><span>MIT：程式與模型都可免費商用</span></p>
+        <p class="src">opensetlabs/openset-llm（星數 2026-12-18 查）</p>
+        <p class="also">搭配：<a href="https://huggingface.co/prism-ml/Ternary-Bonsai-2-4B-gguf">Ternary Bonsai 2</a>（權重只有 −1、0、+1 的小模型）、<a href="https://github.com/PrismML-Eng/llama.cpp">PrismML llama.cpp</a>（能讀三值格式的 llama.cpp 分支）</p>
+        <p class="why"><b>新在哪</b>11 月中才開源的純 CPU 推論引擎，12-09 剛發 0.3.8 加入 9B／4B／2B（2026-11-13）</p>
+      </aside>
+      <!-- subject:end -->
+    
+    
+    
+  </div>
+</header>
+
+<section class="wrap" data-section="demo" id="demo" aria-label="原型：CPU 試跑單"><div class="demo-stage">
+  <h2>CPU 試跑單</h2>
+  <p class="demo-pitch">給想在沒有顯示卡的主機上跑 openset-llm 的人：貼上 lscpu，先知道會走哪條路、選哪個模型、大概多快。</p>
+  <div class="demo-grid">
+    <div class="demo-pane" id="inPane">
+      <div class="demo-ex" role="group" aria-label="範例"><span class="demo-exl">範例</span><button type="button" data-ex="ours" aria-pressed="false" disabled>本集沙盒 ARM</button><button type="button" data-ex="zen3" aria-pressed="false" disabled>示意：AMD 筆電</button><button type="button" data-ex="icelake" aria-pressed="false" disabled>示意：Intel 雲主機</button><button type="button" data-ex="n100" aria-pressed="false" disabled>示意：N100 迷你主機</button></div>
+      <label for="cpuIn">貼上 <code>lscpu; free -m</code> 的輸出<span class="demo-help">（lscpu＝印出 CPU 規格的 Linux 指令）</span></label>
+      <textarea id="cpuIn" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="lscpu＝印出 CPU 規格的 Linux 指令&#10;在終端機打 lscpu; free -m&#10;整段貼上（也可貼 /proc/cpuinfo）&#10;&#10;範例：&#10;Architecture: x86_64&#10;Flags: fpu sse avx2 …&#10;Mem: 7900 …"></textarea>
+      <div class="demo-row"><button type="button" class="demo-main" id="goBtn" disabled>看結果</button><button type="button" id="clrBtn">清空</button></div>
+      <p class="demo-msg" id="inMsg" role="status" aria-live="polite">資料載入中…</p>
+    </div>
+    <div class="demo-pane" id="outPane">
+      <p class="rs-empty" id="emptyMsg">貼上 lscpu 按「看結果」，或直接點一個範例。</p>
+      <div id="result" hidden>
+        <p class="rs-extag" id="exTag" hidden></p>
+        <ul class="rs-warn" id="warnList" hidden></ul>
+        <div class="rs-block">
+          <h3>走哪條路</h3>
+          <div class="rs-path" id="pathBox" data-kind="fast"><span class="rs-sym" id="pathSym" aria-hidden="true">●</span><div><p class="rs-big" id="pathBig"></p><p class="rs-note" id="pathNote"></p></div></div>
+          <p class="rs-flags" id="flagRow"></p>
+          <details class="rs-en"><summary>官方原文</summary><p lang="en" id="pathOrig"></p></details>
+        </div>
+        <div class="rs-block" id="thrBlock">
+          <h3>執行緒設幾條</h3>
+          <p class="rs-thr" id="thrTxt"></p>
+          <p class="rs-note">核心＝CPU 裡真正在算的工人；<dfn>SMT</dfn>＝一個核心假裝成兩個（lscpu 的 Thread(s) per core 是 2），每一格跑一條工作（執行緒）；工作比核心多就會互搶。</p>
+          <p class="rs-alert" id="thrWarn" hidden></p>
+          <details class="rs-why" id="thrWhy" hidden><summary>為什麼</summary><p id="thrWhyTxt"></p></details>
+        </div>
+        <div class="rs-block" id="modelBlock">
+          <h3>選哪個模型</h3>
+          <div class="scroll"><table class="stack rs-tbl" id="modelTbl"><thead><tr><th scope="col">模型</th><th scope="col">記憶體與下載</th><th scope="col">最像你的機器</th></tr></thead><tbody id="modelBody"></tbody></table></div>
+          <details class="rs-more" id="moreModels" hidden><summary>看其他模型</summary><table class="stack rs-tbl"><tbody id="moreBody"></tbody></table></details>
+          <p class="rs-note" id="modelNote"></p>
+        </div>
+        <div class="rs-block rs-take" id="takeBlock">
+          <h3>帶走</h3>
+          <div class="codehead"><span>安裝、啟動與量測指令</span><button type="button" class="copybtn" data-copy="cmdOut">複製</button></div>
+          <pre id="cmdOut" tabindex="0" aria-label="指令（可用鍵盤捲動）"></pre>
+          <p class="rs-note" id="cmdNote"></p>
+          <div class="demo-row"><button type="button" class="demo-main" id="dlReport">下載量測回報（.md）</button><button type="button" id="cpReport">複製回報</button></div>
+          <details class="demo-log"><summary>預覽回報內容</summary><pre id="reportOut" tabindex="0" aria-label="回報內容（可用鍵盤捲動）"></pre></details>
+          <p class="rs-priv">貼上的內容只在你的瀏覽器裡處理，不會送出。</p>
+        </div>
+        <div class="rs-block" id="unsupBlock" hidden>
+          <h3>帶走</h3>
+          <p id="unsupTxt" class="rs-thr"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="demo-not"><b>原型未做</b>：自動偵測你的 CPU（瀏覽器讀不到指令集）、替你送出 issue、帳號與存檔、Windows／macOS 原生版的判斷。</p>
+</div></section>
+
+<section class="wrap caution" data-section="caution" id="caution">
+  <h2>要注意</h2>
+  <ul>
+    <li>官方的大幅加速要有 <dfn>AVX-512</dfn><span class="gloss">（一次算很多數字的指令；Xeon 伺服器 Ice Lake 以後、AMD Zen 4／5 才有，Intel 12 代後的筆電、桌機沒有）</span>的 CPU；<dfn>ARM</dfn><span class="gloss">（Mac、手機、樹莓派用的 CPU）</span>沒有專用加速。</li>
+    <li>本集在 Apple M2 的 ARM <dfn>容器</dfn><span class="gloss">（隔離的小電腦）</span>實測只快 3–6%；官方量測腳本 quick.sh 在 ARM 上一聲不響就結束，本集改了兩行才量得到。</li>
+    <li><dfn>推測解碼</dfn><span class="gloss">（先猜接下來幾個字，大模型一次驗證，猜對就省時間）</span>在 ARM 上反而拖慢：<dfn>4B</dfn><span class="gloss">（B＝十億個參數，越大通常越聰明也越慢）</span>預設每秒 15.14 字，強制開推測解碼只有 12.98。</li>
+    <li>同一套量測、同型號的 8 <dfn>vCPU</dfn><span class="gloss">（雲端租到的虛擬核心）</span>雲主機，官方換一台就從 19.7 變 17.0 字（<a href="https://github.com/opensetlabs/openset-llm/blob/main/docs/benchmarks.md">benchmarks.md</a>），所以「最像你的機器」只是參考。</li>
+  </ul>
+</section>
+
+<section class="wrap how" data-section="how" id="how">
+  <h2>你的 CPU 決定走哪條路：有 AVX-512 才有 3 倍多</h2>
+  <figure>
+    <div class="hb big" id="figSpeed"><p class="pn">圖表資料載入中…</p></div>
+    <figcaption>同樣用官方的量速工具量產生 128 字、都跟 PrismML 原版比（AVX2＝上一代的同類指令）。官方量的是 27B（benchmarks.md、cpus.md），本集量的是 2B 和 4B；4B 的差距接近量測誤差。查不到 ARM 上那幾 % 來自哪個補丁（兩邊都用原版的三值程式）。</figcaption>
+  </figure>
+</section>
+
+<section class="wrap" data-section="findings" id="findings">
+  <h2>數字會差：看誰量、看 CPU、看執行緒</h2>
+  <div class="finding"><figure>
+    <div class="hb" id="fig27"><p class="pn">圖表資料載入中…</p></div>
+    <figcaption>官方 15.3–21.1；獨立評測 ComputingForGeeks 用 quick.sh 6 題量到 6.94（關推測）、5.11（開）；只有 AVX2 的機器別人量到 1.5–6。社群數字來自 GitHub 上的問題回報 <a href="https://github.com/opensetlabs/openset-llm/issues/160">#160</a>、<a href="https://github.com/opensetlabs/openset-llm/issues/165">#165</a>、<a href="https://github.com/opensetlabs/openset-llm/issues/173">#173</a>、<a href="https://github.com/opensetlabs/openset-llm/issues/198">#198</a>，測法不同，只能看量級；關掉的那條 6.5 是官方 5.8–7.2 的中點。</figcaption>
+  </figure><div><h3>官方 15–21 字；獨立評測在同樣有 AVX-512 的雲主機只量到 5–7 字</h3></div></div>
+  <div class="finding"><figure>
+    <div class="hb" id="figArm"><p class="pn">圖表資料載入中…</p></div>
+    <figcaption>容器（Apple M2、4 核、5 GB）：同一個模型檔，原版與加了補丁的 <span class="nw">openset-llm</span> 各編一份，產生 128 字；兩個引擎交錯跑，取 10 回中位數。</figcaption>
+  </figure><div><h3>在 ARM 上，<span class="nw">openset-llm</span> 只比原版快 3–6%</h3></div></div>
+  <div class="finding"><figure>
+    <div class="hb" id="figThreads"><p class="pn">圖表資料載入中…</p></div>
+    <figcaption><dfn>核心</dfn><span class="gloss">（真正在算的工人）</span>、<dfn>執行緒</dfn><span class="gloss">（同時派出去的工作）</span>。本集容器一個核心只跑一條（沒有 <dfn>SMT</dfn><span class="gloss">（一個核心假裝成兩個）</span>），超過核心數就是超額使用，跟問題回報 <a href="https://github.com/opensetlabs/openset-llm/issues/198">#198</a> 的 SMT 機器不同；2B 產生 64 字，各 3 次平均。</figcaption>
+  </figure><div><h3>4 核容器開 8 條執行緒少了 43%；有 SMT 的雲主機不一定，要自己量</h3></div></div>
+</section>
+
+<section class="wrap gaps" data-section="gaps" id="gaps">
+  <h2>離真正的產品還差什麼</h2>
+  <ul>
+    <li>要能讀 openset-llm check（官方的自我檢查）和 quick.sh 的真實輸出，直接比對你量到的跟別人量到的</li>
+    <li>要有 Windows（WSL2）和 macOS 的判斷：Mac 官方建議改用 PrismML 的 Metal 版</li>
+  </ul>
+</section>
+
+<section class="wrap" data-section="ideas" id="ideas">
+  <h2>你可以拿它做什麼</h2>
+  <div class="idea"><h3>自架 vs API 月費試算<span class="effort">一個週末</span></h3><p>輸入每天要產生多少字，用實測速度算要幾台 CPU 雲主機，跟按字計費的 API 比月費。</p><p class="pn">接案時附在報價單裡，說明為什麼選這台主機</p></div>
+  <div class="idea"><h3>社群量測自動總表<span class="effort">一個月</span></h3><p>每天抓官方量測 issue，解析 quick.sh 的表格，更新一張可篩選的 CPU 速度表。</p><p class="pn">回饋給專案，也是試跑單的資料來源</p></div>
+  <div class="idea"><h3>ARM 上的 quick.sh 修正<span class="effort">一個週末</span></h3><p>把本集改的兩行整理成修改提案，讓 AWS 的 ARM 主機、樹莓派的使用者也能回報數字。</p><p class="pn">直接貢獻專案，換來 ARM 的社群數據</p></div>
+</section>
+
+<section class="wrap deep" id="deep" aria-label="深入">
+  <h2>想深入再展開</h2>
+  <details data-section="research" id="research"><summary><b>調查紀錄</b><span>為什麼做這個、8 個來源、三個構想</span></summary><div class="body">
+    <p><b>為什麼做這個</b>：四個 issue 都在問同一件事，「我的 CPU 會走哪條路、該怎麼設」。官方數字是雲端 Ice Lake／Zen 4 量的，獨立評測和社群在 AVX2、筆電、小主機上量到的只有一半到五分之一；現有的「跑得動嗎」計算機（gpu_poor）用公式估 GPU／CPU 的記憶體與速度，但不認識三值權重，也不看 CPU 指令集路徑。所以原型只列「實測過、最像你的機器」的數字並標出處，不自己發明公式。</p>
+    <ol class="src">
+      <li><b>E1</b>（issue，2026-12-12）<a href="https://github.com/opensetlabs/openset-llm/issues/198">#198 serve 預設開 nproc 條執行緒，27B 慢約 28 倍</a>：12 核 24 緒的 Ryzen 用預設只有 0.14–0.21，改成實體核心數就 5.9；使用者不知道該設幾條。</li>
+      <li><b>E2</b>（issue，2026-12-01）<a href="https://github.com/opensetlabs/openset-llm/issues/160">#160 Ryzen 5 PRO 7530U 筆電，AVX2，預設 3.9 字/秒</a>：第一份外部 AVX2 筆電數據，使用者照量測模板貼結果。</li>
+      <li><b>E3</b>（issue，2026-12-03）<a href="https://github.com/opensetlabs/openset-llm/issues/173">#173 Intel N100 Docker 約 1.5 字/秒</a>：使用者以為 N100 沒有快速路徑，其實有（AVX2 256 位元）；看不懂自己的 CPU 會走哪條路。</li>
+      <li><b>E4</b>（issue，2026-12-02）<a href="https://github.com/opensetlabs/openset-llm/issues/165">#165 AVX2 機器上跟 PrismML、ik_llama.cpp 比</a>：Haswell Xeon 只有約 2.7（原版約 1.45）；標題的 4–6 倍要 AVX-512 才有。</li>
+      <li><b>E5</b>（文章，2026-12-05，12-07 更新）<a href="https://computingforgeeks.com/openset-llm-linux/">ComputingForGeeks：8 GB RAM 跑 27B</a>：獨立實測 v0.3.6，Ice Lake VM 官方範例題 7.1（關）／8.9（開）；quick.sh 6.9／5.1；AVX2 EPYC 只有 2.8；8 GB 開推測會 OOM。</li>
+      <li><b>E6</b>（競品，最後推送 2024-12-03）<a href="https://github.com/RahulSChand/gpu_poor">gpu_poor</a>：用公式估 GPU／CPU 的記憶體與速度，但不認識三值權重，也不看 CPU 指令集路徑。</li>
+      <li><b>E7</b>（官方文件，2026-12-09）<a href="https://github.com/opensetlabs/openset-llm/blob/main/docs/cpus.md">docs/cpus.md</a>：官方的 CPU 路徑表；ARM64 寫「builds; untested」，並請大家用模板回報沒量過的 CPU。</li>
+      <li><b>E8</b>（官方腳本，2026-12-09）<a href="https://github.com/opensetlabs/openset-llm/blob/main/install.sh">install.sh</a>：判斷快速路徑、RAM 夠不夠的規則都寫在這裡，要先 clone 才能跑 --check。</li>
+    </ol>
+    <p>三個構想（需求／做得出來／想玩，1–5 分）：<b>CPU 試跑單</b>（5／5／4，選這個）、自架 vs API 帳單試算（3／4／3）、社群量測總表（3／4／2）。完整紀錄在 <a href="lab/research/prototype.md">lab/research/prototype.md</a>。</p>
+  </div></details>
+  <details data-section="run" id="run"><summary><b>實測紀錄</b><span>沙盒環境、兩個引擎的 llama-bench、官方 quick.sh 原文、cpu_path 對答案</span></summary><div class="body">
+    <p>2026-12-18 在 Colima 沙盒（4 核、5 GB、無 GPU 的隔離容器）裡實際執行。腳本與原始輸出在 <a href="https://github.com/risibility0822/ai-explorer/tree/main/ep-006-openset-llm/lab">lab/ 資料夾</a>，clone 下來就能重跑。</p>
+    <ul>
+      <li>環境：Colima arm64 容器（Apple M2）、4 核、5 GB、無 GPU；openset-llm commit e817f14（2026-12-09，v0.3.8）；PrismML llama.cpp e3de715；模型檔 SHA-256 前 12 碼：2B <code id="sha2b">…</code>、4B <code id="sha4b">…</code>。</li>
+      <li>安裝實況：<code>./install.sh --model 4b</code> 在容器裡 22 分 40 秒（大多在下載 2.2 GB 模型與推測頭）；apt 安裝 cmake 因容器權限失敗，install.sh 自動改用 pip 版 cmake，照樣編好。</li>
+    </ul>
+    <h3>llama-bench：兩個引擎跑同一個模型檔（字/秒）</h3>
+    <div class="scroll"><table class="stack cmp" id="benchTbl"><thead><tr><th scope="col">引擎</th><th scope="col">模型</th><th scope="col" class="n">讀題 pp512（第 2 輪）</th><th scope="col" class="n">產生 tg128（第 2 輪）</th><th scope="col" class="n">產生 tg128（確認輪，10 回中位數）</th></tr></thead><tbody></tbody></table></div>
+    <p class="pn">第 1 輪 PrismML 2B 有一回只有 8.0 字/秒（跟背景下載重疊），所以圖 2 以確認輪為準。</p>
+    <h3>官方 bench/quick.sh 的輸出原文（4B，--threads 4）</h3>
+    <pre id="quickPre">載入中…</pre>
+    <p class="pn">quick.sh 在 ARM 上也判斷錯：「CPU: , ? cores」「SIMD: none of avx2 / avx512」「RAM 5.8 GiB」（讀到 VM 的記憶體，不是容器上限 5 GB）。</p>
+    <h3>cpu_path 對答案</h3>
+    <p id="parityTxt">載入中…</p>
+    <p>試跑單的「走哪條路」照抄 install.sh 的判斷規則；記憶體門檻也照 install.sh；回報格式是官方的 issue 模板。</p>
+    <h3>怎麼重跑</h3>
+    <pre>bash lab/bench.sh        # 兩個引擎的 llama-bench＋執行緒
+bash lab/quick.sh        # 官方 quick.sh（ARM 版兩行修改）
+bash lab/cpu_path_cases.sh …   # 從 install.sh 抽出 cpu_path() 跑 15 組 CPU
+node lab/parity_cpu_path.js    # 頁面的 cpuPath() 跟 shell 對答案</pre>
+  </div></details>
+  <details data-section="start" id="start"><summary><b>五分鐘上手</b><span>官方的一行安裝（x86-64），或從原始碼安裝（ARM）</span></summary><div class="body">
+    <div class="codehead"><span>x86-64 Linux／WSL2：官方預編版（get.sh）</span><button type="button" class="copybtn" data-copy="c1">複製</button></div>
+    <pre id="c1">curl -fsSL https://raw.githubusercontent.com/opensetlabs/openset-llm/main/get.sh | OPENSET_LLM_MODEL=9b bash
+openset-llm check
+openset-llm serve --model 9b --threads 4</pre>
+    <div class="codehead"><span>ARM：從原始碼（本集在 ARM 容器實測過這條）</span><button type="button" class="copybtn" data-copy="c2">複製</button></div>
+    <pre id="c2">git clone https://github.com/opensetlabs/openset-llm && cd openset-llm && ./install.sh --model 4b
+./install.sh --check
+./serve --model 4b --threads 4</pre>
+    <p class="pn">--threads 請換成你的實體核心數；有 SMT（一個核心假裝成兩個）的機器，先設核心數、再試邏輯執行緒數，用 quick.sh 各量一次（試跑單會算）。伺服器沒有驗證，只綁 127.0.0.1，不要直接開到外網。</p>
+  </div></details>
+  <details data-section="limits" id="limits"><summary><b>授權、限制與替代品</b><span>MIT＋Apache-2.0，只支援 Bonsai 三值模型，只有 Linux／WSL2</span></summary><div class="body">
+    <p>程式 MIT、模型 Apache-2.0，都能免費商用；適合拿便宜的 AVX-512 雲主機跑內部工具或批次工作，但先用試跑單確認你的機器屬於哪一條路。</p>
+    <ul>
+      <li>授權：openset-llm MIT；PrismML llama.cpp 分支 MIT；Ternary Bonsai 2 系列模型 Apache-2.0（衍生自 Qwen3.5／Qwen3.8，Apache-2.0）。</li>
+      <li>限制：只支援 Bonsai 三值模型；伺服器沒有驗證，要綁 127.0.0.1；8 GB 開推測解碼可能 OOM；只支援 Linux／WSL2。</li>
+    </ul>
+    <div class="scroll"><table class="stack"><thead><tr><th scope="col">方案</th><th scope="col">跟 openset-llm 比（官方量測）</th></tr></thead><tbody>
+      <tr><td>openset-llm</td><td>基準：AVX-512 上用手寫程式；ARM 沒有專用加速</td></tr>
+      <tr><td>PrismML llama.cpp（原版）</td><td>CPU 與 Metal 都能跑；本集在 ARM 容器實測，openset-llm 只快 3–6%</td></tr>
+      <tr><td>ik_llama.cpp</td><td>讀同一個三值檔；官方量 9B 約慢 3 倍</td></tr>
+      <tr><td>llama.cpp 主線（4-bit 版）</td><td>官方量 9B：關推測慢約 5.3 倍、開它自己的推測慢約 3.1–3.3 倍</td></tr>
+    </tbody></table></div>
+    <p class="pn">官方量測的條件見 docs/benchmarks.md；其他推論工具（例如 Ollama）本集未查證是否支援三值格式，所以沒列。</p>
+  </div></details>
+  <details data-section="more" id="more"><summary><b>延伸探索與跨集組合</b><span>PrismML 的模型介紹、官方 CPU 與模型文件、第 001／003 集</span></summary><div class="body">
+    <ul>
+      <li><a href="https://prismml.com/news/bonsai-2-5-27b">PrismML：Bonsai 2.5 27B 介紹</a></li>
+      <li><a href="https://github.com/opensetlabs/openset-llm/blob/main/docs/cpus.md">docs/cpus.md</a>：哪些 CPU 走快速路徑</li>
+      <li><a href="https://github.com/opensetlabs/openset-llm/blob/main/docs/models.md">docs/models.md</a>：各模型的記憶體、下載量與官方量測</li>
+      <li><a href="https://github.com/PrismML-Eng/Bonsai-demo">Bonsai-demo</a>：PrismML 自己的示範</li>
+      <li>跨集：<a href="../ep-001-ocria-nano/">第 001 集</a>：在瀏覽器裡跑小模型把截圖變表格，同樣是不靠 GPU；<a href="../ep-003-tiny-voca/">第 003 集</a>：瀏覽器裡的語音小模型。</li>
+    </ul>
+  </div></details>
+  <details data-section="sources" id="sources"><summary><b>來源</b><span>20 筆，數字都標了取得日期</span></summary><div class="body"><ol class="src">
+    <li><a href="https://github.com/opensetlabs/openset-llm">opensetlabs/openset-llm</a>：MIT、星數約 1,900（2026-12-18）</li>
+    <li><a href="https://github.com/opensetlabs/openset-llm/blob/main/README.md">README</a>：安裝、啟動、旗標寫法（2026-12-18 讀）</li>
+    <li><a href="https://github.com/opensetlabs/openset-llm/blob/main/docs/models.md">docs/models.md</a>：模型大小與官方量測（2026-12-18 讀）</li>
+    <li><a href="https://github.com/opensetlabs/openset-llm/blob/main/docs/cpus.md">docs/cpus.md</a>：CPU 路徑表（2026-12-18 讀）</li>
+    <li><a href="https://github.com/opensetlabs/openset-llm/blob/main/docs/benchmarks.md">docs/benchmarks.md</a>：官方基準（2026-12-18 讀）</li>
+    <li><a href="https://github.com/opensetlabs/openset-llm/blob/main/install.sh">install.sh</a>：cpu_path() 與各模型 RAM 下限（commit e817f14，2026-12-18 讀）</li>
+    <li><a href="https://github.com/opensetlabs/openset-llm/releases/tag/v0.3.8">v0.3.8 發行頁</a>：2026-12-09 發布</li>
+    <li><a href="https://github.com/opensetlabs/openset-llm/issues/160">Issue #160</a>：Ryzen 5 PRO 7530U 筆電（2026-12-18 讀）</li>
+    <li><a href="https://github.com/opensetlabs/openset-llm/issues/165">Issue #165</a>：AVX2 機器上跟 PrismML、ik_llama.cpp 比（2026-12-18 讀）</li>
+    <li><a href="https://github.com/opensetlabs/openset-llm/issues/173">Issue #173</a>：Intel N100 Docker（2026-12-18 讀）</li>
+    <li><a href="https://github.com/opensetlabs/openset-llm/issues/198">Issue #198</a>：預設 nproc 條執行緒（2026-12-18 讀）</li>
+    <li><a href="https://computingforgeeks.com/openset-llm-linux/">ComputingForGeeks 獨立評測</a>：v0.3.6（2026-12-18 讀）</li>
+    <li><a href="https://github.com/RahulSChand/gpu_poor">gpu_poor</a>：現有的「跑得動嗎」計算機（2026-12-18 讀）</li>
+    <li><a href="https://huggingface.co/prism-ml/Ternary-Bonsai-2-4B-gguf">Ternary-Bonsai-2-4B-gguf 模型卡</a>：Apache-2.0（2026-12-18 讀）</li>
+    <li><a href="https://huggingface.co/prism-ml/Ternary-Bonsai-2-2B-gguf">Ternary-Bonsai-2-2B-gguf 模型卡</a>（2026-12-18 讀）</li>
+    <li><a href="https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf">Ternary-Bonsai-2-27B-gguf 模型卡</a>（2026-12-18 讀）</li>
+    <li><a href="https://github.com/PrismML-Eng/llama.cpp">PrismML-Eng/llama.cpp</a>：能讀三值格式的分支，MIT（2026-12-18 讀）</li>
+    <li><a href="https://prismml.com/news/bonsai-2-5-27b">PrismML：Bonsai 2.5 27B</a>（2026-12-18 讀）</li>
+    <li><a href="https://github.com/PrismML-Eng/Bonsai-demo">Bonsai-demo</a>（2026-12-18 讀）</li>
+    <li><a href="https://slidehelper.com">SlideHelper</a>：配色第 122 組（主人精選，2026-12-18）</li>
+  </ol></div></details>
+</section>
+
+<footer class="wrap">
+  <p class="folio"><span><i>006</i>AI 探索誌｜openset-llm</span><span>每集打開一個黑盒子</span></p>
+  <p>本集由 Claude 自動選題、研究、實作，製作於 2026-12-18。</p>
+  <p><a href="https://github.com/risibility0822/ai-explorer/edit/main/feedback.md">幫這集評分或許願（feedback.md）</a>　<a href="../">回到AI 探索誌首頁</a></p>
+</footer>
+<script src="cpu-fit.js"></script>
+<script>
+{
+// 共用小工具：保留
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{
+  const t=document.getElementById(b.dataset.copy);if(!t)return;
+  try{await navigator.clipboard.writeText(t.textContent);b.textContent="已複製"}catch(e){b.textContent="請手動選取"}
+  setTimeout(()=>b.textContent="複製",1600)}));
+const openHash=()=>{const d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==="DETAILS")d.open=true};
+addEventListener("hashchange",openHash);openHash();
+
+// ↓ 本集的 Demo 程式
+const $=id=>document.getElementById(id);
+const CF=window.CpuFit;
+const SRC={official:{sym:"◆",name:"官方",n:1},independent:{sym:"▲",name:"獨立評測",n:2},community:{sym:"■",name:"社群",n:3},ours:{sym:"★",name:"本集沙盒",n:4}};
+const MODE={serve:"伺服器預設","no-spec":"關推測解碼","llama-bench":"llama-bench"};
+const SHORT={o1:"Ice Lake 雲主機",o2:"Ice Lake 雲主機 關推測",o6:"EPYC Zen 4 雲主機",o7:"Ice Lake 關 AVX-512（中點）",i1:"Google 雲 Ice Lake 關推測",i2:"Google 雲 Ice Lake 開推測",i3:"EPYC Zen 3 雲主機",c1:"Ryzen 5 筆電",c2:"N100 迷你主機",c3:"Ryzen 9 3900X",c5:"Xeon E5 v3 舊伺服器"};
+const FLAGS=["avx2","fma","f16c","avx512f","avx512bw","avx512_vnni","avx512vbmi"];
+const D={rows:[],sum:null,cases:[],ex:{},err:""};
+const ST={cpu:null,path:null,model:null,rec:null};
+const reduce=matchMedia("(prefers-reduced-motion: reduce)");
+const mobile=matchMedia("(max-width:600px)");
+const EMPTY="貼上 lscpu 按「看結果」，或直接點一個範例。";
+const EXNAME={ours:"本集沙盒（Apple M2 上的 ARM 容器）",zen3:"示意：AMD 筆電",icelake:"示意：Intel 雲主機",n100:"示意：N100 迷你主機"};
+const disp=t=>String(t).replace("級 VM","雲主機").replace(/^GCP /,"Google 雲 ");
+const getJ=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u+"（HTTP "+r.status+"）");return r.json()});
+const getT=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u+"（HTTP "+r.status+"）");return r.text()});
+const msg=(t,err)=>{const m=$("inMsg");m.textContent=t;m.classList.toggle("err",!!err)};
+const num=v=>String(v);
+const gb=kb=>(kb/1e6).toFixed(1);
+
+// ---- 範例：本集沙盒的是真輸出；其他是依 lscpu 格式整理的示意，flags 取自 lab/cpu_cases.json ----
+function synth(o){
+  const fl=D.cases.find(c=>c.id===o.id)?.flags||"";
+  return ["Architecture:  x86_64","CPU(s):  "+o.cpus,"Thread(s) per core:  "+o.tpc,"Core(s) per socket:  "+o.cps,"Socket(s):  1","Model name:  "+o.model,"Flags:  "+fl,"","        total","Mem:    "+o.mem].join("\n");
+}
+function exampleText(id){
+  if(id==="ours")return (D.ex.lscpu.trimEnd()+"\n\n"+D.ex.free.trimEnd()).replace(/ {3,}/g,"  "); // 只把連續空白縮短，方便在窄框裡看
+  if(id==="zen3")return synth({id,cpus:12,tpc:2,cps:6,model:"AMD Ryzen 5 PRO 7530U with Radeon Graphics",mem:15300});
+  if(id==="icelake")return synth({id,cpus:8,tpc:2,cps:4,model:"Intel(R) Xeon(R) Platinum 8375C CPU @ 2.90GHz",mem:7900});
+  return synth({id:"n100",cpus:4,tpc:1,cps:4,model:"Intel(R) N100",mem:7800});
+}
+
+// ---- 結果 ----
+const PATH_UI={
+  fast:{sym:"●",big:"全速路徑：官方標題數字就是這種 CPU 量的"},
+  partial:{sym:"◐",big:"部分全速路徑：約全速的 0.67–0.82 倍"},
+  avx2:{sym:"◐",big:"只有 AVX2 的路：約全速的 0.7 倍",note:"官方在關掉 AVX-512 的 Ice Lake 量到；社群在筆電和舊主機量到更低。"},
+  fallbackX86:{sym:"○",big:"沒有 AVX2：只能用通用程式，會很慢"},
+  fallbackArm:{sym:"○",big:"ARM：沒有專用加速，跟原版幾乎一樣快",note:"本集實測：openset-llm 只比原版快 3–6%。"},
+  unsupported:{sym:"✕",big:"這個架構不支援"}
+};
+function recommend(cpu){
+  if(cpu.memMiB===null)return "4b";
+  const m=CF.MODELS.find(x=>CF.fits(cpu.memMiB,x));
+  return m?m.id:null;
+}
+function chip(r){
+  const s=SRC[r.source]||SRC.community,ok=/^https:\/\//.test(r.url||"");
+  return `<a class="rs-chip s${s.n}" ${ok?`href="${esc(r.url)}" target="_blank" rel="noopener"`:""}><b>${num(r.tokps)} 字/秒</b><span class="tg">${s.sym} ${s.name}</span><small>${esc(disp(r.cpu))}（${esc(MODE[r.mode]||r.mode)}）</small></a>`;
+}
+function modelRow(x,hits){
+  const cpu=ST.cpu,known=cpu.memMiB!==null,fit=known?CF.fits(cpu.memMiB,x):null;
+  const mem=fit===null?`需要 ${gb(x.minKB)} GB（沒看到你的記憶體）`:fit?`<span class="rs-ok">✓ 夠</span>（需要 ${gb(x.minKB)} GB）`:`<span class="rs-no">✗ 不夠</span>（需要 ${gb(x.minKB)} GB，你有 ${gb(cpu.memMiB*1024)} GB）`;
+  const ch=hits.length?`<div class="rs-chips">${hits.map(chip).join("")}</div>`:`<span class="rs-none">這條路還沒人量過這個模型</span>`;
+  const sel=ST.model===x.id;
+  return `<tr data-m="${x.id}" data-fit="${fit===null?"?":fit?1:0}" class="${sel?"is-sel":""}"><td data-l="模型"><b>${esc(x.name)}</b>${x.id===ST.rec?'<span class="rs-tag">推薦</span>':""}<br>${sel?'<span class="rs-cur">目前選這個</span>':`<button type="button" class="rs-pick" data-pick="${x.id}" aria-pressed="false" ${fit===false?"disabled":""}>${fit===false?"放不下":"選這個"}</button>`}</td><td data-l="記憶體與下載">${mem}<br>下載 ${x.dlGB} GB</td><td data-l="最像你的機器">${ch}</td></tr>`;
+}
+// 桌機列出全部；手機只列選中（推薦）的那一列，其他收進「看其他模型」
+function renderModels(){
+  const rows=[...D.rows,...D.sum.rows],cpu=ST.cpu;
+  const all=CF.MODELS.map(x=>({id:x.id,html:modelRow(x,CF.match(rows,cpu,x.id))}));
+  const key=ST.model||ST.rec;
+  const first=mobile.matches?all.filter(o=>o.id===key):all,rest=mobile.matches?all.filter(o=>o.id!==key):[];
+  $("modelBody").innerHTML=first.map(o=>o.html).join("");
+  $("moreBody").innerHTML=rest.map(o=>o.html).join("");
+  $("moreModels").hidden=!rest.length;
+  $("moreModels").open=!key;
+  $("modelNote").textContent="◆官方 ▲獨立評測 ■社群 ★本集沙盒；點標籤看出處。「最像你的機器」是挑出相近的實測，不是預測。";
+}
+const smt=cpu=>cpu.threadsPerCore>1||cpu.logical>cpu.physical;
+const lowRam=cpu=>cpu.memMiB!==null&&cpu.memMiB*1024<12000000;
+const quickBin=cpu=>CF.archFamily(cpu.arch)==="arm"?"./bench/quick.sh":"~/.local/share/openset-llm/bench/quick.sh"; // get.sh 把檔案裝在 ~/.local/share/openset-llm（get.sh 第 24 行）
+function cmdText(){
+  const {cpu}=ST,m=ST.model,N=cpu.physical,M=cpu.logical,th=N?` --threads ${N}`:"";
+  const arm=CF.archFamily(cpu.arch)==="arm";
+  const ns=(m==="27b"&&lowRam(cpu))?" --no-spec":"";
+  const L=[];
+  if(arm){
+    L.push("# 1. 安裝（官方預編版只有 x86-64，ARM 要從原始碼編），再檢查走哪條路");
+    L.push(`git clone https://github.com/opensetlabs/openset-llm && cd openset-llm && ./install.sh --model ${m}`);
+    L.push("./install.sh --check");
+    L.push("# 2. 啟動（一個核心一條）");
+    L.push(`./serve --model ${m}${th}${ns}`);
+  }else{
+    L.push("# 1. 安裝（一行；官方預編版只給 x86-64 Linux／WSL2），再檢查走哪條路");
+    L.push(`curl -fsSL https://raw.githubusercontent.com/opensetlabs/openset-llm/main/get.sh | OPENSET_LLM_MODEL=${m} bash`);
+    L.push("openset-llm check");
+    L.push("# 2. 啟動（一個核心一條）");
+    L.push(`openset-llm serve --model ${m}${th}${ns}`);
+  }
+  if(N&&M&&smt(cpu))L.push(`# 或 --threads ${M}，兩個都量量看`);
+  L.push("# 3. 量你自己的機器（約 5 分鐘），貼回官方 issue");
+  if(arm)L.push("# ARM 上原版 quick.sh 會直接結束，見頁面上的「要注意」");
+  L.push(`${quickBin(cpu)} --model ${m} --plain --spec${th}`);
+  return L.join("\n");
+}
+function reportText(){
+  const {cpu,path}=ST,m=ST.model,N=cpu.physical,M=cpu.logical;
+  const gib=cpu.memMiB===null?"?":(cpu.memMiB/1024).toFixed(1);
+  return ["**CPU model, cores / threads, RAM, memory type if you know it**",
+    `${cpu.model||cpu.arch}, ${N??"?"} cores / ${M??"?"} threads, ${gib} GiB RAM`,
+    "**Output of `./install.sh --check`**（本工具推測，請以實際輸出為準）",
+    `==> Path: ${path.text}`,
+    `==> RAM: ${cpu.memMiB??"?"} MiB`,
+    "**What you ran and what it printed.**",
+    `${quickBin(cpu)} --model ${m} --plain --spec${N?` --threads ${N}`:""}`,
+    "（把 quick.sh 印出的那一塊貼在這裡）"].join("\n")+"\n";
+}
+function renderTake(){
+  const {cpu}=ST,m=ST.model,ok=!!m;
+  $("takeBlock").hidden=!ok;$("unsupBlock").hidden=ok||ST.path.kind==="unsupported";
+  if(!ok){$("unsupTxt").textContent=`記憶體只有 ${gb(cpu.memMiB*1024)} GB，連最小的 2B 模型（需要 1.8 GB）都放不下，所以不產生指令。`;return}
+  $("cmdOut").textContent=cmdText();
+  $("reportOut").textContent=reportText();
+  const notes=[];
+  if(m==="27b"&&lowRam(cpu))notes.push("8 GB 機器開推測解碼會記憶體不夠被系統砍掉（ComputingForGeeks 實測），所以加了 --no-spec。");
+  if(!cpu.physical)notes.push("沒看到核心數，指令沒有 --threads；請自己加上實體核心數。");
+  $("cmdNote").textContent=notes.join("");
+}
+function renderResult(src){
+  const {cpu,path}=ST;
+  const et=$("exTag");et.hidden=!src;if(src)et.textContent="範例結果："+EXNAME[src]+"。換成你的 CPU：貼上 lscpu，或點別的範例。";
+  $("emptyMsg").hidden=true;$("result").hidden=false;
+  const warns=[...cpu.warnings];
+  const x86=CF.archFamily(cpu.arch)==="x86",arm=CF.archFamily(cpu.arch)==="arm";
+  if(x86&&!cpu.flags.length)warns.push("沒看到 Flags 那一行，無法判斷指令集，下面會當成最慢的那條路。請貼 lscpu 的完整輸出。");
+  $("warnList").hidden=!warns.length;$("warnList").innerHTML=warns.map(w=>`<li>${esc(w)}</li>`).join("");
+  // 路徑
+  const ui=path.kind==="fallback"?(arm?PATH_UI.fallbackArm:PATH_UI.fallbackX86):PATH_UI[path.kind];
+  $("pathBox").dataset.kind=path.kind;$("pathSym").textContent=ui.sym;
+  $("pathBig").textContent=ui.big;$("pathNote").textContent=ui.note||"";
+  $("pathOrig").textContent=path.text;
+  const fr=$("flagRow");fr.hidden=!(x86||arm);
+  if(x86){const have=new Set(cpu.flags);fr.innerHTML=FLAGS.map(f=>`<span class="rs-flag ${have.has(f)?"on":"off"}"><code>${f}</code> ${have.has(f)?"✓":"✗"}</span>`).join("")}
+  else if(arm)fr.textContent="ARM：沒有這些 x86 指令";
+  const un=path.kind==="unsupported";
+  $("thrBlock").hidden=un;$("modelBlock").hidden=un;
+  if(un){
+    $("takeBlock").hidden=true;$("unsupBlock").hidden=false;
+    $("unsupTxt").textContent=`openset-llm 的 install.sh 只認 x86-64 與 ARM64（aarch64）的 Linux；${cpu.arch} 不支援，所以不產生安裝指令。`;
+  }else{
+    const N=cpu.physical,M=cpu.logical,drop=Math.round(D.sum.threadsDrop*100),w=$("thrWarn");
+    const why=$("thrWhy");why.hidden=true;why.open=false;
+    if(N&&M){
+      w.hidden=false;
+      if(smt(cpu)){
+        $("thrTxt").textContent=`你有 ${N} 個核心，每個假裝成 ${Math.round(M/N)} 個（共 ${M} 格）。先設 --threads ${N}，再試 ${M}，用量測指令比一次。`;
+        w.textContent=`預設會開 ${M} 條，有的機器會慢很多、有的反而比較快，所以要量一次。`;
+        why.hidden=false;
+        $("thrWhyTxt").textContent="GitHub 上的問題回報 #198（Zen 2、AVX2）用預設 24 條慢了 28 倍；ComputingForGeeks 在 4 核 8 緒的 Ice Lake 雲主機，4 條比 8 條慢約 9%。兩種情況都有。";
+      }else{
+        $("thrTxt").textContent=`你有 ${N} 個核心。建議 --threads ${N}（一個核心一條）。`;
+        w.textContent=`本集在 4 核容器開 8 條（超過核心數）慢了 ${drop}%。`;
+      }
+    }else{
+      $("thrTxt").textContent="沒看到核心數，無法建議執行緒數。請改貼 lscpu 的輸出。";w.hidden=true;
+    }
+    ST.rec=recommend(cpu);ST.model=ST.rec;
+    renderModels();
+    renderTake();
+  }
+  if(!ST.quiet&&matchMedia("(max-width:899px)").matches)$("outPane").scrollIntoView({block:"start",behavior:reduce.matches?"auto":"smooth"});
+}
+function fail(t){
+  $("result").hidden=true;$("emptyMsg").hidden=false;$("emptyMsg").textContent=EMPTY;msg(t,true);
+}
+function run(src){
+  const raw=$("cpuIn").value.trim();
+  if(!raw){fail("先貼上 lscpu 的輸出，或選一個範例。");return}
+  const cpu=CF.parse(raw);
+  if(!cpu.arch){fail("看不出這是 lscpu 或 /proc/cpuinfo 的輸出。請貼 lscpu; free -m 的整段（要有 Architecture 那一行）。");return}
+  msg("");$("emptyMsg").textContent=EMPTY;
+  ST.cpu=cpu;ST.path=CF.cpuPath(cpu.arch,cpu.flags.join(" "));
+  renderResult(src);
+}
+$("goBtn").addEventListener("click",()=>{setEx("");run()});
+const setEx=k=>document.querySelectorAll("[data-ex]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.ex===k)));
+$("cpuIn").addEventListener("input",()=>{setEx("");$("exTag").hidden=true});
+document.querySelector(".demo-ex").addEventListener("click",e=>{const b=e.target.closest("[data-ex]");if(!b||b.disabled)return;setEx(b.dataset.ex);$("cpuIn").value=exampleText(b.dataset.ex);run(b.dataset.ex)});
+$("clrBtn").addEventListener("click",()=>{$("cpuIn").value="";setEx("");msg("");$("result").hidden=true;$("emptyMsg").hidden=false;$("emptyMsg").textContent=EMPTY;$("cpuIn").focus()});
+$("modelBlock").addEventListener("click",e=>{
+  const b=e.target.closest("[data-pick]");if(!b||b.disabled)return;
+  ST.model=b.dataset.pick;renderModels();renderTake();
+  $("modelBlock").querySelector(`[data-pick="${ST.model}"]`)?.focus();
+});
+mobile.addEventListener("change",()=>{if(ST.cpu&&!$("result").hidden&&ST.path.kind!=="unsupported")renderModels()});
+$("dlReport").addEventListener("click",()=>{
+  const u=URL.createObjectURL(new Blob([reportText()],{type:"text/markdown;charset=utf-8"}));
+  const a=document.createElement("a");a.href=u;a.download="openset-llm-measurement.md";document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(u),2000);
+});
+$("cpReport").addEventListener("click",async()=>{
+  const b=$("cpReport");
+  try{await navigator.clipboard.writeText(reportText());b.textContent="已複製"}catch(e){b.textContent="請手動選取預覽內容"}
+  setTimeout(()=>b.textContent="複製回報",1600);
+});
+
+// ---- 圖：SVG 依容器寬度畫、resize 重畫 ----
+// hbars：groups: [{t:群組標題, rows:[{l:標籤, v:數值, c:顏色 class}]}]
+const draws=[];
+const cw=host=>Math.max(280,Math.round(host.clientWidth||320));
+function hbars(host,groups,max,legend,label){
+  const W=cw(host),wide=W>=520;
+  const labW=wide?204:0,valW=wide?60:64,x0=wide?labW+8:0,bw=W-x0-valW;
+  const rowH=wide?28:48,barH=wide?16:14,gH=32;
+  let y=legend?30:6,s="";
+  if(legend){let x=0;for(const g of legend){s+=`<rect class="${g.c}" x="${x}" y="2" width="12" height="12" rx="2"/><text x="${x+18}" y="13">${esc(g.t)}</text>`;x+=18+g.t.length*13+16}}
+  for(const g of groups){
+    s+=`<text class="gt" x="0" y="${y+18}">${esc(g.t)}</text><line class="gl" x1="0" x2="${W}" y1="${y+24}" y2="${y+24}"/>`;y+=gH;
+    for(const r of g.rows){
+      const w=Math.max(1.5,r.v/max*bw);
+      if(wide)s+=`<text x="0" y="${y+rowH/2+4}">${esc(r.l)}</text><rect class="bg" x="${x0}" y="${y+(rowH-barH)/2}" width="${bw}" height="${barH}" rx="3"/><rect class="${r.c}" x="${x0}" y="${y+(rowH-barH)/2}" width="${w}" height="${barH}" rx="3"/><text class="vl" x="${x0+w+6}" y="${y+rowH/2+4}">${num(r.v)}</text>`;
+      else s+=`<text x="0" y="${y+14}">${esc(r.l)}</text><rect class="bg" x="0" y="${y+22}" width="${bw}" height="${barH}" rx="3"/><rect class="${r.c}" x="0" y="${y+22}" width="${w}" height="${barH}" rx="3"/><text class="vl" x="${w+6}" y="${y+22+barH-2}">${num(r.v)}</text>`;
+      y+=rowH;
+    }
+    y+=6;
+  }
+  host.innerHTML=`<svg viewBox="0 0 ${W} ${y+4}" width="${W}" height="${y+4}" role="img" aria-label="${esc(label)}">${s}</svg>`;
+}
+function figSpeed(){
+  const g=D.sum.gain_tg128;
+  // 官方倍數：docs/benchmarks.md（Ice Lake 3.30×、Zen 4 3.69×）、docs/cpus.md（AVX2 2.2×，Ice Lake 關掉 AVX-512 模擬），都是 27B 對 PrismML 原版；ARM 是本集實測
+  const rows=[
+    {l:"◆ Ice Lake（有 AVX-512）",v:3.30,t:"3.30×",c:"b1"},
+    {l:"◆ Zen 4（有 AVX-512）",v:3.69,t:"3.69×",c:"b1"},
+    {l:"◆ 只有 AVX2",u:"官方在 Ice Lake 關掉 AVX-512 模擬",v:2.2,t:"2.2×",c:"b1"},
+    {l:"★ ARM，2B 模型",v:g["2b"],t:g["2b"].toFixed(2)+"×",c:"b4"},
+    {l:"★ ARM，4B 模型",v:g["4b"],t:g["4b"].toFixed(2)+"×",c:"b4"}
+  ];
+  const host=$("figSpeed"),max=4;
+  const lab="比 PrismML 原版快幾倍："+rows.map(r=>`${r.l.slice(2)}${r.u?"（"+r.u+"）":""} ${r.t}`).join("、");
+  draws.push(()=>{
+    const W=cw(host),wide=W>=520,labW=wide?270:0,valW=64,x0=wide?labW+8:0,bw=W-x0-valW;
+    const rowH=wide?48:64,barH=wide?26:22,X=v=>x0+(v-1)/(max-1)*bw; // 長條從 1× 那條線起算：長度＝倍數−1
+    let y=30,s="";
+    s+=`<rect class="b1" x="0" y="2" width="12" height="12" rx="2"/><text x="18" y="13">官方（27B）</text><rect class="b4" x="130" y="2" width="12" height="12" rx="2"/><text x="148" y="13">★ 本集實測（2B、4B）</text>`;
+    s+=`<text class="gt" x="${X(1)+8}" y="${y+10}">PrismML 原版＝1×</text>`;y+=22;
+    const top=y,h=rows.length*rowH;
+    for(const t of [2,3,4])s+=`<line class="gl" x1="${X(t)}" x2="${X(t)}" y1="${top}" y2="${top+h}"/><text class="mu" x="${X(t)}" y="${top+h+18}" text-anchor="middle">${t}×</text>`;
+    rows.forEach((r,i)=>{
+      const ry=top+i*rowH,w=Math.max(3,X(r.v)-X(1));
+      if(wide)s+=`<text x="0" y="${ry+rowH/2+(r.u?0:5)}">${esc(r.l)}</text>${r.u?`<text class="mu" x="0" y="${ry+rowH/2+17}" style="font-size:13px">${esc(r.u)}</text>`:""}<rect class="bg" x="${x0}" y="${ry+(rowH-barH)/2}" width="${bw}" height="${barH}" rx="3"/><rect class="${r.c}" x="${x0}" y="${ry+(rowH-barH)/2}" width="${w}" height="${barH}" rx="3"/><text class="vl" x="${x0+w+8}" y="${ry+rowH/2+6}">${r.t}</text>`;
+      else s+=`<text x="0" y="${ry+16}">${esc(r.l)}</text>${r.u?`<text class="mu" x="0" y="${ry+32}" style="font-size:13px">${esc(r.u)}</text>`:""}<rect class="bg" x="0" y="${ry+(r.u?38:28)}" width="${bw}" height="${barH}" rx="3"/><rect class="${r.c}" x="0" y="${ry+(r.u?38:28)}" width="${w}" height="${barH}" rx="3"/><text class="vl" x="${w+8}" y="${ry+(r.u?38:28)+barH-4}">${r.t}</text>`;
+    });
+    s+=`<line class="rf" x1="${X(1)}" x2="${X(1)}" y1="${top-8}" y2="${top+h}"/>`;
+    const H=top+h+28;
+    host.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(lab)}">${s}</svg>`;
+  });
+}
+function fig27(){
+  const rows=D.rows.filter(r=>r.model==="27b");
+  const grp=(t,f)=>({t,rows:rows.filter(f).sort((a,b)=>b.tokps-a.tokps).map(r=>({l:`${SRC[r.source].sym} ${SHORT[r.id]||r.cpu}`,v:r.tokps,c:"b"+SRC[r.source].n}))});
+  const g=[grp("有 AVX-512",r=>r.path==="fast"||r.path==="partial"),grp("只有 AVX2",r=>r.path==="avx2")];
+  const max=Math.max(...rows.map(r=>r.tokps));
+  const lab="27B 模型每秒字數："+g.flatMap(x=>x.rows.map(r=>`${r.l} ${r.v}`)).join("、");
+  draws.push(()=>hbars($("fig27"),g,max,[{t:"◆ 官方",c:"b1"},{t:"▲ 獨立評測",c:"b2"},{t:"■ 社群",c:"b3"}],lab));
+}
+function figArm(){
+  const b=D.sum.bench,gn=D.sum.gain_tg128,pct=k=>((gn[k]-1)*100).toFixed(1);
+  const g=[
+    {t:`★ 2B 模型，產生 128 字：openset-llm 快 ${pct("2b")}%`,rows:[{l:"★ openset-llm",v:b.osl_2b.tg128_confirm,c:"b4"},{l:"PrismML 原版",v:b.pri_2b.tg128_confirm,c:"bm"}]},
+    {t:`★ 4B 模型，產生 128 字：openset-llm 快 ${pct("4b")}%`,rows:[{l:"★ openset-llm",v:b.osl_4b.tg128_confirm,c:"b4"},{l:"PrismML 原版",v:b.pri_4b.tg128_confirm,c:"bm"}]}
+  ];
+  const max=Math.max(...g.flatMap(x=>x.rows.map(r=>r.v)));
+  const lab="ARM 容器每秒字數："+g.map(x=>x.t+"："+x.rows.map(r=>`${r.l} ${r.v}`).join("、")).join("；");
+  draws.push(()=>hbars($("figArm"),g,max,null,lab));
+}
+function figThreads(){
+  const A=D.sum.threads.osl,P=D.sum.threads.pri,host=$("figThreads");
+  draws.push(()=>{
+    const W=cw(host),H=270,L=44,R=48,T=16,B=56,pw=W-L-R,ph=H-T-B,ymax=40;
+    const X=i=>L+pw*(i+0.5)/A.length,Y=v=>T+ph*(1-v/ymax);
+    let s="";
+    for(const t of [0,10,20,30,40])s+=`<line class="gl" x1="${L}" x2="${W-R}" y1="${Y(t)}" y2="${Y(t)}"/><text class="mu" x="${L-8}" y="${Y(t)+4}" text-anchor="end">${t}</text>`;
+    A.forEach((p,i)=>{s+=`<text x="${X(i)}" y="${H-30}" text-anchor="middle">${p.t} 條</text>`});
+    const i4=A.findIndex(p=>p.t===4);
+    s+=`<line class="rf" x1="${X(i4)}" x2="${X(i4)}" y1="${T}" y2="${T+ph}"/><text class="rt" x="${X(i4)-6}" y="${T+ph-8}" text-anchor="end">容器只有 4 核</text>`;
+    s+=`<polyline class="ln-m" points="${P.map((p,i)=>`${X(i)},${Y(p.tokps)}`).join(" ")}"/>`;
+    P.forEach((p,i)=>{s+=`<circle class="dt-m" cx="${X(i)}" cy="${Y(p.tokps)}" r="4.5"/>`});
+    s+=`<polyline class="ln-a" points="${A.map((p,i)=>`${X(i)},${Y(p.tokps)}`).join(" ")}"/>`;
+    A.forEach((p,i)=>{const last=i===A.length-1;s+=`<circle class="dt-a" cx="${X(i)}" cy="${Y(p.tokps)}" r="5.5"/><text class="vl" x="${last?X(i)+10:X(i)}" y="${last?Y(p.tokps)+4:Y(p.tokps)-12}" text-anchor="${last?"start":"middle"}">${num(p.tokps)}</text>`});
+    const last=A[A.length-1];
+    s+=`<text class="dn" x="${X(A.length-1)}" y="${Y(last.tokps)+30}" text-anchor="end">比 4 條少 ${Math.round(D.sum.threadsDrop*100)}%</text>`;
+    s+=`<text class="mu" x="${L}" y="${H-8}">實線★ openset-llm　虛線 PrismML 原版</text>`;
+    host.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc("執行緒數與每秒字數（2B 模型）："+A.map(p=>`${p.t} 條 ${p.tokps}`).join("、")+"；4 條之後掉下來")}">${s}</svg>`;
+  });
+}
+let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>draws.forEach(f=>f()),150)});
+
+// ---- 實測紀錄 ----
+function fillRun(){
+  const s=D.sum,b=s.bench;
+  $("sha2b").textContent=s.sha256["bonsai2-2b-PTQ1_0.gguf"].slice(0,12);
+  $("sha4b").textContent=s.sha256["bonsai2-4b-PTQ1_0.gguf"].slice(0,12);
+  $("benchTbl").querySelector("tbody").innerHTML=[["openset-llm","2B","osl_2b"],["PrismML 原版","2B","pri_2b"],["openset-llm","4B","osl_4b"],["PrismML 原版","4B","pri_4b"]].map(([e,m,k])=>`<tr><td data-l="引擎">${esc(e)}</td><td data-l="模型">${m}</td><td class="n" data-l="讀題 pp512（第 2 輪）">${num(b[k].pp512_r2)}</td><td class="n" data-l="產生 tg128（第 2 輪）">${num(b[k].tg128_r2)}</td><td class="n" data-l="產生 tg128（確認輪）">${num(b[k].tg128_confirm)}</td></tr>`).join("");
+  $("quickPre").textContent=s.quickText;
+  const p=s.parity;
+  $("parityTxt").textContent=p.match===null?`尚未對答案（${p.cases} 組 CPU 待比）。`:`${p.match}/${p.cases} 組 CPU 一致：頁面的 cpuPath() 跟 install.sh 原版 shell 的 cpu_path() 在 ${p.cases} 組假 CPU 上，路徑種類與官方原文都逐字相同。`;
+}
+
+// ---- 載入資料 ----
+window.__qaReady=Promise.all([getJ("measurements.json"),getJ("lab/out/summary.json"),getJ("lab/cpu_cases.json"),getT("lab/out/lscpu.txt"),getT("lab/out/free.txt")]).then(([m,s,c,l,f])=>{
+  D.rows=m.rows;D.sum=s;D.cases=c;D.ex={lscpu:l,free:f};
+  figSpeed();fig27();figArm();figThreads();draws.forEach(d=>d());fillRun();
+  $("goBtn").disabled=false;document.querySelectorAll("[data-ex]").forEach(b=>b.disabled=false);msg("");
+  if(matchMedia("(min-width:900px)").matches){ST.quiet=true;setEx("ours");$("cpuIn").value=exampleText("ours");run("ours");ST.quiet=false} // 桌機一打開就先放本集沙盒的範例結果，右欄不留空
+  return true;
+}).catch(e=>{
+  D.err=String(e.message||e);
+  msg("資料檔沒載入："+D.err+"。請重新整理；用 file:// 直接開檔案也會失敗，要用網址或本機伺服器開。",true);
+  for(const id of ["figSpeed","fig27","figArm","figThreads"])$(id).innerHTML='<p class="pn">圖表資料沒載入。</p>';
+  return false;
+});
+}
+</script>
+</body>
+</html>

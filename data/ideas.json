@@ -148,5 +148,35 @@
   "effort": "一個週末",
   "value": "免費教材，帶流量給付費的老師版",
   "starred": false
+ },
+ {
+  "id": "ep-006-1",
+  "episode": "ep-006",
+  "no": 6,
+  "title": "自架 vs API 月費試算",
+  "pitch": "輸入每天要產生多少字，用實測速度算要幾台 CPU 雲主機，跟按字計費的 API 比月費。",
+  "effort": "一個週末",
+  "value": "接案時附在報價單裡，說明為什麼選這台主機",
+  "starred": false
+ },
+ {
+  "id": "ep-006-2",
+  "episode": "ep-006",
+  "no": 6,
+  "title": "社群量測自動總表",
+  "pitch": "每天抓官方量測 issue，解析 quick.sh 的表格，更新一張可篩選的 CPU 速度表。",
+  "effort": "一個月",
+  "value": "回饋給專案，也是試跑單的資料來源",
+  "starred": false
+ },
+ {
+  "id": "ep-006-3",
+  "episode": "ep-006",
+  "no": 6,
+  "title": "ARM 上的 quick.sh 修正",
+  "pitch": "把本集改的兩行整理成修改提案，讓 AWS 的 ARM 主機、樹莓派的使用者也能回報數字。",
+  "effort": "一個週末",
+  "value": "直接貢獻專案，換來 ARM 的社群數據",
+  "starred": false
  }
 ]

@@ -1,0 +1,195 @@
+{
+ "env": {
+  "where": "Colima 容器（Apple M2、arm64、4 核、5 GB、無 GPU）",
+  "date": "2026-12-18",
+  "openset": "e817f14（v0.3.8，2026-12-09）",
+  "prism": "e3de715",
+  "threads": 4
+ },
+ "bench": {
+  "osl_2b": {
+   "tg128_confirm": 33.68,
+   "tg128_confirm_n": 10,
+   "tg128_r2": 34.48,
+   "pp512_r2": 77.92,
+   "tg128_r1": 34.04,
+   "tg128_r1_samples": [
+    34.1893,
+    34.0429,
+    34.0124
+   ]
+  },
+  "pri_2b": {
+   "tg128_confirm": 32.64,
+   "tg128_confirm_n": 10,
+   "tg128_r2": 32.6,
+   "pp512_r2": 77.48,
+   "tg128_r1": 20.78,
+   "tg128_r1_samples": [
+    7.98225,
+    20.7787,
+    32.8566
+   ]
+  },
+  "osl_4b": {
+   "tg128_confirm": 15.54,
+   "tg128_confirm_n": 10,
+   "tg128_r2": 15.66,
+   "pp512_r2": 29.99,
+   "tg128_r1": 15.72,
+   "tg128_r1_samples": [
+    15.7172,
+    15.7043,
+    15.8051
+   ]
+  },
+  "pri_4b": {
+   "tg128_confirm": 14.69,
+   "tg128_confirm_n": 10,
+   "tg128_r2": 14.92,
+   "pp512_r2": 29.49,
+   "tg128_r1": 14.88,
+   "tg128_r1_samples": [
+    14.8663,
+    14.9068,
+    14.8841
+   ]
+  }
+ },
+ "gain_tg128": {
+  "2b": 1.032,
+  "4b": 1.058
+ },
+ "gain_pp512": {
+  "2b": 1.006,
+  "4b": 1.017
+ },
+ "threads": {
+  "osl": [
+   {
+    "t": 1,
+    "tokps": 9.59,
+    "samples": [
+     9.64336,
+     9.49542,
+     9.62394
+    ]
+   },
+   {
+    "t": 2,
+    "tokps": 18.63,
+    "samples": [
+     18.6993,
+     18.5258,
+     18.6606
+    ]
+   },
+   {
+    "t": 4,
+    "tokps": 34.78,
+    "samples": [
+     35.1334,
+     34.9966,
+     34.2036
+    ]
+   },
+   {
+    "t": 8,
+    "tokps": 19.91,
+    "samples": [
+     19.9339,
+     19.9221,
+     19.8659
+    ]
+   }
+  ],
+  "pri": [
+   {
+    "t": 1,
+    "tokps": 9.38,
+    "samples": [
+     9.80509,
+     8.55706,
+     9.78963
+    ]
+   },
+   {
+    "t": 2,
+    "tokps": 18.05,
+    "samples": [
+     18.1243,
+     18.0104,
+     18.0172
+    ]
+   },
+   {
+    "t": 4,
+    "tokps": 32.88,
+    "samples": [
+     33.1314,
+     32.4293,
+     33.0905
+    ]
+   },
+   {
+    "t": 8,
+    "tokps": 17.26,
+    "samples": [
+     17.2548,
+     17.242,
+     17.2832
+    ]
+   }
+  ]
+ },
+ "threadsDrop": 0.428,
+ "sha256": {
+  "bonsai2-2b-PTQ1_0.gguf": "36061ad406df8a4903a6db005be350c50fabfaf717f9ef0acf4b76adcd9929fa",
+  "bonsai2-4b-PTQ1_0.gguf": "56711263ec9a9ffeaa74a3a0e58dece8127cf9268404746c721113ca76994d60"
+ },
+ "quickText": "measuring: 6 prompts x 128 tokens per row (a few minutes)...\n......\n......\n......\n\n**openset-llm quick check** (`bench/quick.sh`, commit e817f14, 2026-12-18)\n\n- CPU: , ? cores / 4 threads (run with --threads 4)\n- SIMD: none of avx2 / avx512\n- RAM: 5.8 GiB, Linux 6.8.0-47-generic\n\n| setting | decode tok/s, median [min–max] | prompt tok/s, median | server mode |\n|---|---|---|---|\n| ./serve --model 4b | 15.14 [14.76–15.58] | 27.6 | model: 4b, speculation: off, streams: 1, ctx: 4096, thinking: off, resume: on |\n| ./serve --model 4b --no-spec | 15.14 [13.92–15.62] | 27.5 | model: 4b, speculation: off, streams: 1, ctx: 4096, thinking: off, resume: on |\n| ./serve --model 4b --spec | 12.98 [10.20–14.22] | 26.9 | model: 4b, speculation: on, streams: 1, ctx: 4096, thinking: off, resume: on, 78 % of drafts accepted |\n\n6 prompts x 128 tokens, greedy, one run. Speed depends on the text and on what else the machine is doing.\n",
+ "parity": {
+  "cases": 15,
+  "match": 15
+ },
+ "rows": [
+  {
+   "id": "s-2b",
+   "source": "ours",
+   "who": "本集沙盒",
+   "url": "https://github.com/risibility0822/ai-explorer/tree/main/ep-006-openset-llm/lab",
+   "date": "2026-12-18",
+   "version": "0.3.8",
+   "cpu": "Apple M2 上的 ARM 容器",
+   "path": "fallback",
+   "arch": "aarch64",
+   "vcpu": 4,
+   "cores": 4,
+   "ramGB": 5,
+   "model": "2b",
+   "mode": "llama-bench",
+   "tokps": 33.68,
+   "range": null,
+   "note": "llama-bench tg128，4 條執行緒"
+  },
+  {
+   "id": "s-4b",
+   "source": "ours",
+   "who": "本集沙盒",
+   "url": "https://github.com/risibility0822/ai-explorer/tree/main/ep-006-openset-llm/lab",
+   "date": "2026-12-18",
+   "version": "0.3.8",
+   "cpu": "Apple M2 上的 ARM 容器",
+   "path": "fallback",
+   "arch": "aarch64",
+   "vcpu": 4,
+   "cores": 4,
+   "ramGB": 5,
+   "model": "4b",
+   "mode": "llama-bench",
+   "tokps": 15.54,
+   "range": null,
+   "note": "llama-bench tg128，4 條執行緒"
+  }
+ ]
+}

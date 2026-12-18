@@ -1,0 +1,216 @@
+{
+ "cases": 15,
+ "match": 15,
+ "rows": [
+  {
+   "id": "icelake",
+   "arch": "x86_64",
+   "shell": {
+    "id": "icelake",
+    "kind": "fast",
+    "text": "AVX-512 VNNI + VBMI: full fast path"
+   },
+   "js": {
+    "kind": "fast",
+    "text": "AVX-512 VNNI + VBMI: full fast path"
+   },
+   "match": true
+  },
+  {
+   "id": "zen4",
+   "arch": "x86_64",
+   "shell": {
+    "id": "zen4",
+    "kind": "fast",
+    "text": "AVX-512 VNNI + VBMI: full fast path"
+   },
+   "js": {
+    "kind": "fast",
+    "text": "AVX-512 VNNI + VBMI: full fast path"
+   },
+   "match": true
+  },
+  {
+   "id": "cascadelake",
+   "arch": "x86_64",
+   "shell": {
+    "id": "cascadelake",
+    "kind": "partial",
+    "text": "AVX-512 VNNI without VBMI: partial fast path (slower than the full one)"
+   },
+   "js": {
+    "kind": "partial",
+    "text": "AVX-512 VNNI without VBMI: partial fast path (slower than the full one)"
+   },
+   "match": true
+  },
+  {
+   "id": "skylakex",
+   "arch": "x86_64",
+   "shell": {
+    "id": "skylakex",
+    "kind": "avx2",
+    "text": "AVX-512 without VNNI: the 256-bit kernels (not measured on this CPU class)"
+   },
+   "js": {
+    "kind": "avx2",
+    "text": "AVX-512 without VNNI: the 256-bit kernels (not measured on this CPU class)"
+   },
+   "match": true
+  },
+  {
+   "id": "alderlake",
+   "arch": "x86_64",
+   "shell": {
+    "id": "alderlake",
+    "kind": "avx2",
+    "text": "AVX2 + AVX-VNNI, no AVX-512: the 256-bit kernels (checked under an emulated CPU of this kind; not measured on one yet)"
+   },
+   "js": {
+    "kind": "avx2",
+    "text": "AVX2 + AVX-VNNI, no AVX-512: the 256-bit kernels (checked under an emulated CPU of this kind; not measured on one yet)"
+   },
+   "match": true
+  },
+  {
+   "id": "zen3",
+   "arch": "x86_64",
+   "shell": {
+    "id": "zen3",
+    "kind": "avx2",
+    "text": "AVX2, no AVX-512: the 256-bit kernels (0.7x of the AVX-512 path's plain decoding speed on an Ice Lake server with AVX-512 disabled)"
+   },
+   "js": {
+    "kind": "avx2",
+    "text": "AVX2, no AVX-512: the 256-bit kernels (0.7x of the AVX-512 path's plain decoding speed on an Ice Lake server with AVX-512 disabled)"
+   },
+   "match": true
+  },
+  {
+   "id": "n100",
+   "arch": "x86_64",
+   "shell": {
+    "id": "n100",
+    "kind": "avx2",
+    "text": "AVX2 + AVX-VNNI, no AVX-512: the 256-bit kernels (checked under an emulated CPU of this kind; not measured on one yet)"
+   },
+   "js": {
+    "kind": "avx2",
+    "text": "AVX2 + AVX-VNNI, no AVX-512: the 256-bit kernels (checked under an emulated CPU of this kind; not measured on one yet)"
+   },
+   "match": true
+  },
+  {
+   "id": "avx2nofma",
+   "arch": "x86_64",
+   "shell": {
+    "id": "avx2nofma",
+    "kind": "fallback",
+    "text": "AVX2 without FMA: the fork's own ternary kernel. It will run, slowly"
+   },
+   "js": {
+    "kind": "fallback",
+    "text": "AVX2 without FMA: the fork's own ternary kernel. It will run, slowly"
+   },
+   "match": true
+  },
+  {
+   "id": "sandybridge",
+   "arch": "x86_64",
+   "shell": {
+    "id": "sandybridge",
+    "kind": "fallback",
+    "text": "no AVX2: the generic kernel. It will run, slowly"
+   },
+   "js": {
+    "kind": "fallback",
+    "text": "no AVX2: the generic kernel. It will run, slowly"
+   },
+   "match": true
+  },
+  {
+   "id": "avx512f_only",
+   "arch": "x86_64",
+   "shell": {
+    "id": "avx512f_only",
+    "kind": "fallback",
+    "text": "no AVX2: the generic kernel. It will run, slowly"
+   },
+   "js": {
+    "kind": "fallback",
+    "text": "no AVX2: the generic kernel. It will run, slowly"
+   },
+   "match": true
+  },
+  {
+   "id": "amd64",
+   "arch": "amd64",
+   "shell": {
+    "id": "amd64",
+    "kind": "avx2",
+    "text": "AVX2, no AVX-512: the 256-bit kernels (0.7x of the AVX-512 path's plain decoding speed on an Ice Lake server with AVX-512 disabled)"
+   },
+   "js": {
+    "kind": "avx2",
+    "text": "AVX2, no AVX-512: the 256-bit kernels (0.7x of the AVX-512 path's plain decoding speed on an Ice Lake server with AVX-512 disabled)"
+   },
+   "match": true
+  },
+  {
+   "id": "graviton",
+   "arch": "aarch64",
+   "shell": {
+    "id": "graviton",
+    "kind": "fallback",
+    "text": "ARM: builds and runs on the fork's own kernel; not yet tuned or measured"
+   },
+   "js": {
+    "kind": "fallback",
+    "text": "ARM: builds and runs on the fork's own kernel; not yet tuned or measured"
+   },
+   "match": true
+  },
+  {
+   "id": "arm64",
+   "arch": "arm64",
+   "shell": {
+    "id": "arm64",
+    "kind": "fallback",
+    "text": "ARM: builds and runs on the fork's own kernel; not yet tuned or measured"
+   },
+   "js": {
+    "kind": "fallback",
+    "text": "ARM: builds and runs on the fork's own kernel; not yet tuned or measured"
+   },
+   "match": true
+  },
+  {
+   "id": "riscv",
+   "arch": "riscv64",
+   "shell": {
+    "id": "riscv",
+    "kind": "unsupported",
+    "text": "riscv64 is not supported"
+   },
+   "js": {
+    "kind": "unsupported",
+    "text": "riscv64 is not supported"
+   },
+   "match": true
+  },
+  {
+   "id": "subword",
+   "arch": "x86_64",
+   "shell": {
+    "id": "subword",
+    "kind": "fallback",
+    "text": "no AVX2: the generic kernel. It will run, slowly"
+   },
+   "js": {
+    "kind": "fallback",
+    "text": "no AVX2: the generic kernel. It will run, slowly"
+   },
+   "match": true
+  }
+ ]
+}

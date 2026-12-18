@@ -1,0 +1,288 @@
+{
+ "no": 6,
+ "id": "ep-006",
+ "slug": "ep-006-openset-llm",
+ "date": "2026-12-18",
+ "title": "沒 GPU 跑 AI：Xeon、Zen 4 伺服器比原版快 3 倍多，ARM 只多 3–6%（openset-llm）",
+ "oneliner": "openset-llm 改寫了 PrismML 原版的 CPU 程式，讓三值模型在沒有顯示卡的主機上跑得更快：官方在 AVX-512 量到快 3.3–3.7 倍，ARM 容器實測只快 3–6%。貼上 lscpu，「CPU 試跑單」告訴你走哪條路。",
+ "domain": "推論與基礎設施",
+ "format": "組合技",
+ "tier": "新星",
+ "lens": "商業潛力",
+ "resources": [
+  {
+   "name": "opensetlabs/openset-llm",
+   "url": "https://github.com/opensetlabs/openset-llm",
+   "license": "MIT",
+   "stars": "1.9k（2026-12-18）",
+   "lang": "C++",
+   "role": "main",
+   "title": "openset-llm",
+   "what": "讓三值模型在純 CPU 上跑更快的引擎",
+   "commercial": "程式與模型都可免費商用"
+  },
+  {
+   "name": "prism-ml/Ternary-Bonsai-2-4B-gguf",
+   "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2-4B-gguf",
+   "license": "Apache-2.0",
+   "stars": "—",
+   "lang": "GGUF",
+   "role": "support",
+   "title": "Ternary Bonsai 2",
+   "what": "權重只有 −1、0、+1 的小模型"
+  },
+  {
+   "name": "PrismML-Eng/llama.cpp",
+   "url": "https://github.com/PrismML-Eng/llama.cpp",
+   "license": "MIT",
+   "stars": "1.2k（2026-12-18）",
+   "lang": "C++",
+   "role": "support",
+   "title": "PrismML llama.cpp",
+   "what": "能讀三值格式的 llama.cpp 分支"
+  }
+ ],
+ "demo": "CPU 試跑單：貼上 lscpu（或 /proc/cpuinfo）的輸出，照 install.sh 的規則判斷加速路徑、哪些模型放得下、建議的執行緒數，列出最像你的機器實測速度，帶走安裝指令與量測回報。",
+ "highlights": [
+  "官方 27B 每秒 15–21 字；獨立評測在同樣有 AVX-512 的雲主機只量到 5–7 字",
+  "同樣比 PrismML 原版：官方在 AVX-512 快 3.3–3.7 倍，ARM 實測只快 3–6%，推測解碼反而慢 14%",
+  "4 核容器開 8 條執行緒少了 43%；有 SMT 的雲主機結果不一定，要自己量"
+ ],
+ "tags": [
+  "CPU 推論",
+  "三值模型",
+  "llama.cpp",
+  "效能",
+  "自架"
+ ],
+ "ideas": [
+  {
+   "title": "自架 vs API 月費試算",
+   "pitch": "輸入每天要產生多少字，用實測速度算要幾台 CPU 雲主機，跟按字計費的 API 比月費。",
+   "effort": "一個週末",
+   "value": "接案時附在報價單裡，說明為什麼選這台主機"
+  },
+  {
+   "title": "社群量測自動總表",
+   "pitch": "每天抓官方量測 issue，解析 quick.sh 的表格，更新一張可篩選的 CPU 速度表。",
+   "effort": "一個月",
+   "value": "回饋給專案，也是試跑單的資料來源"
+  },
+  {
+   "title": "ARM 上的 quick.sh 修正",
+   "pitch": "把本集改的兩行整理成修改提案，讓 AWS 的 ARM 主機、樹莓派的使用者也能回報數字。",
+   "effort": "一個週末",
+   "value": "直接貢獻專案，換來 ARM 的社群數據"
+  }
+ ],
+ "sources": [
+  "https://github.com/opensetlabs/openset-llm",
+  "https://github.com/opensetlabs/openset-llm/blob/main/docs/models.md",
+  "https://github.com/opensetlabs/openset-llm/blob/main/docs/cpus.md",
+  "https://github.com/opensetlabs/openset-llm/blob/main/docs/benchmarks.md",
+  "https://github.com/opensetlabs/openset-llm/blob/main/install.sh",
+  "https://github.com/opensetlabs/openset-llm/releases/tag/v0.3.8",
+  "https://github.com/opensetlabs/openset-llm/issues/160",
+  "https://github.com/opensetlabs/openset-llm/issues/165",
+  "https://github.com/opensetlabs/openset-llm/issues/173",
+  "https://github.com/opensetlabs/openset-llm/issues/198",
+  "https://computingforgeeks.com/openset-llm-linux/",
+  "https://github.com/RahulSChand/gpu_poor",
+  "https://huggingface.co/prism-ml/Ternary-Bonsai-2-4B-gguf",
+  "https://huggingface.co/prism-ml/Ternary-Bonsai-2-2B-gguf",
+  "https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf",
+  "https://github.com/PrismML-Eng/llama.cpp",
+  "https://prismml.com/news/bonsai-2-5-27b"
+ ],
+ "poolAdd": [
+  {
+   "name": "EmbeddingGemma for Biomedicine",
+   "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+   "domain": "模型",
+   "why": "2026-12-18 發布的醫學向量模型；等社群出 ONNX 版，可做瀏覽器裡的論文語意搜尋"
+  },
+  {
+   "name": "hyperionaidev/smolmaxxing",
+   "url": "https://github.com/hyperionaidev/smolmaxxing",
+   "domain": "推論與基礎設施",
+   "why": "給小裝置的 llama.cpp 分支（MIT，2026-11-04）；可跟本集 ARM 實測並排"
+  }
+ ],
+ "wish": null,
+ "nextHint": "下一集換到 AI 產品：挑一個本週發布、不用登入就能試的新工具，看它實際能幫誰省下什麼。",
+ "palette": {
+  "source": "slidehelper",
+  "combo": 122,
+  "accent": 1,
+  "stage": 3,
+  "colors": [
+   "#324472",
+   "#2693a1",
+   "#efa517",
+   "#e86d1f",
+   "#a41410"
+  ],
+  "names": [
+   "色1",
+   "色2",
+   "色3",
+   "色4",
+   "色5"
+  ],
+  "why": "CPU 封裝的世界：深藍＝晶片基板與伺服器，金＝針腳接點，紅＝記憶體不夠被砍（OOM）",
+  "url": "https://slidehelper.com"
+ },
+ "novelty": {
+  "kind": "new-project",
+  "date": "2026-11-13",
+  "evidence": "https://api.github.com/repos/opensetlabs/openset-llm",
+  "why": "11 月中才開源的純 CPU 推論引擎，12-09 剛發 0.3.8 加入 9B／4B／2B",
+  "version": "v0.3.8"
+ },
+ "layout": {
+  "kind": "product",
+  "why": "大家最想知道「我的機器會多快」，所以試跑單佔第一屏，文章解釋數字為什麼差這麼多"
+ },
+ "prototype": {
+  "name": "CPU 試跑單",
+  "pitch": "貼上 lscpu，先知道走哪條路、選哪個模型、多快",
+  "who": "想在沒有顯示卡的 Linux 主機、筆電或雲主機上跑 openset-llm 的開發者",
+  "job": "在下載 2–7 GB 模型之前，先判斷自己的 CPU 會不會加速、該裝哪個模型、怎麼設定",
+  "flow": [
+   "輸入：貼上 lscpu; free -m 或 /proc/cpuinfo（或載入範例）",
+   "結果：加速路徑、記憶體放得下的模型、建議執行緒數、最像你的機器實測速度",
+   "帶走：複製安裝與啟動指令、下載填好的官方量測回報 Markdown"
+  ],
+  "output": [
+   "copy",
+   "download"
+  ],
+  "notDone": [
+   "自動偵測讀者的 CPU（瀏覽器讀不到指令集）",
+   "替讀者送出 issue",
+   "帳號與雲端存檔",
+   "Windows／macOS 原生環境的判斷"
+  ],
+  "gaps": [
+   "要能讀 openset-llm check 和 quick.sh 的真實輸出，直接比對你量到的跟別人量到的",
+   "量測資料要能自動從 issue 收集並標出測法",
+   "要有 WSL2 與 macOS 的判斷（Mac 官方建議改用 PrismML 的 Metal 版）"
+  ],
+  "why": "四個 issue 和一篇獨立評測都在回報或卡在同一件事：我的機器會多快、該怎麼設。判斷規則就寫在 install.sh，可以照抄到瀏覽器並對答案。",
+  "evidence": [
+   {
+    "id": "E1",
+    "type": "issue",
+    "url": "https://github.com/opensetlabs/openset-llm/issues/198",
+    "date": "2026-12-12",
+    "title": "serve defaults --threads to nproc; the 27B runs ~28x slower…",
+    "signal": "12 核 24 緒用預設執行緒數只有 0.21 字/秒，設成實體核心數變 5.9；使用者不知道該設幾條"
+   },
+   {
+    "id": "E2",
+    "type": "issue",
+    "url": "https://github.com/opensetlabs/openset-llm/issues/160",
+    "date": "2026-12-01",
+    "title": "Measurement: Ryzen 5 PRO 7530U (Zen 3 laptop, AVX2)",
+    "signal": "第一份外部 AVX2 筆電數據（3.9 字/秒），照官方量測模板回報，維護者想收進 README"
+   },
+   {
+    "id": "E3",
+    "type": "issue",
+    "url": "https://github.com/opensetlabs/openset-llm/issues/173",
+    "date": "2026-12-03",
+    "title": "Benchmark Intel N100 Docker ~1.5 tok/s",
+    "signal": "使用者以為 N100 沒有加速路徑，其實有；看不懂自己的 CPU 會走哪條路"
+   },
+   {
+    "id": "E4",
+    "type": "issue",
+    "url": "https://github.com/opensetlabs/openset-llm/issues/165",
+    "date": "2026-12-02",
+    "title": "Benchmark: openset-llm vs PrismML and ik_llama.cpp on AVX2-only hardware",
+    "signal": "Haswell Xeon 只有約 2.7 字/秒；標題的 4–6 倍要 AVX-512 才有"
+   },
+   {
+    "id": "E5",
+    "type": "article",
+    "url": "https://computingforgeeks.com/openset-llm-linux/",
+    "date": "2026-12-05",
+    "title": "openset-llm on Linux: Run a 27B Model on CPU in 8 GB RAM",
+    "signal": "獨立實測 Ice Lake 雲主機只有 5–9 字/秒（官方 17–20），AVX2 只有 2.8；8 GB 開推測會 OOM"
+   },
+   {
+    "id": "E6",
+    "type": "competitor",
+    "url": "https://github.com/RahulSChand/gpu_poor",
+    "date": "2024-12-03",
+    "title": "gpu_poor: Can my GPU run this LLM? & at what token/s?",
+    "signal": "現有的跑得動計算機用公式估 GPU／CPU 速度，但不認識三值權重，也不看 CPU 指令集路徑"
+   },
+   {
+    "id": "E7",
+    "type": "other",
+    "url": "https://github.com/opensetlabs/openset-llm/blob/main/docs/cpus.md",
+    "date": "2026-12-09",
+    "title": "docs/cpus.md: Which CPUs get the fast path",
+    "signal": "官方 CPU 路徑表：ARM64 寫「builds; untested」，並請大家用模板回報沒量過的 CPU"
+   },
+   {
+    "id": "E8",
+    "type": "other",
+    "url": "https://github.com/opensetlabs/openset-llm/blob/main/install.sh",
+    "date": "2026-12-09",
+    "title": "install.sh（cpu_path 與各模型的記憶體下限）",
+    "signal": "判斷加速路徑、記憶體夠不夠的規則都在安裝腳本裡，要先 clone 才能跑 --check"
+   }
+  ],
+  "candidates": [
+   {
+    "name": "CPU 試跑單",
+    "pitch": "貼上 lscpu，看走哪條路、選哪個模型、照實測大概多快，帶走指令與量測回報",
+    "evidence": [
+     "E1",
+     "E2",
+     "E3",
+     "E5",
+     "E7",
+     "E8"
+    ],
+    "score": {
+     "need": 5,
+     "feasible": 5,
+     "wow": 4
+    },
+    "picked": true
+   },
+   {
+    "name": "自架 vs API 帳單試算",
+    "pitch": "輸入每月要產生的字數，比 CPU 雲主機和按字計費 API 的月費",
+    "evidence": [
+     "E5",
+     "E7"
+    ],
+    "score": {
+     "need": 3,
+     "feasible": 4,
+     "wow": 3
+    },
+    "picked": false
+   },
+   {
+    "name": "社群量測總表",
+    "pitch": "把 issue 裡大家貼的量測整理成可篩選的表",
+    "evidence": [
+     "E2",
+     "E3",
+     "E4"
+    ],
+    "score": {
+     "need": 3,
+     "feasible": 4,
+     "wow": 2
+    },
+    "picked": false
+   }
+  ]
+ }
+}
