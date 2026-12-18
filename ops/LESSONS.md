@@ -68,3 +68,5 @@
 - 2026-12-16：Orca 派工時主人的 orchestrate-guard hook 會擋主 session 寫程式檔（.py/.js/.html/.css），要交給 slice-builder；meta.json、Markdown、lab/README 可以自己寫。GitHub Pages 的 app.js 有 max-age=600，live 測到舊檔時等快取過期再跑。
 - 2026-12-17：Game-Anything 類『規則是純 JS、訓練是 Python』的專案：把 rules.js＋kernel 逐字放進一支 engine.js，再逐行移植 train.py／policy.py／arena 取樣，就能在瀏覽器裡跟官方 Q 表逐格相同（差異 0），並把瀏覽器匯出的 model.json 丟回官方 arena 對答案；JS 訓練比 Python 子程序快約 100 倍（38 ms vs 4.9 s）。亂數打平用 Mersenne Twister 的官方 random 策略對不上，要寫明。
 - 2026-12-17：消融（拿掉一個特徵）只跑一份練習題會誤導：768 局 offset 0 的 41→56 在 5 份練習題是中位數 46→55，而 1536 局反過來；標題前先用 5 份不重疊切片、兩種訓練量確認。審查員會讀完整個郵件群組回覆串，引用討論串當『需求證據』時要如實列出回覆裡推薦的所有現成方案。
+- 2026-12-18：官方量測腳本常把 grep 寫在 set -euo pipefail 底下，在 ARM 容器找不到 x86 的 model name／flags 就會一聲不響地結束（exit 1、沒有輸出）。在沙盒跑別人的 bench 腳本前先看 exit code，再複製一份把那幾行 grep 包成 { grep … || true; }，並把 diff 留在 lab/out。
+- 2026-12-18：沙盒 4 核：背景安裝或建置還在跑時量的 benchmark 會被拖慢（第 6 集有一筆從 ~33 掉到 8 tok/s）。量測要等安裝結束後再跑，每組至少 10 次取中位數，並把背景重疊的那一輪標成作廢。
