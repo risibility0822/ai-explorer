@@ -95,7 +95,7 @@
     $("ctNote").textContent = [modelNote, pictures ? `檔案裡有 ${pictures} 張圖：這裡不讀圖，圖片原樣保留，發布前自己看一遍。` : ""].filter(Boolean).join(" ");
 
     // 請你看一眼：漏網提示＋模型半信半疑的
-    const look = [...hints.map((h) => ({ value: h.value, why: h.why })), ...unsure.map((u) => ({ value: u.value, why: `AI 模型覺得可能是${u.label}（${Math.round(u.score * 100)}%，不到 50% 所以沒換）` }))];
+    const look = [...hints.map((h) => ({ value: h.value, why: h.why })), ...unsure.map((u) => ({ value: u.value, why: `AI 模型覺得可能是${u.label}（${Math.round(u.score * 100)}%，不到 50% 所以沒換）` }))].filter((x, i, all) => all.findIndex((y) => y.value === x.value) === i);
     $("ctLookWrap").hidden = !look.length;
     $("ctLook").innerHTML = look.slice(0, 30).map((x, i) => `<li><span class="demo-val">${esc(x.value)}</span><span class="demo-why">${esc(x.why)}</span><button type="button" data-add="${i}">加入必藏</button></li>`).join("");
     $("ctLook").querySelectorAll("[data-add]").forEach((b) => b.addEventListener("click", () => {
