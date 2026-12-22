@@ -315,6 +315,8 @@
   async function modelValues(text, status) {
     const m = await loadModel();
     const [fields, names] = textFields(text);
+    // 規則已經換上的佔位符（[USER_1]）模型有時會再標一次：不算
+    const PH_PIECE = /^\[?[A-Z][A-Z_]*_\d+\]?$/;
     const total = fields.reduce((n, s) => n + s.length, 0) || 1, vals = [], unsure = new Map();
     let done = 0;
     for (const s of fields) {
@@ -322,13 +324,13 @@
       const { sure, maybe } = await fieldTags(m, s);
       for (const t of sure) {
         const v = s.slice(t.start, t.end), ph = MODEL_LABELS[t.label];
-        if (names.has(v) || (t.label === "PERSON" && NOT_PEOPLE.has(v.toLowerCase()))) continue;
+        if (names.has(v) || PH_PIECE.test(v.trim()) || (t.label === "PERSON" && NOT_PEOPLE.has(v.toLowerCase()))) continue;
         if (ph) vals.push([v, ph]);
         else if (v.trim().length >= 3) { const u = unsure.get(v) || { value: v, label: t.label, score: 0 }; u.score = Math.max(u.score, t.score); unsure.set(v, u); }
       }
       for (const t of maybe) {
         const v = s.slice(t.start, t.end);
-        if (v.trim().length < 3 || names.has(v)) continue;
+        if (v.trim().length < 3 || names.has(v) || PH_PIECE.test(v.trim())) continue;
         const u = unsure.get(v) || { value: v, label: t.label, score: 0 }; u.score = Math.max(u.score, t.score); unsure.set(v, u);
       }
       done += s.length;

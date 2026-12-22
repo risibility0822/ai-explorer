@@ -7,6 +7,7 @@
 5. 開 AI 模型（第一次從 Hugging Face 下載約 95 MB）：人名、帳號被換掉
 """
 import json
+import re
 
 SAMPLE_EMAIL = "maria.gonzalez@fastmail.com"
 
@@ -89,5 +90,8 @@ def check(page):
     assert n_model >= 3, f"模型只換掉 {n_model} 個"
     assert "Maria Gonzalez" not in prev, "模型沒有換掉人名 Maria Gonzalez"
     assert "陳怡君" not in prev, "模型沒有換掉中文姓名"
+    look = page.locator("#ctLook li .demo-val")
+    vals = [look.nth(i).inner_text() for i in range(look.count())]
+    assert not [v for v in vals if re.fullmatch(r"\[?[A-Z][A-Z_]*_\d+\]?", v)], f"「請你看一眼」列出了佔位符：{vals}"
     log.append(f"AI 模型：再換掉 {n_model} 個（人名、中文姓名都不見了）")
     return log
