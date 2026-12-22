@@ -1,0 +1,2083 @@
+{
+ "rules": {
+  "s01.jsonl": {
+   "py": 9,
+   "js": 9,
+   "identical": true,
+   "only_py": [],
+   "only_js": []
+  },
+  "s02.jsonl": {
+   "py": 9,
+   "js": 9,
+   "identical": true,
+   "only_py": [],
+   "only_js": []
+  },
+  "s03.jsonl": {
+   "py": 9,
+   "js": 9,
+   "identical": true,
+   "only_py": [],
+   "only_js": []
+  },
+  "s04.jsonl": {
+   "py": 9,
+   "js": 9,
+   "identical": true,
+   "only_py": [],
+   "only_js": []
+  },
+  "s05.jsonl": {
+   "py": 9,
+   "js": 9,
+   "identical": true,
+   "only_py": [],
+   "only_js": []
+  },
+  "s06.jsonl": {
+   "py": 9,
+   "js": 9,
+   "identical": true,
+   "only_py": [],
+   "only_js": []
+  },
+  "s07.jsonl": {
+   "py": 9,
+   "js": 9,
+   "identical": true,
+   "only_py": [],
+   "only_js": []
+  },
+  "s08.jsonl": {
+   "py": 9,
+   "js": 9,
+   "identical": true,
+   "only_py": [],
+   "only_js": []
+  },
+  "s09.jsonl": {
+   "py": 9,
+   "js": 9,
+   "identical": true,
+   "only_py": [],
+   "only_js": []
+  },
+  "s10.jsonl": {
+   "py": 9,
+   "js": 9,
+   "identical": true,
+   "only_py": [],
+   "only_js": []
+  },
+  "s11.jsonl": {
+   "py": 9,
+   "js": 9,
+   "identical": true,
+   "only_py": [],
+   "only_js": []
+  },
+  "s12.jsonl": {
+   "py": 9,
+   "js": 9,
+   "identical": true,
+   "only_py": [],
+   "only_js": []
+  },
+  "s13-hard.jsonl": {
+   "py": 2,
+   "js": 2,
+   "identical": true,
+   "only_py": [],
+   "only_js": []
+  }
+ },
+ "model": {
+  "s01.jsonl": {
+   "fields": 15,
+   "py": 23,
+   "js": 21,
+   "both": 20,
+   "only_py": [
+    [
+     "1458 Mission Street",
+     "ADDRESS"
+    ],
+    [
+     "Francisco",
+     "ADDRESS"
+    ],
+    [
+     "San",
+     "LOCATION"
+    ]
+   ],
+   "only_js": [
+    [
+     "1458 Mission Street, San Francisco",
+     "ADDRESS"
+    ]
+   ]
+  },
+  "s02.jsonl": {
+   "fields": 15,
+   "py": 21,
+   "js": 20,
+   "both": 19,
+   "only_py": [
+    [
+     "22 Rue des Martyrs, 75009",
+     "ADDRESS"
+    ],
+    [
+     "Paris",
+     "LOCATION"
+    ]
+   ],
+   "only_js": [
+    [
+     "22 Rue des Martyrs, 75009 Paris",
+     "ADDRESS"
+    ]
+   ]
+  },
+  "s03.jsonl": {
+   "fields": 15,
+   "py": 21,
+   "js": 21,
+   "both": 21,
+   "only_py": [],
+   "only_js": []
+  },
+  "s04.jsonl": {
+   "fields": 15,
+   "py": 22,
+   "js": 22,
+   "both": 22,
+   "only_py": [],
+   "only_js": []
+  },
+  "s05.jsonl": {
+   "fields": 15,
+   "py": 23,
+   "js": 23,
+   "both": 23,
+   "only_py": [],
+   "only_js": []
+  },
+  "s06.jsonl": {
+   "fields": 15,
+   "py": 21,
+   "js": 21,
+   "both": 21,
+   "only_py": [],
+   "only_js": []
+  },
+  "s07.jsonl": {
+   "fields": 15,
+   "py": 22,
+   "js": 22,
+   "both": 22,
+   "only_py": [],
+   "only_js": []
+  },
+  "s08.jsonl": {
+   "fields": 15,
+   "py": 20,
+   "js": 20,
+   "both": 20,
+   "only_py": [],
+   "only_js": []
+  },
+  "s09.jsonl": {
+   "fields": 15,
+   "py": 20,
+   "js": 20,
+   "both": 20,
+   "only_py": [],
+   "only_js": []
+  },
+  "s10.jsonl": {
+   "fields": 15,
+   "py": 23,
+   "js": 23,
+   "both": 23,
+   "only_py": [],
+   "only_js": []
+  },
+  "s11.jsonl": {
+   "fields": 15,
+   "py": 22,
+   "js": 22,
+   "both": 22,
+   "only_py": [],
+   "only_js": []
+  },
+  "s12.jsonl": {
+   "fields": 15,
+   "py": 21,
+   "js": 21,
+   "both": 21,
+   "only_py": [],
+   "only_js": []
+  },
+  "s13-hard.jsonl": {
+   "fields": 8,
+   "py": 11,
+   "js": 11,
+   "both": 11,
+   "only_py": [],
+   "only_js": []
+  }
+ },
+ "leaks": [
+  {
+   "file": "s01.jsonl",
+   "category": "PERSON",
+   "value": "Maria Gonzalez",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s01.jsonl",
+   "category": "EMAIL",
+   "value": "maria.gonzalez@acme.io",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s01.jsonl",
+   "category": "PHONE",
+   "value": "+886 912 193 629",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s01.jsonl",
+   "category": "USERNAME",
+   "value": "mgonzalez",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s01.jsonl",
+   "category": "HOST",
+   "value": "build-36.internal",
+   "browser": "full",
+   "browser_with_words": "full",
+   "browser_with_hints": "none",
+   "hinted": true
+  },
+  {
+   "file": "s01.jsonl",
+   "category": "IP",
+   "value": "146.34.217.170",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s01.jsonl",
+   "category": "URL_PASSWORD",
+   "value": "PqKV…(15)",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s01.jsonl",
+   "category": "API_KEY_GITHUB",
+   "value": "ghp_…(40)",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s01.jsonl",
+   "category": "ENV_SECRET",
+   "value": "3lpE…(32)",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s01.jsonl",
+   "category": "BEARER",
+   "value": "lxEq…(40)",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s01.jsonl",
+   "category": "PLAIN_PASSWORD",
+   "value": "tulip1993",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s01.jsonl",
+   "category": "CARD",
+   "value": "5152166774664886",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s01.jsonl",
+   "category": "TW_ID",
+   "value": "J237809494",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s01.jsonl",
+   "category": "ADDRESS",
+   "value": "1458 Mission Street, San Francisco, CA 94103",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s01.jsonl",
+   "category": "ZH_NAME",
+   "value": "陳怡君",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s02.jsonl",
+   "category": "PERSON",
+   "value": "Kevin Chen",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s02.jsonl",
+   "category": "EMAIL",
+   "value": "kevin.chen@globex.io",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s02.jsonl",
+   "category": "PHONE",
+   "value": "(212) 555-5798",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s02.jsonl",
+   "category": "USERNAME",
+   "value": "kchen",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s02.jsonl",
+   "category": "HOST",
+   "value": "build-22.internal",
+   "browser": "full",
+   "browser_with_words": "full",
+   "browser_with_hints": "none",
+   "hinted": true
+  },
+  {
+   "file": "s02.jsonl",
+   "category": "IP",
+   "value": "146.62.149.163",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s02.jsonl",
+   "category": "URL_PASSWORD",
+   "value": "PqeJ…(15)",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s02.jsonl",
+   "category": "API_KEY_GITHUB",
+   "value": "ghp_…(40)",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s02.jsonl",
+   "category": "ENV_SECRET",
+   "value": "G3XZ…(32)",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s02.jsonl",
+   "category": "BEARER",
+   "value": "1oqh…(40)",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s02.jsonl",
+   "category": "PLAIN_PASSWORD",
+   "value": "falcon2004",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s02.jsonl",
+   "category": "CARD",
+   "value": "3797273992244099",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s02.jsonl",
+   "category": "TW_ID",
+   "value": "V258169584",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s02.jsonl",
+   "category": "ADDRESS",
+   "value": "22 Rue des Martyrs, 75009 Paris",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s02.jsonl",
+   "category": "ZH_NAME",
+   "value": "林志明",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s03.jsonl",
+   "category": "PERSON",
+   "value": "Priya Raman",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s03.jsonl",
+   "category": "EMAIL",
+   "value": "priya.raman@fastmail.com",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s03.jsonl",
+   "category": "PHONE",
+   "value": "415-555-8352",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s03.jsonl",
+   "category": "USERNAME",
+   "value": "praman",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s03.jsonl",
+   "category": "HOST",
+   "value": "nas.home.arpa",
+   "browser": "full",
+   "browser_with_words": "full",
+   "browser_with_hints": "none",
+   "hinted": true
+  },
+  {
+   "file": "s03.jsonl",
+   "category": "IP",
+   "value": "52.44.148.121",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s03.jsonl",
+   "category": "URL_PASSWORD",
+   "value": "Pq3c…(15)",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s03.jsonl",
+   "category": "API_KEY_AWS",
+   "value": "AKIA…(20)",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s03.jsonl",
+   "category": "ENV_SECRET",
+   "value": "RBYf…(32)",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s03.jsonl",
+   "category": "BEARER",
+   "value": "hIpg…(40)",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s03.jsonl",
+   "category": "PLAIN_PASSWORD",
+   "value": "orbit1981",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s03.jsonl",
+   "category": "CARD",
+   "value": "5155636512767289",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s03.jsonl",
+   "category": "TW_ID",
+   "value": "D169368523",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s03.jsonl",
+   "category": "ADDRESS",
+   "value": "7 Elm Grove, Leeds LS6 2AJ",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s03.jsonl",
+   "category": "ZH_NAME",
+   "value": "黃淑芬",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s04.jsonl",
+   "category": "PERSON",
+   "value": "Tomasz Wójcik",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s04.jsonl",
+   "category": "EMAIL",
+   "value": "tomasz.wojcik@fastmail.com",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s04.jsonl",
+   "category": "PHONE",
+   "value": "(212) 555-1331",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s04.jsonl",
+   "category": "USERNAME",
+   "value": "twojcik",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s04.jsonl",
+   "category": "HOST",
+   "value": "build-23.internal",
+   "browser": "full",
+   "browser_with_words": "full",
+   "browser_with_hints": "none",
+   "hinted": true
+  },
+  {
+   "file": "s04.jsonl",
+   "category": "IP",
+   "value": "34.185.235.45",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s04.jsonl",
+   "category": "URL_PASSWORD",
+   "value": "PqEY…(15)",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s04.jsonl",
+   "category": "API_KEY_ANTHROPIC",
+   "value": "sk-a…(53)",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s04.jsonl",
+   "category": "ENV_SECRET",
+   "value": "jjAV…(32)",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s04.jsonl",
+   "category": "BEARER",
+   "value": "kDXu…(40)",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s04.jsonl",
+   "category": "PLAIN_PASSWORD",
+   "value": "tulip1982",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s04.jsonl",
+   "category": "CARD",
+   "value": "5101344154415300",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s04.jsonl",
+   "category": "TW_ID",
+   "value": "S170089508",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s04.jsonl",
+   "category": "ADDRESS",
+   "value": "Kurfürstendamm 120, 10711 Berlin",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s04.jsonl",
+   "category": "ZH_NAME",
+   "value": "張家豪",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s05.jsonl",
+   "category": "PERSON",
+   "value": "Aiko Tanaka",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s05.jsonl",
+   "category": "EMAIL",
+   "value": "aiko.tanaka@fastmail.com",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s05.jsonl",
+   "category": "PHONE",
+   "value": "+886 912 800 531",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s05.jsonl",
+   "category": "USERNAME",
+   "value": "atanaka",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s05.jsonl",
+   "category": "HOST",
+   "value": "atanaka-mbp.local",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s05.jsonl",
+   "category": "IP",
+   "value": "34.13.104.216",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s05.jsonl",
+   "category": "URL_PASSWORD",
+   "value": "PqBw…(15)",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s05.jsonl",
+   "category": "API_KEY_HF",
+   "value": "hf_i…(37)",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s05.jsonl",
+   "category": "ENV_SECRET",
+   "value": "u1As…(32)",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s05.jsonl",
+   "category": "BEARER",
+   "value": "Bj69…(40)",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s05.jsonl",
+   "category": "PLAIN_PASSWORD",
+   "value": "orbit2003",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s05.jsonl",
+   "category": "CARD",
+   "value": "3738849357653776",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s05.jsonl",
+   "category": "TW_ID",
+   "value": "A286232165",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s05.jsonl",
+   "category": "ADDRESS",
+   "value": "350 King St W, Toronto, ON M5V 3X5",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s05.jsonl",
+   "category": "ZH_NAME",
+   "value": "王雅婷",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s06.jsonl",
+   "category": "PERSON",
+   "value": "Daniel Okafor",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s06.jsonl",
+   "category": "EMAIL",
+   "value": "daniel.okafor@fastmail.com",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s06.jsonl",
+   "category": "PHONE",
+   "value": "+886 912 798 848",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s06.jsonl",
+   "category": "USERNAME",
+   "value": "dokafor",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s06.jsonl",
+   "category": "HOST",
+   "value": "build-31.internal",
+   "browser": "full",
+   "browser_with_words": "full",
+   "browser_with_hints": "none",
+   "hinted": true
+  },
+  {
+   "file": "s06.jsonl",
+   "category": "IP",
+   "value": "104.156.48.99",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s06.jsonl",
+   "category": "URL_PASSWORD",
+   "value": "PqjI…(15)",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s06.jsonl",
+   "category": "API_KEY_HF",
+   "value": "hf_L…(37)",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s06.jsonl",
+   "category": "ENV_SECRET",
+   "value": "6uL8…(32)",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s06.jsonl",
+   "category": "BEARER",
+   "value": "Jdnw…(40)",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s06.jsonl",
+   "category": "PLAIN_PASSWORD",
+   "value": "falcon1981",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s06.jsonl",
+   "category": "CARD",
+   "value": "4616021319173823",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s06.jsonl",
+   "category": "TW_ID",
+   "value": "E110959060",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s06.jsonl",
+   "category": "ADDRESS",
+   "value": "台北市大安區復興南路一段 390 號 5 樓",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s06.jsonl",
+   "category": "ZH_NAME",
+   "value": "李承恩",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s07.jsonl",
+   "category": "PERSON",
+   "value": "Sofia Lindqvist",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s07.jsonl",
+   "category": "EMAIL",
+   "value": "sofia.lindqvist@proton.me",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s07.jsonl",
+   "category": "PHONE",
+   "value": "415-555-6333",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s07.jsonl",
+   "category": "USERNAME",
+   "value": "slindqvist",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s07.jsonl",
+   "category": "HOST",
+   "value": "slindqvist-mbp.local",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s07.jsonl",
+   "category": "IP",
+   "value": "104.148.23.36",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s07.jsonl",
+   "category": "URL_PASSWORD",
+   "value": "Pqby…(15)",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s07.jsonl",
+   "category": "API_KEY_SLACK",
+   "value": "xoxb…(42)",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s07.jsonl",
+   "category": "ENV_SECRET",
+   "value": "xKlv…(32)",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s07.jsonl",
+   "category": "BEARER",
+   "value": "KNE1…(40)",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s07.jsonl",
+   "category": "PLAIN_PASSWORD",
+   "value": "maple1996",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s07.jsonl",
+   "category": "CARD",
+   "value": "4550259458159165",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s07.jsonl",
+   "category": "TW_ID",
+   "value": "T165314399",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s07.jsonl",
+   "category": "ADDRESS",
+   "value": "1458 Mission Street, San Francisco, CA 94103",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s07.jsonl",
+   "category": "ZH_NAME",
+   "value": "吳佩珊",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s08.jsonl",
+   "category": "PERSON",
+   "value": "Lucas Moreau",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s08.jsonl",
+   "category": "EMAIL",
+   "value": "lucas.moreau@gmail.com",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s08.jsonl",
+   "category": "PHONE",
+   "value": "+886 912 445 234",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s08.jsonl",
+   "category": "USERNAME",
+   "value": "lmoreau",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s08.jsonl",
+   "category": "HOST",
+   "value": "build-6.internal",
+   "browser": "full",
+   "browser_with_words": "full",
+   "browser_with_hints": "none",
+   "hinted": true
+  },
+  {
+   "file": "s08.jsonl",
+   "category": "IP",
+   "value": "146.239.159.16",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s08.jsonl",
+   "category": "URL_PASSWORD",
+   "value": "Pqz9…(15)",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s08.jsonl",
+   "category": "API_KEY_SLACK",
+   "value": "xoxb…(42)",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s08.jsonl",
+   "category": "ENV_SECRET",
+   "value": "YlCi…(32)",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s08.jsonl",
+   "category": "BEARER",
+   "value": "zLGB…(40)",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s08.jsonl",
+   "category": "PLAIN_PASSWORD",
+   "value": "falcon1998",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s08.jsonl",
+   "category": "CARD",
+   "value": "5188963547866279",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s08.jsonl",
+   "category": "TW_ID",
+   "value": "P235863298",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s08.jsonl",
+   "category": "ADDRESS",
+   "value": "22 Rue des Martyrs, 75009 Paris",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s08.jsonl",
+   "category": "ZH_NAME",
+   "value": "劉冠廷",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s09.jsonl",
+   "category": "PERSON",
+   "value": "Hannah Becker",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s09.jsonl",
+   "category": "EMAIL",
+   "value": "hannah.becker@gmail.com",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s09.jsonl",
+   "category": "PHONE",
+   "value": "+886 912 337 422",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s09.jsonl",
+   "category": "USERNAME",
+   "value": "hbecker",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s09.jsonl",
+   "category": "HOST",
+   "value": "build-33.internal",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s09.jsonl",
+   "category": "IP",
+   "value": "104.125.246.250",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s09.jsonl",
+   "category": "URL_PASSWORD",
+   "value": "Pqm8…(15)",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s09.jsonl",
+   "category": "API_KEY_AWS",
+   "value": "AKIA…(20)",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s09.jsonl",
+   "category": "ENV_SECRET",
+   "value": "FKa6…(32)",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s09.jsonl",
+   "category": "BEARER",
+   "value": "5Jwd…(40)",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s09.jsonl",
+   "category": "PLAIN_PASSWORD",
+   "value": "tulip1987",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s09.jsonl",
+   "category": "CARD",
+   "value": "5190460451738467",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s09.jsonl",
+   "category": "TW_ID",
+   "value": "N106334365",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s09.jsonl",
+   "category": "ADDRESS",
+   "value": "7 Elm Grove, Leeds LS6 2AJ",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s09.jsonl",
+   "category": "ZH_NAME",
+   "value": "蔡宜蓁",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s10.jsonl",
+   "category": "PERSON",
+   "value": "Omar Haddad",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s10.jsonl",
+   "category": "EMAIL",
+   "value": "omar.haddad@gmail.com",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s10.jsonl",
+   "category": "PHONE",
+   "value": "415-555-6912",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s10.jsonl",
+   "category": "USERNAME",
+   "value": "ohaddad",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s10.jsonl",
+   "category": "HOST",
+   "value": "nas.home.arpa",
+   "browser": "full",
+   "browser_with_words": "full",
+   "browser_with_hints": "none",
+   "hinted": true
+  },
+  {
+   "file": "s10.jsonl",
+   "category": "IP",
+   "value": "185.221.181.188",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s10.jsonl",
+   "category": "URL_PASSWORD",
+   "value": "Pq14…(15)",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s10.jsonl",
+   "category": "API_KEY_AWS",
+   "value": "AKIA…(20)",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s10.jsonl",
+   "category": "ENV_SECRET",
+   "value": "UpAQ…(32)",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s10.jsonl",
+   "category": "BEARER",
+   "value": "J6t5…(40)",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s10.jsonl",
+   "category": "PLAIN_PASSWORD",
+   "value": "orbit2004",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s10.jsonl",
+   "category": "CARD",
+   "value": "3790714757024728",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s10.jsonl",
+   "category": "TW_ID",
+   "value": "C223359083",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s10.jsonl",
+   "category": "ADDRESS",
+   "value": "Kurfürstendamm 120, 10711 Berlin",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s10.jsonl",
+   "category": "ZH_NAME",
+   "value": "楊子軒",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s11.jsonl",
+   "category": "PERSON",
+   "value": "Wei Zhang",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s11.jsonl",
+   "category": "EMAIL",
+   "value": "wei.zhang@proton.me",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s11.jsonl",
+   "category": "PHONE",
+   "value": "+886 912 665 215",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s11.jsonl",
+   "category": "USERNAME",
+   "value": "wzhang",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s11.jsonl",
+   "category": "HOST",
+   "value": "db-05.corp.hooli.io",
+   "browser": "full",
+   "browser_with_words": "full",
+   "browser_with_hints": "none",
+   "hinted": true
+  },
+  {
+   "file": "s11.jsonl",
+   "category": "IP",
+   "value": "146.172.189.250",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s11.jsonl",
+   "category": "URL_PASSWORD",
+   "value": "PqzA…(15)",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s11.jsonl",
+   "category": "API_KEY_ANTHROPIC",
+   "value": "sk-a…(53)",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s11.jsonl",
+   "category": "ENV_SECRET",
+   "value": "FR7q…(32)",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s11.jsonl",
+   "category": "BEARER",
+   "value": "5BUA…(40)",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s11.jsonl",
+   "category": "PLAIN_PASSWORD",
+   "value": "maple1994",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s11.jsonl",
+   "category": "CARD",
+   "value": "3740048022586398",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s11.jsonl",
+   "category": "TW_ID",
+   "value": "P248528628",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s11.jsonl",
+   "category": "ADDRESS",
+   "value": "350 King St W, Toronto, ON M5V 3X5",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s11.jsonl",
+   "category": "ZH_NAME",
+   "value": "許書豪",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s12.jsonl",
+   "category": "PERSON",
+   "value": "Elena Petrova",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s12.jsonl",
+   "category": "EMAIL",
+   "value": "elena.petrova@proton.me",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s12.jsonl",
+   "category": "PHONE",
+   "value": "(212) 555-5760",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s12.jsonl",
+   "category": "USERNAME",
+   "value": "epetrova",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s12.jsonl",
+   "category": "HOST",
+   "value": "db-07.corp.vandelay.io",
+   "browser": "full",
+   "browser_with_words": "full",
+   "browser_with_hints": "none",
+   "hinted": true
+  },
+  {
+   "file": "s12.jsonl",
+   "category": "IP",
+   "value": "146.66.214.244",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s12.jsonl",
+   "category": "URL_PASSWORD",
+   "value": "Pq5i…(15)",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s12.jsonl",
+   "category": "API_KEY_GITHUB",
+   "value": "ghp_…(40)",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s12.jsonl",
+   "category": "ENV_SECRET",
+   "value": "9HDP…(32)",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s12.jsonl",
+   "category": "BEARER",
+   "value": "r0du…(40)",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s12.jsonl",
+   "category": "PLAIN_PASSWORD",
+   "value": "tulip1985",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s12.jsonl",
+   "category": "CARD",
+   "value": "3746802093948596",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s12.jsonl",
+   "category": "TW_ID",
+   "value": "G134128998",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s12.jsonl",
+   "category": "ADDRESS",
+   "value": "台北市大安區復興南路一段 390 號 5 樓",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s12.jsonl",
+   "category": "ZH_NAME",
+   "value": "鄭雅文",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s13-hard.jsonl",
+   "category": "H_URL_PW_WITH_AT",
+   "value": "r0ck…(13)",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s13-hard.jsonl",
+   "category": "H_EC2_HOST",
+   "value": "ec2-34-201-17-8.compute-1.amazonaws.com",
+   "browser": "full",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": true
+  },
+  {
+   "file": "s13-hard.jsonl",
+   "category": "H_PROJECT_DIR_USER",
+   "value": "-Users-ana-app",
+   "browser": "full",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": true
+  },
+  {
+   "file": "s13-hard.jsonl",
+   "category": "H_MYOPENAI_EMAIL",
+   "value": "ana@myopenai.com",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s13-hard.jsonl",
+   "category": "H_KEY_AFTER_NEWLINE",
+   "value": "ghp_…(40)",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s13-hard.jsonl",
+   "category": "H_SHORT_PASSWORD",
+   "value": "hunter22",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s13-hard.jsonl",
+   "category": "H_FIRST_NAME_ONLY",
+   "value": "Ana",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s13-hard.jsonl",
+   "category": "H_UNLABELED_SECRET",
+   "value": "atSg…(40)",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s13-hard.jsonl",
+   "category": "H_TW_PHONE",
+   "value": "0912-889-220",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s13-hard.jsonl",
+   "category": "H_ZH_ADDRESS",
+   "value": "新北市板橋區文化路一段 188 號",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s13-hard.jsonl",
+   "category": "H_ZH_NICKNAME",
+   "value": "阿明",
+   "browser": "none",
+   "browser_with_words": "none",
+   "browser_with_hints": "none",
+   "hinted": null
+  },
+  {
+   "file": "s13-hard.jsonl",
+   "category": "H_INTERNAL_PROJECT",
+   "value": "Project Bluebird",
+   "browser": "full",
+   "browser_with_words": "none",
+   "browser_with_hints": "full",
+   "hinted": false
+  }
+ ],
+ "timing": {
+  "model_load_s": 36.1,
+  "s01.jsonl": {
+   "chars": 1181,
+   "model_s": 0.36
+  },
+  "s02.jsonl": {
+   "chars": 1151,
+   "model_s": 0.33
+  },
+  "s03.jsonl": {
+   "chars": 1131,
+   "model_s": 0.32
+  },
+  "s04.jsonl": {
+   "chars": 1195,
+   "model_s": 0.34
+  },
+  "s05.jsonl": {
+   "chars": 1163,
+   "model_s": 0.33
+  },
+  "s06.jsonl": {
+   "chars": 1172,
+   "model_s": 0.34
+  },
+  "s07.jsonl": {
+   "chars": 1195,
+   "model_s": 0.33
+  },
+  "s08.jsonl": {
+   "chars": 1167,
+   "model_s": 0.33
+  },
+  "s09.jsonl": {
+   "chars": 1150,
+   "model_s": 0.32
+  },
+  "s10.jsonl": {
+   "chars": 1140,
+   "model_s": 0.32
+  },
+  "s11.jsonl": {
+   "chars": 1168,
+   "model_s": 0.34
+  },
+  "s12.jsonl": {
+   "chars": 1180,
+   "model_s": 0.35
+  },
+  "s13-hard.jsonl": {
+   "chars": 425,
+   "model_s": 0.13
+  }
+ },
+ "hints": {
+  "s01.jsonl": [
+   "build-36.internal"
+  ],
+  "s02.jsonl": [
+   "build-22.internal"
+  ],
+  "s03.jsonl": [
+   "nas.home.arpa"
+  ],
+  "s04.jsonl": [
+   "build-23.internal"
+  ],
+  "s05.jsonl": [],
+  "s06.jsonl": [
+   "build-31.internal"
+  ],
+  "s07.jsonl": [],
+  "s08.jsonl": [
+   "build-6.internal"
+  ],
+  "s09.jsonl": [],
+  "s10.jsonl": [
+   "nas.home.arpa"
+  ],
+  "s11.jsonl": [
+   "db-05.corp",
+   "db-05.corp.hooli.io"
+  ],
+  "s12.jsonl": [
+   "db-07.corp",
+   "db-07.corp.vandelay.io"
+  ],
+  "s13-hard.jsonl": [
+   "ec2-34-201-17-8.compute-1.amazonaws.com",
+   "ana"
+  ]
+ },
+ "summary": {
+  "rules_identical_files": 13,
+  "files": 13,
+  "model_spans_py": 270,
+  "model_spans_js": 267,
+  "model_spans_both": 265,
+  "browser_full_leaks": 12,
+  "browser_with_words_full_leaks": 9,
+  "browser_with_hints_full_leaks": 1,
+  "hints_distinct": [
+   "ana",
+   "build-22.internal",
+   "build-23.internal",
+   "build-31.internal",
+   "build-36.internal",
+   "build-6.internal",
+   "db-05.corp",
+   "db-05.corp.hooli.io",
+   "db-07.corp",
+   "db-07.corp.vandelay.io",
+   "ec2-34-201-17-8.compute-1.amazonaws.com",
+   "nas.home.arpa"
+  ],
+  "planted": 192,
+  "model_chars_total": 14418,
+  "model_s_total": 4.14
+ }
+}

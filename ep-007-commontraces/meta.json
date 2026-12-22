@@ -1,0 +1,296 @@
+{
+  "no": 7,
+  "id": "ep-007",
+  "slug": "ep-007-commontraces",
+  "date": "2026-12-22",
+  "title": "公開 AI 對話紀錄前先體檢：官方清洗工具留下 13/192 個假個資（commontraces）",
+  "oneliner": "commontraces 請大家捐出 agent 對話紀錄給開源模型，上傳前用規則、gitleaks 和隱私模型清洗。我們埋 192 個假個資實測，官方流程留下 13 個，10 個是內網主機名。原型把同一套清洗搬進瀏覽器，加上必藏字詞與漏網提示。",
+  "domain": "模型",
+  "format": "單品",
+  "tier": "新星",
+  "lens": "厲害",
+  "resources": [
+    {
+      "name": "MonliH/commontraces",
+      "url": "https://github.com/MonliH/commontraces",
+      "license": "MIT（程式）；模型 jonathanli/commontraces-redactor 也是 MIT",
+      "stars": "8（2026-12-22）",
+      "lang": "Python／JavaScript",
+      "role": "main",
+      "title": "commontraces",
+      "what": "捐 agent 對話紀錄的平台＋本機清洗工具與隱私模型",
+      "commercial": "程式與模型 MIT，可免費商用"
+    },
+    {
+      "name": "jonathanli/commontraces-redactor",
+      "url": "https://huggingface.co/jonathanli/commontraces-redactor",
+      "license": "MIT",
+      "stars": "—",
+      "lang": "ONNX",
+      "role": "support",
+      "what": "找出日誌裡人名、帳號、金鑰的小模型（78 MB）"
+    },
+    {
+      "name": "huggingface/tokenizers.js",
+      "url": "https://www.npmjs.com/package/@huggingface/tokenizers",
+      "license": "Apache-2.0",
+      "stars": "—",
+      "lang": "JavaScript",
+      "role": "support",
+      "what": "在瀏覽器裡把文字切成模型讀的片段"
+    }
+  ],
+  "demo": "原型「分享前體檢」：選一份 agent 對話紀錄（JSONL）或貼上一段，瀏覽器裡依序跑 commontraces 的 25 條規則與官方隱私模型（第一次下載約 95 MB），再套上你自己的必藏字詞；列出換掉的每個值（可以取消）、模型半信半疑的、跟可能漏網的主機名與帳號，一鍵加入必藏，最後下載清洗後的檔案與不含原值的報告。",
+  "highlights": [
+    "只用規則：192 個假個資有 107 個原樣留著（人名、帳號、電話、身分證都抓不到）；加上隱私模型剩 6 個",
+    "官方 cli 整條流程留下 13 個，10 個是 build-36.internal 這類內網主機名：cli 把模型標成「網址或主機」的值一律留下",
+    "瀏覽器版跟 Python 對答案：規則 13 份逐值相同、模型 270 段同 265 段；採納漏網提示後剩 1 個（提示是看過結果才寫的）"
+  ],
+  "tags": [
+    "隱私",
+    "個資遮罩",
+    "agent 日誌",
+    "ONNX",
+    "瀏覽器推論",
+    "MIT"
+  ],
+  "ideas": [
+    {
+      "title": "團隊版必藏清單",
+      "pitch": "公司把客戶名、內網網域、專案代號做成一份清單發給每個人，大家分享 agent 紀錄或貼 bug 回報前，在瀏覽器裡自動套用，清單本身不離開公司電腦。",
+      "effort": "一個月",
+      "value": "按團隊收費的開發者隱私工具；比 DLP 便宜、比 grep 好用"
+    },
+    {
+      "title": "把漏網提示送回原專案",
+      "pitch": "把本集找到的漏網類型（內網主機名、雲端主機名、資料夾名稱裡的帳號）寫成 commontraces 的測試案例，送給原專案合併。",
+      "effort": "一個週末",
+      "value": "開源貢獻；讓捐出去的紀錄少一點外洩"
+    },
+    {
+      "title": "bug 回報前的一鍵清洗",
+      "pitch": "做成瀏覽器擴充功能：在 GitHub 回報問題、貼程式片段前，先把貼上的 agent 紀錄過一遍同樣的清洗。",
+      "effort": "一個週末",
+      "value": "免費工具帶流量；團隊版再收費"
+    }
+  ],
+  "sources": [
+    "https://github.com/MonliH/commontraces",
+    "https://github.com/MonliH/commontraces/blob/d8ea94a5847146c818b7f94368c9d64060bb722f/LICENSE",
+    "https://github.com/MonliH/commontraces/blob/d8ea94a5847146c818b7f94368c9d64060bb722f/cli/commontraces.py",
+    "https://github.com/MonliH/commontraces/blob/d8ea94a5847146c818b7f94368c9d64060bb722f/server/static/submit.js",
+    "https://github.com/MonliH/commontraces/pull/2",
+    "https://api.github.com/repos/MonliH/commontraces",
+    "https://huggingface.co/jonathanli/commontraces-redactor",
+    "https://huggingface.co/jonathanli/commontraces-redactor/tree/b3b3e72a429c14e78947e14bd5f6d1314a08b7a6",
+    "https://commontraces.org/",
+    "https://commontraces.org/faq",
+    "https://news.ycombinator.com/item?id=50996047",
+    "https://news.ycombinator.com/item?id=50997088",
+    "https://www.jonat.li/writing/share-your-traces",
+    "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html",
+    "https://openai.com/index/introducing-openai-privacy-filter/",
+    "https://simonwillison.net/2026/Apr/5/scan-for-secrets-3/",
+    "https://pypi.org/project/claude-code-scrubber/",
+    "https://dev.to/rentierdigital/i-spent-25-years-avoiding-malware-claude-code-stored-600-of-my-secrets-anyway-3e2j",
+    "https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1",
+    "https://www.npmjs.com/package/@huggingface/tokenizers",
+    "https://slidehelper.com"
+  ],
+  "poolAdd": [
+    {
+      "name": "JFrog：skills.sh 上 4k 個惡意 agent skill",
+      "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+      "domain": "評測與安全",
+      "why": "2026-12-21 的資安研究（HN 275 分）；可做 agent skill 安裝前的檢查器，等評測與安全不在冷卻期再做"
+    },
+    {
+      "name": "EmbeddingGemma for Biomedicine",
+      "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+      "domain": "模型",
+      "why": "Google 2026-12-18 的小型醫學嵌入模型，CPU 可跑；可做本機文獻語意搜尋"
+    }
+  ],
+  "wish": null,
+  "nextHint": "下一集換到 AI 產品或新聞：挑一個本週發布、不用登入就能試的新工具，看它實際能幫誰省下什麼。",
+  "layout": {
+    "kind": "product",
+    "why": "原型就是主角：放進日誌、看換掉什麼和還剩什麼、帶走；文章回答「洗得乾不乾淨」"
+  },
+  "novelty": {
+    "kind": "new-project",
+    "date": "2026-12-19",
+    "evidence": "https://api.github.com/repos/MonliH/commontraces（created_at 2026-12-19T19:17:47Z；模型 repo 2026-12-20 建立，cli 0.4.7）",
+    "why": "12 月 19 日才開的 repo、20 日放出隱私模型，21 日上 HN 首頁（439 分）"
+  },
+  "trend": {
+    "kind": "dev",
+    "topic": "公開 agent 對話紀錄給開源模型（Anthropic 限制預訓練用途之後）",
+    "source": "Hacker News（ai.py radar）",
+    "url": "https://news.ycombinator.com/item?id=50996047",
+    "date": "2026-12-21",
+    "traffic": "439 分、49 則留言；作者的文章另有 630 分",
+    "why": "HN 本週 AI 熱門第 5 名（439 分），緊接在 Anthropic 不協助預訓練的新聞（564 分）之後"
+  },
+  "prototype": {
+    "name": "分享前體檢",
+    "pitch": "要公開 agent 對話紀錄前，在瀏覽器裡先洗一遍、看清楚還剩什麼",
+    "who": "想把 Claude Code、Codex 等 agent 對話紀錄捐給 commontraces、貼進 bug 回報或 gist 的開發者（HN 討論串與 PR #2）",
+    "job": "公開前確認金鑰、帳號、人名、內網主機都換掉了，並知道哪些還要自己看一眼",
+    "flow": [
+      "輸入：選一份 JSONL／JSON／文字檔或直接貼上；可勾選 AI 隱私模型、填自己的必藏字詞",
+      "結果：規則、模型、你的字詞各換掉哪些值（可逐一取消），模型半信半疑的與漏網提示列出來，一鍵加入必藏",
+      "帶走：下載清洗後的檔案、複製內容、下載不含原值的報告"
+    ],
+    "output": [
+      "download",
+      "copy"
+    ],
+    "notDone": [
+      "帳號與上傳到 commontraces",
+      "cli 的 gitleaks 第二層",
+      "cli 的格式轉換（拿掉 cwd 等欄位）",
+      "讀圖片裡的字"
+    ],
+    "gaps": [
+      "沒有 gitleaks：幾百種金鑰格式只靠 25 條規則與模型",
+      "長日誌在手機上很慢（單執行緒約每秒 3.5 KB 文字）",
+      "漏網提示是用本集自己造的假資料調出來的，還沒在真實日誌上驗證"
+    ],
+    "why": "HN 上被問最多的是「遮罩能不能信」，官方 FAQ 也要人自己讀一遍。把同一套規則和模型攤開在瀏覽器裡，換掉什麼、還剩什麼都看得到，不用裝 cli、不用開帳號。",
+    "evidence": [
+      {
+        "id": "E1",
+        "type": "forum",
+        "url": "https://news.ycombinator.com/item?id=50996047",
+        "date": "2026-12-21",
+        "title": "HN：Upload your agent logs to accelerate open-source LLM research",
+        "signal": "最早的留言之一就問遮罩能不能信；有人提醒日誌裡可能有一堆金鑰，也有人說永遠不會有信心"
+      },
+      {
+        "id": "E2",
+        "type": "forum",
+        "url": "https://news.ycombinator.com/item?id=50997088",
+        "date": "2026-12-21",
+        "title": "HN：Don't cancel your subscriptions, open-source your traces",
+        "signal": "有人問長得不像金鑰的密碼（資料庫網址裡）怎麼辦；需要規則以外的第二道"
+      },
+      {
+        "id": "E3",
+        "type": "issue",
+        "url": "https://github.com/MonliH/commontraces/pull/2",
+        "date": "2026-12-22",
+        "title": "commontraces PR #2：Redaction: close gaps in the rules",
+        "signal": "外部貢獻者造 61 個假值，三層全開仍漏 9 個；自己的帳號名留下 35 次；提議本機的必藏字詞清單"
+      },
+      {
+        "id": "E4",
+        "type": "competitor",
+        "url": "https://pypi.org/project/claude-code-scrubber/",
+        "date": "2026-03-01",
+        "title": "claude-code-scrubber 0.1.0",
+        "signal": "現有做法是命令列工具：先掃描再清洗，只支援 Claude Code 格式"
+      },
+      {
+        "id": "E5",
+        "type": "competitor",
+        "url": "https://simonwillison.net/2026/Apr/5/scan-for-secrets-3/",
+        "date": "2026-04-05",
+        "title": "Simon Willison：scan-for-secrets 0.1",
+        "signal": "發布對話紀錄前擔心金鑰外洩，做工具拿已知的秘密值去搜尋；說明「自己知道的秘密」值得用上"
+      },
+      {
+        "id": "E6",
+        "type": "competitor",
+        "url": "https://openai.com/index/introducing-openai-privacy-filter/",
+        "date": "2026-04-22",
+        "title": "OpenAI Privacy Filter",
+        "signal": "開放權重的個資遮罩模型（Apache-2.0），通用文字用，不是專為 agent 日誌"
+      },
+      {
+        "id": "E7",
+        "type": "article",
+        "url": "https://dev.to/rentierdigital/i-spent-25-years-avoiding-malware-claude-code-stored-600-of-my-secrets-anyway-3e2j",
+        "date": "2026-04-29",
+        "title": "dev.to：Claude Code Stored 600 of My Secrets Anyway",
+        "signal": "作者在一年的本機紀錄裡找到 600 個明碼秘密，日誌藏秘密是常態"
+      },
+      {
+        "id": "E8",
+        "type": "other",
+        "url": "https://commontraces.org/faq",
+        "date": "2026-12-22",
+        "title": "commontraces FAQ：How does the cleaning work?",
+        "signal": "官方說三層清洗不完美，建議人自己讀一遍；上傳要開帳號"
+      }
+    ],
+    "candidates": [
+      {
+        "name": "分享前體檢",
+        "pitch": "在瀏覽器裡跑官方規則與模型，加上自己的必藏字詞，看清楚換掉什麼再下載",
+        "evidence": [
+          "E1",
+          "E3",
+          "E5",
+          "E8"
+        ],
+        "score": {
+          "need": 5,
+          "feasible": 4,
+          "wow": 4
+        },
+        "picked": true
+      },
+      {
+        "name": "漏網題庫產生器",
+        "pitch": "產生埋好假個資的日誌，測任何遮罩工具漏幾個",
+        "evidence": [
+          "E2",
+          "E3"
+        ],
+        "score": {
+          "need": 3,
+          "feasible": 5,
+          "wow": 3
+        },
+        "picked": false
+      },
+      {
+        "name": "我的秘密反查器",
+        "pitch": "貼上自己的金鑰清單（只在本機），找出日誌裡所有出現的地方",
+        "evidence": [
+          "E5",
+          "E7"
+        ],
+        "score": {
+          "need": 4,
+          "feasible": 5,
+          "wow": 2
+        },
+        "picked": false
+      }
+    ]
+  },
+  "palette": {
+    "source": "slidehelper",
+    "combo": 37,
+    "accent": 1,
+    "stage": 3,
+    "colors": [
+      "#1b998b",
+      "#2d3047",
+      "#fffd82",
+      "#ff9b71",
+      "#e84855"
+    ],
+    "names": [
+      "色1",
+      "色2",
+      "色3",
+      "色4",
+      "色5"
+    ],
+    "why": "像正在塗黑的文件：深藍＝塗黑條，青綠＝AI 模型換掉的，螢光黃＝請你看一眼，紅＝漏網",
+    "url": "https://slidehelper.com"
+  }
+}

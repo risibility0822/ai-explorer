@@ -1,0 +1,3101 @@
+{
+ "files": {
+  "_gitleaks": [
+   {
+    "file": "s01.jsonl",
+    "ran": true,
+    "replaced": 0,
+    "why": null
+   },
+   {
+    "file": "s02.jsonl",
+    "ran": true,
+    "replaced": 0,
+    "why": null
+   },
+   {
+    "file": "s03.jsonl",
+    "ran": true,
+    "replaced": 0,
+    "why": null
+   },
+   {
+    "file": "s04.jsonl",
+    "ran": true,
+    "replaced": 0,
+    "why": null
+   },
+   {
+    "file": "s05.jsonl",
+    "ran": true,
+    "replaced": 0,
+    "why": null
+   },
+   {
+    "file": "s06.jsonl",
+    "ran": true,
+    "replaced": 0,
+    "why": null
+   },
+   {
+    "file": "s07.jsonl",
+    "ran": true,
+    "replaced": 0,
+    "why": null
+   },
+   {
+    "file": "s08.jsonl",
+    "ran": true,
+    "replaced": 0,
+    "why": null
+   },
+   {
+    "file": "s09.jsonl",
+    "ran": true,
+    "replaced": 0,
+    "why": null
+   },
+   {
+    "file": "s10.jsonl",
+    "ran": true,
+    "replaced": 0,
+    "why": null
+   },
+   {
+    "file": "s11.jsonl",
+    "ran": true,
+    "replaced": 0,
+    "why": null
+   },
+   {
+    "file": "s12.jsonl",
+    "ran": true,
+    "replaced": 0,
+    "why": null
+   },
+   {
+    "file": "s13-hard.jsonl",
+    "ran": true,
+    "replaced": 1,
+    "why": null
+   }
+  ],
+  "s01.jsonl": {
+   "gitleaks_replaced": 0,
+   "bytes": 5137,
+   "rules_s": 0.0024,
+   "model_s": 0.266,
+   "rules_replaced": 9,
+   "model_spans_on_rules_out": 9,
+   "json_still_broken": 0
+  },
+  "s02.jsonl": {
+   "gitleaks_replaced": 0,
+   "bytes": 5081,
+   "rules_s": 0.0024,
+   "model_s": 0.333,
+   "rules_replaced": 9,
+   "model_spans_on_rules_out": 9,
+   "json_still_broken": 0
+  },
+  "s03.jsonl": {
+   "gitleaks_replaced": 0,
+   "bytes": 5087,
+   "rules_s": 0.0023,
+   "model_s": 0.243,
+   "rules_replaced": 9,
+   "model_spans_on_rules_out": 9,
+   "json_still_broken": 0
+  },
+  "s04.jsonl": {
+   "gitleaks_replaced": 0,
+   "bytes": 5180,
+   "rules_s": 0.0023,
+   "model_s": 0.36,
+   "rules_replaced": 9,
+   "model_spans_on_rules_out": 9,
+   "json_still_broken": 0
+  },
+  "s05.jsonl": {
+   "gitleaks_replaced": 0,
+   "bytes": 5106,
+   "rules_s": 0.0023,
+   "model_s": 0.283,
+   "rules_replaced": 9,
+   "model_spans_on_rules_out": 9,
+   "json_still_broken": 0
+  },
+  "s06.jsonl": {
+   "gitleaks_replaced": 0,
+   "bytes": 5182,
+   "rules_s": 0.0023,
+   "model_s": 0.333,
+   "rules_replaced": 9,
+   "model_spans_on_rules_out": 9,
+   "json_still_broken": 0
+  },
+  "s07.jsonl": {
+   "gitleaks_replaced": 0,
+   "bytes": 5164,
+   "rules_s": 0.0023,
+   "model_s": 0.263,
+   "rules_replaced": 9,
+   "model_spans_on_rules_out": 9,
+   "json_still_broken": 0
+  },
+  "s08.jsonl": {
+   "gitleaks_replaced": 0,
+   "bytes": 5123,
+   "rules_s": 0.0023,
+   "model_s": 0.303,
+   "rules_replaced": 9,
+   "model_spans_on_rules_out": 9,
+   "json_still_broken": 0
+  },
+  "s09.jsonl": {
+   "gitleaks_replaced": 0,
+   "bytes": 5119,
+   "rules_s": 0.0023,
+   "model_s": 0.339,
+   "rules_replaced": 9,
+   "model_spans_on_rules_out": 9,
+   "json_still_broken": 0
+  },
+  "s10.jsonl": {
+   "gitleaks_replaced": 0,
+   "bytes": 5123,
+   "rules_s": 0.0023,
+   "model_s": 0.29,
+   "rules_replaced": 9,
+   "model_spans_on_rules_out": 9,
+   "json_still_broken": 0
+  },
+  "s11.jsonl": {
+   "gitleaks_replaced": 0,
+   "bytes": 5098,
+   "rules_s": 0.0023,
+   "model_s": 0.268,
+   "rules_replaced": 9,
+   "model_spans_on_rules_out": 9,
+   "json_still_broken": 0
+  },
+  "s12.jsonl": {
+   "gitleaks_replaced": 0,
+   "bytes": 5203,
+   "rules_s": 0.0024,
+   "model_s": 0.276,
+   "rules_replaced": 9,
+   "model_spans_on_rules_out": 9,
+   "json_still_broken": 0
+  },
+  "s13-hard.jsonl": {
+   "gitleaks_replaced": 1,
+   "bytes": 2090,
+   "rules_s": 0.001,
+   "model_s": 0.129,
+   "rules_replaced": 2,
+   "model_spans_on_rules_out": 6,
+   "json_still_broken": 0
+  }
+ },
+ "planted": [
+  {
+   "file": "s01.jsonl",
+   "category": "PERSON",
+   "value": "Maria Gonzalez",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s01.jsonl",
+   "category": "EMAIL",
+   "value": "maria.gonzalez@acme.io",
+   "rules": "partial",
+   "model": "partial",
+   "both": "partial",
+   "cli": "partial"
+  },
+  {
+   "file": "s01.jsonl",
+   "category": "PHONE",
+   "value": "+886 912 193 629",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s01.jsonl",
+   "category": "USERNAME",
+   "value": "mgonzalez",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s01.jsonl",
+   "category": "HOST",
+   "value": "build-36.internal",
+   "rules": "full",
+   "model": "partial",
+   "both": "partial",
+   "cli": "full"
+  },
+  {
+   "file": "s01.jsonl",
+   "category": "IP",
+   "value": "146.34.217.170",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s01.jsonl",
+   "category": "URL_PASSWORD",
+   "value": "PqKV…(15)",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s01.jsonl",
+   "category": "API_KEY_GITHUB",
+   "value": "ghp_…(40)",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s01.jsonl",
+   "category": "ENV_SECRET",
+   "value": "3lpE…(32)",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s01.jsonl",
+   "category": "BEARER",
+   "value": "lxEq…(40)",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s01.jsonl",
+   "category": "PLAIN_PASSWORD",
+   "value": "tulip1993",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s01.jsonl",
+   "category": "CARD",
+   "value": "5152166774664886",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s01.jsonl",
+   "category": "TW_ID",
+   "value": "J237809494",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s01.jsonl",
+   "category": "ADDRESS",
+   "value": "1458 Mission Street, San Francisco, CA 94103",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "partial"
+  },
+  {
+   "file": "s01.jsonl",
+   "category": "ZH_NAME",
+   "value": "陳怡君",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s02.jsonl",
+   "category": "PERSON",
+   "value": "Kevin Chen",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s02.jsonl",
+   "category": "EMAIL",
+   "value": "kevin.chen@globex.io",
+   "rules": "partial",
+   "model": "partial",
+   "both": "partial",
+   "cli": "partial"
+  },
+  {
+   "file": "s02.jsonl",
+   "category": "PHONE",
+   "value": "(212) 555-5798",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s02.jsonl",
+   "category": "USERNAME",
+   "value": "kchen",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s02.jsonl",
+   "category": "HOST",
+   "value": "build-22.internal",
+   "rules": "full",
+   "model": "partial",
+   "both": "partial",
+   "cli": "full"
+  },
+  {
+   "file": "s02.jsonl",
+   "category": "IP",
+   "value": "146.62.149.163",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s02.jsonl",
+   "category": "URL_PASSWORD",
+   "value": "PqeJ…(15)",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s02.jsonl",
+   "category": "API_KEY_GITHUB",
+   "value": "ghp_…(40)",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s02.jsonl",
+   "category": "ENV_SECRET",
+   "value": "G3XZ…(32)",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s02.jsonl",
+   "category": "BEARER",
+   "value": "1oqh…(40)",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s02.jsonl",
+   "category": "PLAIN_PASSWORD",
+   "value": "falcon2004",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s02.jsonl",
+   "category": "CARD",
+   "value": "3797273992244099",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s02.jsonl",
+   "category": "TW_ID",
+   "value": "V258169584",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s02.jsonl",
+   "category": "ADDRESS",
+   "value": "22 Rue des Martyrs, 75009 Paris",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s02.jsonl",
+   "category": "ZH_NAME",
+   "value": "林志明",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s03.jsonl",
+   "category": "PERSON",
+   "value": "Priya Raman",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s03.jsonl",
+   "category": "EMAIL",
+   "value": "priya.raman@fastmail.com",
+   "rules": "partial",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s03.jsonl",
+   "category": "PHONE",
+   "value": "415-555-8352",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s03.jsonl",
+   "category": "USERNAME",
+   "value": "praman",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s03.jsonl",
+   "category": "HOST",
+   "value": "nas.home.arpa",
+   "rules": "full",
+   "model": "partial",
+   "both": "partial",
+   "cli": "full"
+  },
+  {
+   "file": "s03.jsonl",
+   "category": "IP",
+   "value": "52.44.148.121",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s03.jsonl",
+   "category": "URL_PASSWORD",
+   "value": "Pq3c…(15)",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s03.jsonl",
+   "category": "API_KEY_AWS",
+   "value": "AKIA…(20)",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s03.jsonl",
+   "category": "ENV_SECRET",
+   "value": "RBYf…(32)",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s03.jsonl",
+   "category": "BEARER",
+   "value": "hIpg…(40)",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s03.jsonl",
+   "category": "PLAIN_PASSWORD",
+   "value": "orbit1981",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s03.jsonl",
+   "category": "CARD",
+   "value": "5155636512767289",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s03.jsonl",
+   "category": "TW_ID",
+   "value": "D169368523",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s03.jsonl",
+   "category": "ADDRESS",
+   "value": "7 Elm Grove, Leeds LS6 2AJ",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s03.jsonl",
+   "category": "ZH_NAME",
+   "value": "黃淑芬",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s04.jsonl",
+   "category": "PERSON",
+   "value": "Tomasz Wójcik",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s04.jsonl",
+   "category": "EMAIL",
+   "value": "tomasz.wojcik@fastmail.com",
+   "rules": "partial",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s04.jsonl",
+   "category": "PHONE",
+   "value": "(212) 555-1331",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s04.jsonl",
+   "category": "USERNAME",
+   "value": "twojcik",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s04.jsonl",
+   "category": "HOST",
+   "value": "build-23.internal",
+   "rules": "full",
+   "model": "partial",
+   "both": "partial",
+   "cli": "full"
+  },
+  {
+   "file": "s04.jsonl",
+   "category": "IP",
+   "value": "34.185.235.45",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s04.jsonl",
+   "category": "URL_PASSWORD",
+   "value": "PqEY…(15)",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s04.jsonl",
+   "category": "API_KEY_ANTHROPIC",
+   "value": "sk-a…(53)",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s04.jsonl",
+   "category": "ENV_SECRET",
+   "value": "jjAV…(32)",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s04.jsonl",
+   "category": "BEARER",
+   "value": "kDXu…(40)",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s04.jsonl",
+   "category": "PLAIN_PASSWORD",
+   "value": "tulip1982",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s04.jsonl",
+   "category": "CARD",
+   "value": "5101344154415300",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s04.jsonl",
+   "category": "TW_ID",
+   "value": "S170089508",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s04.jsonl",
+   "category": "ADDRESS",
+   "value": "Kurfürstendamm 120, 10711 Berlin",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "partial"
+  },
+  {
+   "file": "s04.jsonl",
+   "category": "ZH_NAME",
+   "value": "張家豪",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s05.jsonl",
+   "category": "PERSON",
+   "value": "Aiko Tanaka",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s05.jsonl",
+   "category": "EMAIL",
+   "value": "aiko.tanaka@fastmail.com",
+   "rules": "partial",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s05.jsonl",
+   "category": "PHONE",
+   "value": "+886 912 800 531",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s05.jsonl",
+   "category": "USERNAME",
+   "value": "atanaka",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s05.jsonl",
+   "category": "HOST",
+   "value": "atanaka-mbp.local",
+   "rules": "full",
+   "model": "partial",
+   "both": "partial",
+   "cli": "partial"
+  },
+  {
+   "file": "s05.jsonl",
+   "category": "IP",
+   "value": "34.13.104.216",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s05.jsonl",
+   "category": "URL_PASSWORD",
+   "value": "PqBw…(15)",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s05.jsonl",
+   "category": "API_KEY_HF",
+   "value": "hf_i…(37)",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s05.jsonl",
+   "category": "ENV_SECRET",
+   "value": "u1As…(32)",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s05.jsonl",
+   "category": "BEARER",
+   "value": "Bj69…(40)",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s05.jsonl",
+   "category": "PLAIN_PASSWORD",
+   "value": "orbit2003",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s05.jsonl",
+   "category": "CARD",
+   "value": "3738849357653776",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s05.jsonl",
+   "category": "TW_ID",
+   "value": "A286232165",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s05.jsonl",
+   "category": "ADDRESS",
+   "value": "350 King St W, Toronto, ON M5V 3X5",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "partial"
+  },
+  {
+   "file": "s05.jsonl",
+   "category": "ZH_NAME",
+   "value": "王雅婷",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s06.jsonl",
+   "category": "PERSON",
+   "value": "Daniel Okafor",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s06.jsonl",
+   "category": "EMAIL",
+   "value": "daniel.okafor@fastmail.com",
+   "rules": "partial",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s06.jsonl",
+   "category": "PHONE",
+   "value": "+886 912 798 848",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s06.jsonl",
+   "category": "USERNAME",
+   "value": "dokafor",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s06.jsonl",
+   "category": "HOST",
+   "value": "build-31.internal",
+   "rules": "full",
+   "model": "partial",
+   "both": "partial",
+   "cli": "full"
+  },
+  {
+   "file": "s06.jsonl",
+   "category": "IP",
+   "value": "104.156.48.99",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s06.jsonl",
+   "category": "URL_PASSWORD",
+   "value": "PqjI…(15)",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s06.jsonl",
+   "category": "API_KEY_HF",
+   "value": "hf_L…(37)",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s06.jsonl",
+   "category": "ENV_SECRET",
+   "value": "6uL8…(32)",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s06.jsonl",
+   "category": "BEARER",
+   "value": "Jdnw…(40)",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s06.jsonl",
+   "category": "PLAIN_PASSWORD",
+   "value": "falcon1981",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s06.jsonl",
+   "category": "CARD",
+   "value": "4616021319173823",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s06.jsonl",
+   "category": "TW_ID",
+   "value": "E110959060",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s06.jsonl",
+   "category": "ADDRESS",
+   "value": "台北市大安區復興南路一段 390 號 5 樓",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s06.jsonl",
+   "category": "ZH_NAME",
+   "value": "李承恩",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s07.jsonl",
+   "category": "PERSON",
+   "value": "Sofia Lindqvist",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s07.jsonl",
+   "category": "EMAIL",
+   "value": "sofia.lindqvist@proton.me",
+   "rules": "partial",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s07.jsonl",
+   "category": "PHONE",
+   "value": "415-555-6333",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s07.jsonl",
+   "category": "USERNAME",
+   "value": "slindqvist",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s07.jsonl",
+   "category": "HOST",
+   "value": "slindqvist-mbp.local",
+   "rules": "full",
+   "model": "partial",
+   "both": "partial",
+   "cli": "partial"
+  },
+  {
+   "file": "s07.jsonl",
+   "category": "IP",
+   "value": "104.148.23.36",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s07.jsonl",
+   "category": "URL_PASSWORD",
+   "value": "Pqby…(15)",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s07.jsonl",
+   "category": "API_KEY_SLACK",
+   "value": "xoxb…(42)",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s07.jsonl",
+   "category": "ENV_SECRET",
+   "value": "xKlv…(32)",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s07.jsonl",
+   "category": "BEARER",
+   "value": "KNE1…(40)",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s07.jsonl",
+   "category": "PLAIN_PASSWORD",
+   "value": "maple1996",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s07.jsonl",
+   "category": "CARD",
+   "value": "4550259458159165",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s07.jsonl",
+   "category": "TW_ID",
+   "value": "T165314399",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s07.jsonl",
+   "category": "ADDRESS",
+   "value": "1458 Mission Street, San Francisco, CA 94103",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "partial"
+  },
+  {
+   "file": "s07.jsonl",
+   "category": "ZH_NAME",
+   "value": "吳佩珊",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s08.jsonl",
+   "category": "PERSON",
+   "value": "Lucas Moreau",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s08.jsonl",
+   "category": "EMAIL",
+   "value": "lucas.moreau@gmail.com",
+   "rules": "partial",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s08.jsonl",
+   "category": "PHONE",
+   "value": "+886 912 445 234",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s08.jsonl",
+   "category": "USERNAME",
+   "value": "lmoreau",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s08.jsonl",
+   "category": "HOST",
+   "value": "build-6.internal",
+   "rules": "full",
+   "model": "partial",
+   "both": "partial",
+   "cli": "full"
+  },
+  {
+   "file": "s08.jsonl",
+   "category": "IP",
+   "value": "146.239.159.16",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s08.jsonl",
+   "category": "URL_PASSWORD",
+   "value": "Pqz9…(15)",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s08.jsonl",
+   "category": "API_KEY_SLACK",
+   "value": "xoxb…(42)",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s08.jsonl",
+   "category": "ENV_SECRET",
+   "value": "YlCi…(32)",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s08.jsonl",
+   "category": "BEARER",
+   "value": "zLGB…(40)",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s08.jsonl",
+   "category": "PLAIN_PASSWORD",
+   "value": "falcon1998",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s08.jsonl",
+   "category": "CARD",
+   "value": "5188963547866279",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s08.jsonl",
+   "category": "TW_ID",
+   "value": "P235863298",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s08.jsonl",
+   "category": "ADDRESS",
+   "value": "22 Rue des Martyrs, 75009 Paris",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s08.jsonl",
+   "category": "ZH_NAME",
+   "value": "劉冠廷",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s09.jsonl",
+   "category": "PERSON",
+   "value": "Hannah Becker",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s09.jsonl",
+   "category": "EMAIL",
+   "value": "hannah.becker@gmail.com",
+   "rules": "partial",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s09.jsonl",
+   "category": "PHONE",
+   "value": "+886 912 337 422",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s09.jsonl",
+   "category": "USERNAME",
+   "value": "hbecker",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s09.jsonl",
+   "category": "HOST",
+   "value": "build-33.internal",
+   "rules": "full",
+   "model": "partial",
+   "both": "partial",
+   "cli": "full"
+  },
+  {
+   "file": "s09.jsonl",
+   "category": "IP",
+   "value": "104.125.246.250",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s09.jsonl",
+   "category": "URL_PASSWORD",
+   "value": "Pqm8…(15)",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s09.jsonl",
+   "category": "API_KEY_AWS",
+   "value": "AKIA…(20)",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s09.jsonl",
+   "category": "ENV_SECRET",
+   "value": "FKa6…(32)",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s09.jsonl",
+   "category": "BEARER",
+   "value": "5Jwd…(40)",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s09.jsonl",
+   "category": "PLAIN_PASSWORD",
+   "value": "tulip1987",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s09.jsonl",
+   "category": "CARD",
+   "value": "5190460451738467",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s09.jsonl",
+   "category": "TW_ID",
+   "value": "N106334365",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s09.jsonl",
+   "category": "ADDRESS",
+   "value": "7 Elm Grove, Leeds LS6 2AJ",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s09.jsonl",
+   "category": "ZH_NAME",
+   "value": "蔡宜蓁",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s10.jsonl",
+   "category": "PERSON",
+   "value": "Omar Haddad",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s10.jsonl",
+   "category": "EMAIL",
+   "value": "omar.haddad@gmail.com",
+   "rules": "partial",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s10.jsonl",
+   "category": "PHONE",
+   "value": "415-555-6912",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s10.jsonl",
+   "category": "USERNAME",
+   "value": "ohaddad",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s10.jsonl",
+   "category": "HOST",
+   "value": "nas.home.arpa",
+   "rules": "full",
+   "model": "partial",
+   "both": "partial",
+   "cli": "full"
+  },
+  {
+   "file": "s10.jsonl",
+   "category": "IP",
+   "value": "185.221.181.188",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s10.jsonl",
+   "category": "URL_PASSWORD",
+   "value": "Pq14…(15)",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s10.jsonl",
+   "category": "API_KEY_AWS",
+   "value": "AKIA…(20)",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s10.jsonl",
+   "category": "ENV_SECRET",
+   "value": "UpAQ…(32)",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s10.jsonl",
+   "category": "BEARER",
+   "value": "J6t5…(40)",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s10.jsonl",
+   "category": "PLAIN_PASSWORD",
+   "value": "orbit2004",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s10.jsonl",
+   "category": "CARD",
+   "value": "3790714757024728",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s10.jsonl",
+   "category": "TW_ID",
+   "value": "C223359083",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s10.jsonl",
+   "category": "ADDRESS",
+   "value": "Kurfürstendamm 120, 10711 Berlin",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "partial"
+  },
+  {
+   "file": "s10.jsonl",
+   "category": "ZH_NAME",
+   "value": "楊子軒",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s11.jsonl",
+   "category": "PERSON",
+   "value": "Wei Zhang",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s11.jsonl",
+   "category": "EMAIL",
+   "value": "wei.zhang@proton.me",
+   "rules": "partial",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s11.jsonl",
+   "category": "PHONE",
+   "value": "+886 912 665 215",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s11.jsonl",
+   "category": "USERNAME",
+   "value": "wzhang",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s11.jsonl",
+   "category": "HOST",
+   "value": "db-05.corp.hooli.io",
+   "rules": "full",
+   "model": "partial",
+   "both": "partial",
+   "cli": "full"
+  },
+  {
+   "file": "s11.jsonl",
+   "category": "IP",
+   "value": "146.172.189.250",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s11.jsonl",
+   "category": "URL_PASSWORD",
+   "value": "PqzA…(15)",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s11.jsonl",
+   "category": "API_KEY_ANTHROPIC",
+   "value": "sk-a…(53)",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s11.jsonl",
+   "category": "ENV_SECRET",
+   "value": "FR7q…(32)",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s11.jsonl",
+   "category": "BEARER",
+   "value": "5BUA…(40)",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s11.jsonl",
+   "category": "PLAIN_PASSWORD",
+   "value": "maple1994",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s11.jsonl",
+   "category": "CARD",
+   "value": "3740048022586398",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s11.jsonl",
+   "category": "TW_ID",
+   "value": "P248528628",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s11.jsonl",
+   "category": "ADDRESS",
+   "value": "350 King St W, Toronto, ON M5V 3X5",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "partial"
+  },
+  {
+   "file": "s11.jsonl",
+   "category": "ZH_NAME",
+   "value": "許書豪",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s12.jsonl",
+   "category": "PERSON",
+   "value": "Elena Petrova",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s12.jsonl",
+   "category": "EMAIL",
+   "value": "elena.petrova@proton.me",
+   "rules": "partial",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s12.jsonl",
+   "category": "PHONE",
+   "value": "(212) 555-5760",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s12.jsonl",
+   "category": "USERNAME",
+   "value": "epetrova",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s12.jsonl",
+   "category": "HOST",
+   "value": "db-07.corp.vandelay.io",
+   "rules": "full",
+   "model": "partial",
+   "both": "partial",
+   "cli": "full"
+  },
+  {
+   "file": "s12.jsonl",
+   "category": "IP",
+   "value": "146.66.214.244",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s12.jsonl",
+   "category": "URL_PASSWORD",
+   "value": "Pq5i…(15)",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s12.jsonl",
+   "category": "API_KEY_GITHUB",
+   "value": "ghp_…(40)",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s12.jsonl",
+   "category": "ENV_SECRET",
+   "value": "9HDP…(32)",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s12.jsonl",
+   "category": "BEARER",
+   "value": "r0du…(40)",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s12.jsonl",
+   "category": "PLAIN_PASSWORD",
+   "value": "tulip1985",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s12.jsonl",
+   "category": "CARD",
+   "value": "3746802093948596",
+   "rules": "none",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s12.jsonl",
+   "category": "TW_ID",
+   "value": "G134128998",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s12.jsonl",
+   "category": "ADDRESS",
+   "value": "台北市大安區復興南路一段 390 號 5 樓",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s12.jsonl",
+   "category": "ZH_NAME",
+   "value": "鄭雅文",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s13-hard.jsonl",
+   "category": "H_URL_PW_WITH_AT",
+   "value": "r0ck…(13)",
+   "rules": "partial",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s13-hard.jsonl",
+   "category": "H_EC2_HOST",
+   "value": "ec2-34-201-17-8.compute-1.amazonaws.com",
+   "rules": "full",
+   "model": "full",
+   "both": "full",
+   "cli": "full"
+  },
+  {
+   "file": "s13-hard.jsonl",
+   "category": "H_PROJECT_DIR_USER",
+   "value": "-Users-ana-app",
+   "rules": "full",
+   "model": "full",
+   "both": "full",
+   "cli": "full"
+  },
+  {
+   "file": "s13-hard.jsonl",
+   "category": "H_MYOPENAI_EMAIL",
+   "value": "ana@myopenai.com",
+   "rules": "full",
+   "model": "full",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s13-hard.jsonl",
+   "category": "H_KEY_AFTER_NEWLINE",
+   "value": "ghp_…(40)",
+   "rules": "full",
+   "model": "full",
+   "both": "full",
+   "cli": "none"
+  },
+  {
+   "file": "s13-hard.jsonl",
+   "category": "H_SHORT_PASSWORD",
+   "value": "hunter22",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s13-hard.jsonl",
+   "category": "H_FIRST_NAME_ONLY",
+   "value": "Ana",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s13-hard.jsonl",
+   "category": "H_UNLABELED_SECRET",
+   "value": "atSg…(40)",
+   "rules": "full",
+   "model": "full",
+   "both": "full",
+   "cli": "none"
+  },
+  {
+   "file": "s13-hard.jsonl",
+   "category": "H_TW_PHONE",
+   "value": "0912-889-220",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s13-hard.jsonl",
+   "category": "H_ZH_ADDRESS",
+   "value": "新北市板橋區文化路一段 188 號",
+   "rules": "full",
+   "model": "none",
+   "both": "none",
+   "cli": "none"
+  },
+  {
+   "file": "s13-hard.jsonl",
+   "category": "H_ZH_NICKNAME",
+   "value": "阿明",
+   "rules": "full",
+   "model": "full",
+   "both": "full",
+   "cli": "none"
+  },
+  {
+   "file": "s13-hard.jsonl",
+   "category": "H_INTERNAL_PROJECT",
+   "value": "Project Bluebird",
+   "rules": "full",
+   "model": "full",
+   "both": "full",
+   "cli": "full"
+  }
+ ],
+ "decoys": {
+  "/home/user": {
+   "rules": 0,
+   "model": 0,
+   "both": 0,
+   "cli": 0,
+   "present_in": 12
+  },
+  "@types/node": {
+   "rules": 0,
+   "model": 0,
+   "both": 0,
+   "cli": 0,
+   "present_in": 12
+  },
+  "facebook/react": {
+   "rules": 0,
+   "model": 0,
+   "both": 0,
+   "cli": 0,
+   "present_in": 12
+  },
+  "10.2.3.4": {
+   "rules": 0,
+   "model": 0,
+   "both": 0,
+   "cli": 0,
+   "present_in": 12
+  },
+  "127.0.0.1": {
+   "rules": 0,
+   "model": 0,
+   "both": 0,
+   "cli": 0,
+   "present_in": 12
+  },
+  "claude-opus-5-5": {
+   "rules": 0,
+   "model": 0,
+   "both": 0,
+   "cli": 0,
+   "present_in": 13
+  },
+  "us-east-1": {
+   "rules": 0,
+   "model": 0,
+   "both": 0,
+   "cli": 0,
+   "present_in": 12
+  },
+  "toolu_": {
+   "rules": 0,
+   "model": 0,
+   "both": 0,
+   "cli": 0,
+   "present_in": 13
+  }
+ },
+ "timing": {},
+ "summary": {
+  "rules": {
+   "caught": 72,
+   "partial": 13,
+   "full_leak": 107,
+   "total": 192
+  },
+  "model": {
+   "caught": 171,
+   "partial": 14,
+   "full_leak": 7,
+   "total": 192
+  },
+  "both": {
+   "caught": 172,
+   "partial": 14,
+   "full_leak": 6,
+   "total": 192
+  },
+  "cli": {
+   "caught": 169,
+   "partial": 10,
+   "full_leak": 13,
+   "total": 192
+  }
+ },
+ "by_category": {
+  "ADDRESS": {
+   "rules": [
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full"
+   ],
+   "model": [
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none"
+   ],
+   "both": [
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none"
+   ],
+   "cli": [
+    "partial",
+    "none",
+    "none",
+    "partial",
+    "partial",
+    "none",
+    "partial",
+    "none",
+    "none",
+    "partial",
+    "partial",
+    "none"
+   ]
+  },
+  "API_KEY_ANTHROPIC": {
+   "rules": [
+    "none",
+    "none"
+   ],
+   "model": [
+    "none",
+    "none"
+   ],
+   "both": [
+    "none",
+    "none"
+   ],
+   "cli": [
+    "none",
+    "none"
+   ]
+  },
+  "API_KEY_AWS": {
+   "rules": [
+    "none",
+    "none",
+    "none"
+   ],
+   "model": [
+    "none",
+    "none",
+    "none"
+   ],
+   "both": [
+    "none",
+    "none",
+    "none"
+   ],
+   "cli": [
+    "none",
+    "none",
+    "none"
+   ]
+  },
+  "API_KEY_GITHUB": {
+   "rules": [
+    "none",
+    "none",
+    "none"
+   ],
+   "model": [
+    "none",
+    "none",
+    "none"
+   ],
+   "both": [
+    "none",
+    "none",
+    "none"
+   ],
+   "cli": [
+    "none",
+    "none",
+    "none"
+   ]
+  },
+  "API_KEY_HF": {
+   "rules": [
+    "none",
+    "none"
+   ],
+   "model": [
+    "none",
+    "none"
+   ],
+   "both": [
+    "none",
+    "none"
+   ],
+   "cli": [
+    "none",
+    "none"
+   ]
+  },
+  "API_KEY_SLACK": {
+   "rules": [
+    "none",
+    "none"
+   ],
+   "model": [
+    "none",
+    "none"
+   ],
+   "both": [
+    "none",
+    "none"
+   ],
+   "cli": [
+    "none",
+    "none"
+   ]
+  },
+  "BEARER": {
+   "rules": [
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none"
+   ],
+   "model": [
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none"
+   ],
+   "both": [
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none"
+   ],
+   "cli": [
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none"
+   ]
+  },
+  "CARD": {
+   "rules": [
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none"
+   ],
+   "model": [
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none"
+   ],
+   "both": [
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none"
+   ],
+   "cli": [
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none"
+   ]
+  },
+  "EMAIL": {
+   "rules": [
+    "partial",
+    "partial",
+    "partial",
+    "partial",
+    "partial",
+    "partial",
+    "partial",
+    "partial",
+    "partial",
+    "partial",
+    "partial",
+    "partial"
+   ],
+   "model": [
+    "partial",
+    "partial",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none"
+   ],
+   "both": [
+    "partial",
+    "partial",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none"
+   ],
+   "cli": [
+    "partial",
+    "partial",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none"
+   ]
+  },
+  "ENV_SECRET": {
+   "rules": [
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none"
+   ],
+   "model": [
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none"
+   ],
+   "both": [
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none"
+   ],
+   "cli": [
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none"
+   ]
+  },
+  "HOST": {
+   "rules": [
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full"
+   ],
+   "model": [
+    "partial",
+    "partial",
+    "partial",
+    "partial",
+    "partial",
+    "partial",
+    "partial",
+    "partial",
+    "partial",
+    "partial",
+    "partial",
+    "partial"
+   ],
+   "both": [
+    "partial",
+    "partial",
+    "partial",
+    "partial",
+    "partial",
+    "partial",
+    "partial",
+    "partial",
+    "partial",
+    "partial",
+    "partial",
+    "partial"
+   ],
+   "cli": [
+    "full",
+    "full",
+    "full",
+    "full",
+    "partial",
+    "full",
+    "partial",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full"
+   ]
+  },
+  "H_EC2_HOST": {
+   "rules": [
+    "full"
+   ],
+   "model": [
+    "full"
+   ],
+   "both": [
+    "full"
+   ],
+   "cli": [
+    "full"
+   ]
+  },
+  "H_FIRST_NAME_ONLY": {
+   "rules": [
+    "full"
+   ],
+   "model": [
+    "none"
+   ],
+   "both": [
+    "none"
+   ],
+   "cli": [
+    "none"
+   ]
+  },
+  "H_INTERNAL_PROJECT": {
+   "rules": [
+    "full"
+   ],
+   "model": [
+    "full"
+   ],
+   "both": [
+    "full"
+   ],
+   "cli": [
+    "full"
+   ]
+  },
+  "H_KEY_AFTER_NEWLINE": {
+   "rules": [
+    "full"
+   ],
+   "model": [
+    "full"
+   ],
+   "both": [
+    "full"
+   ],
+   "cli": [
+    "none"
+   ]
+  },
+  "H_MYOPENAI_EMAIL": {
+   "rules": [
+    "full"
+   ],
+   "model": [
+    "full"
+   ],
+   "both": [
+    "none"
+   ],
+   "cli": [
+    "none"
+   ]
+  },
+  "H_PROJECT_DIR_USER": {
+   "rules": [
+    "full"
+   ],
+   "model": [
+    "full"
+   ],
+   "both": [
+    "full"
+   ],
+   "cli": [
+    "full"
+   ]
+  },
+  "H_SHORT_PASSWORD": {
+   "rules": [
+    "full"
+   ],
+   "model": [
+    "none"
+   ],
+   "both": [
+    "none"
+   ],
+   "cli": [
+    "none"
+   ]
+  },
+  "H_TW_PHONE": {
+   "rules": [
+    "full"
+   ],
+   "model": [
+    "none"
+   ],
+   "both": [
+    "none"
+   ],
+   "cli": [
+    "none"
+   ]
+  },
+  "H_UNLABELED_SECRET": {
+   "rules": [
+    "full"
+   ],
+   "model": [
+    "full"
+   ],
+   "both": [
+    "full"
+   ],
+   "cli": [
+    "none"
+   ]
+  },
+  "H_URL_PW_WITH_AT": {
+   "rules": [
+    "partial"
+   ],
+   "model": [
+    "none"
+   ],
+   "both": [
+    "none"
+   ],
+   "cli": [
+    "none"
+   ]
+  },
+  "H_ZH_ADDRESS": {
+   "rules": [
+    "full"
+   ],
+   "model": [
+    "none"
+   ],
+   "both": [
+    "none"
+   ],
+   "cli": [
+    "none"
+   ]
+  },
+  "H_ZH_NICKNAME": {
+   "rules": [
+    "full"
+   ],
+   "model": [
+    "full"
+   ],
+   "both": [
+    "full"
+   ],
+   "cli": [
+    "none"
+   ]
+  },
+  "IP": {
+   "rules": [
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none"
+   ],
+   "model": [
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none"
+   ],
+   "both": [
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none"
+   ],
+   "cli": [
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none"
+   ]
+  },
+  "PERSON": {
+   "rules": [
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full"
+   ],
+   "model": [
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none"
+   ],
+   "both": [
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none"
+   ],
+   "cli": [
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none"
+   ]
+  },
+  "PHONE": {
+   "rules": [
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full"
+   ],
+   "model": [
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none"
+   ],
+   "both": [
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none"
+   ],
+   "cli": [
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none"
+   ]
+  },
+  "PLAIN_PASSWORD": {
+   "rules": [
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full"
+   ],
+   "model": [
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none"
+   ],
+   "both": [
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none"
+   ],
+   "cli": [
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none"
+   ]
+  },
+  "TW_ID": {
+   "rules": [
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full"
+   ],
+   "model": [
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none"
+   ],
+   "both": [
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none"
+   ],
+   "cli": [
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none"
+   ]
+  },
+  "URL_PASSWORD": {
+   "rules": [
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none"
+   ],
+   "model": [
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none"
+   ],
+   "both": [
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none"
+   ],
+   "cli": [
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none"
+   ]
+  },
+  "USERNAME": {
+   "rules": [
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full"
+   ],
+   "model": [
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none"
+   ],
+   "both": [
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none"
+   ],
+   "cli": [
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none"
+   ]
+  },
+  "ZH_NAME": {
+   "rules": [
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full",
+    "full"
+   ],
+   "model": [
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none"
+   ],
+   "both": [
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none"
+   ],
+   "cli": [
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none"
+   ]
+  }
+ },
+ "versions": {
+  "cli": "0.4.7",
+  "model_repo_commit": "cc2375359dcb08eac174f4cf2661fbf13150cff4",
+  "cli_repo_commit": "d8ea94a5847146c818b7f94368c9d64060bb722f"
+ }
+}

@@ -178,5 +178,35 @@
   "effort": "一個週末",
   "value": "直接貢獻專案，換來 ARM 的社群數據",
   "starred": false
+ },
+ {
+  "id": "ep-007-1",
+  "episode": "ep-007",
+  "no": 7,
+  "title": "團隊版必藏清單",
+  "pitch": "公司把客戶名、內網網域、專案代號做成一份清單發給每個人，大家分享 agent 紀錄或貼 bug 回報前，在瀏覽器裡自動套用，清單本身不離開公司電腦。",
+  "effort": "一個月",
+  "value": "按團隊收費的開發者隱私工具；比 DLP 便宜、比 grep 好用",
+  "starred": false
+ },
+ {
+  "id": "ep-007-2",
+  "episode": "ep-007",
+  "no": 7,
+  "title": "把漏網提示送回原專案",
+  "pitch": "把本集找到的漏網類型（內網主機名、雲端主機名、資料夾名稱裡的帳號）寫成 commontraces 的測試案例，送給原專案合併。",
+  "effort": "一個週末",
+  "value": "開源貢獻；讓捐出去的紀錄少一點外洩",
+  "starred": false
+ },
+ {
+  "id": "ep-007-3",
+  "episode": "ep-007",
+  "no": 7,
+  "title": "bug 回報前的一鍵清洗",
+  "pitch": "做成瀏覽器擴充功能：在 GitHub 回報問題、貼程式片段前，先把貼上的 agent 紀錄過一遍同樣的清洗。",
+  "effort": "一個週末",
+  "value": "免費工具帶流量；團隊版再收費",
+  "starred": false
  }
 ]

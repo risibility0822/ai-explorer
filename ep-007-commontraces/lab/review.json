@@ -1,0 +1,114 @@
+{
+ "content": [
+  {
+   "round": 1,
+   "at": "2026-12-22T10:35:18+08:00",
+   "verdict": "revise",
+   "scores": {
+    "正確性": 4,
+    "Demo 真實可玩": 4,
+    "原型與需求": 5,
+    "深度與洞見": 4,
+    "新穎與價值": 4,
+    "原創與有趣": 4
+   },
+   "must_fix": [
+    "「7800 萬個參數」沒有出處，而且數字不對。位置是 index.html 第 248 行的圖 1 圖說。實際 ONNX 約 7240 萬個權重（int8 量化），看起來是把 77.7 MB 的檔案大小當成參數數。改成模型卡的說法：「77.7 MB、6 層的多語 MiniLM 小模型」，或寫「約 7 千萬個參數（int8）」並附出處。",
+    "「第一則留言就問 can we trust the redaction at all?」不對。位置是 index.html 第 217 行（caution 段）。依時間這是第二則（第一則是 wwfn 講 FAQ 和資料量），依排名也不是第一則。改成「最早的留言之一就問…」。meta.json 裡 prototype.evidence E1 的 signal（「第一則就問」）和 lab/research/prototype.md 的 E1（「第一則追問」）一起改。",
+    "「commontraces 的 cli 官方建議用 uv tool install commontraces 安裝」不對。位置是 index.html 第 325 行（五分鐘上手）。README 的主要安裝方式是 curl -fsSL https://commontraces.org/install.sh | sh，安裝腳本有 uv 就用 uv，另外也可以 uvx commontraces。改成「官方的安裝方式是 curl … | sh 的安裝腳本（也可以用 uvx commontraces），本集只在沙盒裡 import」。順便提醒讀者 curl | sh 的風險。",
+    "「官方 Python 模型每份約 5 KB 的紀錄 0.27 秒」從 lab 推不出來。位置是 index.html 第 311 行。results_python.json 的 12 份 5 KB 檔是 0.243–0.36 秒，平均 0.296、中位數 0.287。改成「約 0.3 秒（0.24–0.36，4 執行緒）」。"
+   ],
+   "should_fix": [
+    "lab/sandbox.log 少了 clone、模型下載與 pip install、probe、npm install 四筆（09:54–09:57）。這幾筆是在 ai.py new 建立本集資料夾之前跑的，所以只記在 .run/sandbox.jsonl。請補進 lab/sandbox.log（註明是從 .run/sandbox.jsonl 補的），或在 lab/README 說明。另外第 24 行（10:28 的 python -c \"import onnx\"）是審查員跑的，不是製作過程，請刪掉或標註。",
+    "lab/README 的重跑步驟跟實際跑法不一樣。README 寫完整 clone 加 git checkout b3b3e72a；實際是 --depth=50 clone、用 curl 從 resolve/cc23753 下載模型、venv --system-site-packages。模型 SHA 一樣所以結果不受影響，但要把步驟寫成實際跑的那樣。",
+    "主角卡的「為什麼是現在」會讓人誤會（meta.trend.why，index.html 第 156 行）。「…接著 Anthropic 不協助預訓練的新聞（564 分）」讀起來像 commontraces 拿了 564 分，其實它是 439 分。改成「HN 本週 AI 熱門第 5 名（439 分），緊接在 Anthropic 不協助預訓練的新聞（564 分）之後」。",
+    "「HN 上有人翻到裡面的笑點，也有人說是金鑰金礦」其實是同一則留言（chasd00：Comedy (and credential) goldmine）。位置是 index.html 第 347 行，請改寫。",
+    "HN 分數（439、630）是雷達 2026-12-21 抓的，現在已經是 465、665。來源列表第 8、9 條請註明是「雷達抓取時」。",
+    "頁面沒有提到「部分外洩」。results_python.json 裡規則 13、兩者 14、cli 10 個 partial（cli 有 6 個地址只換掉一半）。大多是量法本身造成的（mgonzalez 含 gonzalez、JSON 鍵 build），但 cli 的地址是真的部分留著。建議在實測紀錄裡用一句話說明。",
+    "圖 3 圖說的原因（cli 用 MODEL_LEAVES 把「網址或主機」留下）沒有直接證據。redact.py 對整份 JSONL 把主機名標成 ID 並換掉；cli 和瀏覽器逐欄位跑時主機名沒被換掉，推測是標成 URL，但 lab 沒存那個標籤。請在 eval_python.py 存下 model_findings 的 unsure 清單（why 欄位會寫 tagged as a link or a host），讓這個說法有原始輸出撐。",
+    "手機標題在「13」和「個」之間斷行（mobile.png）。nw span 沒有生效，請檢查。",
+    "OpenAI Privacy Filter 的「約 2.7 GB」來自 commontraces cli 原始碼的估計，HF 上 safetensors 是 2.80 GB、1.5B 參數。可以改成「1.5B 參數、約 2.8 GB」，比較好查。"
+   ],
+   "fixed": [
+    "圖 1 圖說改成模型卡的說法：77.7 MB、6 層的多語小模型，拿掉 7800 萬參數",
+    "caution 改成「最早的留言之一就問」；meta E1 與 prototype.md 一起改",
+    "五分鐘上手改成官方安裝腳本（curl 下載 install.sh 交給 sh）或 uvx，並說明下載即執行的風險",
+    "速度改成約 0.3 秒（0.24–0.36 秒，4 執行緒）",
+    "should_fix：sandbox.log 補上 09:54–09:57 四筆並標註審查員那筆；README 重跑步驟改成實際跑法；為什麼是現在改寫；金礦留言改成一則；HN 分數註明雷達抓取時"
+   ],
+   "fixedAt": "2026-12-22T10:43:53+08:00"
+  }
+ ],
+ "design": [
+  {
+   "round": 1,
+   "at": "2026-12-22T10:35:18+08:00",
+   "verdict": "revise",
+   "scores": {
+    "一眼抓重點": 3,
+    "設計與完成度": 3
+   },
+   "must_fix": [
+    "手機第一屏看不到原型：把 .dek 縮成一句答案句（約 25 字，例如「把 agent 對話紀錄的秘密換掉，看清楚還漏什麼，再帶走」），刪掉跟 .demo-pitch 重複的第二句。h1 也縮到手機 3 行內（例如「公開 AI 對話紀錄前先體檢：官方清洗留下 13/192 個假個資」）。改完要讓「載入範例」按鈕出現在 360×780 的第一屏",
+    "h1 裡的數字被拆行：class nw 在 series.css 和本集 <style> 都沒有定義，手機上變成「…留下 13／個（commontraces）」，桌機變成「192／個假個資」。在 <style> 加 .nw{white-space:nowrap}；h3「192 個有 107／個原樣留著」也用它包起來",
+    "手機上按了沒反應，結果和帶走離輸入太遠：按「載入範例」後頁面停在 y=977，狀態列在 ~1750、結果在 1889、下載鈕在 3449，畫面上只看到文字框被填滿；開著模型時，95 MB 的下載進度也在畫面外。修法：(1) run() 開始時對 #ctStatus、完成後對 #ctOut 呼叫 scrollIntoView({block:'start'})，只在窄螢幕做；(2) 「帶走」三顆按鈕搬到 .demo-nums 正下方（或在那裡多放一顆「下載清洗後的檔案」）；(3) #ctEmpty 的「先在左邊放進一份紀錄」改成「先在上面（桌機在左邊）…」，或直接寫「先放進一份紀錄」",
+    "圖 2 的表格（.grid-leak）在 360px 被擠成一字一行：「全/抓/到」「48/個/都/留/著」各佔 3–5 行，表頭「只/用/規/則」也一樣。外層 .scroll 沒用，因為表格 width:100% 又允許換行。修法：數字欄改短字（「✓」「留 48」「留 11」）並加 white-space:nowrap，第一欄允許換行。更好的做法是改成每類一條小長條（每個數字都有圖）",
+    "原型的「換掉的值」表格在手機被擠爆：「[EMA/IL_1/]」拆三行，表頭「哪/一/層」「次/數」直排。app.js 第 103 行輸出的 <code> 沒有套到已經寫好的 .demo-ph（nowrap）：改成 <code class=\"demo-ph\">。窄螢幕藏掉「次數」欄，或把「哪一層」改成色點。.demo-listwrap 加 padding:4px 8px（impeccable 的 cramped-padding 就是這個容器）",
+    "同一個詞指兩件事，數字也撞號：h1 的「官方三層清洗」是規則→gitleaks→模型，#how 的 h2「三層一層一層攔」和圖 1 的三層卻是規則／AI 模型／你。外行讀者會以為 13 是圖 1 那三層的結果。請把 h1 改成「官方清洗」或「官方 cli 整條流程」，三層只留給圖 1。圖 4 的「13 / 13 份紀錄」跟標題的「13 個漏網」也撞號，照 cut 把圖 4 移進 <details>",
+    "主線術語（清單見 jargon）在第一次出現時就白話解釋或換掉：「隱私模型」在 dek 就加 gloss；cli 寫成「官方命令列工具（在終端機打指令用的版本）」；HN 寫成「工程師聚集的新聞論壇 Hacker News」；英文引句附中文「清洗到底能不能信？」；內網主機名寫成「公司內部電腦的名字（像 build-36.internal）」；gitleaks 的 gloss 移到「原型未做」那一句。圖 3 的圖說改寫成白話、拿掉 MODEL_LEAVES 和 redact.py，例如「官方工具故意不遮主機名，只列出來給你看；模型作者的範例程式會遮掉，所以少漏 7 個」；長條標籤「模型 repo 的 redact.py」改成「模型作者的範例程式」"
+   ],
+   "should_fix": [
+    "預設勾著 AI 模型，按「載入範例」就直接下載 95 MB（app.js 第 29–33、51–56 行），手機上用行動網路的人會嚇一跳。建議範例先只跑規則，結果區再放一顆「加開 AI 模型（約 95 MB）」，同時當作「人名要模型才抓得到」的對照",
+    "圖 3 的 h3 主張「13 個裡 10 個是內網主機名」，但長條沒畫出這 10 個。把「官方 cli 整條」那一條拆成兩段（主機名 10＋其他 3），整張圖改用層色，對上計畫說的「漏斗」",
+    "圖 1 的箭頭只有 ▼ 沒有動詞，畫的是三個方框。可改成同一行日誌往下流三次、每層多塗黑一段（small multiples），機制和「塗黑文件」主題一次到位；箭頭標「認不得的往下流」",
+    "SVG 文字太小：圖 1 的 viewBox 寬 360，手機實際顯示 324px，12px 的 .sub、.val、.ph 只剩約 10.8px，低於 design.md「SVG 文字實際顯示不小於 12px」。把它們調到 14（viewBox 單位），或縮小 viewBox",
+    ".demo-look li 的底色改用 --pal-3-mark（淺色 #fcfca4），讓「請你看一眼」真的像螢光筆，跟舞台底分開",
+    "模型關掉時，「AI 模型換掉」那格顯示 28px 青綠大字「沒開」，看起來像一個結果。改成「—」，「沒開」用 --mute 小字",
+    "狀態列「體檢完成，花了 0.0 秒。」改成「不到 0.1 秒就洗完」",
+    "桌機空狀態的右欄幾乎全空。可以放一行靜態示範的洗後日誌（帶塗黑標記），讓唯一大膽的元素在操作前就看得到",
+    "桌機上圖 1 的 SVG 置中（max-width:520px; margin:auto），圖說卻靠左，左緣沒對齊",
+    "手機上「請你看一眼」的 db-03.corp.acme.io 被 overflow-wrap:anywhere 斷成「db-／03.corp.acme.io」。.demo-val 改用 overflow-wrap:break-word",
+    "主角卡寫模型 78 MB，原型說明寫約 95 MB，請內容審查員確認哪個對（只標註，不在我的範圍）",
+    "深色模式：第一屏和結果狀態都乾淨，[你的字詞] 標記有出現。只是「請你看一眼」的 #2d2d11 跟舞台 #2a2a1b 一樣分不出來"
+   ],
+   "fixed": [
+    "h1 縮成「官方清洗工具留下 13/192 個假個資」、dek 拿掉重複句、手機版字級縮小，「載入範例看看」搬到原型標題旁，360×780 第一屏看得到（按鈕 top 727px）",
+    "加上 .nw{white-space:nowrap}，h1 與 h3 的數字不再被拆行",
+    "窄螢幕按下後捲到狀態列、完成後捲到結果；帶走三顆按鈕搬到數字格正下方；空狀態文字改成「先放進一份紀錄」",
+    "圖 2 表格數字欄改短字（✓ 全抓到／留 48）並 nowrap",
+    "換掉的值表格：placeholder 用 .demo-ph，手機藏「哪一層」「次數」欄、固定欄寬；.demo-listwrap 加 padding（impeccable 已無發現）",
+    "h1 改成「官方清洗工具」，三層只留給圖 1；圖 4（13/13、265/270）移進「實測紀錄」details",
+    "主線術語白話化：agent 對話紀錄、gitleaks（移到原型未做）、Hacker News、英文引句附中文、內網主機名 gloss、cli 改成官方命令列工具、圖 3 圖說與標籤拿掉 MODEL_LEAVES/redact.py；點子去掉 PR、issue、ec2",
+    "should_fix：SVG 文字放大到 13.5–14、加「認不得的往下流」、佔位符改內文字型粗體、SVG 靠左對齊圖說；請你看一眼改用螢光黃底；模型沒開顯示「—」；不到 0.1 秒的文案；漏網提示去重（db-03.corp 與完整主機名只列一次）。未做：範例預設不開模型（保留預設開，狀態列會顯示下載進度）"
+   ],
+   "plan_check": [
+    {
+     "plan": "SUBJECT: 塗黑的文件：公文黑條、校對螢光筆、「機密」章；JSONL 日誌",
+     "result": "部分",
+     "note": "黑條只在按下體檢後的 #ctPreview 和圖 1 的 [GITHUB_TOKEN_1] 出現。手機和桌機的第一屏、空狀態都看不到；「機密章」沒做；螢光筆黃在淺色模式看不到（見 COLOR）"
+    },
+    {
+     "plan": "COLOR: 第 37 組；深藍＝塗黑條、青綠＝AI 模型、螢光黃＝請你看一眼、珊瑚橘＝必藏字詞、紅＝漏網",
+     "result": "部分",
+     "note": "跟主題的關係有寫清楚。深藍、珊瑚橘、紅（圖 2、3）有照做。但 .demo-look li 用 --pal-3-soft（#ededd3），跟 --stage（#eeeedf）幾乎同色，「請你看一眼」跟舞台底分不出來，螢光筆變卡其，深色模式也一樣（#2d2d11 對 #2a2a1b）。青綠同時是全站按鈕、勾選框、「圖 1」編號和「沒開」大字的顏色，不只代表 AI 模型"
+    },
+    {
+     "plan": "TYPE: 日誌預覽用等寬字，佔位符用內文字型粗體",
+     "result": "部分",
+     "note": "Demo 有照做（.demo-m 用 var(--font)）；圖 1 的佔位符是等寬字（第 121 行 .mech .ph）"
+    },
+    {
+     "plan": "LAYOUT: product、草稿 A；體檢台佔第一屏；唯一大膽：依層上色的塗黑條，跟下面漏斗圖同一套顏色",
+     "result": "部分",
+     "note": "桌機左右分欄的結果狀態做得好。但第一屏是 header＋主角卡（手機 demoTop=705／780，桌機只露出步驟 1）。頁面上沒有「192 個一層一層被攔下」的漏斗圖：圖 3 是五種流程並排的紅色長條，不是用層色的漏斗"
+    },
+    {
+     "plan": "CHECKED: 沒有側邊色條、漸層、全大寫小標、「·」串接、淡入動畫；顏色只用變數；escape",
+     "result": "做到",
+     "note": "都沒踩到；app.js 用 esc() 和 textContent。只有上面列的等寬標籤和重複數字卡兩個小特徵"
+    }
+   ],
+   "fixedAt": "2026-12-22T10:43:53+08:00"
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 {
- "episodeCount": 6,
+ "episodeCount": 7,
  "domainCounts": {
-  "模型": 1,
+  "模型": 2,
   "寫程式的 AI": 1,
   "語音・影像・影片": 1,
   "評測與安全": 1,
@@ -9,12 +9,12 @@
   "推論與基礎設施": 1
  },
  "recentDomains": [
-  "模型",
   "寫程式的 AI",
   "語音・影像・影片",
   "評測與安全",
   "Agent 與框架",
-  "推論與基礎設施"
+  "推論與基礎設施",
+  "模型"
  ],
  "covered": [
   "https://github.com/run-llama/liteparse",
@@ -22,7 +22,8 @@
   "https://github.com/n4ze3m/tiny-voca",
   "https://github.com/ThreatDefence/agentic-attack-detections",
   "https://github.com/HKUDS/Game-Anything",
-  "https://github.com/opensetlabs/openset-llm"
+  "https://github.com/opensetlabs/openset-llm",
+  "https://github.com/MonliH/commontraces"
  ],
  "pool": [
   {
@@ -90,11 +91,17 @@
    "url": "https://github.com/hyperionaidev/smolmaxxing",
    "domain": "推論與基礎設施",
    "why": "給小裝置的 llama.cpp 分支（MIT，2026-11-04）；可跟本集 ARM 實測並排"
+  },
+  {
+   "name": "JFrog：skills.sh 上 4k 個惡意 agent skill",
+   "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+   "domain": "評測與安全",
+   "why": "2026-12-21 的資安研究（HN 275 分）；可做 agent skill 安裝前的檢查器，等評測與安全不在冷卻期再做"
   }
  ],
  "wishes": [],
  "feedback": {},
- "lastRunAt": "2026-12-18T10:34:40+08:00",
- "nextHint": "下一集換到 AI 產品：挑一個本週發布、不用登入就能試的新工具，看它實際能幫誰省下什麼。",
+ "lastRunAt": "2026-12-22T10:43:55+08:00",
+ "nextHint": "下一集換到 AI 產品或新聞：挑一個本週發布、不用登入就能試的新工具，看它實際能幫誰省下什麼。",
  "starNotes": []
 }

@@ -389,5 +389,84 @@
   "lab": "ep-006-openset-llm/lab",
   "thumb": "ep-006-openset-llm/og.jpg",
   "createdAt": "2026-12-18T10:34:40+08:00"
+ },
+ {
+  "no": 7,
+  "id": "ep-007",
+  "date": "2026-12-22",
+  "title": "公開 AI 對話紀錄前先體檢：官方清洗工具留下 13/192 個假個資（commontraces）",
+  "oneliner": "commontraces 請大家捐出 agent 對話紀錄給開源模型，上傳前用規則、gitleaks 和隱私模型清洗。我們埋 192 個假個資實測，官方流程留下 13 個，10 個是內網主機名。原型把同一套清洗搬進瀏覽器，加上必藏字詞與漏網提示。",
+  "domain": "模型",
+  "format": "單品",
+  "tier": "新星",
+  "lens": "厲害",
+  "resources": [
+   {
+    "name": "MonliH/commontraces",
+    "url": "https://github.com/MonliH/commontraces",
+    "license": "MIT（程式）；模型 jonathanli/commontraces-redactor 也是 MIT",
+    "stars": "8（2026-12-22）",
+    "lang": "Python／JavaScript",
+    "role": "main",
+    "title": "commontraces",
+    "what": "捐 agent 對話紀錄的平台＋本機清洗工具與隱私模型",
+    "commercial": "程式與模型 MIT，可免費商用"
+   },
+   {
+    "name": "jonathanli/commontraces-redactor",
+    "url": "https://huggingface.co/jonathanli/commontraces-redactor",
+    "license": "MIT",
+    "stars": "—",
+    "lang": "ONNX",
+    "role": "support",
+    "what": "找出日誌裡人名、帳號、金鑰的小模型（78 MB）"
+   },
+   {
+    "name": "huggingface/tokenizers.js",
+    "url": "https://www.npmjs.com/package/@huggingface/tokenizers",
+    "license": "Apache-2.0",
+    "stars": "—",
+    "lang": "JavaScript",
+    "role": "support",
+    "what": "在瀏覽器裡把文字切成模型讀的片段"
+   }
+  ],
+  "demo": "原型「分享前體檢」：選一份 agent 對話紀錄（JSONL）或貼上一段，瀏覽器裡依序跑 commontraces 的 25 條規則與官方隱私模型（第一次下載約 95 MB），再套上你自己的必藏字詞；列出換掉的每個值（可以取消）、模型半信半疑的、跟可能漏網的主機名與帳號，一鍵加入必藏，最後下載清洗後的檔案與不含原值的報告。",
+  "highlights": [
+   "只用規則：192 個假個資有 107 個原樣留著（人名、帳號、電話、身分證都抓不到）；加上隱私模型剩 6 個",
+   "官方 cli 整條流程留下 13 個，10 個是 build-36.internal 這類內網主機名：cli 把模型標成「網址或主機」的值一律留下",
+   "瀏覽器版跟 Python 對答案：規則 13 份逐值相同、模型 270 段同 265 段；採納漏網提示後剩 1 個（提示是看過結果才寫的）"
+  ],
+  "tags": [
+   "隱私",
+   "個資遮罩",
+   "agent 日誌",
+   "ONNX",
+   "瀏覽器推論",
+   "MIT"
+  ],
+  "trend": {
+   "kind": "dev",
+   "topic": "公開 agent 對話紀錄給開源模型（Anthropic 限制預訓練用途之後）",
+   "source": "Hacker News（ai.py radar）",
+   "url": "https://news.ycombinator.com/item?id=50996047",
+   "date": "2026-12-21",
+   "traffic": "439 分、49 則留言；作者的文章另有 630 分",
+   "why": "HN 本週 AI 熱門第 5 名（439 分），緊接在 Anthropic 不協助預訓練的新聞（564 分）之後"
+  },
+  "novelty": {
+   "kind": "new-project",
+   "date": "2026-12-19",
+   "evidence": "https://api.github.com/repos/MonliH/commontraces（created_at 2026-12-19T19:17:47Z；模型 repo 2026-12-20 建立，cli 0.4.7）",
+   "why": "12 月 19 日才開的 repo、20 日放出隱私模型，21 日上 HN 首頁（439 分）"
+  },
+  "prototype": {
+   "name": "分享前體檢",
+   "pitch": "要公開 agent 對話紀錄前，在瀏覽器裡先洗一遍、看清楚還剩什麼"
+  },
+  "path": "ep-007-commontraces/",
+  "lab": "ep-007-commontraces/lab",
+  "thumb": "ep-007-commontraces/og.jpg",
+  "createdAt": "2026-12-22T10:43:55+08:00"
  }
 ]

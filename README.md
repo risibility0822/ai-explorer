@@ -17,4 +17,5 @@
 | [004](ep-004-agentic-attacks/) | 2026-12-16 | 把網站的存取日誌丟進瀏覽器，看 AI 攻擊 agent 有沒有來過（Agentic Attack Detections） | 評測與安全 |
 | [005](ep-005-game-anything/) | 2026-12-17 | AI 店長看得越多，不一定考得越好：在瀏覽器裡自己養一個（Game-Anything） | Agent 與框架 |
 | [006](ep-006-openset-llm/) | 2026-12-18 | 沒 GPU 跑 AI：Xeon、Zen 4 伺服器比原版快 3 倍多，ARM 只多 3–6%（openset-llm） | 推論與基礎設施 |
+| [007](ep-007-commontraces/) | 2026-12-22 | 公開 AI 對話紀錄前先體檢：官方清洗工具留下 13/192 個假個資（commontraces） | 模型 |
 <!-- EPISODES:END -->
