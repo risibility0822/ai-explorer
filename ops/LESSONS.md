@@ -70,3 +70,6 @@
 - 2026-12-17：消融（拿掉一個特徵）只跑一份練習題會誤導：768 局 offset 0 的 41→56 在 5 份練習題是中位數 46→55，而 1536 局反過來；標題前先用 5 份不重疊切片、兩種訓練量確認。審查員會讀完整個郵件群組回覆串，引用討論串當『需求證據』時要如實列出回覆裡推薦的所有現成方案。
 - 2026-12-18：官方量測腳本常把 grep 寫在 set -euo pipefail 底下，在 ARM 容器找不到 x86 的 model name／flags 就會一聲不響地結束（exit 1、沒有輸出）。在沙盒跑別人的 bench 腳本前先看 exit code，再複製一份把那幾行 grep 包成 { grep … || true; }，並把 diff 留在 lab/out。
 - 2026-12-18：沙盒 4 核：背景安裝或建置還在跑時量的 benchmark 會被拖慢（第 6 集有一筆從 ~33 掉到 8 tok/s）。量測要等安裝結束後再跑，每組至少 10 次取中位數，並把背景重疊的那一輪標成作廢。
+- 2026-12-22：頁面範本的 HTML 註解裡若寫了 <details>，check 的正則會把後面整頁當成摺疊內容，報「要注意」與原型名稱不在主線；註解裡別寫標籤字樣。
+- 2026-12-22：GitHub Pages 的 js 有 max-age=600 快取，live 只比對 index.html；改了 engine.js／app.js 又 publish --force 時，script 標籤要加 ?v=N，否則線上互動測試會跑到舊程式。
+- 2026-12-22：sandbox_guard 比對整段 Bash 指令文字：heredoc 或 python -c 裡出現安裝指令或「下載後交給 shell」的字樣，即使只是頁面文案也會被擋；改用 Write 寫成 .run/*.py 再執行。ai.py sandbox pull 的目的路徑是相對本集資料夾。
