@@ -73,3 +73,6 @@
 - 2026-12-22：頁面範本的 HTML 註解裡若寫了 <details>，check 的正則會把後面整頁當成摺疊內容，報「要注意」與原型名稱不在主線；註解裡別寫標籤字樣。
 - 2026-12-22：GitHub Pages 的 js 有 max-age=600 快取，live 只比對 index.html；改了 engine.js／app.js 又 publish --force 時，script 標籤要加 ?v=N，否則線上互動測試會跑到舊程式。
 - 2026-12-22：sandbox_guard 比對整段 Bash 指令文字：heredoc 或 python -c 裡出現安裝指令或「下載後交給 shell」的字樣，即使只是頁面文案也會被擋；改用 Write 寫成 .run/*.py 再執行。ai.py sandbox pull 的目的路徑是相對本集資料夾。
+- 2026-12-23：做「比對／偵測」類原型時，凡是「這行跳過不比」的規則都是漏洞：先寫一支動手腳測試（lab/attack_cases.js 這種），把限制藏進每一種被跳過的行，再送審；#008 兩輪審查都是在這裡被退
+- 2026-12-23：頁面上的統計數字要用跟頁面同一支函式算（例如共用 grade()），不要在 lab 另寫一套分級，否則畫面顯示 13、文章寫 11
+- 2026-12-23：sandbox_guard 會掃整段 Bash 文字，heredoc 裡名叫 go 的函式也會被當成 Go 指令擋下：腳本用 Write 存檔，函式別取 go；ai.py sandbox pull 的目的地是相對本集資料夾
