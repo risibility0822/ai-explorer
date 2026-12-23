@@ -1,0 +1,2683 @@
+[
+ {
+  "repo": "0xmichalis/partal-gallery-api",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "Cargo.toml": "file:LICENSE"
+  }
+ },
+ {
+  "repo": "0xmichalis/repo-tooling",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "0xmichalis/seavault-contracts",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "123456qewret/Loon",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "2233admin/tgb-scraper",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "537Lab/askthis",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": "SEE LICENSE IN LICENSE"
+  },
+  "private": false,
+  "npm_name": "askthis"
+ },
+ {
+  "repo": "AEmbers/dsh-sophia-entities",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": "SEE LICENSE IN LICENSE"
+  },
+  "private": false,
+  "npm_name": "dsh-sophia-entities"
+ },
+ {
+  "repo": "AHYC1103/XiaoHeiBit",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "AJ-Correa/Literature-Review-RAG-System",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "pyproject.toml": null
+  },
+  "classifiers": []
+ },
+ {
+  "repo": "Aceared0829/UnrealAgent",
+  "license_file": "LICENSE.md",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "Adam-Eaaa/LoanCalc",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "Agents365-ai/drawio-skill",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "Akhunzianov/moving-sipp-ip",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "Ali-Aria/aria-animator",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "AndyZHENG0715/Web_Demos",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "ArmantG/seesharp-theme",
+  "license_file": "LICENSE.md",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": null
+  },
+  "private": false,
+  "npm_name": "seesharp-theme"
+ },
+ {
+  "repo": "Astrokoala-Studio/crux",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "Augus1999/mol2chemfigPy3",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "BenjaminAbt/Unio",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "Boom5426/Boom5426",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "Boom5426/livingwm",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "BowenXiao1229/Baihua-game",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "BowenXiao1229/geneformer-oa-myeloid",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "Calvin-Vollerei/ncmdump-local",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "pyproject.toml": "LicenseRef-MITNC-1.0"
+  },
+  "classifiers": []
+ },
+ {
+  "repo": "CatREFuse/nli-prototype",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "Caverns4/Sonic-2-Retold-PC",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "ChengzhuUwU/antigravity-session-preview",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": "SEE LICENSE IN LICENSE"
+  },
+  "private": true,
+  "npm_name": "antigravity-session-preview"
+ },
+ {
+  "repo": "CodexOperator/CODEX",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "CodexOperator/Simple-Spiking-Net-Demo",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": null
+  },
+  "private": true,
+  "npm_name": "snn-visualizer:-snntorch-playground"
+ },
+ {
+  "repo": "CodexOperator/autoresearch-tree",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": "MIT"
+  },
+  "private": false,
+  "npm_name": "autoresearch-tree"
+ },
+ {
+  "repo": "CodexOperator/belam-codex",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "CodexOperator/falsify",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "CrimsonMartin/pi-guards",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "DT-Foss/octonion-e6-quotient-rank",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "DT27/72crm-11.0-PHP",
+  "license_file": "LICENSE.txt",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "DT27/SlantedExtend",
+  "license_file": "LICENSE.txt",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "DavidEasden/pi-undo",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": "SEE LICENSE IN LICENSE"
+  },
+  "private": false,
+  "npm_name": "@davideasden/pi-undo"
+ },
+ {
+  "repo": "DerwenAI/bwyd",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "pyproject.toml": "LicenseRef-MITNC-1.0"
+  },
+  "classifiers": [
+   "License :: OSI Approved :: MIT License"
+  ]
+ },
+ {
+  "repo": "DotWang/DotWang.github.io",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": "SEE LICENSE IN LICENSE"
+  },
+  "private": false,
+  "npm_name": "dumbarton"
+ },
+ {
+  "repo": "EricSolshkov/Tag-it",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "EricSolshkov/currente-calamo",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "Eta06/XNotepad",
+  "license_file": "LICENSE.md",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "Eta06/kekstra",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "FNY666/northstar-agent-os",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "FangWHao/MemoryCat",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "Foldable-Time/Photidy",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "Fourier7754/AsymFormer",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "Fxhbm/Codex-TokenLens",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "Galaxywine/ensocks",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "H1W0XXX/abalone_go",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "H1W0XXX/minixiangqi",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "H1W0XXX/natter_go",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "H1W0XXX/trackLogicChess_go",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "HCPhy/emacs-global-keys-windows",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "HGXY2004/wt_datatool",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "HGXY2004/zhihu-proxy",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "HeiGeAi/deepseek-harness-skin",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "HeiGeAi/heige-codex-skin-studio",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": null
+  },
+  "private": true,
+  "npm_name": "heige-codex-skin-studio"
+ },
+ {
+  "repo": "HeiGeAi/opc-team",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "pyproject.toml": {
+    "file": "LICENSE"
+   }
+  },
+  "classifiers": []
+ },
+ {
+  "repo": "Hongyang-Du/code_as_pixels",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "pyproject.toml": "LicenseRef-MITNC-1.0"
+  },
+  "classifiers": []
+ },
+ {
+  "repo": "ITNQ18/GB-T7714-2015-skill",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "Isllanrx/analytics-converter",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "pyproject.toml": "LicenseRef-MITNC-1.0"
+  },
+  "classifiers": []
+ },
+ {
+  "repo": "Joe1sn/S-inject",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "Johnwikix/ChatBot",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "Johnwikix/ComputeSharpChartDemo",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "Johnwikix/ComputeSharpDemo",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "Johnwikix/DXRDemo",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "Johnwikix/Dlss5VideoEnc",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "Johnwikix/WebdavMusicPlayerDemo",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "KaiQin04/tbrain_2021_winter_esun_credit_card_prediction",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "KaiQin04/tbrain_2022_winter_esun_suspicious_activity_report_prediction",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "KirisameRyan/airen",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "KirisameRyan/marisa-magic-shop",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "KnightChaser/gdtm",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "KobeArthurScofield/Auto-Ping-Worker",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "Kobeelbows/aircraft-boundary-diagram-drawing-software",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "KroMiose/LazyCat-Scripts",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "KroMiose/claude-code-nexus",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": "SEE LICENSE IN LICENSE"
+  },
+  "private": true,
+  "npm_name": "claude-code-nexus"
+ },
+ {
+  "repo": "Ktclat/Neko-Frp-Launcher",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "KwanYuChuk/Google-Earth-Engine",
+  "license_file": "LICENSE.txt",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "LYK-love/VS-Code-DevContainer-Config",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "LYK-love/dotfiles-for-servers",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "LeoHChen/story-contract-tool",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "Linmord/ypm-plugin-lingaiyuelx",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "Mateooo93/shake",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "MatsumotoMorami/IIDXLive",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "MatsumotoMorami/IIDXRandomPractice",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "MatsumotoMorami/roundkeys",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "Cargo.toml": "file:LICENSE"
+  }
+ },
+ {
+  "repo": "Namelessying/DockZoom",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "Namelessying/ai-timeline",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "Namelessying/namelessying",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "Namelessying/ying_home_page",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": "SEE LICENSE IN LICENSE"
+  },
+  "private": true,
+  "npm_name": "ying-home-page"
+ },
+ {
+  "repo": "NanmiCoder/open-image-prompts",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": "SEE LICENSE IN LICENSE",
+   "pyproject.toml": "LicenseRef-MITNC-1.0-NoResale"
+  },
+  "private": true,
+  "npm_name": "open-image-prompts",
+  "classifiers": []
+ },
+ {
+  "repo": "NaturalSelect/angela",
+  "license_file": "LICENSE.md",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "Neal-Liu-Ziyi/ChemMind",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": "SEE LICENSE IN LICENSE"
+  },
+  "private": true,
+  "npm_name": "auto-r-research-workbench"
+ },
+ {
+  "repo": "NekroAI/nekro-endpoint",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": "SEE LICENSE IN LICENSE"
+  },
+  "private": true,
+  "npm_name": "nekro-endpoint"
+ },
+ {
+  "repo": "NekroAI/one-tracker",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": "SEE LICENSE IN LICENSE"
+  },
+  "private": true,
+  "npm_name": "one-tracker"
+ },
+ {
+  "repo": "NotMmd/tgharness",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "pyproject.toml": "LicenseRef-MITNC-1.0"
+  },
+  "classifiers": []
+ },
+ {
+  "repo": "PavlovicDzFilip/Sancho",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "Pommelle/Jouri_Hakuraku",
+  "license_file": "LICENSE.txt",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "Quarequin/quarequin.github.io",
+  "license_file": "LICENSE.txt",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "Ritanlisa/1-Survivor-Versus-2-Killers",
+  "license_file": "LICENSE.md",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "SOrangeCC/CortexClip",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": null
+  },
+  "private": true,
+  "npm_name": "cortexclip"
+ },
+ {
+  "repo": "SOrangeCC/Orange-BiliRequest",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "SOrangeCC/Orange-BliveClip",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "pyproject.toml": "GPL-3.0-or-later"
+  },
+  "classifiers": []
+ },
+ {
+  "repo": "SOrangeCC/Orange-VTuberWebsite",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": null
+  },
+  "private": true,
+  "npm_name": "orange-vtuber-website"
+ },
+ {
+  "repo": "SOrangeCC/kazami-roku-site",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": null
+  },
+  "private": true,
+  "npm_name": "kazami-roku-site"
+ },
+ {
+  "repo": "Seameee/vps_calc",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": "SEE LICENSE IN LICENSE"
+  },
+  "private": true,
+  "npm_name": "vps-calc"
+ },
+ {
+  "repo": "ShiinaBaka/CRACExam2Anki",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "ShirasawaYui/workbuddy-token-dashboard",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": "SEE LICENSE IN LICENSE"
+  },
+  "private": true,
+  "npm_name": "workbuddy-token-dashboard"
+ },
+ {
+  "repo": "Shuryne/html-toys",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "Sonica-B/AutoGit",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": "Apache-2.0"
+  },
+  "private": false,
+  "npm_name": "auto-git-copilot"
+ },
+ {
+  "repo": "Sonica-B/FairPrep",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "Sonica-B/Sonica-B",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "Sonica-B/VIO",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "Sonica-B/handshake-project-dynamo",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "Suethekitten/Rimefox",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": "SEE LICENSE IN LICENSE"
+  },
+  "private": true,
+  "npm_name": "rimefox-extension"
+ },
+ {
+  "repo": "Supaio/UsagePeek",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "Swcmb/docker-compose-installer",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "Swipa5fox/Win11Debloat-zh",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "TashanGKD/Tashan-TopicLab",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "ThatRetiredDude/ps5-rom-sync",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "TheMountainTree/codex-wake-planner",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "Tiphereth-A/OEIS-PDF",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "pyproject.toml": null
+  },
+  "classifiers": []
+ },
+ {
+  "repo": "TriDefender/Android.cpp",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "TriDefender/OpenCorde",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "pyproject.toml": {
+    "text": "LicenseRef-MITNC-1.0"
+   }
+  },
+  "classifiers": []
+ },
+ {
+  "repo": "TriDefender/jina-embedding-server",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "pyproject.toml": {
+    "text": "LicenseRef-MITNC-1.0"
+   }
+  },
+  "classifiers": []
+ },
+ {
+  "repo": "TristanWhitmarsh/amber-studio",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "Cargo.toml": "file:LICENSE"
+  }
+ },
+ {
+  "repo": "TzeHimSung/jr-eki-h5",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": "SEE LICENSE IN LICENSE"
+  },
+  "private": true,
+  "npm_name": "jr-eki-h5"
+ },
+ {
+  "repo": "Winlpl/SnailQuickSearch",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "Winlpl/xunjieso",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "XueQi-Lu/LumenPlayer",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "YuChenLiao/dsh-comfyui-workbench",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": "SEE LICENSE IN LICENSE"
+  },
+  "private": false,
+  "npm_name": "dsh-comfyui-workbench"
+ },
+ {
+  "repo": "YuYuKunKun/chanlun.py",
+  "license_file": "LICENSE.md",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "Zhaoli2042/gRASPA-Agent-HTC",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "Zhenyu98/FMCW-Signal-Processing-Toolbox",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "Zhenyu98/ti-radar-cli",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "pyproject.toml": "LicenseRef-MITNC-1.0"
+  },
+  "classifiers": []
+ },
+ {
+  "repo": "aalexren/iu-ssad",
+  "license_file": "LICENSE.md",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "acrazing/ctxzap",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "alesha-pro/llm.asm",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "alesha-pro/weird-silicon",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "alien-agent/cs2-macos-patcher",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "aloedawn/DiscordBot",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "aloedawn/SurfLyrics",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "aloedawn/Teachable-Machine-Example",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "aloedawn/aloedawn.github.io",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "aloedawn/m3u8_player",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "angelwzr/HA-tty7",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "pyproject.toml": null
+  },
+  "classifiers": []
+ },
+ {
+  "repo": "anylyralabs/LogShare-Web-UI",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": "SEE LICENSE IN LICENSE"
+  },
+  "private": true,
+  "npm_name": "LogShare.CN"
+ },
+ {
+  "repo": "askidmobile/ferrum-browser",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "Cargo.toml": "file:{'workspace': True}"
+  }
+ },
+ {
+  "repo": "beluug/cf-workers-quota-monitor",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "black-operative/Server-Plus-Plus",
+  "license_file": "LICENSE.md",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "blackfox113/censorshipbypassguide",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "boss477/rea-harness-hub",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "burrows99/Miscellaneous",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "caimoumoude/mcp-inspector-desktop",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": "SEE LICENSE IN LICENSE"
+  },
+  "private": false,
+  "npm_name": "mcp-inspector-desktop"
+ },
+ {
+  "repo": "calvinmccarter/mlm4proteins",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "pyproject.toml": "LicenseRef-MITNC-1.0"
+  },
+  "classifiers": []
+ },
+ {
+  "repo": "cango91/Detracktor",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "cango91/cango91.github.io",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "cango91/file-bundle",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "Cargo.toml": "file:LICENSE"
+  }
+ },
+ {
+  "repo": "cango91/llm-wiki-template",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "cango91/portfolio_v3",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "charlesAcmen/CS349D-miniengine",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "pyproject.toml": null
+  },
+  "classifiers": []
+ },
+ {
+  "repo": "charlesAcmen/Project0-Getting-Started",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "charlesAcmen/Project1-CUDA-Flocking",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "charlesAcmen/Project4-WebGPU-Forward-Plus-and-Clustered-Deferred",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": null
+  },
+  "private": true,
+  "npm_name": "cis5650-project4-webgpu-forward-plus-and-clustered-deferred"
+ },
+ {
+  "repo": "charlesAcmen/Project5-Vulkan-Grass-Rendering",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "chrisbraddock/gpu-tune",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "coderchatwang/CoderChat",
+  "license_file": "LICENSE.txt",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": "MIT"
+  },
+  "private": true,
+  "npm_name": "code-oss-dev"
+ },
+ {
+  "repo": "coldnew/coldnew.github.io",
+  "license_file": "LICENSE.txt",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "coleleavitt/jsbeautify",
+  "license_file": "LICENSE.md",
+  "is_mitnc": true,
+  "meta": {
+   "Cargo.toml": "LicenseRef-MITNC-1.0"
+  }
+ },
+ {
+  "repo": "corani/olox",
+  "license_file": "LICENSE.md",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "craig9re5/BiliOshi",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": "SEE LICENSE IN LICENSE",
+   "pyproject.toml": "LicenseRef-MITNC-1.0"
+  },
+  "private": true,
+  "npm_name": "bilioshi",
+  "classifiers": []
+ },
+ {
+  "repo": "crnisamuraj/dataStrc",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "crnisamuraj/openFund",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "cwbcheng/BigData_Camp",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "cybergolemai/ASI-research-lab",
+  "license_file": "LICENSE.md",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "dataopsnick/Applied-Math-Bootcamps_Convex-Optimization",
+  "license_file": "LICENSE.md",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "daveshap/David_Shapiro_Reading_List",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "daveshap/DiscordDownloader",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "daveshap/Flask_Chat_Voice",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "daveshap/SkyRingGarmin",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "daveshap/weekly_arxiv",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "deltartificial/pudgypenguins-mass-airdrop-checker-ts",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": null
+  },
+  "private": false,
+  "npm_name": "pudgypenguins-mass-airdrop-checker"
+ },
+ {
+  "repo": "dgmx/arduino-r4-wifi-led-matrix",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "diffgram/diffgram",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "dinvlad/google-yubikey",
+  "license_file": "LICENSE.md",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "douglarek/dsh-widget-guidelines",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": "SEE LICENSE IN LICENSE"
+  },
+  "private": true,
+  "npm_name": "dsh-widget-guidelines"
+ },
+ {
+  "repo": "eaonlabs/eaon-desktop",
+  "license_file": "LICENSE.md",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": "SEE LICENSE IN LICENSE.md"
+  },
+  "private": false,
+  "npm_name": "eaon-desktop"
+ },
+ {
+  "repo": "eddie772tw/FH6-HorizonTuner",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": "SEE LICENSE IN LICENSE",
+   "pyproject.toml": null
+  },
+  "private": true,
+  "npm_name": "fh6-horizontuner-workspace",
+  "classifiers": []
+ },
+ {
+  "repo": "epsilon-records/epsilon-common",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "erogol/RaspiSecurity",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "erogol/beauty.torch",
+  "license_file": "LICENSE.md",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "erogol/erogol.github.io",
+  "license_file": "LICENSE.md",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": null
+  },
+  "private": false,
+  "npm_name": null
+ },
+ {
+  "repo": "esch30636/TIDN",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "pyproject.toml": "LicenseRef-MITNC-1.0"
+  },
+  "classifiers": []
+ },
+ {
+  "repo": "fanghua-ai/zcode-vscode",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": "SEE LICENSE IN LICENSE"
+  },
+  "private": false,
+  "npm_name": "zcode-desktop-chat"
+ },
+ {
+  "repo": "fantasyDeaddream/pic-polish",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "fatihaziz/dotenv-slack",
+  "license_file": "LICENSE.md",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": "SEE LICENSE IN LICENSE.md"
+  },
+  "private": true,
+  "npm_name": "dotenv-slack"
+ },
+ {
+  "repo": "fatihaziz/node-clinic-simple",
+  "license_file": "LICENSE.md",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "fatihaziz/wanna-codeit",
+  "license_file": "LICENSE.md",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "fayaz07/commit45",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": null
+  },
+  "private": true,
+  "npm_name": "commit45"
+ },
+ {
+  "repo": "fengkaobanli/Mosoteach-clean",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "ffexis/obox-controller-vigem",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "Cargo.toml": "file:LICENSE"
+  }
+ },
+ {
+  "repo": "flynnluo/Colab-Agy-MCP",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": "SEE LICENSE IN LICENSE"
+  },
+  "private": true,
+  "npm_name": "colab-agy-mcp"
+ },
+ {
+  "repo": "freelxs/XsPlayer",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "fxzer/electron-dark-light-joint",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": null
+  },
+  "private": false,
+  "npm_name": "dark-light-joint"
+ },
+ {
+  "repo": "fxzer/fxr-cli",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": "ISC"
+  },
+  "private": false,
+  "npm_name": "fxr-cli"
+ },
+ {
+  "repo": "fxzer/shadcnui-react-startar",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": null
+  },
+  "private": true,
+  "npm_name": "v-s"
+ },
+ {
+  "repo": "fxzer/webcontainers-vue-demo",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": null
+  },
+  "private": true,
+  "npm_name": "webcontainers-express-app"
+ },
+ {
+  "repo": "fxzer/x-admin",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": "MIT"
+  },
+  "private": true,
+  "npm_name": "x-admin"
+ },
+ {
+  "repo": "gabimoncha/dotfiles",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "gabimoncha/rnr-forms",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": null
+  },
+  "private": true,
+  "npm_name": "@rnr-forms/monorepo"
+ },
+ {
+  "repo": "gabimoncha/rnr-registry-template",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": null
+  },
+  "private": true,
+  "npm_name": "@rnr/monorepo"
+ },
+ {
+  "repo": "giftedunicorn/dmooji",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": "SEE LICENSE IN LICENSE"
+  },
+  "private": true,
+  "npm_name": "dmooji"
+ },
+ {
+  "repo": "giripriyadarshan/grafr",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "Cargo.toml": "file:LICENSE"
+  }
+ },
+ {
+  "repo": "gottyduke/Elin.Plugins",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "gregor-tokarev/cubicdone",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": null
+  },
+  "private": true,
+  "npm_name": "personal_todo"
+ },
+ {
+  "repo": "gregor-tokarev/golang-fiber-todo",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "gregor-tokarev/gregor-tokarev",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "gregor-tokarev/personal_site",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": "SEE LICENSE IN LICENSE"
+  },
+  "private": false,
+  "npm_name": "personal_site"
+ },
+ {
+  "repo": "gui-ying233/MoreFreeBBG",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "gui-ying233/MoreFreeBI",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "gui-ying233/MoreFreeLAT",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "gui-ying233/MoreFreeTNY",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "gui-ying233/MoreFreeWired",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "gymaira1990-jpg/Mnemosyne-OS",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "pyproject.toml": null
+  },
+  "classifiers": []
+ },
+ {
+  "repo": "hamishfromatech/open-jobs",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "hamishfromatech/open-task",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": "SEE LICENSE IN LICENSE"
+  },
+  "private": false,
+  "npm_name": "taskflow-psa"
+ },
+ {
+  "repo": "hutaoshusband/ida-rpc-ida9.5",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "hxh2002/CityUDG-Course-Assistant",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "iBobby-DSH-Plugins/dsh-fork-after-compaction",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": "SEE LICENSE IN LICENSE"
+  },
+  "private": true,
+  "npm_name": "@local/dsh-fork-after-compaction"
+ },
+ {
+  "repo": "iBobby-DSH-Plugins/dsh-mode-mod",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": "SEE LICENSE IN LICENSE"
+  },
+  "private": true,
+  "npm_name": "@local/dsh-mode-mod"
+ },
+ {
+  "repo": "iBobbyTS/amaran-python-control",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "iBobbyTS/external-subagent",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": "SEE LICENSE IN LICENSE",
+   "Cargo.toml": "file:LICENSE"
+  },
+  "private": false,
+  "npm_name": "external-subagent"
+ },
+ {
+  "repo": "iBobbyTS/svelte-ui-utils",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": "SEE LICENSE IN LICENSE"
+  },
+  "private": false,
+  "npm_name": "@ibobbyts/svelte-ui-utils"
+ },
+ {
+  "repo": "ibehnam/opencode-config",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "ibehnam/shellock",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "ibehnam/vipyter",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "ibehnam/webpage-fonts-downloader",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "pyproject.toml": "LicenseRef-MITNC-1.0"
+  },
+  "classifiers": []
+ },
+ {
+  "repo": "ibehnam/x-chat-export",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": "SEE LICENSE IN LICENSE"
+  },
+  "private": true,
+  "npm_name": "x-chat-exporter"
+ },
+ {
+  "repo": "inraito/open-energistics",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "invizen/pulsemon",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "isirin1131/dotfilesbyzhecai",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "jakubg1/OpenSMCE_Converter",
+  "license_file": "LICENSE.md",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "jamesarslan/deskbridge-public",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "jianh-ai/klax",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "jkesh/RealIDE",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": "SEE LICENSE IN LICENSE"
+  },
+  "private": true,
+  "npm_name": "realide"
+ },
+ {
+  "repo": "josh-p-dev/jev_logo_finder",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "pyproject.toml": "LicenseRef-MITNC-1.0"
+  },
+  "classifiers": []
+ },
+ {
+  "repo": "jza10086/AstraeonMusicStudio",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": "SEE LICENSE IN LICENSE"
+  },
+  "private": true,
+  "npm_name": "astraeon-music-studio"
+ },
+ {
+  "repo": "jza10086/UnfinishedGame",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "kaien451/Workday-Points-Based-Exhibitionism-Mini-Game",
+  "license_file": "LICENSE.md",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "ledmaster/english_tutorials",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "lemonhall/anim-sprite-editor",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": "SEE LICENSE IN LICENSE"
+  },
+  "private": true,
+  "npm_name": "anim-sprite-editor"
+ },
+ {
+  "repo": "lemonhall/dsh-calendar-dock",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": "SEE LICENSE IN LICENSE"
+  },
+  "private": false,
+  "npm_name": "dsh-calendar-dock"
+ },
+ {
+  "repo": "lemonhall/dsh-media-dock",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": "SEE LICENSE IN LICENSE"
+  },
+  "private": false,
+  "npm_name": "dsh-media-dock"
+ },
+ {
+  "repo": "lemonhall/heater_click",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "pyproject.toml": null
+  },
+  "classifiers": []
+ },
+ {
+  "repo": "lemonhall/omni_vad_demo",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "pyproject.toml": {
+    "text": "MIT"
+   }
+  },
+  "classifiers": []
+ },
+ {
+  "repo": "leonlin21/pen-spinning",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "lidongJMX/lottery-v3",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": "LicenseRef-MITNC-1.0"
+  },
+  "private": true,
+  "npm_name": "lottery-v3"
+ },
+ {
+  "repo": "lifeich1/zsrc",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "lightningbolts/click",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "lingxibi/lingxi-umbriel",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "live-long-and-prosper/PdPtCoreShellNanoparticles",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "lwerden/beyond-funding-gap-unfccc",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "lyimoexiao/shorturl",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "lyimoexiao/shorturl-plugins",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "maskull42/MARS-bench-stats",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "maskull42/minsky",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "mdiri-ai/SoduWork",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "meakbiyik/graphtester",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "pyproject.toml": null
+  },
+  "classifiers": []
+ },
+ {
+  "repo": "meakbiyik/vscode-r-test-adapter",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": "SEE LICENSE IN LICENSE"
+  },
+  "private": false,
+  "npm_name": "vscode-r-test-adapter"
+ },
+ {
+  "repo": "missdeer/ScreenShare",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "mmorri/thoughtful-ai-agent",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": "SEE LICENSE IN LICENSE"
+  },
+  "private": true,
+  "npm_name": "thoughtful-ai-agent"
+ },
+ {
+  "repo": "mmorri/wmaps",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "pyproject.toml": "LicenseRef-MITNC-1.0"
+  },
+  "classifiers": []
+ },
+ {
+  "repo": "mnhkahn/mi-clip",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "Cargo.toml": "file:LICENSE"
+  }
+ },
+ {
+  "repo": "monkey-wenjun/ClipVault-Swift",
+  "license_file": "LICENSE.md",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "muhammadyusuf-kurbonov/cash-debt-and-loans",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "mumu12641/cherry",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "mzbac/zimage.swift",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "nathanatgit/AreYouThere",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "nefr0/Amaze-Bot",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "nekoside-dev/Feather",
+  "license_file": "LICENSE.txt",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "newdee/magpie",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": null,
+   "Cargo.toml": null
+  },
+  "private": true,
+  "npm_name": "magpie"
+ },
+ {
+  "repo": "newdee/scoop-bucket",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "newdee/skill-shelf",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "Cargo.toml": "file:LICENSE"
+  }
+ },
+ {
+  "repo": "newdee/unifyterm",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "Cargo.toml": "file:LICENSE"
+  }
+ },
+ {
+  "repo": "newdee/ut-plugins",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "Cargo.toml": "file:LICENSE"
+  }
+ },
+ {
+  "repo": "newjordan/Cellwaves",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": "SEE LICENSE IN LICENSE"
+  },
+  "private": false,
+  "npm_name": "cellwave"
+ },
+ {
+  "repo": "newjordan/CrabCrust",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "Cargo.toml": "file:LICENSE"
+  }
+ },
+ {
+  "repo": "newjordan/angelX",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": "SEE LICENSE IN LICENSE"
+  },
+  "private": true,
+  "npm_name": "angelX"
+ },
+ {
+  "repo": "newjordan/memory-sovereignty-hackathon",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "Cargo.toml": "file:LICENSE"
+  }
+ },
+ {
+  "repo": "newjordan/museB70",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "nicola-palo/SpesaFissa",
+  "license_file": "LICENSE.md",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "nomoat/H3-omni",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "nomoat/nextjs-turso-dashboard",
+  "license_file": "LICENSE.md",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": null
+  },
+  "private": true,
+  "npm_name": null
+ },
+ {
+  "repo": "noneleon/QuantLab",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "Cargo.toml": null
+  }
+ },
+ {
+  "repo": "olmowang/Wandering-Around-Anqing",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": "SEE LICENSE IN LICENSE"
+  },
+  "private": true,
+  "npm_name": "wandering-around-anqing"
+ },
+ {
+  "repo": "oneness/OneLoop",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "Cargo.toml": "file:LICENSE"
+  }
+ },
+ {
+  "repo": "oneness/OneScribe",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "oneness/OneSearch",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "Cargo.toml": "file:LICENSE"
+  }
+ },
+ {
+  "repo": "oneryalcin/pyarallel",
+  "license_file": "LICENSE.md",
+  "is_mitnc": true,
+  "meta": {
+   "pyproject.toml": "LicenseRef-MITNC-1.0"
+  },
+  "classifiers": []
+ },
+ {
+  "repo": "opsonusdh/Termux-AI",
+  "license_file": "LICENSE.md",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "parchlinuxb/namban",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "pashippercode/README.MaDe",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "pasu/ExamplesforCesium",
+  "license_file": "LICENSE.md",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "petruhonk/blameless",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": "SEE LICENSE IN LICENSE"
+  },
+  "private": true,
+  "npm_name": "blameless"
+ },
+ {
+  "repo": "phg1024/aos",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "pigz2538/LinkMemo",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": null
+  },
+  "private": true,
+  "npm_name": "linkmemo"
+ },
+ {
+  "repo": "pkidwell22/Margot",
+  "license_file": "LICENSE.md",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "pkidwell22/QLora-Training",
+  "license_file": "LICENSE.md",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "pkidwell22/public_docs",
+  "license_file": "LICENSE.md",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "pkkshadow/Volt-Mod-2-Spot",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "power721/alist-tvbox",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "qwertyboy0325/echlub-public",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "Cargo.toml": "file:LICENSE"
+  }
+ },
+ {
+  "repo": "rainydesignstudio/rainy-markdown-editor",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": "SEE LICENSE IN LICENSE"
+  },
+  "private": true,
+  "npm_name": "rainy-markdown-editor"
+ },
+ {
+  "repo": "raravel/game_tool_in_c",
+  "license_file": "LICENSE.md",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "rayhanadev/effect-env",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": "SEE LICENSE IN LICENSE"
+  },
+  "private": false,
+  "npm_name": "@rayhanadev/env"
+ },
+ {
+  "repo": "rayhanadev/iroh-ts",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": "SEE LICENSE IN LICENSE",
+   "Cargo.toml": "file:LICENSE"
+  },
+  "private": false,
+  "npm_name": "@rayhanadev/iroh"
+ },
+ {
+  "repo": "reitowo/BilibiliUp",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "reitowo/LivestreamExtract",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "reitowo/js-debug-issue-1",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": "SEE LICENSE IN LICENSE"
+  },
+  "private": true,
+  "npm_name": "galdanmu"
+ },
+ {
+  "repo": "reitowo/k1ee",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "richard-zed/ElmZ",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "richard-zed/strfz",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "richelieu042/chimera",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "rickiey/de-docker-hub-walrus",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": "ISC"
+  },
+  "private": false,
+  "npm_name": "de_docker_hub_sdk_ts"
+ },
+ {
+  "repo": "rickiey/login-service",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "rickiey/msvc-rs",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "Cargo.toml": null
+  }
+ },
+ {
+  "repo": "rickiey/rswork",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "Cargo.toml": null
+  }
+ },
+ {
+  "repo": "rickiey/sector_penalty",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "ronakpjain/fil",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "ronakpjain/my-website",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "ronakpjain/roco",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "ronakpjain/ronfire",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "ronakpjain/ronq",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "runyuan-wang/glucose-revolution-skill",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "runyuan-wang/nutrition-assistants",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "scholarnavis/scholar_navis",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "pyproject.toml": null
+  },
+  "classifiers": []
+ },
+ {
+  "repo": "sergeych/unikrypto",
+  "license_file": "LICENSE.txt",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "studyzy/dsh-suggest-prompt",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": "SEE LICENSE IN LICENSE"
+  },
+  "private": false,
+  "npm_name": "@studyzy/dsh-suggest-prompt"
+ },
+ {
+  "repo": "swillunderscore/realtalk",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "tobecrazy/Aircraft",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "tohnee/inference-agent",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "united-pooh/MultiAgent-Pipeline-skills",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": "SEE LICENSE IN LICENSE"
+  },
+  "private": true,
+  "npm_name": "multi-agent-pipeline"
+ },
+ {
+  "repo": "vasatjos/bachelor-thesis",
+  "license_file": "LICENSE.md",
+  "is_mitnc": true,
+  "meta": {
+   "pyproject.toml": null
+  },
+  "classifiers": []
+ },
+ {
+  "repo": "vexpaer/BrainExporter",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "vexpaer/DeskCubby",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "vexpaer/charlie9-style",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "vexpaer/fuckclipchamp",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": null
+  },
+  "private": false,
+  "npm_name": "fuckclipchamp"
+ },
+ {
+  "repo": "vexpaer/my_blood_pressure_is_high",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "veysiadn/TMC2209_STM32",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "wirkung-research/formal-math",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "wirkung-research/grh",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "wirkung-research/grh-corollaries",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "wma17/xiaozhu-browser-r",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "x0c/seshctl",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "Cargo.toml": "file:LICENSE",
+   "pyproject.toml": "LicenseRef-MITNC-1.0"
+  },
+  "classifiers": []
+ },
+ {
+  "repo": "xcouturecc/gitblog",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "xiruizhang675-cloud/kiseki-terminal-macos",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "yelina123/Calender_The-Actual-decibel_level-of-your-headphones",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "yoruuuchan/claude-desktop-killswitch",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "yueyang-yin/housing-price-predict",
+  "license_file": "LICENSE.md",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "yunmyuki/wenwen-jiezhu-ni",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "yyh-001/DSH-X",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": "SEE LICENSE IN LICENSE"
+  },
+  "private": true,
+  "npm_name": "dsh-x"
+ },
+ {
+  "repo": "zhangxx2015/an-tiny-JSON-parser-and-serializers",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "zhangxx2015/an-tiny-arithmetic-operation-function-only-22-lines-of-codes",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "zhangxx2015/an-tiny-interpreter-only-233-lines-of-codes",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "zhubowen-bot/Guncat-Samphor",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": "SEE LICENSE IN LICENSE"
+  },
+  "private": true,
+  "npm_name": "large-model-stego"
+ },
+ {
+  "repo": "zhubowen-bot/Tianji-Arbiter",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {
+   "package.json": "SEE LICENSE IN LICENSE"
+  },
+  "private": true,
+  "npm_name": "guncat-oracle"
+ },
+ {
+  "repo": "zhubowen-bot/huawei-share-windows",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ },
+ {
+  "repo": "zichuanJI/MinerU-Paper-Reader",
+  "license_file": "LICENSE",
+  "is_mitnc": true,
+  "meta": {}
+ }
+]

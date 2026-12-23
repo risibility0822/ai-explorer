@@ -1,0 +1,20 @@
+fixture	a-mitnc-says-mit	license-checker	0	0	MIT
+fixture	a-mitnc-says-mit	license-checker-rseidelsohn	0	0	MIT
+fixture	b-mitnc-empty-field	license-checker	0	1	UNKNOWN
+fixture	b-mitnc-empty-field	license-checker-rseidelsohn	0	0	MIT*
+fixture	c-mitnc-by-the-book	license-checker	0	1	UNKNOWN
+fixture	c-mitnc-by-the-book	license-checker-rseidelsohn	1	1	Custom: LICENSE
+fixture	d-mitnc-no-spdx-line	license-checker	0	1	UNKNOWN
+fixture	d-mitnc-no-spdx-line	license-checker-rseidelsohn	0	0	MIT*
+fixture	e-mitnc-no-title	license-checker	0	1	UNKNOWN
+fixture	e-mitnc-no-title	license-checker-rseidelsohn	0	0	MIT*
+fixture	f-real-mit	license-checker	0	0	MIT
+fixture	f-real-mit	license-checker-rseidelsohn	0	0	MIT
+fixture	g-json-license	license-checker	0	1	UNKNOWN
+fixture	g-json-license	license-checker-rseidelsohn	0	0	MIT*
+fixture	h-real-mit-no-field	license-checker	0	1	UNKNOWN
+fixture	h-real-mit-no-field	license-checker-rseidelsohn	0	0	MIT*
+fixture	i-gpl-control	license-checker	1	1	GPL-3.0-only
+fixture	i-gpl-control	license-checker-rseidelsohn	1	1	GPL-3.0-only
+fixture	j-mitnc-spdx-field	license-checker	0	0	LicenseRef-MITNC-1.0
+fixture	j-mitnc-spdx-field	license-checker-rseidelsohn	0	0	LicenseRef-MITNC-1.0

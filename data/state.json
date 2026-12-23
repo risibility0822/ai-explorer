@@ -1,20 +1,21 @@
 {
- "episodeCount": 7,
+ "episodeCount": 8,
  "domainCounts": {
   "模型": 2,
   "寫程式的 AI": 1,
   "語音・影像・影片": 1,
   "評測與安全": 1,
   "Agent 與框架": 1,
-  "推論與基礎設施": 1
+  "推論與基礎設施": 1,
+  "AI 新聞與政策": 1
  },
  "recentDomains": [
-  "寫程式的 AI",
   "語音・影像・影片",
   "評測與安全",
   "Agent 與框架",
   "推論與基礎設施",
-  "模型"
+  "模型",
+  "AI 新聞與政策"
  ],
  "covered": [
   "https://github.com/run-llama/liteparse",
@@ -23,7 +24,8 @@
   "https://github.com/ThreatDefence/agentic-attack-detections",
   "https://github.com/HKUDS/Game-Anything",
   "https://github.com/opensetlabs/openset-llm",
-  "https://github.com/MonliH/commontraces"
+  "https://github.com/MonliH/commontraces",
+  "https://github.com/the-shop/mitnc"
  ],
  "pool": [
   {
@@ -97,11 +99,23 @@
    "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
    "domain": "評測與安全",
    "why": "2026-12-21 的資安研究（HN 275 分）；可做 agent skill 安裝前的檢查器，等評測與安全不在冷卻期再做"
+  },
+  {
+   "name": "Claude structured outputs：永遠不符的 schema",
+   "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches",
+   "domain": "AI 產品",
+   "why": "2026-12-22 上 HN 的官方文件：Claude 5.5 之後的模型，結構化輸出可能永遠不符 schema；可做 schema 檢查器"
+  },
+  {
+   "name": "Bndrwe/bob",
+   "url": "https://github.com/Bndrwe/bob",
+   "domain": "Agent 與框架",
+   "why": "2026-12-18 的 3D 建模與算圖引擎（MIT，單檔 1.16 MB），給 AI agent 用；等領域冷卻期過"
   }
  ],
  "wishes": [],
  "feedback": {},
- "lastRunAt": "2026-12-22T10:43:55+08:00",
- "nextHint": "下一集換到 AI 產品或新聞：挑一個本週發布、不用登入就能試的新工具，看它實際能幫誰省下什麼。",
+ "lastRunAt": "2026-12-23T09:24:59+08:00",
+ "nextHint": "下一集找一個不用登入就能試的 AI 產品或模型，實際量它替人省下多少時間。",
  "starNotes": []
 }

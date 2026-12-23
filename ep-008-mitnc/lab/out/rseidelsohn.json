@@ -1,0 +1,57 @@
+{
+    "a-mitnc-says-mit@1.0.0": {
+        "licenses": "MIT",
+        "path": "/work/fx/app/node_modules/a-mitnc-says-mit",
+        "licenseFile": "/work/fx/app/node_modules/a-mitnc-says-mit/LICENSE"
+    },
+    "app@1.0.0": {
+        "licenses": "ISC",
+        "path": "/work/fx/app"
+    },
+    "b-mitnc-empty-field@1.0.0": {
+        "licenses": "MIT*",
+        "path": "/work/fx/app/node_modules/b-mitnc-empty-field",
+        "licenseFile": "/work/fx/app/node_modules/b-mitnc-empty-field/LICENSE"
+    },
+    "c-mitnc-by-the-book@1.0.0": {
+        "licenses": "Custom: LICENSE",
+        "path": "/work/fx/app/node_modules/c-mitnc-by-the-book",
+        "licenseFile": "/work/fx/app/node_modules/c-mitnc-by-the-book/LICENSE"
+    },
+    "d-mitnc-no-spdx-line@1.0.0": {
+        "licenses": "MIT*",
+        "path": "/work/fx/app/node_modules/d-mitnc-no-spdx-line",
+        "licenseFile": "/work/fx/app/node_modules/d-mitnc-no-spdx-line/LICENSE"
+    },
+    "e-mitnc-no-title@1.0.0": {
+        "licenses": "MIT*",
+        "path": "/work/fx/app/node_modules/e-mitnc-no-title",
+        "licenseFile": "/work/fx/app/node_modules/e-mitnc-no-title/LICENSE"
+    },
+    "f-real-mit@1.0.0": {
+        "licenses": "MIT",
+        "path": "/work/fx/app/node_modules/f-real-mit",
+        "licenseFile": "/work/fx/app/node_modules/f-real-mit/LICENSE"
+    },
+    "g-json-license@1.0.0": {
+        "licenses": "MIT*",
+        "path": "/work/fx/app/node_modules/g-json-license",
+        "licenseFile": "/work/fx/app/node_modules/g-json-license/LICENSE"
+    },
+    "h-real-mit-no-field@1.0.0": {
+        "licenses": "MIT*",
+        "path": "/work/fx/app/node_modules/h-real-mit-no-field",
+        "licenseFile": "/work/fx/app/node_modules/h-real-mit-no-field/LICENSE"
+    },
+    "i-gpl-control@1.0.0": {
+        "licenses": "GPL-3.0-only",
+        "path": "/work/fx/app/node_modules/i-gpl-control",
+        "licenseFile": "/work/fx/app/node_modules/i-gpl-control/LICENSE"
+    },
+    "j-mitnc-spdx-field@1.0.0": {
+        "licenses": "LicenseRef-MITNC-1.0",
+        "path": "/work/fx/app/node_modules/j-mitnc-spdx-field",
+        "licenseFile": "/work/fx/app/node_modules/j-mitnc-spdx-field/LICENSE"
+    }
+}
+

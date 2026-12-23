@@ -1,0 +1,489 @@
+[
+ {
+  "repo": "537Lab/askthis",
+  "name": "askthis",
+  "private": false,
+  "on_npm": false,
+  "err": "HTTP Error 404: Not Found"
+ },
+ {
+  "repo": "AEmbers/dsh-sophia-entities",
+  "name": "dsh-sophia-entities",
+  "private": false,
+  "on_npm": false,
+  "err": "HTTP Error 404: Not Found"
+ },
+ {
+  "repo": "ArmantG/seesharp-theme",
+  "name": "seesharp-theme",
+  "private": false,
+  "on_npm": false,
+  "err": "HTTP Error 404: Not Found"
+ },
+ {
+  "repo": "ChengzhuUwU/antigravity-session-preview",
+  "name": "antigravity-session-preview",
+  "private": true
+ },
+ {
+  "repo": "CodexOperator/Simple-Spiking-Net-Demo",
+  "name": "snn-visualizer:-snntorch-playground",
+  "private": true
+ },
+ {
+  "repo": "CodexOperator/autoresearch-tree",
+  "name": "autoresearch-tree",
+  "private": false,
+  "on_npm": false,
+  "err": "HTTP Error 404: Not Found"
+ },
+ {
+  "repo": "DavidEasden/pi-undo",
+  "name": "@davideasden/pi-undo",
+  "private": false,
+  "on_npm": true,
+  "same_repo": true,
+  "latest": "0.10.4",
+  "published": "2026-12-22",
+  "npm_license": "SEE LICENSE IN LICENSE"
+ },
+ {
+  "repo": "DotWang/DotWang.github.io",
+  "name": "dumbarton",
+  "private": false,
+  "on_npm": false,
+  "err": "HTTP Error 404: Not Found"
+ },
+ {
+  "repo": "HeiGeAi/heige-codex-skin-studio",
+  "name": "heige-codex-skin-studio",
+  "private": true
+ },
+ {
+  "repo": "KroMiose/claude-code-nexus",
+  "name": "claude-code-nexus",
+  "private": true
+ },
+ {
+  "repo": "Namelessying/ying_home_page",
+  "name": "ying-home-page",
+  "private": true
+ },
+ {
+  "repo": "NanmiCoder/open-image-prompts",
+  "name": "open-image-prompts",
+  "private": true
+ },
+ {
+  "repo": "Neal-Liu-Ziyi/ChemMind",
+  "name": "auto-r-research-workbench",
+  "private": true
+ },
+ {
+  "repo": "NekroAI/nekro-endpoint",
+  "name": "nekro-endpoint",
+  "private": true
+ },
+ {
+  "repo": "NekroAI/one-tracker",
+  "name": "one-tracker",
+  "private": true
+ },
+ {
+  "repo": "SOrangeCC/CortexClip",
+  "name": "cortexclip",
+  "private": true
+ },
+ {
+  "repo": "SOrangeCC/Orange-VTuberWebsite",
+  "name": "orange-vtuber-website",
+  "private": true
+ },
+ {
+  "repo": "SOrangeCC/kazami-roku-site",
+  "name": "kazami-roku-site",
+  "private": true
+ },
+ {
+  "repo": "Seameee/vps_calc",
+  "name": "vps-calc",
+  "private": true
+ },
+ {
+  "repo": "ShirasawaYui/workbuddy-token-dashboard",
+  "name": "workbuddy-token-dashboard",
+  "private": true
+ },
+ {
+  "repo": "Sonica-B/AutoGit",
+  "name": "auto-git-copilot",
+  "private": false,
+  "on_npm": false,
+  "err": "HTTP Error 404: Not Found"
+ },
+ {
+  "repo": "Suethekitten/Rimefox",
+  "name": "rimefox-extension",
+  "private": true
+ },
+ {
+  "repo": "TzeHimSung/jr-eki-h5",
+  "name": "jr-eki-h5",
+  "private": true
+ },
+ {
+  "repo": "YuChenLiao/dsh-comfyui-workbench",
+  "name": "dsh-comfyui-workbench",
+  "private": false,
+  "on_npm": true,
+  "same_repo": false,
+  "latest": "0.8.1",
+  "published": "2026-11-13",
+  "npm_license": "MIT"
+ },
+ {
+  "repo": "anylyralabs/LogShare-Web-UI",
+  "name": "LogShare.CN",
+  "private": true
+ },
+ {
+  "repo": "caimoumoude/mcp-inspector-desktop",
+  "name": "mcp-inspector-desktop",
+  "private": false,
+  "on_npm": true,
+  "same_repo": false,
+  "latest": "1.1.0",
+  "published": "2026-08-14",
+  "npm_license": "MIT"
+ },
+ {
+  "repo": "charlesAcmen/Project4-WebGPU-Forward-Plus-and-Clustered-Deferred",
+  "name": "cis5650-project4-webgpu-forward-plus-and-clustered-deferred",
+  "private": true
+ },
+ {
+  "repo": "coderchatwang/CoderChat",
+  "name": "code-oss-dev",
+  "private": true
+ },
+ {
+  "repo": "craig9re5/BiliOshi",
+  "name": "bilioshi",
+  "private": true
+ },
+ {
+  "repo": "deltartificial/pudgypenguins-mass-airdrop-checker-ts",
+  "name": "pudgypenguins-mass-airdrop-checker",
+  "private": false,
+  "on_npm": false,
+  "err": "HTTP Error 404: Not Found"
+ },
+ {
+  "repo": "douglarek/dsh-widget-guidelines",
+  "name": "dsh-widget-guidelines",
+  "private": true
+ },
+ {
+  "repo": "eaonlabs/eaon-desktop",
+  "name": "eaon-desktop",
+  "private": false,
+  "on_npm": false,
+  "err": "HTTP Error 404: Not Found"
+ },
+ {
+  "repo": "eddie772tw/FH6-HorizonTuner",
+  "name": "fh6-horizontuner-workspace",
+  "private": true
+ },
+ {
+  "repo": "erogol/erogol.github.io",
+  "name": null,
+  "private": false
+ },
+ {
+  "repo": "fanghua-ai/zcode-vscode",
+  "name": "zcode-desktop-chat",
+  "private": false,
+  "on_npm": false,
+  "err": "HTTP Error 404: Not Found"
+ },
+ {
+  "repo": "fatihaziz/dotenv-slack",
+  "name": "dotenv-slack",
+  "private": true
+ },
+ {
+  "repo": "fayaz07/commit45",
+  "name": "commit45",
+  "private": true
+ },
+ {
+  "repo": "flynnluo/Colab-Agy-MCP",
+  "name": "colab-agy-mcp",
+  "private": true
+ },
+ {
+  "repo": "fxzer/electron-dark-light-joint",
+  "name": "dark-light-joint",
+  "private": false,
+  "on_npm": false,
+  "err": "HTTP Error 404: Not Found"
+ },
+ {
+  "repo": "fxzer/fxr-cli",
+  "name": "fxr-cli",
+  "private": false,
+  "on_npm": true,
+  "same_repo": true,
+  "latest": "1.0.4",
+  "published": "2023-10-30",
+  "npm_license": "ISC"
+ },
+ {
+  "repo": "fxzer/shadcnui-react-startar",
+  "name": "v-s",
+  "private": true
+ },
+ {
+  "repo": "fxzer/webcontainers-vue-demo",
+  "name": "webcontainers-express-app",
+  "private": true
+ },
+ {
+  "repo": "fxzer/x-admin",
+  "name": "x-admin",
+  "private": true
+ },
+ {
+  "repo": "gabimoncha/rnr-forms",
+  "name": "@rnr-forms/monorepo",
+  "private": true
+ },
+ {
+  "repo": "gabimoncha/rnr-registry-template",
+  "name": "@rnr/monorepo",
+  "private": true
+ },
+ {
+  "repo": "giftedunicorn/dmooji",
+  "name": "dmooji",
+  "private": true
+ },
+ {
+  "repo": "gregor-tokarev/cubicdone",
+  "name": "personal_todo",
+  "private": true
+ },
+ {
+  "repo": "gregor-tokarev/personal_site",
+  "name": "personal_site",
+  "private": false,
+  "on_npm": false,
+  "err": "'dist-tags'"
+ },
+ {
+  "repo": "hamishfromatech/open-task",
+  "name": "taskflow-psa",
+  "private": false,
+  "on_npm": false,
+  "err": "HTTP Error 404: Not Found"
+ },
+ {
+  "repo": "iBobby-DSH-Plugins/dsh-fork-after-compaction",
+  "name": "@local/dsh-fork-after-compaction",
+  "private": true
+ },
+ {
+  "repo": "iBobby-DSH-Plugins/dsh-mode-mod",
+  "name": "@local/dsh-mode-mod",
+  "private": true
+ },
+ {
+  "repo": "iBobbyTS/external-subagent",
+  "name": "external-subagent",
+  "private": false,
+  "on_npm": true,
+  "same_repo": true,
+  "latest": "0.6.11",
+  "published": "2026-11-24",
+  "npm_license": "MIT"
+ },
+ {
+  "repo": "iBobbyTS/svelte-ui-utils",
+  "name": "@ibobbyts/svelte-ui-utils",
+  "private": false,
+  "on_npm": true,
+  "same_repo": true,
+  "latest": "0.5.23",
+  "published": "2026-12-17",
+  "npm_license": "MIT"
+ },
+ {
+  "repo": "ibehnam/x-chat-export",
+  "name": "x-chat-exporter",
+  "private": true
+ },
+ {
+  "repo": "jkesh/RealIDE",
+  "name": "realide",
+  "private": true
+ },
+ {
+  "repo": "jza10086/AstraeonMusicStudio",
+  "name": "astraeon-music-studio",
+  "private": true
+ },
+ {
+  "repo": "lemonhall/anim-sprite-editor",
+  "name": "anim-sprite-editor",
+  "private": true
+ },
+ {
+  "repo": "lemonhall/dsh-calendar-dock",
+  "name": "dsh-calendar-dock",
+  "private": false,
+  "on_npm": true,
+  "same_repo": true,
+  "latest": "0.1.0",
+  "published": "2026-10-03",
+  "npm_license": "MIT"
+ },
+ {
+  "repo": "lemonhall/dsh-media-dock",
+  "name": "dsh-media-dock",
+  "private": false,
+  "on_npm": true,
+  "same_repo": true,
+  "latest": "0.1.1",
+  "published": "2026-10-08",
+  "npm_license": "MIT"
+ },
+ {
+  "repo": "lidongJMX/lottery-v3",
+  "name": "lottery-v3",
+  "private": true
+ },
+ {
+  "repo": "meakbiyik/vscode-r-test-adapter",
+  "name": "vscode-r-test-adapter",
+  "private": false,
+  "on_npm": false,
+  "err": "HTTP Error 404: Not Found"
+ },
+ {
+  "repo": "mmorri/thoughtful-ai-agent",
+  "name": "thoughtful-ai-agent",
+  "private": true
+ },
+ {
+  "repo": "newdee/magpie",
+  "name": "magpie",
+  "private": true
+ },
+ {
+  "repo": "newjordan/Cellwaves",
+  "name": "cellwave",
+  "private": false,
+  "on_npm": false,
+  "err": "HTTP Error 404: Not Found"
+ },
+ {
+  "repo": "newjordan/angelX",
+  "name": "angelX",
+  "private": true
+ },
+ {
+  "repo": "nomoat/nextjs-turso-dashboard",
+  "name": null,
+  "private": true
+ },
+ {
+  "repo": "olmowang/Wandering-Around-Anqing",
+  "name": "wandering-around-anqing",
+  "private": true
+ },
+ {
+  "repo": "petruhonk/blameless",
+  "name": "blameless",
+  "private": true
+ },
+ {
+  "repo": "pigz2538/LinkMemo",
+  "name": "linkmemo",
+  "private": true
+ },
+ {
+  "repo": "rainydesignstudio/rainy-markdown-editor",
+  "name": "rainy-markdown-editor",
+  "private": true
+ },
+ {
+  "repo": "rayhanadev/effect-env",
+  "name": "@rayhanadev/env",
+  "private": false,
+  "on_npm": true,
+  "same_repo": true,
+  "latest": "1.0.0",
+  "published": "2025-12-05",
+  "npm_license": "MIT"
+ },
+ {
+  "repo": "rayhanadev/iroh-ts",
+  "name": "@rayhanadev/iroh",
+  "private": false,
+  "on_npm": true,
+  "same_repo": false,
+  "latest": "0.1.1",
+  "published": "2025-11-29",
+  "npm_license": "MIT"
+ },
+ {
+  "repo": "reitowo/js-debug-issue-1",
+  "name": "galdanmu",
+  "private": true
+ },
+ {
+  "repo": "rickiey/de-docker-hub-walrus",
+  "name": "de_docker_hub_sdk_ts",
+  "private": false,
+  "on_npm": false,
+  "err": "HTTP Error 404: Not Found"
+ },
+ {
+  "repo": "studyzy/dsh-suggest-prompt",
+  "name": "@studyzy/dsh-suggest-prompt",
+  "private": false,
+  "on_npm": true,
+  "same_repo": true,
+  "latest": "1.4.0",
+  "published": "2026-12-14",
+  "npm_license": "MIT"
+ },
+ {
+  "repo": "united-pooh/MultiAgent-Pipeline-skills",
+  "name": "multi-agent-pipeline",
+  "private": true
+ },
+ {
+  "repo": "vexpaer/fuckclipchamp",
+  "name": "fuckclipchamp",
+  "private": false,
+  "on_npm": false,
+  "err": "HTTP Error 404: Not Found"
+ },
+ {
+  "repo": "yyh-001/DSH-X",
+  "name": "dsh-x",
+  "private": true
+ },
+ {
+  "repo": "zhubowen-bot/Guncat-Samphor",
+  "name": "large-model-stego",
+  "private": true
+ },
+ {
+  "repo": "zhubowen-bot/Tianji-Arbiter",
+  "name": "guncat-oracle",
+  "private": true
+ }
+]

@@ -1,0 +1,487 @@
+{
+    "app@1.0.0": {
+        "licenses": "ISC",
+        "path": "/work/real"
+    },
+    "p000@1.0.0": {
+        "licenses": "Custom: LICENSE",
+        "repository": "https://github.com/537Lab/askthis",
+        "path": "/work/real/node_modules/p000",
+        "licenseFile": "/work/real/node_modules/p000/LICENSE"
+    },
+    "p001@1.0.0": {
+        "licenses": "Custom: LICENSE",
+        "repository": "https://github.com/AEmbers/dsh-sophia-entities",
+        "path": "/work/real/node_modules/p001",
+        "licenseFile": "/work/real/node_modules/p001/LICENSE"
+    },
+    "p002@1.0.0": {
+        "licenses": "MIT*",
+        "repository": "https://github.com/ArmantG/seesharp-theme",
+        "path": "/work/real/node_modules/p002",
+        "licenseFile": "/work/real/node_modules/p002/LICENSE.md"
+    },
+    "p003@1.0.0": {
+        "licenses": "Custom: LICENSE",
+        "repository": "https://github.com/ChengzhuUwU/antigravity-session-preview",
+        "path": "/work/real/node_modules/p003",
+        "licenseFile": "/work/real/node_modules/p003/LICENSE"
+    },
+    "p004@1.0.0": {
+        "licenses": "MIT*",
+        "repository": "https://github.com/CodexOperator/Simple-Spiking-Net-Demo",
+        "path": "/work/real/node_modules/p004",
+        "licenseFile": "/work/real/node_modules/p004/LICENSE"
+    },
+    "p005@1.0.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/CodexOperator/autoresearch-tree",
+        "path": "/work/real/node_modules/p005",
+        "licenseFile": "/work/real/node_modules/p005/LICENSE"
+    },
+    "p006@1.0.0": {
+        "licenses": "Custom: LICENSE",
+        "repository": "https://github.com/DavidEasden/pi-undo",
+        "path": "/work/real/node_modules/p006",
+        "licenseFile": "/work/real/node_modules/p006/LICENSE"
+    },
+    "p007@1.0.0": {
+        "licenses": "Custom: LICENSE",
+        "repository": "https://github.com/DotWang/DotWang.github.io",
+        "path": "/work/real/node_modules/p007",
+        "licenseFile": "/work/real/node_modules/p007/LICENSE"
+    },
+    "p008@1.0.0": {
+        "licenses": "MIT*",
+        "repository": "https://github.com/HeiGeAi/heige-codex-skin-studio",
+        "path": "/work/real/node_modules/p008",
+        "licenseFile": "/work/real/node_modules/p008/LICENSE"
+    },
+    "p009@1.0.0": {
+        "licenses": "Custom: LICENSE",
+        "repository": "https://github.com/KroMiose/claude-code-nexus",
+        "path": "/work/real/node_modules/p009",
+        "licenseFile": "/work/real/node_modules/p009/LICENSE"
+    },
+    "p010@1.0.0": {
+        "licenses": "Custom: LICENSE",
+        "repository": "https://github.com/Namelessying/ying_home_page",
+        "path": "/work/real/node_modules/p010",
+        "licenseFile": "/work/real/node_modules/p010/LICENSE"
+    },
+    "p011@1.0.0": {
+        "licenses": "Custom: LICENSE",
+        "repository": "https://github.com/NanmiCoder/open-image-prompts",
+        "path": "/work/real/node_modules/p011",
+        "licenseFile": "/work/real/node_modules/p011/LICENSE"
+    },
+    "p012@1.0.0": {
+        "licenses": "Custom: LICENSE",
+        "repository": "https://github.com/Neal-Liu-Ziyi/ChemMind",
+        "path": "/work/real/node_modules/p012",
+        "licenseFile": "/work/real/node_modules/p012/LICENSE"
+    },
+    "p013@1.0.0": {
+        "licenses": "Custom: LICENSE",
+        "repository": "https://github.com/NekroAI/nekro-endpoint",
+        "path": "/work/real/node_modules/p013",
+        "licenseFile": "/work/real/node_modules/p013/LICENSE"
+    },
+    "p014@1.0.0": {
+        "licenses": "Custom: LICENSE",
+        "repository": "https://github.com/NekroAI/one-tracker",
+        "path": "/work/real/node_modules/p014",
+        "licenseFile": "/work/real/node_modules/p014/LICENSE"
+    },
+    "p015@1.0.0": {
+        "licenses": "MIT*",
+        "repository": "https://github.com/SOrangeCC/CortexClip",
+        "path": "/work/real/node_modules/p015",
+        "licenseFile": "/work/real/node_modules/p015/LICENSE"
+    },
+    "p016@1.0.0": {
+        "licenses": "MIT*",
+        "repository": "https://github.com/SOrangeCC/Orange-VTuberWebsite",
+        "path": "/work/real/node_modules/p016",
+        "licenseFile": "/work/real/node_modules/p016/LICENSE"
+    },
+    "p017@1.0.0": {
+        "licenses": "MIT*",
+        "repository": "https://github.com/SOrangeCC/kazami-roku-site",
+        "path": "/work/real/node_modules/p017",
+        "licenseFile": "/work/real/node_modules/p017/LICENSE"
+    },
+    "p018@1.0.0": {
+        "licenses": "Custom: LICENSE",
+        "repository": "https://github.com/Seameee/vps_calc",
+        "path": "/work/real/node_modules/p018",
+        "licenseFile": "/work/real/node_modules/p018/LICENSE"
+    },
+    "p019@1.0.0": {
+        "licenses": "Custom: LICENSE",
+        "repository": "https://github.com/ShirasawaYui/workbuddy-token-dashboard",
+        "path": "/work/real/node_modules/p019",
+        "licenseFile": "/work/real/node_modules/p019/LICENSE"
+    },
+    "p020@1.0.0": {
+        "licenses": "Apache-2.0",
+        "repository": "https://github.com/Sonica-B/AutoGit",
+        "path": "/work/real/node_modules/p020",
+        "licenseFile": "/work/real/node_modules/p020/LICENSE"
+    },
+    "p021@1.0.0": {
+        "licenses": "Custom: LICENSE",
+        "repository": "https://github.com/Suethekitten/Rimefox",
+        "path": "/work/real/node_modules/p021",
+        "licenseFile": "/work/real/node_modules/p021/LICENSE"
+    },
+    "p022@1.0.0": {
+        "licenses": "Custom: LICENSE",
+        "repository": "https://github.com/TzeHimSung/jr-eki-h5",
+        "path": "/work/real/node_modules/p022",
+        "licenseFile": "/work/real/node_modules/p022/LICENSE"
+    },
+    "p023@1.0.0": {
+        "licenses": "Custom: LICENSE",
+        "repository": "https://github.com/YuChenLiao/dsh-comfyui-workbench",
+        "path": "/work/real/node_modules/p023",
+        "licenseFile": "/work/real/node_modules/p023/LICENSE"
+    },
+    "p024@1.0.0": {
+        "licenses": "Custom: LICENSE",
+        "repository": "https://github.com/anylyralabs/LogShare-Web-UI",
+        "path": "/work/real/node_modules/p024",
+        "licenseFile": "/work/real/node_modules/p024/LICENSE"
+    },
+    "p025@1.0.0": {
+        "licenses": "Custom: LICENSE",
+        "repository": "https://github.com/caimoumoude/mcp-inspector-desktop",
+        "path": "/work/real/node_modules/p025",
+        "licenseFile": "/work/real/node_modules/p025/LICENSE"
+    },
+    "p026@1.0.0": {
+        "licenses": "MIT*",
+        "repository": "https://github.com/charlesAcmen/Project4-WebGPU-Forward-Plus-and-Clustered-Deferred",
+        "path": "/work/real/node_modules/p026",
+        "licenseFile": "/work/real/node_modules/p026/LICENSE"
+    },
+    "p027@1.0.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/coderchatwang/CoderChat",
+        "path": "/work/real/node_modules/p027",
+        "licenseFile": "/work/real/node_modules/p027/LICENSE.txt"
+    },
+    "p028@1.0.0": {
+        "licenses": "Custom: LICENSE",
+        "repository": "https://github.com/craig9re5/BiliOshi",
+        "path": "/work/real/node_modules/p028",
+        "licenseFile": "/work/real/node_modules/p028/LICENSE"
+    },
+    "p029@1.0.0": {
+        "licenses": "MIT*",
+        "repository": "https://github.com/deltartificial/pudgypenguins-mass-airdrop-checker-ts",
+        "path": "/work/real/node_modules/p029",
+        "licenseFile": "/work/real/node_modules/p029/LICENSE"
+    },
+    "p030@1.0.0": {
+        "licenses": "Custom: LICENSE",
+        "repository": "https://github.com/douglarek/dsh-widget-guidelines",
+        "path": "/work/real/node_modules/p030",
+        "licenseFile": "/work/real/node_modules/p030/LICENSE"
+    },
+    "p031@1.0.0": {
+        "licenses": "Custom: LICENSE.md",
+        "repository": "https://github.com/eaonlabs/eaon-desktop",
+        "path": "/work/real/node_modules/p031",
+        "licenseFile": "/work/real/node_modules/p031/LICENSE.md"
+    },
+    "p032@1.0.0": {
+        "licenses": "Custom: LICENSE",
+        "repository": "https://github.com/eddie772tw/FH6-HorizonTuner",
+        "path": "/work/real/node_modules/p032",
+        "licenseFile": "/work/real/node_modules/p032/LICENSE"
+    },
+    "p033@1.0.0": {
+        "licenses": "MIT*",
+        "repository": "https://github.com/erogol/erogol.github.io",
+        "path": "/work/real/node_modules/p033",
+        "licenseFile": "/work/real/node_modules/p033/LICENSE.md"
+    },
+    "p034@1.0.0": {
+        "licenses": "Custom: LICENSE",
+        "repository": "https://github.com/fanghua-ai/zcode-vscode",
+        "path": "/work/real/node_modules/p034",
+        "licenseFile": "/work/real/node_modules/p034/LICENSE"
+    },
+    "p035@1.0.0": {
+        "licenses": "Custom: LICENSE.md",
+        "repository": "https://github.com/fatihaziz/dotenv-slack",
+        "path": "/work/real/node_modules/p035",
+        "licenseFile": "/work/real/node_modules/p035/LICENSE.md"
+    },
+    "p036@1.0.0": {
+        "licenses": "MIT*",
+        "repository": "https://github.com/fayaz07/commit45",
+        "path": "/work/real/node_modules/p036",
+        "licenseFile": "/work/real/node_modules/p036/LICENSE"
+    },
+    "p037@1.0.0": {
+        "licenses": "Custom: LICENSE",
+        "repository": "https://github.com/flynnluo/Colab-Agy-MCP",
+        "path": "/work/real/node_modules/p037",
+        "licenseFile": "/work/real/node_modules/p037/LICENSE"
+    },
+    "p038@1.0.0": {
+        "licenses": "MIT*",
+        "repository": "https://github.com/fxzer/electron-dark-light-joint",
+        "path": "/work/real/node_modules/p038",
+        "licenseFile": "/work/real/node_modules/p038/LICENSE"
+    },
+    "p039@1.0.0": {
+        "licenses": "ISC",
+        "repository": "https://github.com/fxzer/fxr-cli",
+        "path": "/work/real/node_modules/p039",
+        "licenseFile": "/work/real/node_modules/p039/LICENSE"
+    },
+    "p040@1.0.0": {
+        "licenses": "MIT*",
+        "repository": "https://github.com/fxzer/shadcnui-react-startar",
+        "path": "/work/real/node_modules/p040",
+        "licenseFile": "/work/real/node_modules/p040/LICENSE"
+    },
+    "p041@1.0.0": {
+        "licenses": "MIT*",
+        "repository": "https://github.com/fxzer/webcontainers-vue-demo",
+        "path": "/work/real/node_modules/p041",
+        "licenseFile": "/work/real/node_modules/p041/LICENSE"
+    },
+    "p042@1.0.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/fxzer/x-admin",
+        "path": "/work/real/node_modules/p042",
+        "licenseFile": "/work/real/node_modules/p042/LICENSE"
+    },
+    "p043@1.0.0": {
+        "licenses": "MIT*",
+        "repository": "https://github.com/gabimoncha/rnr-forms",
+        "path": "/work/real/node_modules/p043",
+        "licenseFile": "/work/real/node_modules/p043/LICENSE"
+    },
+    "p044@1.0.0": {
+        "licenses": "MIT*",
+        "repository": "https://github.com/gabimoncha/rnr-registry-template",
+        "path": "/work/real/node_modules/p044",
+        "licenseFile": "/work/real/node_modules/p044/LICENSE"
+    },
+    "p045@1.0.0": {
+        "licenses": "Custom: LICENSE",
+        "repository": "https://github.com/giftedunicorn/dmooji",
+        "path": "/work/real/node_modules/p045",
+        "licenseFile": "/work/real/node_modules/p045/LICENSE"
+    },
+    "p046@1.0.0": {
+        "licenses": "MIT*",
+        "repository": "https://github.com/gregor-tokarev/cubicdone",
+        "path": "/work/real/node_modules/p046",
+        "licenseFile": "/work/real/node_modules/p046/LICENSE"
+    },
+    "p047@1.0.0": {
+        "licenses": "Custom: LICENSE",
+        "repository": "https://github.com/gregor-tokarev/personal_site",
+        "path": "/work/real/node_modules/p047",
+        "licenseFile": "/work/real/node_modules/p047/LICENSE"
+    },
+    "p048@1.0.0": {
+        "licenses": "Custom: LICENSE",
+        "repository": "https://github.com/hamishfromatech/open-task",
+        "path": "/work/real/node_modules/p048",
+        "licenseFile": "/work/real/node_modules/p048/LICENSE"
+    },
+    "p049@1.0.0": {
+        "licenses": "Custom: LICENSE",
+        "repository": "https://github.com/iBobby-DSH-Plugins/dsh-fork-after-compaction",
+        "path": "/work/real/node_modules/p049",
+        "licenseFile": "/work/real/node_modules/p049/LICENSE"
+    },
+    "p050@1.0.0": {
+        "licenses": "Custom: LICENSE",
+        "repository": "https://github.com/iBobby-DSH-Plugins/dsh-mode-mod",
+        "path": "/work/real/node_modules/p050",
+        "licenseFile": "/work/real/node_modules/p050/LICENSE"
+    },
+    "p051@1.0.0": {
+        "licenses": "Custom: LICENSE",
+        "repository": "https://github.com/iBobbyTS/external-subagent",
+        "path": "/work/real/node_modules/p051",
+        "licenseFile": "/work/real/node_modules/p051/LICENSE"
+    },
+    "p052@1.0.0": {
+        "licenses": "Custom: LICENSE",
+        "repository": "https://github.com/iBobbyTS/svelte-ui-utils",
+        "path": "/work/real/node_modules/p052",
+        "licenseFile": "/work/real/node_modules/p052/LICENSE"
+    },
+    "p053@1.0.0": {
+        "licenses": "Custom: LICENSE",
+        "repository": "https://github.com/ibehnam/x-chat-export",
+        "path": "/work/real/node_modules/p053",
+        "licenseFile": "/work/real/node_modules/p053/LICENSE"
+    },
+    "p054@1.0.0": {
+        "licenses": "Custom: LICENSE",
+        "repository": "https://github.com/jkesh/RealIDE",
+        "path": "/work/real/node_modules/p054",
+        "licenseFile": "/work/real/node_modules/p054/LICENSE"
+    },
+    "p055@1.0.0": {
+        "licenses": "Custom: LICENSE",
+        "repository": "https://github.com/jza10086/AstraeonMusicStudio",
+        "path": "/work/real/node_modules/p055",
+        "licenseFile": "/work/real/node_modules/p055/LICENSE"
+    },
+    "p056@1.0.0": {
+        "licenses": "Custom: LICENSE",
+        "repository": "https://github.com/lemonhall/anim-sprite-editor",
+        "path": "/work/real/node_modules/p056",
+        "licenseFile": "/work/real/node_modules/p056/LICENSE"
+    },
+    "p057@1.0.0": {
+        "licenses": "Custom: LICENSE",
+        "repository": "https://github.com/lemonhall/dsh-calendar-dock",
+        "path": "/work/real/node_modules/p057",
+        "licenseFile": "/work/real/node_modules/p057/LICENSE"
+    },
+    "p058@1.0.0": {
+        "licenses": "Custom: LICENSE",
+        "repository": "https://github.com/lemonhall/dsh-media-dock",
+        "path": "/work/real/node_modules/p058",
+        "licenseFile": "/work/real/node_modules/p058/LICENSE"
+    },
+    "p059@1.0.0": {
+        "licenses": "LicenseRef-MITNC-1.0",
+        "repository": "https://github.com/lidongJMX/lottery-v3",
+        "path": "/work/real/node_modules/p059",
+        "licenseFile": "/work/real/node_modules/p059/LICENSE"
+    },
+    "p060@1.0.0": {
+        "licenses": "Custom: LICENSE",
+        "repository": "https://github.com/meakbiyik/vscode-r-test-adapter",
+        "path": "/work/real/node_modules/p060",
+        "licenseFile": "/work/real/node_modules/p060/LICENSE"
+    },
+    "p061@1.0.0": {
+        "licenses": "Custom: LICENSE",
+        "repository": "https://github.com/mmorri/thoughtful-ai-agent",
+        "path": "/work/real/node_modules/p061",
+        "licenseFile": "/work/real/node_modules/p061/LICENSE"
+    },
+    "p062@1.0.0": {
+        "licenses": "MIT*",
+        "repository": "https://github.com/newdee/magpie",
+        "path": "/work/real/node_modules/p062",
+        "licenseFile": "/work/real/node_modules/p062/LICENSE"
+    },
+    "p063@1.0.0": {
+        "licenses": "Custom: LICENSE",
+        "repository": "https://github.com/newjordan/Cellwaves",
+        "path": "/work/real/node_modules/p063",
+        "licenseFile": "/work/real/node_modules/p063/LICENSE"
+    },
+    "p064@1.0.0": {
+        "licenses": "Custom: LICENSE",
+        "repository": "https://github.com/newjordan/angelX",
+        "path": "/work/real/node_modules/p064",
+        "licenseFile": "/work/real/node_modules/p064/LICENSE"
+    },
+    "p065@1.0.0": {
+        "licenses": "MIT*",
+        "repository": "https://github.com/nomoat/nextjs-turso-dashboard",
+        "path": "/work/real/node_modules/p065",
+        "licenseFile": "/work/real/node_modules/p065/LICENSE.md"
+    },
+    "p066@1.0.0": {
+        "licenses": "Custom: LICENSE",
+        "repository": "https://github.com/olmowang/Wandering-Around-Anqing",
+        "path": "/work/real/node_modules/p066",
+        "licenseFile": "/work/real/node_modules/p066/LICENSE"
+    },
+    "p067@1.0.0": {
+        "licenses": "Custom: LICENSE",
+        "repository": "https://github.com/petruhonk/blameless",
+        "path": "/work/real/node_modules/p067",
+        "licenseFile": "/work/real/node_modules/p067/LICENSE"
+    },
+    "p068@1.0.0": {
+        "licenses": "MIT*",
+        "repository": "https://github.com/pigz2538/LinkMemo",
+        "path": "/work/real/node_modules/p068",
+        "licenseFile": "/work/real/node_modules/p068/LICENSE"
+    },
+    "p069@1.0.0": {
+        "licenses": "Custom: LICENSE",
+        "repository": "https://github.com/rainydesignstudio/rainy-markdown-editor",
+        "path": "/work/real/node_modules/p069",
+        "licenseFile": "/work/real/node_modules/p069/LICENSE"
+    },
+    "p070@1.0.0": {
+        "licenses": "Custom: LICENSE",
+        "repository": "https://github.com/rayhanadev/effect-env",
+        "path": "/work/real/node_modules/p070",
+        "licenseFile": "/work/real/node_modules/p070/LICENSE"
+    },
+    "p071@1.0.0": {
+        "licenses": "Custom: LICENSE",
+        "repository": "https://github.com/rayhanadev/iroh-ts",
+        "path": "/work/real/node_modules/p071",
+        "licenseFile": "/work/real/node_modules/p071/LICENSE"
+    },
+    "p072@1.0.0": {
+        "licenses": "Custom: LICENSE",
+        "repository": "https://github.com/reitowo/js-debug-issue-1",
+        "path": "/work/real/node_modules/p072",
+        "licenseFile": "/work/real/node_modules/p072/LICENSE"
+    },
+    "p073@1.0.0": {
+        "licenses": "ISC",
+        "repository": "https://github.com/rickiey/de-docker-hub-walrus",
+        "path": "/work/real/node_modules/p073",
+        "licenseFile": "/work/real/node_modules/p073/LICENSE"
+    },
+    "p074@1.0.0": {
+        "licenses": "Custom: LICENSE",
+        "repository": "https://github.com/studyzy/dsh-suggest-prompt",
+        "path": "/work/real/node_modules/p074",
+        "licenseFile": "/work/real/node_modules/p074/LICENSE"
+    },
+    "p075@1.0.0": {
+        "licenses": "Custom: LICENSE",
+        "repository": "https://github.com/united-pooh/MultiAgent-Pipeline-skills",
+        "path": "/work/real/node_modules/p075",
+        "licenseFile": "/work/real/node_modules/p075/LICENSE"
+    },
+    "p076@1.0.0": {
+        "licenses": "MIT*",
+        "repository": "https://github.com/vexpaer/fuckclipchamp",
+        "path": "/work/real/node_modules/p076",
+        "licenseFile": "/work/real/node_modules/p076/LICENSE"
+    },
+    "p077@1.0.0": {
+        "licenses": "Custom: LICENSE",
+        "repository": "https://github.com/yyh-001/DSH-X",
+        "path": "/work/real/node_modules/p077",
+        "licenseFile": "/work/real/node_modules/p077/LICENSE"
+    },
+    "p078@1.0.0": {
+        "licenses": "Custom: LICENSE",
+        "repository": "https://github.com/zhubowen-bot/Guncat-Samphor",
+        "path": "/work/real/node_modules/p078",
+        "licenseFile": "/work/real/node_modules/p078/LICENSE"
+    },
+    "p079@1.0.0": {
+        "licenses": "Custom: LICENSE",
+        "repository": "https://github.com/zhubowen-bot/Tianji-Arbiter",
+        "path": "/work/real/node_modules/p079",
+        "licenseFile": "/work/real/node_modules/p079/LICENSE"
+    }
+}
+

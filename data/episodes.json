@@ -468,5 +468,75 @@
   "lab": "ep-007-commontraces/lab",
   "thumb": "ep-007-commontraces/og.jpg",
   "createdAt": "2026-12-22T10:43:55+08:00"
+ },
+ {
+  "no": 8,
+  "id": "ep-008",
+  "date": "2026-12-23",
+  "title": "不准 Anthropic 用的授權，檢查工具照樣放行（MITNC）",
+  "oneliner": "MITNC 把 MIT 授權加一條「Anthropic 除外」。實測 80 個改用它的真實專案，npm 的 license-checker 在只准 MIT、ISC、Apache-2.0 的關卡一個都沒擋。原型把授權全文跟標準逐字比對，標出多了哪些條款。",
+  "domain": "AI 新聞與政策",
+  "format": "單品",
+  "tier": "新星",
+  "lens": "好玩",
+  "resources": [
+   {
+    "name": "the-shop/mitnc",
+    "url": "https://github.com/the-shop/mitnc",
+    "license": "MITNC-1.0（不是開源授權）",
+    "stars": "22.0k（2026-12-23）",
+    "lang": "授權條文",
+    "role": "main",
+    "title": "MITNC",
+    "what": "改自 MIT 的新授權，2026-12-19 發布",
+    "commercial": "可商用，有排除對象"
+   },
+   {
+    "name": "davglass/license-checker",
+    "url": "https://github.com/davglass/license-checker",
+    "license": "BSD-3-Clause",
+    "stars": "—",
+    "lang": "JavaScript",
+    "role": "support",
+    "what": "列出 JavaScript 套件授權的檢查工具"
+   }
+  ],
+  "demo": "原型「授權照妖鏡」：貼上授權全文，或選整個 node_modules；左右並排看 license-checker 怎麼標、放不放行，以及跟 SPDX 標準全文逐字比對多了哪些字，最後下載報告，或下載讓 license-checker-rseidelsohn 擋下可疑套件的 clarifications.json。",
+  "highlights": [
+   "80 個 MITNC 真實專案過「只准 MIT、ISC、Apache-2.0」的關卡：license-checker 全放行，接手維護的版本放行 27 個",
+   "直接標成 LicenseRef-MITNC-1.0，兩個工具都放行：關卡只看標籤裡有沒有 MIT 三個字母",
+   "頁面引擎跟原版工具在 317 個套件上標籤全部相同；227 個真實套件有 13 個被標要看，其中 2 個標籤真的不對（licensecheck、@npmcli/redact）"
+  ],
+  "tags": [
+   "授權",
+   "MITNC",
+   "npm",
+   "開源",
+   "Anthropic",
+   "供應鏈"
+  ],
+  "trend": {
+   "kind": "dev",
+   "topic": "MIT + NO CLAUDE 授權",
+   "source": "Hacker News",
+   "url": "https://news.ycombinator.com/item?id=50966598",
+   "date": "2026-12-19",
+   "traffic": "2,154 分、535 則留言",
+   "why": "HN 2,154 分、535 則留言，起因是 Anthropic 不讓 Claude 協助從頭訓練模型的研究"
+  },
+  "novelty": {
+   "kind": "new-project",
+   "date": "2026-12-19",
+   "evidence": "https://api.github.com/repos/the-shop/mitnc",
+   "why": "12 月 19 日發布，四天 2.2 萬顆星、上千個專案跟著換授權"
+  },
+  "prototype": {
+   "name": "授權照妖鏡",
+   "pitch": "給要用別人套件的開發者：自稱 MIT 的授權被改了哪裡"
+  },
+  "path": "ep-008-mitnc/",
+  "lab": "ep-008-mitnc/lab",
+  "thumb": "ep-008-mitnc/og.jpg",
+  "createdAt": "2026-12-23T09:24:59+08:00"
  }
 ]

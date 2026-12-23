@@ -5,8 +5,16 @@
   <link href="https://risibility0822.github.io/ai-explorer/"/>
   <link rel="self" href="https://risibility0822.github.io/ai-explorer/feed.xml"/>
   <id>https://risibility0822.github.io/ai-explorer/</id>
-  <updated>2026-12-22T10:43:55+08:00</updated>
+  <updated>2026-12-23T09:24:59+08:00</updated>
   <author><name>AI 探索誌</name></author>
+  <entry>
+    <title>#008｜不准 Anthropic 用的授權，檢查工具照樣放行（MITNC）</title>
+    <link href="https://risibility0822.github.io/ai-explorer/ep-008-mitnc/"/>
+    <id>https://risibility0822.github.io/ai-explorer/ep-008-mitnc/</id>
+    <updated>2026-12-23T09:24:59+08:00</updated>
+    <category term="AI 新聞與政策"/>
+    <summary>MITNC 把 MIT 授權加一條「Anthropic 除外」。實測 80 個改用它的真實專案，npm 的 license-checker 在只准 MIT、ISC、Apache-2.0 的關卡一個都沒擋。原型把授權全文跟標準逐字比對，標出多了哪些條款。</summary>
+  </entry>
   <entry>
     <title>#007｜公開 AI 對話紀錄前先體檢：官方清洗工具留下 13/192 個假個資（commontraces）</title>
     <link href="https://risibility0822.github.io/ai-explorer/ep-007-commontraces/"/>

@@ -208,5 +208,35 @@
   "effort": "一個週末",
   "value": "免費工具帶流量；團隊版再收費",
   "starred": false
+ },
+ {
+  "id": "ep-008-1",
+  "episode": "ep-008",
+  "no": 8,
+  "title": "換授權警報",
+  "pitch": "套件更新時比對新舊兩版的授權全文，條款一變就在更新請求上留言，附上多出來的句子。",
+  "effort": "一個月",
+  "value": "賣給出貨 app 的小團隊，比 FOSSA 便宜、只做一件事",
+  "starred": false
+ },
+ {
+  "id": "ep-008-2",
+  "episode": "ep-008",
+  "no": 8,
+  "title": "把關卡改成「完全相同」",
+  "pitch": "替還在維護的 license-checker-rseidelsohn 補測試和修正，讓 LicenseRef-MITNC 不再被當成 MIT。",
+  "effort": "一個週末",
+  "value": "每月 318 萬次下載的工具，修好就有能見度",
+  "starred": false
+ },
+ {
+  "id": "ep-008-3",
+  "episode": "ep-008",
+  "no": 8,
+  "title": "出貨前的授權體檢",
+  "pitch": "賣 app 之前掃一次所有套件，把授權全文和差異整理成一頁，附在產品裡。",
+  "effort": "一個週末",
+  "value": "自己的 app 先用，再包成獨立開發者的小工具",
+  "starred": false
  }
 ]

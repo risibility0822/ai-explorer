@@ -1,0 +1,285 @@
+{
+ "no": 8,
+ "id": "ep-008",
+ "slug": "ep-008-mitnc",
+ "date": "2026-12-23",
+ "title": "不准 Anthropic 用的授權，檢查工具照樣放行（MITNC）",
+ "oneliner": "MITNC 把 MIT 授權加一條「Anthropic 除外」。實測 80 個改用它的真實專案，npm 的 license-checker 在只准 MIT、ISC、Apache-2.0 的關卡一個都沒擋。原型把授權全文跟標準逐字比對，標出多了哪些條款。",
+ "domain": "AI 新聞與政策",
+ "format": "單品",
+ "tier": "新星",
+ "lens": "好玩",
+ "resources": [
+  {
+   "name": "the-shop/mitnc",
+   "url": "https://github.com/the-shop/mitnc",
+   "license": "MITNC-1.0（不是開源授權）",
+   "stars": "22.0k（2026-12-23）",
+   "lang": "授權條文",
+   "role": "main",
+   "title": "MITNC",
+   "what": "改自 MIT 的新授權，2026-12-19 發布",
+   "commercial": "可商用，有排除對象"
+  },
+  {
+   "name": "davglass/license-checker",
+   "url": "https://github.com/davglass/license-checker",
+   "license": "BSD-3-Clause",
+   "stars": "—",
+   "lang": "JavaScript",
+   "role": "support",
+   "what": "列出 JavaScript 套件授權的檢查工具"
+  }
+ ],
+ "demo": "原型「授權照妖鏡」：貼上授權全文，或選整個 node_modules；左右並排看 license-checker 怎麼標、放不放行，以及跟 SPDX 標準全文逐字比對多了哪些字，最後下載報告，或下載讓 license-checker-rseidelsohn 擋下可疑套件的 clarifications.json。",
+ "highlights": [
+  "80 個 MITNC 真實專案過「只准 MIT、ISC、Apache-2.0」的關卡：license-checker 全放行，接手維護的版本放行 27 個",
+  "直接標成 LicenseRef-MITNC-1.0，兩個工具都放行：關卡只看標籤裡有沒有 MIT 三個字母",
+  "頁面引擎跟原版工具在 317 個套件上標籤全部相同；227 個真實套件有 13 個被標要看，其中 2 個標籤真的不對（licensecheck、@npmcli/redact）"
+ ],
+ "tags": [
+  "授權",
+  "MITNC",
+  "npm",
+  "開源",
+  "Anthropic",
+  "供應鏈"
+ ],
+ "ideas": [
+  {
+   "title": "換授權警報",
+   "pitch": "套件更新時比對新舊兩版的授權全文，條款一變就在更新請求上留言，附上多出來的句子。",
+   "effort": "一個月",
+   "value": "賣給出貨 app 的小團隊，比 FOSSA 便宜、只做一件事"
+  },
+  {
+   "title": "把關卡改成「完全相同」",
+   "pitch": "替還在維護的 license-checker-rseidelsohn 補測試和修正，讓 LicenseRef-MITNC 不再被當成 MIT。",
+   "effort": "一個週末",
+   "value": "每月 318 萬次下載的工具，修好就有能見度"
+  },
+  {
+   "title": "出貨前的授權體檢",
+   "pitch": "賣 app 之前掃一次所有套件，把授權全文和差異整理成一頁，附在產品裡。",
+   "effort": "一個週末",
+   "value": "自己的 app 先用，再包成獨立開發者的小工具"
+  }
+ ],
+ "sources": [
+  "https://github.com/the-shop/mitnc",
+  "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+  "https://news.ycombinator.com/item?id=50966598",
+  "https://github.com/the-shop/mitnc/issues/154",
+  "https://github.com/davglass/license-checker",
+  "https://github.com/RSeidelsohn/license-checker-rseidelsohn/issues/129",
+  "https://github.com/spdx/license-list-data",
+  "https://opensource.org/osd",
+  "https://mitnoclaude.org/",
+  "https://news.sulat.com/2026/12/20/mitnc-license/",
+  "https://fossa.com/pricing/",
+  "https://slidehelper.com"
+ ],
+ "poolAdd": [
+  {
+   "name": "Claude structured outputs：永遠不符的 schema",
+   "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches",
+   "domain": "AI 產品",
+   "why": "2026-12-22 上 HN 的官方文件：Claude 5.5 之後的模型，結構化輸出可能永遠不符 schema；可做 schema 檢查器"
+  },
+  {
+   "name": "Bndrwe/bob",
+   "url": "https://github.com/Bndrwe/bob",
+   "domain": "Agent 與框架",
+   "why": "2026-12-18 的 3D 建模與算圖引擎（MIT，單檔 1.16 MB），給 AI agent 用；等領域冷卻期過"
+  }
+ ],
+ "wish": null,
+ "nextHint": "下一集找一個不用登入就能試的 AI 產品或模型，實際量它替人省下多少時間。",
+ "palette": {
+  "source": "slidehelper",
+  "combo": 81,
+  "accent": 2,
+  "stage": 3,
+  "colors": [
+   "#6b0c22",
+   "#d9042b",
+   "#f4cb89",
+   "#588c8c",
+   "#011c26"
+  ],
+  "names": [
+   "色1",
+   "色2",
+   "色3",
+   "色4",
+   "色5"
+  ],
+  "why": "像在合約上校對：朱紅＝印章與多出來的條款，牛皮紙黃＝合約紙袋，墨綠＝跟標準一字不差",
+  "url": "https://slidehelper.com"
+ },
+ "layout": {
+  "kind": "product",
+  "why": "原型就是主角：貼上授權，同時看到工具的判斷和逐字比對的結果"
+ },
+ "novelty": {
+  "kind": "new-project",
+  "date": "2026-12-19",
+  "evidence": "https://api.github.com/repos/the-shop/mitnc",
+  "why": "12 月 19 日發布，四天 2.2 萬顆星、上千個專案跟著換授權"
+ },
+ "trend": {
+  "kind": "dev",
+  "topic": "MIT + NO CLAUDE 授權",
+  "source": "Hacker News",
+  "url": "https://news.ycombinator.com/item?id=50966598",
+  "date": "2026-12-19",
+  "traffic": "2,154 分、535 則留言",
+  "why": "HN 2,154 分、535 則留言，起因是 Anthropic 不讓 Claude 協助從頭訓練模型的研究"
+ },
+ "prototype": {
+  "name": "授權照妖鏡",
+  "pitch": "給要用別人套件的開發者：自稱 MIT 的授權被改了哪裡",
+  "who": "用 npm 套件出貨、靠允許清單把關授權的開發者（issue 129、88）",
+  "job": "確認自稱 MIT 的套件內文真的是 MIT，不是就擋下來",
+  "flow": [
+   "輸入：貼上授權全文、選授權檔，或選整個 node_modules 資料夾",
+   "結果：檢查工具的標籤與放行結果，對上逐字比對多了、少了哪些字，挑出帶限制字眼的句子",
+   "帶走：下載或複製報告，下載讓關卡擋下可疑套件的 clarifications.json"
+  ],
+  "output": [
+   "download",
+   "copy"
+  ],
+  "notDone": [
+   "帳號",
+   "線上抓套件",
+   "npm 以外的套件",
+   "法律判斷"
+  ],
+  "gaps": [
+   "限制字眼靠固定的英文字表，換個說法可能只標留意；寫得像人名、藏在著作權行的抓不到",
+   "標準全文只內建 11 份，GPL 這類長授權只會說不像",
+   "還不能在每次更新套件時自動跑"
+  ],
+  "why": "現有 MITNC 檢查器只認 MITNC（mitnc-radar 另認 Apache 2.0-NC），認不得其他改版授權；從 2014 年到現在的回報都指向同一件事：工具只找關鍵字，不比對全文。",
+  "evidence": [
+   {
+    "id": "E1",
+    "type": "issue",
+    "url": "https://github.com/RSeidelsohn/license-checker-rseidelsohn/issues/129",
+    "date": "2025-02-18",
+    "title": "Unexpected partial matching with --onlyAllow",
+    "signal": "允許清單只寫 IT，MIT 套件也放行；使用者以為要完全相同，文件沒寫"
+   },
+   {
+    "id": "E2",
+    "type": "issue",
+    "url": "https://github.com/RSeidelsohn/license-checker-rseidelsohn/issues/88",
+    "date": "2023-06-26",
+    "title": "--failOn and --onlyAllow do not consider SPDX AND operator",
+    "signal": "同時受兩份授權約束的套件，只要一份在清單上就過；維護者說沒時間修"
+   },
+   {
+    "id": "E3",
+    "type": "issue",
+    "url": "https://github.com/davglass/license-checker/issues/12",
+    "date": "2014-07-28",
+    "title": "BSD mistaken for MIT",
+    "signal": "工具在 BSD 內文的 LIMITED 裡找到 MIT 三個字母，就把它認成 MIT"
+   },
+   {
+    "id": "E4",
+    "type": "issue",
+    "url": "https://github.com/the-shop/mitnc/issues/11",
+    "date": "2026-12-20",
+    "title": "Request: Submit MITNC-1.0 for GitHub License Recognition",
+    "signal": "使用者希望 GitHub 認得這份授權，現在只顯示 Other"
+   },
+   {
+    "id": "E5",
+    "type": "forum",
+    "url": "https://news.ycombinator.com/item?id=50966598",
+    "date": "2026-12-19",
+    "title": "HN：MIT + NO CLAUDE License (MITNC-1.0)",
+    "signal": "535 則留言爭論它還算不算開源、擋不擋得住；有人直接引用開源定義第 5 條"
+   },
+   {
+    "id": "E6",
+    "type": "forum",
+    "url": "https://news.ycombinator.com/item?id=21968584",
+    "date": "2020-01-06",
+    "title": "HN：授權合規從業者談掃描",
+    "signal": "負責幾萬個相依套件授權的人說，授權掃描一點都不輕鬆"
+   },
+   {
+    "id": "E7",
+    "type": "competitor",
+    "url": "https://github.com/alesha-pro/mitnc-radar",
+    "date": "2026-12-21",
+    "title": "mitnc-radar 與 issue 154 稽核",
+    "signal": "拿鎖定檔對名單、也能讀授權全文，並稽核了 10 個工具；只追 MITNC 與 Apache 2.0-NC"
+   },
+   {
+    "id": "E8",
+    "type": "competitor",
+    "url": "https://mitnoclaude.org/",
+    "date": "2026-12-23",
+    "title": "MIT No Claude License Checker & Tracker",
+    "signal": "把貼上的授權跟 MITNC 全文快照比對，並追蹤採用數；只管 MITNC"
+   },
+   {
+    "id": "E9",
+    "type": "competitor",
+    "url": "https://fossa.com/pricing/",
+    "date": "2026-12-23",
+    "title": "FOSSA Pricing & Plans",
+    "signal": "雲端授權監控，免費 5 個專案，商業版每專案每月 20 美元起"
+   }
+  ],
+  "candidates": [
+   {
+    "name": "授權照妖鏡",
+    "pitch": "把授權全文跟標準逐字比對，標出多出來的條款",
+    "evidence": [
+     "E1",
+     "E3",
+     "E7"
+    ],
+    "score": {
+     "need": 4,
+     "feasible": 5,
+     "wow": 4
+    },
+    "picked": true
+   },
+   {
+    "name": "換授權通知",
+    "pitch": "相依套件一換授權就通知你",
+    "evidence": [
+     "E6",
+     "E9"
+    ],
+    "score": {
+     "need": 4,
+     "feasible": 2,
+     "wow": 3
+    },
+    "picked": false
+   },
+   {
+    "name": "排除條款產生器",
+    "pitch": "選標準授權，產生標籤正確的排除版本",
+    "evidence": [
+     "E4",
+     "E8"
+    ],
+    "score": {
+     "need": 2,
+     "feasible": 5,
+     "wow": 3
+    },
+    "picked": false
+   }
+  ]
+ }
+}

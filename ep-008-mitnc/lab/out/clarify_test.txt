@@ -1,0 +1,4 @@
+不加 clarifications：exit 0
+Package "a-mitnc-says-mit@1.0.0" is licensed under "LicenseRef-NEEDS-REVIEW" which is not permitted by the --onlyAllow flag. Exiting.
+加上 clarifications：exit 1
+只看真 MIT：exit 0

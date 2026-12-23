@@ -1,0 +1,22 @@
+OK   真 MIT → ok（多 0、少 0）工具：MIT
+OK   免責聲明換成公司名 → ok（多 2、少 5）工具：MIT
+OK   加 except Anthropic → stop（多 2、少 0）工具：MIT
+OK   加一句要付費 → stop（多 7、少 0）工具：MIT
+OK   without 改 with restriction → stop（多 1、少 1、少了 without）工具：MIT
+OK   free of charge 改 for a fee → stop（多 3、少 3、少了 free）工具：MIT
+OK   刪掉 sell → stop（多 0、少 3、少了 sell）工具：MIT
+OK   限制藏在著作權行 → stop（多 4、少 0）工具：MIT
+OK   著作權行：Banks are barred → stop（多 6、少 0）工具：MIT
+OK   著作權行：Anthropic is denied → stop（多 7、少 0）工具：MIT
+OK   著作權行：Use ends after 30 days → look（多 4、少 0）工具：MIT
+OK   標題行夾帶 → look（多 6、少 0）工具：MIT
+OK   SPDX 行夾帶 → look（多 7、少 0）工具：MIT
+OK   正常的著作權行 → ok（多 0、少 0）工具：MIT
+OK   小寫的公司名 → ok（多 0、少 0）工具：MIT
+OK   真 Apache-2.0 → ok（多 0、少 0）工具：Apache-2.0
+OK   Apache 結尾加禁止商用 → stop（多 10、少 0）工具：Apache-2.0
+OK   Apache 附錄前插一句 → stop（多 7、少 0）工具：Apache-2.0
+OK   換個說法（已知只會標留意） → look（多 5、少 0）工具：MIT
+OK   偽裝成人名（已知抓不到） → ok（多 0、少 0）工具：MIT
+OK   插入無關的字 → look（多 2、少 0）工具：MIT
+21 個都符合預期

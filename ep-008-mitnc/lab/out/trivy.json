@@ -1,0 +1,58 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {
+    "Version": "0.77.0"
+  },
+  "ReportID": "01a2a05d-3f59-74b3-8afd-107c702a862a",
+  "CreatedAt": "2026-12-23T00:46:35.353309501Z",
+  "ArtifactName": "fx/app/node_modules",
+  "ArtifactType": "filesystem",
+  "Results": [
+    {
+      "Target": "Loose File License(s)",
+      "Class": "license-file",
+      "Licenses": [
+        {
+          "Severity": "HIGH",
+          "Category": "restricted",
+          "PkgName": "",
+          "FilePath": "i-gpl-control/LICENSE",
+          "Name": "GPL-3.0",
+          "Text": "",
+          "Confidence": 1,
+          "Link": "https://spdx.org/licenses/GPL-3.0.html"
+        },
+        {
+          "Severity": "LOW",
+          "Category": "notice",
+          "PkgName": "",
+          "FilePath": "f-real-mit/LICENSE",
+          "Name": "MIT",
+          "Text": "",
+          "Confidence": 1,
+          "Link": "https://spdx.org/licenses/MIT.html"
+        },
+        {
+          "Severity": "UNKNOWN",
+          "Category": "unknown",
+          "PkgName": "",
+          "FilePath": "g-json-license/LICENSE",
+          "Name": "JSON",
+          "Text": "",
+          "Confidence": 1,
+          "Link": "https://spdx.org/licenses/JSON.html"
+        },
+        {
+          "Severity": "LOW",
+          "Category": "notice",
+          "PkgName": "",
+          "FilePath": "h-real-mit-no-field/LICENSE",
+          "Name": "MIT",
+          "Text": "",
+          "Confidence": 1,
+          "Link": "https://spdx.org/licenses/MIT.html"
+        }
+      ]
+    }
+  ]
+}

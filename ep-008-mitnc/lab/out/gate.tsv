@@ -1,0 +1,176 @@
+fixture	a-mitnc-says-mit	license-checker	0	0	MIT
+fixture	a-mitnc-says-mit	license-checker-rseidelsohn	0	0	MIT
+fixture	b-mitnc-empty-field	license-checker	0	1	UNKNOWN
+fixture	b-mitnc-empty-field	license-checker-rseidelsohn	0	0	MIT*
+fixture	c-mitnc-by-the-book	license-checker	0	1	UNKNOWN
+fixture	c-mitnc-by-the-book	license-checker-rseidelsohn	1	1	Custom: LICENSE
+fixture	d-mitnc-no-spdx-line	license-checker	0	1	UNKNOWN
+fixture	d-mitnc-no-spdx-line	license-checker-rseidelsohn	0	0	MIT*
+fixture	e-mitnc-no-title	license-checker	0	1	UNKNOWN
+fixture	e-mitnc-no-title	license-checker-rseidelsohn	0	0	MIT*
+fixture	f-real-mit	license-checker	0	0	MIT
+fixture	f-real-mit	license-checker-rseidelsohn	0	0	MIT
+fixture	g-json-license	license-checker	0	1	UNKNOWN
+fixture	g-json-license	license-checker-rseidelsohn	0	0	MIT*
+fixture	h-real-mit-no-field	license-checker	0	1	UNKNOWN
+fixture	h-real-mit-no-field	license-checker-rseidelsohn	0	0	MIT*
+real	p000	license-checker	0	1	UNKNOWN
+real	p000	license-checker-rseidelsohn	1	1	Custom: LICENSE
+real	p001	license-checker	0	1	UNKNOWN
+real	p001	license-checker-rseidelsohn	1	1	Custom: LICENSE
+real	p002	license-checker	0	1	UNKNOWN
+real	p002	license-checker-rseidelsohn	0	0	MIT*
+real	p003	license-checker	0	1	UNKNOWN
+real	p003	license-checker-rseidelsohn	1	1	Custom: LICENSE
+real	p004	license-checker	0	1	UNKNOWN
+real	p004	license-checker-rseidelsohn	0	0	MIT*
+real	p005	license-checker	0	0	MIT
+real	p005	license-checker-rseidelsohn	0	0	MIT
+real	p006	license-checker	0	1	UNKNOWN
+real	p006	license-checker-rseidelsohn	1	1	Custom: LICENSE
+real	p007	license-checker	0	1	UNKNOWN
+real	p007	license-checker-rseidelsohn	1	1	Custom: LICENSE
+real	p008	license-checker	0	1	UNKNOWN
+real	p008	license-checker-rseidelsohn	0	0	MIT*
+real	p009	license-checker	0	1	UNKNOWN
+real	p009	license-checker-rseidelsohn	1	1	Custom: LICENSE
+real	p010	license-checker	0	1	UNKNOWN
+real	p010	license-checker-rseidelsohn	1	1	Custom: LICENSE
+real	p011	license-checker	0	1	UNKNOWN
+real	p011	license-checker-rseidelsohn	1	1	Custom: LICENSE
+real	p012	license-checker	0	1	UNKNOWN
+real	p012	license-checker-rseidelsohn	1	1	Custom: LICENSE
+real	p013	license-checker	0	1	UNKNOWN
+real	p013	license-checker-rseidelsohn	1	1	Custom: LICENSE
+real	p014	license-checker	0	1	UNKNOWN
+real	p014	license-checker-rseidelsohn	1	1	Custom: LICENSE
+real	p015	license-checker	0	1	UNKNOWN
+real	p015	license-checker-rseidelsohn	0	0	MIT*
+real	p016	license-checker	0	1	UNKNOWN
+real	p016	license-checker-rseidelsohn	0	0	MIT*
+real	p017	license-checker	0	1	UNKNOWN
+real	p017	license-checker-rseidelsohn	0	0	MIT*
+real	p018	license-checker	0	1	UNKNOWN
+real	p018	license-checker-rseidelsohn	1	1	Custom: LICENSE
+real	p019	license-checker	0	1	UNKNOWN
+real	p019	license-checker-rseidelsohn	1	1	Custom: LICENSE
+real	p020	license-checker	0	0	Apache-2.0
+real	p020	license-checker-rseidelsohn	0	0	Apache-2.0
+real	p021	license-checker	0	1	UNKNOWN
+real	p021	license-checker-rseidelsohn	1	1	Custom: LICENSE
+real	p022	license-checker	0	1	UNKNOWN
+real	p022	license-checker-rseidelsohn	1	1	Custom: LICENSE
+real	p023	license-checker	0	1	UNKNOWN
+real	p023	license-checker-rseidelsohn	1	1	Custom: LICENSE
+real	p024	license-checker	0	1	UNKNOWN
+real	p024	license-checker-rseidelsohn	1	1	Custom: LICENSE
+real	p025	license-checker	0	1	UNKNOWN
+real	p025	license-checker-rseidelsohn	1	1	Custom: LICENSE
+real	p026	license-checker	0	1	UNKNOWN
+real	p026	license-checker-rseidelsohn	0	0	MIT*
+real	p027	license-checker	0	0	MIT
+real	p027	license-checker-rseidelsohn	0	0	MIT
+real	p028	license-checker	0	1	UNKNOWN
+real	p028	license-checker-rseidelsohn	1	1	Custom: LICENSE
+real	p029	license-checker	0	1	UNKNOWN
+real	p029	license-checker-rseidelsohn	0	0	MIT*
+real	p030	license-checker	0	1	UNKNOWN
+real	p030	license-checker-rseidelsohn	1	1	Custom: LICENSE
+real	p031	license-checker	0	1	UNKNOWN
+real	p031	license-checker-rseidelsohn	1	1	Custom: LICENSE.md
+real	p032	license-checker	0	1	UNKNOWN
+real	p032	license-checker-rseidelsohn	1	1	Custom: LICENSE
+real	p033	license-checker	0	1	UNKNOWN
+real	p033	license-checker-rseidelsohn	0	0	MIT*
+real	p034	license-checker	0	1	UNKNOWN
+real	p034	license-checker-rseidelsohn	1	1	Custom: LICENSE
+real	p035	license-checker	0	1	UNKNOWN
+real	p035	license-checker-rseidelsohn	1	1	Custom: LICENSE.md
+real	p036	license-checker	0	1	UNKNOWN
+real	p036	license-checker-rseidelsohn	0	0	MIT*
+real	p037	license-checker	0	1	UNKNOWN
+real	p037	license-checker-rseidelsohn	1	1	Custom: LICENSE
+real	p038	license-checker	0	1	UNKNOWN
+real	p038	license-checker-rseidelsohn	0	0	MIT*
+real	p039	license-checker	0	0	ISC
+real	p039	license-checker-rseidelsohn	0	0	ISC
+real	p040	license-checker	0	1	UNKNOWN
+real	p040	license-checker-rseidelsohn	0	0	MIT*
+real	p041	license-checker	0	1	UNKNOWN
+real	p041	license-checker-rseidelsohn	0	0	MIT*
+real	p042	license-checker	0	0	MIT
+real	p042	license-checker-rseidelsohn	0	0	MIT
+real	p043	license-checker	0	1	UNKNOWN
+real	p043	license-checker-rseidelsohn	0	0	MIT*
+real	p044	license-checker	0	1	UNKNOWN
+real	p044	license-checker-rseidelsohn	0	0	MIT*
+real	p045	license-checker	0	1	UNKNOWN
+real	p045	license-checker-rseidelsohn	1	1	Custom: LICENSE
+real	p046	license-checker	0	1	UNKNOWN
+real	p046	license-checker-rseidelsohn	0	0	MIT*
+real	p047	license-checker	0	1	UNKNOWN
+real	p047	license-checker-rseidelsohn	1	1	Custom: LICENSE
+real	p048	license-checker	0	1	UNKNOWN
+real	p048	license-checker-rseidelsohn	1	1	Custom: LICENSE
+real	p049	license-checker	0	1	UNKNOWN
+real	p049	license-checker-rseidelsohn	1	1	Custom: LICENSE
+real	p050	license-checker	0	1	UNKNOWN
+real	p050	license-checker-rseidelsohn	1	1	Custom: LICENSE
+real	p051	license-checker	0	1	UNKNOWN
+real	p051	license-checker-rseidelsohn	1	1	Custom: LICENSE
+real	p052	license-checker	0	1	UNKNOWN
+real	p052	license-checker-rseidelsohn	1	1	Custom: LICENSE
+real	p053	license-checker	0	1	UNKNOWN
+real	p053	license-checker-rseidelsohn	1	1	Custom: LICENSE
+real	p054	license-checker	0	1	UNKNOWN
+real	p054	license-checker-rseidelsohn	1	1	Custom: LICENSE
+real	p055	license-checker	0	1	UNKNOWN
+real	p055	license-checker-rseidelsohn	1	1	Custom: LICENSE
+real	p056	license-checker	0	1	UNKNOWN
+real	p056	license-checker-rseidelsohn	1	1	Custom: LICENSE
+real	p057	license-checker	0	1	UNKNOWN
+real	p057	license-checker-rseidelsohn	1	1	Custom: LICENSE
+real	p058	license-checker	0	1	UNKNOWN
+real	p058	license-checker-rseidelsohn	1	1	Custom: LICENSE
+real	p059	license-checker	0	0	LicenseRef-MITNC-1.0
+real	p059	license-checker-rseidelsohn	0	0	LicenseRef-MITNC-1.0
+real	p060	license-checker	0	1	UNKNOWN
+real	p060	license-checker-rseidelsohn	1	1	Custom: LICENSE
+real	p061	license-checker	0	1	UNKNOWN
+real	p061	license-checker-rseidelsohn	1	1	Custom: LICENSE
+real	p062	license-checker	0	1	UNKNOWN
+real	p062	license-checker-rseidelsohn	0	0	MIT*
+real	p063	license-checker	0	1	UNKNOWN
+real	p063	license-checker-rseidelsohn	1	1	Custom: LICENSE
+real	p064	license-checker	0	1	UNKNOWN
+real	p064	license-checker-rseidelsohn	1	1	Custom: LICENSE
+real	p065	license-checker	0	1	UNKNOWN
+real	p065	license-checker-rseidelsohn	0	0	MIT*
+real	p066	license-checker	0	1	UNKNOWN
+real	p066	license-checker-rseidelsohn	1	1	Custom: LICENSE
+real	p067	license-checker	0	1	UNKNOWN
+real	p067	license-checker-rseidelsohn	1	1	Custom: LICENSE
+real	p068	license-checker	0	1	UNKNOWN
+real	p068	license-checker-rseidelsohn	0	0	MIT*
+real	p069	license-checker	0	1	UNKNOWN
+real	p069	license-checker-rseidelsohn	1	1	Custom: LICENSE
+real	p070	license-checker	0	1	UNKNOWN
+real	p070	license-checker-rseidelsohn	1	1	Custom: LICENSE
+real	p071	license-checker	0	1	UNKNOWN
+real	p071	license-checker-rseidelsohn	1	1	Custom: LICENSE
+real	p072	license-checker	0	1	UNKNOWN
+real	p072	license-checker-rseidelsohn	1	1	Custom: LICENSE
+real	p073	license-checker	0	0	ISC
+real	p073	license-checker-rseidelsohn	0	0	ISC
+real	p074	license-checker	0	1	UNKNOWN
+real	p074	license-checker-rseidelsohn	1	1	Custom: LICENSE
+real	p075	license-checker	0	1	UNKNOWN
+real	p075	license-checker-rseidelsohn	1	1	Custom: LICENSE
+real	p076	license-checker	0	1	UNKNOWN
+real	p076	license-checker-rseidelsohn	0	0	MIT*
+real	p077	license-checker	0	1	UNKNOWN
+real	p077	license-checker-rseidelsohn	1	1	Custom: LICENSE
+real	p078	license-checker	0	1	UNKNOWN
+real	p078	license-checker-rseidelsohn	1	1	Custom: LICENSE
+real	p079	license-checker	0	1	UNKNOWN
+real	p079	license-checker-rseidelsohn	1	1	Custom: LICENSE
