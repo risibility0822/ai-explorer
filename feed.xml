@@ -5,8 +5,16 @@
   <link href="https://risibility0822.github.io/ai-explorer/"/>
   <link rel="self" href="https://risibility0822.github.io/ai-explorer/feed.xml"/>
   <id>https://risibility0822.github.io/ai-explorer/</id>
-  <updated>2026-12-23T09:24:59+08:00</updated>
+  <updated>2026-12-24T09:37:30+08:00</updated>
   <author><name>AI 探索誌</name></author>
+  <entry>
+    <title>#009｜人聲 80 kbps 追平 128：AI 改寫的 MP3 壓縮程式（FLAME）</title>
+    <link href="https://risibility0822.github.io/ai-explorer/ep-009-flame/"/>
+    <id>https://risibility0822.github.io/ai-explorer/ep-009-flame/</id>
+    <updated>2026-12-24T09:37:30+08:00</updated>
+    <category term="語音・影像・影片"/>
+    <summary>FLAME 是 AI 改寫的 MP3 壓縮程式，檔案照樣到處能播。實測 22 段聲音：純人聲用 80 kbps 就追平原版 LAME 128，純音樂省不了。原型替你的錄音找出最低夠用的位元率，還能先降噪。</summary>
+  </entry>
   <entry>
     <title>#008｜不准 Anthropic 用的授權，檢查工具照樣放行（MITNC）</title>
     <link href="https://risibility0822.github.io/ai-explorer/ep-008-mitnc/"/>

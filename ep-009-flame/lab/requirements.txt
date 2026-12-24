@@ -1,0 +1,12 @@
+numpy==2.5.5
+scipy==1.18.1
+soundfile==0.14.0
+soxr==1.2.0
+onnxruntime==1.32.0
+visqol-python==3.8.0
+pesq==0.0.4
+librosa==1.0.1
+matplotlib==3.11.2
+pillow==11.3.0
+playwright==1.66.0
+# dpdfnet 0.6.0：從官方 repo 的 package/ 安裝（ceva-ip/DPDFNet）

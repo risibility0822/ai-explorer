@@ -238,5 +238,35 @@
   "effort": "一個週末",
   "value": "自己的 app 先用，再包成獨立開發者的小工具",
   "starred": false
+ },
+ {
+  "id": "ep-009-1",
+  "episode": "ep-009",
+  "no": 9,
+  "title": "Mac 版「剛剛好」",
+  "pitch": "把整個資料夾的錄音拖進來，每一集自動挑位元率，一次存好。作者的免費 app Forecast 已內建 FLAME 和章節，但官網沒提到這兩件事。",
+  "effort": "一個月",
+  "value": "一次買斷，賣給集數多的獨立播客",
+  "starred": false
+ },
+ {
+  "id": "ep-009-2",
+  "episode": "ep-009",
+  "no": 9,
+  "title": "替主機商省流量",
+  "pitch": "做成上傳後自動重壓的服務：人聲節目壓到 80，音樂節目原樣放行，附每集的比對報告。",
+  "effort": "長期",
+  "value": "按省下的流量向小型 podcast 主機收費",
+  "starred": false
+ },
+ {
+  "id": "ep-009-3",
+  "episode": "ep-009",
+  "no": 9,
+  "title": "錄音檔瘦身",
+  "pitch": "會議、訪談、課程錄音幾乎全是人聲，做一個右鍵選單就能壓到剛剛好的工具。",
+  "effort": "一個週末",
+  "value": "自己先用；也能當 macOS app 的免費引流工具",
+  "starred": false
  }
 ]

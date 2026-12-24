@@ -538,5 +538,75 @@
   "lab": "ep-008-mitnc/lab",
   "thumb": "ep-008-mitnc/og.jpg",
   "createdAt": "2026-12-23T09:24:59+08:00"
+ },
+ {
+  "no": 9,
+  "id": "ep-009",
+  "date": "2026-12-24",
+  "title": "人聲 80 kbps 追平 128：AI 改寫的 MP3 壓縮程式（FLAME）",
+  "oneliner": "FLAME 是 AI 改寫的 MP3 壓縮程式，檔案照樣到處能播。實測 22 段聲音：純人聲用 80 kbps 就追平原版 LAME 128，純音樂省不了。原型替你的錄音找出最低夠用的位元率，還能先降噪。",
+  "domain": "語音・影像・影片",
+  "format": "組合技",
+  "tier": "新星",
+  "lens": "商業潛力",
+  "resources": [
+   {
+    "name": "marcoarment/flame",
+    "url": "https://github.com/marcoarment/flame",
+    "license": "LGPL-2.0-or-later",
+    "stars": "853（2026-12-24）",
+    "lang": "C",
+    "role": "main",
+    "title": "FLAME",
+    "what": "AI 改寫的 MP3 壓縮程式，專為 podcast 調整",
+    "commercial": "可商用，改過的程式要公開"
+   },
+   {
+    "name": "ceva-ip/DPDFNet",
+    "url": "https://github.com/ceva-ip/DPDFNet",
+    "license": "Apache-2.0",
+    "stars": "399（2026-12-24）",
+    "lang": "Python",
+    "role": "support",
+    "what": "即時人聲降噪模型，原型的降噪開關"
+   }
+  ],
+  "demo": "原型「剛剛好」：放進錄音（或選三段範例），瀏覽器用 FLAME 和原版 LAME 各試幾種位元率，量音色和雜訊，挑出不輸 LAME 128 的最低一檔；可同步切換試聽、蒙眼聽、先用 AI 降噪，最後下載 MP3 或複製指令。",
+  "highlights": [
+   "純人聲 80 kbps 追平原版 LAME 128：立體聲 4.28 對 4.23，單聲道 4.26 對 4.28（ViSQOL，8 段平均）",
+   "純音樂 96 kbps 追不上 LAME 128（立體聲 4.40 對 4.51，7 段平均）：作者的「96 抵 128」要看內容",
+   "原型對 8 段純人聲全建議 80（檔案少 37.5%），7 段音樂都不建議省；不過單聲道人聲用原版 LAME 96 也有 128 的分數"
+  ],
+  "tags": [
+   "MP3",
+   "podcast",
+   "音訊",
+   "降噪",
+   "WebAssembly",
+   "LAME"
+  ],
+  "trend": {
+   "kind": "dev",
+   "topic": "FLAME：AI 改寫的 MP3 編碼器",
+   "source": "Hacker News",
+   "url": "https://news.ycombinator.com/item?id=50945868",
+   "date": "2026-12-18",
+   "traffic": "251 分、121 則留言",
+   "why": "HN 251 分、121 則留言，Daring Fireball 與 Six Colors 同日報導"
+  },
+  "novelty": {
+   "kind": "new-project",
+   "date": "2026-12-08",
+   "evidence": "https://api.github.com/repos/marcoarment/flame",
+   "why": "12 月 8 日建立、17 日公開，改的是全世界 podcast 都在用的 MP3"
+  },
+  "prototype": {
+   "name": "剛剛好",
+   "pitch": "給自己錄 podcast 的人：找出不輸 128 kbps 的最小 MP3"
+  },
+  "path": "ep-009-flame/",
+  "lab": "ep-009-flame/lab",
+  "thumb": "ep-009-flame/og.jpg",
+  "createdAt": "2026-12-24T09:37:30+08:00"
  }
 ]

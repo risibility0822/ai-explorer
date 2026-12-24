@@ -19,4 +19,5 @@
 | [006](ep-006-openset-llm/) | 2026-12-18 | 沒 GPU 跑 AI：Xeon、Zen 4 伺服器比原版快 3 倍多，ARM 只多 3–6%（openset-llm） | 推論與基礎設施 |
 | [007](ep-007-commontraces/) | 2026-12-22 | 公開 AI 對話紀錄前先體檢：官方清洗工具留下 13/192 個假個資（commontraces） | 模型 |
 | [008](ep-008-mitnc/) | 2026-12-23 | 不准 Anthropic 用的授權，檢查工具照樣放行（MITNC） | AI 新聞與政策 |
+| [009](ep-009-flame/) | 2026-12-24 | 人聲 80 kbps 追平 128：AI 改寫的 MP3 壓縮程式（FLAME） | 語音・影像・影片 |
 <!-- EPISODES:END -->

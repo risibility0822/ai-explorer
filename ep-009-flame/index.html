@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 探索誌 #009｜人聲 80 kbps 追平 128：AI 改寫的 MP3 壓縮程式（FLAME）</title>
+<meta name="description" content="FLAME 是 AI 改寫的 MP3 壓縮程式，檔案照樣到處能播。實測 22 段聲音：純人聲用 80 kbps 就追平原版 LAME 128，純音樂省不了。原型替你的錄音找出最低夠用的位元率，還能先降噪。">
+<meta property="og:title" content="AI 探索誌 #009｜人聲 80 kbps 追平 128：AI 改寫的 MP3 壓縮程式（FLAME）">
+<meta property="og:description" content="FLAME 是 AI 改寫的 MP3 壓縮程式，檔案照樣到處能播。實測 22 段聲音：純人聲用 80 kbps 就追平原版 LAME 128，純音樂省不了。原型替你的錄音找出最低夠用的位元率，還能先降噪。">
+<meta property="og:image" content="https://risibility0822.github.io/ai-explorer/ep-009-flame/og.jpg">
+<meta property="og:url" content="https://risibility0822.github.io/ai-explorer/ep-009-flame/">
+<meta property="og:type" content="article">
+<link rel="alternate" type="application/atom+xml" title="AI 探索誌" href="../feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Noto+Sans+TC:wght@400;600;700;800&family=Noto+Serif+TC:wght@700;800&family=Archivo:wght@900&family=Bodoni+Moda:ital,wght@0,400;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/series.css">
+<style>
+/* palette:start — 由 ai.py palette 產生，不要手改 */
+/* SlideHelper 配色第 28 組：色1 #ffbf00、色2 #e83f6f、色3 #2274a5、色4 #32936f、色5 #f1f1f1。重點色＝第 4 色、舞台＝第 3 色；文字與重點色只調明度過對比，底色用同色相的淡色。資料 https://slidehelper.com（主人精選 24 組） */
+:root{
+  --accent:light-dark(#1a815f,#349570);
+  --accent-ink:light-dark(#007554,#4aa982);
+  --accent-soft:light-dark(#d7f3e5,#123226);
+  --stage:light-dark(#e1effa,#1d2b35);
+  --pal-1:light-dark(#ae8100,#ffbf00);
+  --pal-1-ink:light-dark(#886400,#ffbf00);
+  --pal-1-soft:light-dark(#f6ead1,#36290e);
+  --pal-1-mark:light-dark(#ffe1a5,#634800);
+  --pal-2:light-dark(#e83f6f,#e83f6f);
+  --pal-2-ink:light-dark(#cb1d59,#ff5882);
+  --pal-2-soft:light-dark(#ffe3e7,#3e2227);
+  --pal-2-mark:light-dark(#ffdadf,#753643);
+  --pal-3:light-dark(#2274a5,#2778aa);
+  --pal-3-ink:light-dark(#1c70a0,#4e9ccf);
+  --pal-3-soft:light-dark(#d9efff,#142e3f);
+  --pal-3-mark:light-dark(#cce9ff,#0e5279);
+  --pal-4:light-dark(#32936f,#32936f);
+  --pal-4-ink:light-dark(#067956,#46a580);
+  --pal-4-soft:light-dark(#d7f3e5,#123226);
+  --pal-4-mark:light-dark(#b3f6d7,#005b40);
+  --pal-5:light-dark(#898888,#f1f1f1);
+  --pal-5-ink:light-dark(#6a6a69,#f1f1f1);
+  --pal-5-soft:light-dark(#ebebeb,#2b2b2b);
+  --pal-5-mark:light-dark(#f1f1f1,#4d4d4d);
+}
+/* palette:end */
+/* 設計計畫
+   SUBJECT: 錄音室的混音台：讀數、燈號、聲譜圖。讀者在找「再小就聽得出來」的那條線。
+   COLOR:   SlideHelper 第 28 組＝音量表的燈號：綠＝FLAME 與過關，藍＝原版 LAME，紅＝輸給 128 的那幾格。
+   TYPE:    建議的位元率用 Bricolage 大數字，像混音台上的讀數；其他照系列。
+   LAYOUT:  product，從草稿 A 改：左邊放錄音，右邊先給一個數字和下載，再往下是試聽和階梯。唯一大膽的地方是那個大讀數和它下面的聲譜圖。
+   CHECKED: 沒有側邊色條、漸層、全大寫小標、「·」串接、淡入動畫；過關與否同時寫字，不只靠顏色。 */
+#demo{padding-top:12px;--fs-lo:var(--tint);--fs-hi:var(--pal-3-ink)}
+#demo [hidden]{display:none!important}
+.demo-stage{background:var(--stage);border-radius:18px;padding:18px 16px 20px;margin-top:8px}
+#demo h2{margin:0 0 4px}
+.demo-pitch{margin:0 0 14px;max-width:none}
+.demo-grid{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+.demo-in[data-over]{outline:3px dashed var(--accent);outline-offset:6px;border-radius:12px}
+.demo-step{display:block;margin:0 0 8px;padding:0;font-weight:700;font-size:16px}
+.demo-help{margin:6px 0 0;font-size:14px;line-height:1.55;color:var(--mute);max-width:none}.demo-help:empty{display:none}
+.demo-ex,.demo-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#fsTracks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 0}
+#demo #fsTracks button{justify-content:center;padding:8px 6px}
+.demo-ladder{min-width:0;background:var(--bg);border-radius:14px;padding:14px 14px 16px}.demo-ladder .demo-step{margin:0}#fsRows{margin-top:12px}
+.demo-ex{margin:0 0 8px}
+.demo-row{margin:12px 0 0}
+#demo button,.demo-filebtn{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:15px;cursor:pointer;display:inline-flex;align-items:center}
+#demo button:hover,.demo-filebtn:hover{border-color:var(--accent)}
+#demo button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#demo button.demo-main{background:var(--accent-ink);border-color:var(--accent-ink);color:var(--bg);font-weight:700}
+#demo button:disabled{opacity:.55;cursor:default}
+.demo-filebtn{position:relative;border-style:dashed;border-color:var(--mute)}
+.demo-filebtn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.demo-filebtn input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.demo-now{margin:10px 0 0;font-size:15px;overflow-wrap:anywhere;max-width:none}
+#fsClean{border:0;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+#fsClean legend{margin-bottom:8px}
+#fsClean label{position:relative;cursor:pointer}
+#fsClean input{position:absolute;opacity:0;inset:0;width:100%;height:100%;min-height:0;margin:0;cursor:pointer}
+#fsClean span{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:15px}
+#fsClean input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#fsClean input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+#fsBar{display:block;width:100%;height:10px;margin:12px 0 0;accent-color:var(--accent)}
+#fsStatus{margin:8px 0 0;font-size:15px;min-height:1.6em;max-width:none}
+#fsStatus[data-kind=err]{color:var(--risk);font-weight:700}
+.demo-res{min-width:0;background:var(--bg);border-radius:14px;padding:14px 14px 16px}
+.demo-empty{margin:0;color:var(--mute)}
+.demo-top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;align-items:center}
+.demo-act{grid-column:1/-1}
+.demo-big{margin:0;font-family:var(--disp);font-weight:800;font-size:clamp(68px,17vw,116px);line-height:.86;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--accent-ink)}
+.demo-big small{display:block;font-size:17px;letter-spacing:0;margin-top:8px;color:var(--mute);font-weight:500}
+#fsOut[data-hit=no] .demo-big{color:var(--ink)}
+#fsSay{margin:0;font-size:16px;line-height:1.55;max-width:none}
+.demo-listen{margin:14px 0 0;padding:2px 0 0;border-top:1px solid var(--line)}
+.demo-spec{position:relative;margin-top:10px;overflow:hidden;border-radius:8px}
+#fsSpec{display:block;width:100%;height:120px}
+#fsHead{position:absolute;top:0;bottom:0;width:2px;background:var(--pal-2)}
+#fsRows{list-style:none;padding:0;margin-bottom:0}
+.demo-rung{display:grid;grid-template-columns:2.6em minmax(0,1fr) 3.2em;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:15px}
+.demo-rung>b{font-family:var(--disp);font-size:20px;text-align:right}
+.demo-rung[data-pick]{background:var(--accent-soft)}
+.demo-pair{display:grid;gap:3px}
+.demo-t{display:grid;grid-template-columns:5.8em minmax(0,1fr);gap:8px;align-items:center}
+.demo-t em{font-style:normal;font-size:13px;line-height:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.demo-k{position:relative;display:block;height:14px}
+.demo-k i{display:block;height:100%;background:var(--accent)}
+.demo-t.l i{background:var(--pal-3)}
+.demo-k::after{content:"";position:absolute;left:var(--ref);top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.demo-v{font-size:14px;color:var(--pal-2-ink);font-weight:700}
+.demo-v[data-ok="1"]{color:var(--accent-ink)}
+.demo-not{margin:16px 0 0;font-size:14px;color:var(--mute);max-width:none}.demo-not b{color:var(--ink)}
+@media(min-width:700px){.demo-stage{padding:24px 28px 26px}.demo-res{padding:20px 22px 22px}}
+@media(min-width:700px){#fsTracks{grid-template-columns:repeat(4,minmax(0,1fr))}.demo-ladder{padding:20px 22px 22px}}
+@media(min-width:900px){.demo-ladder{grid-column:1/-1}.demo-grid{grid-template-columns:minmax(0,4fr) minmax(0,7fr);align-items:start}}
+@media(max-width:600px){.demo-grid{gap:12px}.demo-top{gap:4px 14px}}
+/* 文章 */
+.spec{margin-top:22px}
+@media(max-width:860px){.dek{margin-bottom:16px}}
+.nw{white-space:nowrap}
+figure+p{margin-top:18px}
+.spec3,.lines3{display:grid;gap:14px 18px;grid-template-columns:minmax(0,1fr)}
+.spec3 h3,.lines3 h3{margin:0 0 4px;font-size:15px;font-weight:700}
+.spec3 img{display:block;width:100%;height:auto;border-radius:6px}
+.lines3 svg{display:block;width:100%;height:auto}
+.lines3 .fx{font-size:14px;fill:var(--mute);text-anchor:middle}.lines3 .fy{font-size:14px;fill:var(--mute);text-anchor:end}
+.lines3 .fn,.lines3 .fk{font-size:14px;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}.lines3 .fn{text-anchor:end;fill:var(--pal-3-ink)}.lines3 .fk{text-anchor:middle;font-weight:700;fill:var(--accent-ink)}
+.lines3 .fl{stroke:var(--accent-ink)}
+.lines3 .fg{stroke:var(--line)}.lines3 .fr{stroke:var(--pal-3);stroke-width:1.5;stroke-dasharray:5 4}
+.lines3 .fs,.lines3 .ff{fill:none;stroke-width:2.5}.lines3 .fs{stroke:var(--pal-3)}.lines3 .ff{stroke:var(--accent)}
+.lines3 .ds{fill:var(--pal-3)}.lines3 .df{fill:var(--accent)}
+.lines3 .ls,.lines3 .lf{font-size:14px;font-weight:700;paint-order:stroke;stroke:var(--bg);stroke-width:4px}.lines3 .ls{fill:var(--pal-3-ink)}.lines3 .lf{fill:var(--accent-ink)}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 10px;font-size:14px}
+.k::before{content:"";display:inline-block;width:22px;height:0;border-top:3px solid var(--pal-3);vertical-align:middle;margin-right:7px}
+.k.f::before{border-color:var(--accent)}.k.r::before{border-top:2px dashed var(--pal-3)}
+.budget svg{display:block;width:100%;max-width:480px;height:auto}
+.budget .bt{font-size:14px;font-weight:700;fill:var(--ink)}.budget .bn{font-size:13px;fill:var(--mute)}
+.budget .ok{fill:var(--accent)}.budget .bad{fill:var(--pal-2)}.budget .avg{fill:var(--pal-3)}.budget .need{stroke:var(--ink);stroke-width:2.5}.budget .bx{font-size:13px;fill:var(--pal-2-ink);font-weight:700;text-anchor:middle}
+.caution li,.gaps li{margin:0 0 8px;max-width:40em}.caution ul,.gaps ul{padding-left:1.2em}
+@media(min-width:800px){.spec3,.lines3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="wrap mast-wrap" data-section="header" style="padding-top:clamp(24px,4vw,48px)">
+  <p class="spine">AI 探索誌｜每集打開一個黑盒子</p>
+  <div class="mast"><p class="logo"><a href="../" aria-label="AI 探索誌首頁"><small>AI 探索誌</small>AI <br>EXPLORER</a></p><p class="no">009</p><p class="meta">2026-12-24　<br>語音・影像・影片　<br><a class="home" href="../">回首頁</a></p></div>
+  <div class="cover">
+    <div><h1><span class="nw">人聲 80 kbps</span> <span class="nw">追平 128：</span><wbr><span class="nw">AI 改寫的</span> <span class="nw">MP3 壓縮程式</span></h1>
+    <p class="dek">數字越小，檔案越小。FLAME 把說話的錄音存小 38%，程式估計音質跟最常見的 128 kbps 差不多。放進你的錄音試試。</p>
+      <!-- subject card --></div>
+    <!-- subject:start -->
+      <aside class="subject" aria-label="本集主角">
+        <p class="nm"><span class="lab">本集主角</span>FLAME</p><a class="open" href="https://github.com/marcoarment/flame">看原始碼</a>
+        <p class="what">AI 改寫的 MP3 壓縮程式，專為 podcast 調整</p>
+        <p class="facts"><span><b>★ 853</b> GitHub 星</span><span>LGPL-2.0-or-later：可商用，改過的程式要公開</span></p>
+        <p class="src">marcoarment/flame（星數 2026-12-24 查）</p>
+        <p class="also">搭配：<a href="https://github.com/ceva-ip/DPDFNet">DPDFNet</a>（即時人聲降噪模型，原型的降噪開關）</p>
+        <p class="why"><b>為什麼是現在</b>HN 251 分、121 則留言，Daring Fireball 與 Six Colors 同日報導（Hacker News，2026-12-18）</p>
+      </aside>
+      <!-- subject:end -->
+  </div>
+</header>
+
+<section class="wrap" data-section="demo" id="demo" aria-label="原型：剛剛好"><div class="demo-stage">
+  <h2>剛剛好</h2>
+  <p class="demo-pitch">給自己錄 podcast 的人：找出不輸 128 kbps 的最小 MP3。</p>
+  <div class="demo-grid">
+    <div class="demo-in" id="fsDrop">
+      <p class="demo-step" id="fsPickLab">1　放進錄音</p>
+      <div class="demo-ex" role="group" aria-labelledby="fsPickLab">
+        <button type="button" data-ex="talk" aria-pressed="false">人聲</button>
+        <button type="button" data-ex="bed" aria-pressed="false">人聲＋配樂</button>
+        <button type="button" data-ex="orch" aria-pressed="false">管弦樂</button>
+      </div>
+      <label class="demo-filebtn"><input type="file" id="fsFile" accept="audio/*,.wav,.flac,.m4a,.mp3">選自己的錄音檔</label>
+      <p class="demo-help">也可以拖進來。WAV、FLAC、M4A、MP3，最長 30 分鐘。</p>
+      <p class="demo-now">現在：<b id="fsName"></b></p>
+      <progress id="fsBar" max="1" value="0" aria-label="處理進度" hidden></progress>
+      <p id="fsStatus" role="status" aria-live="polite"></p>
+      <fieldset id="fsClean"><legend class="demo-step">2　要不要順便降噪</legend>
+        <label><input type="radio" name="fsc" value="off" checked><span>不用</span></label>
+        <label><input type="radio" name="fsc" value="light"><span>輕一點</span></label>
+        <label><input type="radio" name="fsc" value="full"><span>全部拿掉</span></label>
+      </fieldset>
+      <p class="demo-help">選了會下載約 14 MB（AI 模型 10 MB 加執行程式），只適合人聲。</p>
+      <div class="demo-row"><button type="button" id="fsGo">重新比較</button><button type="button" id="fsCancel" hidden>停止</button></div>
+    </div>
+    <div class="demo-res">
+      <p id="fsEmpty" class="demo-empty">結果會出現在這裡：建議的位元率、同步試聽、下載。</p>
+      <div id="fsOut" hidden>
+        <div class="demo-top">
+          <p class="demo-big"><span id="fsKbps">–</span><small>kbps</small></p>
+          <p id="fsSay"></p>
+          <div class="demo-row demo-act"><button type="button" id="fsDl" class="demo-main">下載 MP3</button><button type="button" id="fsCopy">複製指令</button></div>
+        </div>
+        <p id="fsNote" class="demo-help"></p>
+        <p id="fsCopied" class="demo-help" role="status"></p>
+        <div class="demo-listen">
+          <p class="demo-help">LAME 是大家用了二十多年的原版，FLAME 是 AI 改寫版。後面的數字是 kbps。</p>
+          <div class="demo-row"><button type="button" id="fsPlay" aria-pressed="false">播放</button><button type="button" id="fsBlind" aria-pressed="false">蒙眼聽</button><button type="button" id="fsReveal" hidden>揭曉</button></div>
+          <div id="fsTracks" role="group" aria-label="切換版本"></div>
+          <p id="fsGuess" class="demo-help" role="status"></p>
+          <div class="demo-spec"><canvas id="fsSpec" width="560" height="120" role="img" aria-label="目前版本的聲譜圖"></canvas><i id="fsHead" hidden></i></div>
+          <p id="fsSpecNote" class="demo-help"></p>
+        </div>
+      </div>
+    </div>
+    <div class="demo-ladder" id="fsLadder" hidden>
+      <p class="demo-step">跟原音差多少（越短越像）</p>
+      <p class="demo-help">量兩件事：音色差多少（長條，單位分貝）、雜訊有沒有蓋過原音。兩項都不輸 LAME 128 才算過。</p>
+      <ol id="fsRows"></ol>
+      <p id="fsRef" class="demo-help"></p>
+    </div>
+  </div>
+  <p class="demo-not"><b>原型未做</b>：超過 30 分鐘的檔案、一次處理很多檔、保留章節與封面、音量標準化、自動上傳到主機；降噪後只剩單聲道。錄音不會離開你的裝置。</p>
+</div></section>
+
+<section class="wrap" data-section="why" id="why">
+  <h2>選太大浪費，<wbr>選太小難聽</h2>
+  <p>存 MP3 要先選<dfn>位元率</dfn><span class="gloss">（每秒聲音分到多少資料，單位 kbps）</span>。節目主持人常常只能<a href="https://forum.audacityteam.org/t/best-settings-for-podcast-and-light-files/54548">上論壇問人</a>，多數就照慣例選 128。</p>
+  <p>FLAME 改的是大家用了二十多年的 LAME（把聲音壓成 MP3 的程式）。作者 Marco Arment 說，改動和大部分說明文件<a href="https://github.com/marcoarment/flame">都是 AI 寫的</a>。它目前只有原始碼，要自己用指令做成程式才能用，<a href="https://github.com/marcoarment/flame/issues/8">有人在等現成的版本</a>，所以這個原型把它搬進瀏覽器負責存檔，降噪交給 DPDFNet。</p>
+  <figure class="spec">
+    <div class="spec3">
+      <div><h3>原音</h3><picture><source srcset="figs/spec-orig-dark.webp" media="(prefers-color-scheme: dark)"><img src="figs/spec-orig.webp" width="720" height="300" alt="原音的聲譜圖，從低音到高音都有內容" loading="lazy"></picture></div>
+      <div><h3>原版 LAME，64 kbps</h3><picture><source srcset="figs/spec-stock64-dark.webp" media="(prefers-color-scheme: dark)"><img src="figs/spec-stock64.webp" width="720" height="300" alt="LAME 64 kbps 的聲譜圖，上半部大片空白" loading="lazy"></picture></div>
+      <div><h3>FLAME，64 kbps</h3><picture><source srcset="figs/spec-flame64-dark.webp" media="(prefers-color-scheme: dark)"><img src="figs/spec-flame64.webp" width="720" height="300" alt="FLAME 64 kbps 的聲譜圖，高音留得比 LAME 多，最上面一條是空的" loading="lazy"></picture></div>
+    </div>
+    <figcaption>檔案一樣大，FLAME 留住的高音比原版多，最高的那一段還是沒了。同一段 5 秒的人聲加配樂，左到右是時間，越上面音越高，頂端接近人耳聽得到的極限。</figcaption>
+  </figure>
+</section>
+
+<section class="wrap" data-section="findings" id="findings">
+  <h2>能省多少，看內容：<wbr>人聲很多，純音樂沒有</h2>
+  <figure class="lines">
+    <p class="key"><span class="k f">FLAME</span><span class="k s">原版 LAME</span><span class="k r">原版 LAME 128 的分數</span></p>
+    <div class="lines3">
+<div><h3>只有人聲</h3><svg viewBox="0 0 300 208" role="img" aria-label="只有人聲：FLAME 64k 4.12, 80k 4.28, 96k 4.31, 128k 4.42；LAME 64k 3.14, 80k 3.62, 96k 4.00, 128k 4.23"><text x="44" y="200" class="fx">64</text><text x="103" y="200" class="fx">80</text><text x="162" y="200" class="fx">96</text><text x="280" y="200" class="fx">128</text><text x="34" y="161" class="fy">3</text><line x1="40" x2="290" y1="157" y2="157" class="fg"/><text x="34" y="78" class="fy">4</text><line x1="40" x2="290" y1="74" y2="74" class="fg"/><line x1="40" x2="290" y1="55.0" y2="55.0" class="fr"/><polyline points="44,146.0 103,105.8 162,73.9 280,55.0" class="fs"/><polyline points="44,63.7 103,50.4 162,48.2 280,38.7" class="ff"/><circle cx="44" cy="146.0" r="4" class="ds"/><circle cx="103" cy="105.8" r="4" class="ds"/><circle cx="162" cy="73.9" r="4" class="ds"/><circle cx="280" cy="55.0" r="4" class="ds"/><circle cx="44" cy="63.7" r="4" class="df"/><circle cx="103" cy="50.4" r="7" class="df"/><circle cx="162" cy="48.2" r="4" class="df"/><circle cx="280" cy="38.7" r="4" class="df"/><text x="54" y="150.0" class="ls">LAME</text><text x="290" y="13" class="fn">LAME 128：4.23</text><line x1="103" y1="56.4" x2="117" y2="96.4" class="fl"/><text x="143" y="110.4" class="fk">80：4.28</text><text x="46" y="51.7" class="lf">FLAME</text></svg></div>
+<div><h3>人聲＋配樂</h3><svg viewBox="0 0 300 208" role="img" aria-label="人聲＋配樂：FLAME 64k 4.20, 80k 4.29, 96k 4.31, 128k 4.39；LAME 64k 2.92, 80k 3.68, 96k 4.01, 128k 4.32"><text x="44" y="200" class="fx">64</text><text x="103" y="200" class="fx">80</text><text x="162" y="200" class="fx">96</text><text x="280" y="200" class="fx">128</text><text x="34" y="161" class="fy">3</text><line x1="40" x2="290" y1="157" y2="157" class="fg"/><text x="34" y="78" class="fy">4</text><line x1="40" x2="290" y1="74" y2="74" class="fg"/><line x1="40" x2="290" y1="47.2" y2="47.2" class="fr"/><polyline points="44,164.3 103,100.9 162,72.8 280,47.2" class="fs"/><polyline points="44,57.6 103,50.0 162,48.5 280,41.3" class="ff"/><circle cx="44" cy="164.3" r="4" class="ds"/><circle cx="103" cy="100.9" r="4" class="ds"/><circle cx="162" cy="72.8" r="4" class="ds"/><circle cx="280" cy="47.2" r="4" class="ds"/><circle cx="44" cy="57.6" r="4" class="df"/><circle cx="103" cy="50.0" r="4" class="df"/><circle cx="162" cy="48.5" r="4" class="df"/><circle cx="280" cy="41.3" r="7" class="df"/><text x="54" y="168.3" class="ls">LAME</text><text x="290" y="13" class="fn">LAME 128：4.32</text><line x1="162" y1="54.5" x2="172" y2="108.5" class="fl"/><text x="198" y="122.5" class="fk">96：4.31，差一點</text><text x="46" y="45.6" class="lf">FLAME</text></svg></div>
+<div><h3>純音樂</h3><svg viewBox="0 0 300 208" role="img" aria-label="純音樂：FLAME 64k 4.28, 80k 4.39, 96k 4.40, 128k 4.49；LAME 64k 3.51, 80k 3.93, 96k 4.26, 128k 4.51"><text x="44" y="200" class="fx">64</text><text x="103" y="200" class="fx">80</text><text x="162" y="200" class="fx">96</text><text x="280" y="200" class="fx">128</text><text x="34" y="161" class="fy">3</text><line x1="40" x2="290" y1="157" y2="157" class="fg"/><text x="34" y="78" class="fy">4</text><line x1="40" x2="290" y1="74" y2="74" class="fg"/><line x1="40" x2="290" y1="31.9" y2="31.9" class="fr"/><polyline points="44,114.6 103,80.2 162,52.4 280,31.9" class="fs"/><polyline points="44,51.1 103,41.7 162,40.5 280,33.2" class="ff"/><circle cx="44" cy="114.6" r="4" class="ds"/><circle cx="103" cy="80.2" r="4" class="ds"/><circle cx="162" cy="52.4" r="4" class="ds"/><circle cx="280" cy="31.9" r="4" class="ds"/><circle cx="44" cy="51.1" r="4" class="df"/><circle cx="103" cy="41.7" r="4" class="df"/><circle cx="162" cy="40.5" r="4" class="df"/><circle cx="280" cy="33.2" r="4" class="df"/><text x="54" y="118.6" class="ls">LAME</text><text x="290" y="13" class="fn">LAME 128：4.51</text><line x1="162" y1="46.5" x2="172" y2="92.5" class="fl"/><text x="198" y="106.5" class="fk">96：4.40，沒追上</text><text x="46" y="39.1" class="lf">FLAME</text></svg></div>
+    </div>
+    <figcaption>綠線碰到虛線，就是追上原版的 128（大圓點是第一次追上）。人聲在 80 就追上；加了配樂，96 只差一點；純音樂到 128 都沒追上。橫軸是 kbps，縱軸是 <dfn>ViSQOL</dfn><span class="gloss">（用程式估計人耳覺得多像原音，滿分約 4.7）</span>，22 段立體聲的分類平均。</figcaption>
+  </figure>
+  <p>作者說「96 等於 128」：22 段平均起來對，純音樂不對。</p>
+  <p><b>省下的不全是 FLAME 的功勞。</b>圖上是立體聲。只有一個人說話、存成單聲道時，原版 LAME 用 96 就跟自己的 128 幾乎同分（4.26 對 4.28），FLAME 用 80 也是這個分數（4.26）。</p>
+</section>
+
+<section class="wrap" data-section="how" id="how">
+  <h2>祕訣是先往後看，<wbr>再決定現在花多少</h2>
+  <figure class="budget">
+    <svg viewBox="0 0 340 246" role="img" aria-label="示意圖：聲音有簡單和複雜的段落。平均花的編碼器每格花一樣多，複雜的那兩格不夠用；FLAME 在簡單的格子少花，存給複雜的格子">
+      <text x="4" y="16" class="bt">平均分配：難的地方不夠用</text>
+      <rect x="6" y="70" width="33" height="38" class="avg"/><line x1="4" x2="41" y1="84" y2="84" class="need"/>
+      <rect x="47" y="70" width="33" height="38" class="avg"/><line x1="45" x2="82" y1="81" y2="81" class="need"/>
+      <rect x="88" y="70" width="33" height="38" class="avg"/><line x1="86" x2="123" y1="86" y2="86" class="need"/>
+      <rect x="129" y="68" width="33" height="40" class="bad"/><line x1="127" x2="164" y1="34" y2="34" class="need"/>
+      <text x="166" y="52" class="bx">不夠用</text>
+      <rect x="170" y="68" width="33" height="40" class="bad"/><line x1="168" x2="205" y1="31" y2="31" class="need"/>
+      <rect x="211" y="70" width="33" height="38" class="avg"/><line x1="209" x2="246" y1="79" y2="79" class="need"/>
+      <rect x="252" y="70" width="33" height="38" class="avg"/><line x1="250" x2="287" y1="84" y2="84" class="need"/>
+      <rect x="293" y="70" width="33" height="38" class="avg"/><line x1="291" x2="328" y1="76" y2="76" class="need"/>
+      <text x="4" y="132" class="bt">FLAME：先往後看，難的多分一點</text>
+      <rect x="6" y="196" width="33" height="24" class="ok"/><line x1="4" x2="41" y1="196" y2="196" class="need"/>
+      <rect x="47" y="192" width="33" height="28" class="ok"/><line x1="45" x2="82" y1="193" y2="193" class="need"/>
+      <rect x="88" y="197" width="33" height="23" class="ok"/><line x1="86" x2="123" y1="198" y2="198" class="need"/>
+      <rect x="129" y="148" width="33" height="72" class="ok"/><line x1="127" x2="164" y1="146" y2="146" class="need"/>
+      <rect x="170" y="144" width="33" height="76" class="ok"/><line x1="168" x2="205" y1="143" y2="143" class="need"/>
+      <rect x="211" y="191" width="33" height="29" class="ok"/><line x1="209" x2="246" y1="191" y2="191" class="need"/>
+      <rect x="252" y="196" width="33" height="24" class="ok"/><line x1="250" x2="287" y1="196" y2="196" class="need"/>
+      <rect x="293" y="188" width="33" height="32" class="ok"/><line x1="291" x2="328" y1="188" y2="188" class="need"/>
+      <text x="4" y="240" class="bn">一格是一小段聲音，黑線是它需要的量</text>
+    </svg>
+    <figcaption>總量一樣，FLAME 在簡單的地方少花，留給難的地方。它會往後看約 1.25 秒再分配。這張是示意圖，不是量測；原版 LAME 也會存一點備用，沒有畫得這麼平。</figcaption>
+  </figure>
+</section>
+
+<section class="wrap caution" data-section="caution" id="caution">
+  <h2>要注意：程式說不輸，<wbr>不等於你的耳朵同意</h2>
+  <ul>
+    <li><b>都是程式估計</b>，我們沒有找人盲聽。先按上面的「蒙眼聽」自己試。</li>
+    <li><b>量音色和雜訊的方法是作者選的</b>。我們用 ViSQOL 複查 14 段有建議省的：平均低 0.02 分，最差一段低 0.15 分。</li>
+    <li><b>超過 40 秒的檔案只抽查三段</b>：前、中、後各取最大聲的 12 秒。小聲的配樂可能沒查到。</li>
+    <li><b>已經是 MP3 的檔案不要再存一次</b>，每存一次都會再掉一點。</li>
+    <li><b>授權</b>：FLAME 是 LGPL，可以放進付費 app，但要能單獨抽換，改過的部分要公開。</li>
+  </ul>
+  <p><b>離真正的產品還差什麼</b>：真人盲聽的統計、整批處理並保留章節和封面、不會變成單聲道的降噪。</p>
+</section>
+
+<section class="wrap" data-section="ideas" id="ideas">
+  <h2>你可以拿它做什麼</h2>
+  <div class="idea"><h3>Mac 版「剛剛好」<span class="effort">一個月</span></h3><p>把整個資料夾的錄音拖進來，每一集自動挑位元率，一次存好。作者的免費 app Forecast 已內建 FLAME 和章節，但官網沒提到這兩件事。一次買斷，賣給集數多的獨立播客。</p></div>
+  <div class="idea"><h3>替主機商省流量<span class="effort">長期</span></h3><p>做成上傳後自動重壓的服務：人聲節目壓到 80，音樂節目原樣放行，附每集的比對報告。按省下的流量向小型 podcast 主機收費。</p></div>
+  <div class="idea"><h3>錄音檔瘦身<span class="effort">一個週末</span></h3><p>會議、訪談、課程錄音幾乎全是人聲，做一個右鍵選單就能壓到剛剛好的工具。自己先用；也能當 macOS app 的免費引流工具。</p></div>
+</section>
+
+<section class="wrap deep" id="deep" aria-label="深入">
+  <h2>想深入再展開</h2>
+  <details data-section="run" id="run"><summary><b>實測紀錄</b><span>22 段聲音的分數、原型挑了什麼、對答案、花多久</span></summary><div class="body">
+    <p>2026-12-24 在 Colima 沙盒（4 核、5 GB、無 GPU 的隔離容器）裡實際執行。腳本與原始輸出在 <a href="https://github.com/risibility0822/ai-explorer/tree/main/ep-009-flame/lab">lab/ 資料夾</a>。FLAME 用 commit 7f495df；原版 LAME 是同一份程式倒退 FLAME 的修改（LAME 4.1 beta 1）。兩個都編譯成瀏覽器能跑的 WebAssembly，分數就是用這兩個檔案跑的。工具鏈第一次是逐步手動裝的，setup_toolchain.sh 是事後整理。</p>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th scope="col">內容</th><th scope="col">FLAME 80</th><th scope="col">FLAME 96</th><th scope="col">LAME 96</th><th scope="col">LAME 128</th><th scope="col">原型的建議</th></tr></thead>
+      <tbody>
+        <tr><td>只有人聲，立體聲（8 段）</td><td>4.28</td><td>4.31</td><td>4.00</td><td>4.23</td><td>8 段都是 80</td></tr>
+        <tr><td>同 8 段，單聲道</td><td>4.26</td><td>4.34</td><td>4.26</td><td>4.28</td><td>（原型存的是這種）</td></tr>
+        <tr><td>人聲＋配樂（7 段）</td><td>4.29</td><td>4.31</td><td>4.01</td><td>4.32</td><td>80 一段、96 三段、112 兩段、128 一段</td></tr>
+        <tr><td>純音樂（7 段）</td><td>4.39</td><td>4.40</td><td>4.26</td><td>4.51</td><td>7 段都是 128</td></tr>
+      </tbody>
+    </table></div>
+    <ul>
+      <li><b>聲音從哪來</b>：人聲與兩段節目開頭是 <a href="https://hackerpublicradio.org/">Hacker Public Radio</a> 的節目（CC BY-SA 4.0），音樂是 <a href="https://archive.org/details/MusopenCollectionAsFlac">Musopen</a> 的古典錄音（公有領域），另外五段是本集自己混的（音樂低 14 dB）。每段量 12 秒，出處與指紋在 lab/out/set.json。純音樂只測了古典，沒測流行樂。</li>
+      <li><b>單聲道另外算</b>：左右聲道一樣的檔案，原型會存成單聲道，跟單聲道的 LAME 128 比。8 段純人聲都屬於這種：FLAME 80 有 4 段比 LAME 128 高、4 段低，算打平。</li>
+      <li><b>原型怎麼挑</b>：作者的兩把尺，<a href="https://github.com/marcoarment/flame">LSD</a>（音色輪廓差多少）和 NMR（雜訊有沒有超過耳朵聽得到的線）都不輸 LAME 128 才算過。我們用 JavaScript 重寫，22 段跟作者的 Python 版最多差 0.0001 dB。</li>
+      <li><b>挑完再用第三把尺複查</b>：有建議省的 14 段，ViSQOL 6 段比 LAME 128 高、8 段低，平均低 0.02，最差低 0.15（hpr4801 那段人聲，建議 80）。</li>
+      <li><b>ViSQOL 是移植版</b>：用 visqol-python 3.8.0，不是作者用的 C++ 版，絕對分數不能跟他的表互比。</li>
+      <li><b>對 LAME 公平嗎</b>：作者把 LAME 固定在 44.1 kHz。LAME 平常在低位元率會自動降取樣，我們也測了，64 kbps 的平均從 3.19 升到 3.29，結論不變。</li>
+      <li><b>降噪對答案</b>：頁面自己寫的前後處理，每一段跟官方 Python 版都吻合到 134 dB 以上；整條接起來，14 秒的片段只剩 30.8 dB，因為模型會放大極小的誤差：官方版本換上同樣小的誤差，自己跟自己也只有 30.5 dB。頁面實際走的路還多了瀏覽器的取樣率轉換和分段平行，14 秒是 23.9 dB，100 秒是 16.0 dB，也就是跟官方輸出相近但不相同。100 秒的檔案就算不轉取樣率、不分段，也只有 23.9 dB。範例「人聲」說話空檔的底噪從 −38 dB 降到 −110 dB（幾乎全靜音），說話的音量不變。</li>
+      <li><b>速度</b>：編 5 分鐘的聲音，瀏覽器裡 FLAME 單聲道 2.1 秒、立體聲 4.5 秒；原版 LAME 是 3.0 秒和 4.0 秒（各 3 次取中位數）。10 分鐘的檔案走完整套流程 7.7 秒，2 分鐘先降噪再比較 15.8 秒，30 分鐘不降噪 16.6 秒（先降噪要 168.5 秒）。手機沒量，會比較久。</li>
+      <li><b>怎麼決定做這個</b>：9 個來源、三個構想和評分在 <a href="https://github.com/risibility0822/ai-explorer/blob/main/ep-009-flame/lab/research/prototype.md">調查紀錄</a>。</li>
+    </ul></div></details>
+  <details data-section="start" id="start"><summary><b>五分鐘上手</b><span>自己編譯一個 FLAME 版的 lame 指令（同樣的編譯與轉檔參數在沙盒的 Linux 裡跑過）</span></summary><div class="body">
+    <div class="codehead"><span>編譯，然後把 WAV 存成 80 kbps 單聲道</span><button type="button" class="copybtn" data-copy="c1">複製</button></div>
+<pre id="c1">git clone https://github.com/marcoarment/flame
+cd flame/lame
+CFLAGS="-O3 -ffast-math -fomit-frame-pointer" sh configure --disable-shared --enable-static --disable-decoder
+make
+frontend/lame --cbr -b 80 -q 2 -m m input.wav output.mp3</pre>
+    <p>立體聲節目拿掉 <code>-m m</code>。FLAME 的好處只在<dfn>固定位元率</dfn><span class="gloss">（CBR，每秒大小都一樣）</span>、44.1 或 48 kHz 的檔案上。</p></div></details>
+  <details data-section="limits" id="limits"><summary><b>授權、限制與替代品</b><span>LGPL 要做什麼，跟 Auphonic、Opus 怎麼選</span></summary><div class="body">
+    <p>FLAME 沿用 LAME 的 LGPL（第 2 版或更新版），商用可以。要做到三件事：編碼器獨立成可以替換的函式庫、註明用了 LAME、公開你對它的修改。本頁的 <a href="flame.wasm">flame.wasm</a> 與 <a href="stock.wasm">stock.wasm</a> 沒有改 FLAME 的程式，只加了一層呼叫用的外殼；<a href="COPYING-FLAME">授權全文</a>附在旁邊，外殼與編譯腳本在 <a href="https://github.com/risibility0822/ai-explorer/tree/main/ep-009-flame/lab/build">lab/build/</a>，照著就能重編。DPDFNet 的程式與模型都是 <a href="LICENSE-DPDFNet">Apache-2.0</a>。</p>
+    <p>專案 12 月 8 日才建立。公開後幾天內就有人回報特定設定會當掉，已修好；還有一個 ffmpeg 在 128 kbps 以上收尾失敗的問題沒關（issue 7）。</p>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th scope="col">做法</th><th scope="col">適合</th><th scope="col">要注意</th></tr></thead>
+      <tbody>
+        <tr><td>本頁原型</td><td>單集、想先聽聽看</td><td>30 分鐘以內，沒有章節與封面</td></tr>
+        <tr><td><a href="https://overcast.fm/forecast">Forecast</a></td><td>Mac 上做 podcast，要章節</td><td>作者自己的 app，內建 FLAME；免費；官網沒提到自動選位元率</td></tr>
+        <tr><td><a href="https://auphonic.com/pricing">Auphonic</a></td><td>整套後製：音量、降噪、章節</td><td>要上傳；免費每月 2 小時</td></tr>
+        <tr><td>Opus 格式</td><td>自己的 app 裡播放</td><td>同樣大小更好聽，但很多 podcast 播放環境只保證 MP3</td></tr>
+      </tbody>
+    </table></div>
+    <p><a href="https://podcasters.apple.com/support/audio-requirements">Apple</a> 對一般 podcast（RSS）的建議是單聲道 64–128、立體聲 128–256 kbps。單聲道 80 在範圍內，立體聲用 96 或 112 就低於建議了。</p></div></details>
+  <details data-section="more" id="more"><summary><b>延伸探索與跨集組合</b><span>別人怎麼看 FLAME，跟第 3 集怎麼搭</span></summary><div class="body">
+    <ul>
+      <li><a href="../ep-003-tiny-voca/">第 3 集 tiny-voca</a> 產生的語音可以下載後丟進上面的原型，全人聲正是最能省的那種。</li>
+      <li><a href="https://sixcolors.com/link/2026/12/marco-arment-makes-a-better-mp3-for-podcasting/">Six Colors</a> 的 Jason Snell 試用後很滿意，一集從 30.3 MB 變成 15.3 MB。</li>
+      <li><a href="https://daringfireball.net/linked/2026/12/18/flame">Daring Fireball</a> 說作者讓好幾個 AI 模型一起工作做出它。</li>
+      <li><a href="https://gori.me/it/174095/">gori.me</a> 提醒：到 12 月 21 日為止，好聽的數字都是作者自己量的。</li>
+      <li><a href="https://news.ycombinator.com/item?id=50945868">Hacker News 討論</a>：支持的人看重相容性，反對的人覺得差幾 MB 沒差。</li>
+    </ul></div></details>
+  <details data-section="sources" id="sources"><summary><b>來源</b><span>20 筆，查閱日 2026-12-24</span></summary><div class="body"><ol class="src">
+    <li><a href="https://github.com/marcoarment/flame">FLAME：原始碼、README、授權、量測腳本（853 星，commit 7f495df）</a></li>
+    <li><a href="https://github.com/ceva-ip/DPDFNet">DPDFNet：原始碼與授權（399 星）</a></li>
+    <li><a href="https://huggingface.co/Ceva-IP/DPDFNet">DPDFNet 模型卡（Apache-2.0）</a></li>
+    <li><a href="https://arxiv.org/abs/2512.16420">DPDFNet 論文</a></li>
+    <li><a href="https://github.com/marcoarment/flame/issues/8">Add release binaries for popular platforms（2026-12-20）</a></li>
+    <li><a href="https://forum.audacityteam.org/t/best-settings-for-podcast-and-light-files/54548">Best settings for podcast and light files（2019-11-10）</a></li>
+    <li><a href="https://news.ycombinator.com/item?id=50945868">HN：FLAME 討論串（2026-12-18）</a></li>
+    <li><a href="https://auphonic.com/pricing">Auphonic Pricing（2026-12-24）</a></li>
+    <li><a href="https://us.auphonic.com/blog/2011/07/13/audio-file-formats-podcasts/">Audio File Formats and Bitrates for Podcasts（2011-07-13）</a></li>
+    <li><a href="https://rss.com/blog/compress-podcast-audio-files/">How to compress podcast audio files（2021-04-20）</a></li>
+    <li><a href="https://support.castos.com/article/177-audio-encoding-guidance">Castos：Audio encoding guidance（2026-01-29）</a></li>
+    <li><a href="https://cleanvoice.ai/blog/adobe-podcast-review/">Adobe Podcast Review（競品 Cleanvoice 寫的）（2026-12-24）</a></li>
+    <li><a href="https://sixcolors.com/link/2026/12/marco-arment-makes-a-better-mp3-for-podcasting/">Marco Arment makes a better MP3 for podcasting（2026-12-18）</a></li>
+    <li><a href="https://daringfireball.net/linked/2026/12/18/flame">Daring Fireball：FLAME（2026-12-18）</a></li>
+    <li><a href="https://gori.me/it/174095/">gori.me：FLAME 報導（2026-12-21）</a></li>
+    <li><a href="https://podcasters.apple.com/support/audio-requirements">Apple Podcasts：音訊規格建議</a></li>
+    <li><a href="https://podnews.net/article/audio-quality-comparisons">Podnews：podcast 常用位元率比較</a></li>
+    <li><a href="https://hackerpublicradio.org/">Hacker Public Radio：人聲範例（CC BY-SA 4.0）</a></li>
+    <li><a href="https://archive.org/details/MusopenCollectionAsFlac">Musopen 古典錄音（公有領域）</a></li>
+    <li><a href="https://slidehelper.com">SlideHelper：本頁配色第 28 組</a></li>
+  </ol></div></details>
+</section>
+
+<footer class="wrap">
+  <p class="folio"><span><i>009</i>AI 探索誌｜FLAME</span><span>每集打開一個黑盒子</span></p>
+  <p>本集由 Claude 自動選題、研究、實作，製作於 2026-12-24。範例聲音：Hacker Public Radio 第 4792 集（主持人 Trey）、第 4796 集（主持人 Stache_AF），CC BY-SA 4.0，經剪輯；「人聲＋配樂」是第 4796 集混入 Musopen 的莫札特，同樣以 CC BY-SA 4.0 釋出。管弦樂取自 Musopen（公有領域）。</p>
+  <p><a href="https://github.com/risibility0822/ai-explorer/edit/main/feedback.md">幫這集評分或許願（feedback.md）</a>　<a href="../">回到AI 探索誌首頁</a></p>
+</footer>
+<script>
+{
+document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{
+  const t=document.getElementById(b.dataset.copy);if(!t)return;
+  try{await navigator.clipboard.writeText(t.textContent);b.textContent="已複製"}catch(e){b.textContent="請手動選取"}
+  setTimeout(()=>b.textContent="複製",1600)}));
+const openHash=()=>{const d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==="DETAILS")d.open=true};
+addEventListener("hashchange",openHash);openHash();
+}
+</script>
+<script src="engine.js?v=5"></script>
+<script src="app.js?v=5"></script>
+</body>
+</html>

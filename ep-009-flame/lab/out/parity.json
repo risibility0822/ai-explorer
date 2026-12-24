@@ -1,0 +1,28 @@
+{
+ "sp7": {
+  "seconds": 14.0,
+  "worker_vs_official_snr_db": 30.8,
+  "page_full_path_vs_official_snr_db": 23.9,
+  "quiet_db": [
+   -37.7,
+   -110.1
+  ],
+  "loud_db": [
+   -12.7,
+   -12.7
+  ]
+ },
+ "8 段人聲接起來": {
+  "seconds": 100.0,
+  "worker_vs_official_snr_db": 23.9,
+  "page_full_path_vs_official_snr_db": 16.0,
+  "quiet_db": [
+   -52.1,
+   -105.9
+  ],
+  "loud_db": [
+   -13.5,
+   -13.9
+  ]
+ }
+}

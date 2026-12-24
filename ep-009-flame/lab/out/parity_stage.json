@@ -1,0 +1,11 @@
+{
+ "frames": [
+  1403,
+  1403
+ ],
+ "stft_js_vs_librosa": 138.4,
+ "model_wasm_vs_native_same_input": 134.5,
+ "model_native_js_stft_vs_librosa_stft": 30.5,
+ "istft_js_vs_official_same_spec": 138.4,
+ "end_to_end": 30.8
+}

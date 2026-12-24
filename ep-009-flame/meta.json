@@ -1,0 +1,288 @@
+{
+ "no": 9,
+ "id": "ep-009",
+ "slug": "ep-009-flame",
+ "date": "2026-12-24",
+ "title": "人聲 80 kbps 追平 128：AI 改寫的 MP3 壓縮程式（FLAME）",
+ "oneliner": "FLAME 是 AI 改寫的 MP3 壓縮程式，檔案照樣到處能播。實測 22 段聲音：純人聲用 80 kbps 就追平原版 LAME 128，純音樂省不了。原型替你的錄音找出最低夠用的位元率，還能先降噪。",
+ "domain": "語音・影像・影片",
+ "format": "組合技",
+ "tier": "新星",
+ "lens": "商業潛力",
+ "resources": [
+  {
+   "name": "marcoarment/flame",
+   "url": "https://github.com/marcoarment/flame",
+   "license": "LGPL-2.0-or-later",
+   "stars": "853（2026-12-24）",
+   "lang": "C",
+   "role": "main",
+   "title": "FLAME",
+   "what": "AI 改寫的 MP3 壓縮程式，專為 podcast 調整",
+   "commercial": "可商用，改過的程式要公開"
+  },
+  {
+   "name": "ceva-ip/DPDFNet",
+   "url": "https://github.com/ceva-ip/DPDFNet",
+   "license": "Apache-2.0",
+   "stars": "399（2026-12-24）",
+   "lang": "Python",
+   "role": "support",
+   "what": "即時人聲降噪模型，原型的降噪開關"
+  }
+ ],
+ "demo": "原型「剛剛好」：放進錄音（或選三段範例），瀏覽器用 FLAME 和原版 LAME 各試幾種位元率，量音色和雜訊，挑出不輸 LAME 128 的最低一檔；可同步切換試聽、蒙眼聽、先用 AI 降噪，最後下載 MP3 或複製指令。",
+ "highlights": [
+  "純人聲 80 kbps 追平原版 LAME 128：立體聲 4.28 對 4.23，單聲道 4.26 對 4.28（ViSQOL，8 段平均）",
+  "純音樂 96 kbps 追不上 LAME 128（立體聲 4.40 對 4.51，7 段平均）：作者的「96 抵 128」要看內容",
+  "原型對 8 段純人聲全建議 80（檔案少 37.5%），7 段音樂都不建議省；不過單聲道人聲用原版 LAME 96 也有 128 的分數"
+ ],
+ "tags": [
+  "MP3",
+  "podcast",
+  "音訊",
+  "降噪",
+  "WebAssembly",
+  "LAME"
+ ],
+ "ideas": [
+  {
+   "title": "Mac 版「剛剛好」",
+   "pitch": "把整個資料夾的錄音拖進來，每一集自動挑位元率，一次存好。作者的免費 app Forecast 已內建 FLAME 和章節，但官網沒提到這兩件事。",
+   "effort": "一個月",
+   "value": "一次買斷，賣給集數多的獨立播客"
+  },
+  {
+   "title": "替主機商省流量",
+   "pitch": "做成上傳後自動重壓的服務：人聲節目壓到 80，音樂節目原樣放行，附每集的比對報告。",
+   "effort": "長期",
+   "value": "按省下的流量向小型 podcast 主機收費"
+  },
+  {
+   "title": "錄音檔瘦身",
+   "pitch": "會議、訪談、課程錄音幾乎全是人聲，做一個右鍵選單就能壓到剛剛好的工具。",
+   "effort": "一個週末",
+   "value": "自己先用；也能當 macOS app 的免費引流工具"
+  }
+ ],
+ "sources": [
+  "https://github.com/marcoarment/flame",
+  "https://github.com/ceva-ip/DPDFNet",
+  "https://huggingface.co/Ceva-IP/DPDFNet",
+  "https://arxiv.org/abs/2512.16420",
+  "https://github.com/marcoarment/flame/issues/8",
+  "https://forum.audacityteam.org/t/best-settings-for-podcast-and-light-files/54548",
+  "https://news.ycombinator.com/item?id=50945868",
+  "https://auphonic.com/pricing",
+  "https://us.auphonic.com/blog/2011/07/13/audio-file-formats-podcasts/",
+  "https://rss.com/blog/compress-podcast-audio-files/",
+  "https://support.castos.com/article/177-audio-encoding-guidance",
+  "https://cleanvoice.ai/blog/adobe-podcast-review/",
+  "https://sixcolors.com/link/2026/12/marco-arment-makes-a-better-mp3-for-podcasting/",
+  "https://daringfireball.net/linked/2026/12/18/flame",
+  "https://gori.me/it/174095/",
+  "https://podcasters.apple.com/support/audio-requirements",
+  "https://podnews.net/article/audio-quality-comparisons",
+  "https://hackerpublicradio.org/",
+  "https://archive.org/details/MusopenCollectionAsFlac",
+  "https://slidehelper.com"
+ ],
+ "poolAdd": [
+  {
+   "name": "DominikScholz/walzer",
+   "url": "https://github.com/DominikScholz/walzer",
+   "domain": "語音・影像・影片",
+   "why": "2026-12-07 建立，1,009 星，MIT；等領域冷卻期過"
+  }
+ ],
+ "wish": null,
+ "nextHint": "下一集離開聲音，找一個能替獨立開發者省時間的 AI 工具，實際量它省下幾分鐘。",
+ "palette": {
+  "source": "slidehelper",
+  "combo": 28,
+  "accent": 4,
+  "stage": 3,
+  "colors": [
+   "#ffbf00",
+   "#e83f6f",
+   "#2274a5",
+   "#32936f",
+   "#f1f1f1"
+  ],
+  "names": [
+   "色1",
+   "色2",
+   "色3",
+   "色4",
+   "色5"
+  ],
+  "why": "像混音台的燈號：綠燈＝FLAME 與過關，紅＝輸給 128，藍＝原版 LAME",
+  "url": "https://slidehelper.com"
+ },
+ "layout": {
+  "kind": "product",
+  "why": "讀者最想知道自己的錄音能省多少，所以先放工具，再用三張圖說明為什麼"
+ },
+ "novelty": {
+  "kind": "new-project",
+  "date": "2026-12-08",
+  "evidence": "https://api.github.com/repos/marcoarment/flame",
+  "why": "12 月 8 日建立、17 日公開，改的是全世界 podcast 都在用的 MP3"
+ },
+ "trend": {
+  "kind": "dev",
+  "topic": "FLAME：AI 改寫的 MP3 編碼器",
+  "source": "Hacker News",
+  "url": "https://news.ycombinator.com/item?id=50945868",
+  "date": "2026-12-18",
+  "traffic": "251 分、121 則留言",
+  "why": "HN 251 分、121 則留言，Daring Fireball 與 Six Colors 同日報導"
+ },
+ "prototype": {
+  "name": "剛剛好",
+  "pitch": "給自己錄 podcast 的人：找出不輸 128 kbps 的最小 MP3",
+  "who": "自己錄、自己存檔上傳的 podcast 主持人（Audacity 論壇的提問者）",
+  "job": "存出最小、但聽起來不比平常差的 MP3，不必自己猜位元率",
+  "flow": [
+   "輸入：拖進錄音檔，或選三段範例；可以先用 AI 降噪",
+   "結果：建議的位元率、每一檔離原音多遠、同步切換試聽與蒙眼聽",
+   "帶走：下載存好的 MP3，或複製 lame 指令"
+  ],
+  "output": [
+   "download",
+   "copy"
+  ],
+  "notDone": [
+   "超過 30 分鐘的檔案",
+   "章節與封面",
+   "音量標準化",
+   "自動上傳到主機"
+  ],
+  "gaps": [
+   "音色和雜訊都是程式估計，還沒有真人盲聽的統計",
+   "一次只能處理一個檔案，也不保留章節和封面",
+   "降噪會把立體聲變成單聲道"
+  ],
+  "why": "論壇上的人只能靠經驗值猜位元率，FLAME 又沒有現成執行檔。在瀏覽器裡直接試、直接量，兩件事一次解決。",
+  "evidence": [
+   {
+    "id": "E1",
+    "type": "issue",
+    "url": "https://github.com/marcoarment/flame/issues/8",
+    "date": "2026-12-20",
+    "title": "Add release binaries for popular platforms",
+    "signal": "有人要現成的執行檔：現在得自己編譯才能用 FLAME"
+   },
+   {
+    "id": "E2",
+    "type": "forum",
+    "url": "https://forum.audacityteam.org/t/best-settings-for-podcast-and-light-files/54548",
+    "date": "2019-11-10",
+    "title": "Best settings for podcast and light files",
+    "signal": "錄 podcast 的人問怎麼存出又輕又好聽的檔案，只能靠別人的經驗值回答"
+   },
+   {
+    "id": "E3",
+    "type": "discussion",
+    "url": "https://news.ycombinator.com/item?id=50945868",
+    "date": "2026-12-18",
+    "title": "HN：FLAME 討論串",
+    "signal": "讀者說 podcast 幾乎都用 128k CBR MP3 求相容；也有人不在意 11 跟 14 MB 的差別"
+   },
+   {
+    "id": "E4",
+    "type": "competitor",
+    "url": "https://auphonic.com/pricing",
+    "date": "2026-12-24",
+    "title": "Auphonic Pricing",
+    "signal": "雲端後製含降噪，免費每月 2 小時，之後按時數買方案，檔案要上傳"
+   },
+   {
+    "id": "E5",
+    "type": "article",
+    "url": "https://us.auphonic.com/blog/2011/07/13/audio-file-formats-podcasts/",
+    "date": "2011-07-13",
+    "title": "Audio File Formats and Bitrates for Podcasts",
+    "signal": "業者給固定建議：立體聲 112k、單聲道 80k；MP3 在低位元率品質差，音樂多要調高"
+   },
+   {
+    "id": "E6",
+    "type": "article",
+    "url": "https://rss.com/blog/compress-podcast-audio-files/",
+    "date": "2021-04-20",
+    "title": "How to compress podcast audio files",
+    "signal": "檔案大會吃聽眾的行動數據，有些主機也照容量收費"
+   },
+   {
+    "id": "E7",
+    "type": "article",
+    "url": "https://support.castos.com/article/177-audio-encoding-guidance",
+    "date": "2026-01-29",
+    "title": "Castos：Audio encoding guidance",
+    "signal": "主機商建議 128k CBR，一小時大約 60 MB"
+   },
+   {
+    "id": "E8",
+    "type": "competitor",
+    "url": "https://cleanvoice.ai/blog/adobe-podcast-review/",
+    "date": "2026-12-24",
+    "title": "Adobe Podcast Review（競品 Cleanvoice 寫的）",
+    "signal": "免費線上降噪有長度和容量上限，AI 處理有時太用力，要能調輕重"
+   },
+   {
+    "id": "E9",
+    "type": "article",
+    "url": "https://sixcolors.com/link/2026/12/marco-arment-makes-a-better-mp3-for-podcasting/",
+    "date": "2026-12-18",
+    "title": "Marco Arment makes a better MP3 for podcasting",
+    "signal": "資深播客試過說成功了，一集從 30.3 MB 變 15.3 MB"
+   }
+  ],
+  "candidates": [
+   {
+    "name": "剛剛好",
+    "pitch": "替這一集找出不輸 128k 的最小 MP3，順便降噪",
+    "evidence": [
+     "E1",
+     "E2",
+     "E5",
+     "E9"
+    ],
+    "score": {
+     "need": 4,
+     "feasible": 5,
+     "wow": 4
+    },
+    "picked": true
+   },
+   {
+    "name": "舊集瘦身估算",
+    "pitch": "貼上 RSS，算整個節目重存能省多少流量",
+    "evidence": [
+     "E6",
+     "E7"
+    ],
+    "score": {
+     "need": 3,
+     "feasible": 2,
+     "wow": 3
+    },
+    "picked": false
+   },
+   {
+    "name": "降噪輕重推桿",
+    "pitch": "錄音放進來，拉推桿決定背景聲留多少",
+    "evidence": [
+     "E4",
+     "E8"
+    ],
+    "score": {
+     "need": 4,
+     "feasible": 4,
+     "wow": 3
+    },
+    "picked": false
+   }
+  ]
+ }
+}

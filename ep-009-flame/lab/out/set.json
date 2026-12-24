@@ -1,0 +1,224 @@
+[
+ {
+  "name": "sp2",
+  "category": "speech",
+  "sr": 44100,
+  "sec": 14,
+  "sha256": "f089996005fb753e4dcc24d751849626aacb8df63109d4ad4cee6fbd6d136016",
+  "source": "https://archive.org/details/hpr4802",
+  "start": 500,
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "name": "sp3",
+  "category": "speech",
+  "sr": 44100,
+  "sec": 14,
+  "sha256": "c91b5c5db530de0dc82832b2a172966c41960293806795a8ea403f21ce3b2841",
+  "source": "https://archive.org/details/hpr4801",
+  "start": 400,
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "name": "sp4",
+  "category": "speech",
+  "sr": 44100,
+  "sec": 14,
+  "sha256": "b4cb486de6189b96824ae7835eccd3e5738597fa8c8a63c30f1b8275cbbe10a7",
+  "source": "https://archive.org/details/hpr4796",
+  "start": 150,
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "name": "sp5",
+  "category": "speech",
+  "sr": 44100,
+  "sec": 14,
+  "sha256": "49e25162f4df86cad1d862138e7dd03208a8356acba9908ecb0f804ee5249439",
+  "source": "https://archive.org/details/hpr4797",
+  "start": 700,
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "name": "sp6",
+  "category": "speech",
+  "sr": 44100,
+  "sec": 14,
+  "sha256": "8180d1dcd6b7938eab1f39e69a6329b9dc1c3e06053e00d344ab6e3a254c5d99",
+  "source": "https://archive.org/details/hpr4795",
+  "start": 400,
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "name": "sp7",
+  "category": "speech",
+  "sr": 44100,
+  "sec": 14,
+  "sha256": "6b9d5a25f0d0937584fcd51e316fcd417978f04d069a1421133c398a7e659f97",
+  "source": "https://archive.org/details/hpr4792",
+  "start": 600,
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "name": "sp9",
+  "category": "speech",
+  "sr": 44100,
+  "sec": 14,
+  "sha256": "f376716f4cdbaf9842913d055503bffe1d33be3b028631bc471ff31ad6503161",
+  "source": "https://archive.org/details/hpr4787",
+  "start": 400,
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "name": "sp12",
+  "category": "speech",
+  "sr": 44100,
+  "sec": 14,
+  "sha256": "cc81e8d6097e0c6938f09db7b372266635b775149343196ef9223f75a4a96455",
+  "source": "https://archive.org/details/hpr4749",
+  "start": 900,
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "name": "intro1",
+  "category": "mixed",
+  "sr": 44100,
+  "sec": 14,
+  "sha256": "8ad5bc7ac6cc4ed49242d5ab13890d8ef855ad7d4cd9fcd3c915d39afd60ae74",
+  "source": "https://archive.org/details/hpr4803",
+  "start": 2,
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "name": "intro2",
+  "category": "mixed",
+  "sr": 44100,
+  "sec": 14,
+  "sha256": "ac1a1b8ee1c254355bbacc2e7e321369bfefab62e359e8449b0e14e162937f75",
+  "source": "https://archive.org/details/hpr4749",
+  "start": 4,
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "name": "mu1",
+  "category": "music",
+  "sr": 44100,
+  "sec": 14,
+  "sha256": "1c8e30f9281b8ad9fe3ee8218f6eb3a0113879f77dc25d7c4f9684093f53f2c1",
+  "source": "https://archive.org/details/MusopenCollectionAsFlac",
+  "file": "Bach_GoldbergVariations/JohannSebastianBach-05-GoldbergVariationsBwv.988-Variation4.flac",
+  "start": 10,
+  "license": "Public Domain Mark 1.0"
+ },
+ {
+  "name": "mu2",
+  "category": "music",
+  "sr": 44100,
+  "sec": 14,
+  "sha256": "25f0b7c83e35016b108db97586a21fa3b7a7cf32840b828e1adab53ce2d3fa32",
+  "source": "https://archive.org/details/MusopenCollectionAsFlac",
+  "file": "Borodin_StringQuartetNo.1inAMajor/AlexanderBorodin-StringQuartetNo.1InAMajor-03-ScherzoPrestissimo.flac",
+  "start": 12,
+  "license": "Public Domain Mark 1.0"
+ },
+ {
+  "name": "mu3",
+  "category": "music",
+  "sr": 44100,
+  "sec": 14,
+  "sha256": "b80cacb7aab664aa7251518b3028a357152d09adf22654d3d4361d15939d5b49",
+  "source": "https://archive.org/details/MusopenCollectionAsFlac",
+  "file": "Haydn_StringQuartetInDMajorOp.64/JosephHaydn-StringQuartetInDOp.645H363Lark-04-FinaleVivace.flac",
+  "start": 12,
+  "license": "Public Domain Mark 1.0"
+ },
+ {
+  "name": "mu4",
+  "category": "music",
+  "sr": 44100,
+  "sec": 14,
+  "sha256": "3e5733006cf28314cc7750b274c51b08618cb30359b72f7bea96ec47a570eee3",
+  "source": "https://archive.org/details/MusopenCollectionAsFlac",
+  "file": "Greig_PeerGynt/EdvardGrieg-PeerGyntSuiteNo.1Op.46-04-InTheHallOfTheMountainKing.flac",
+  "start": 118,
+  "license": "Public Domain Mark 1.0"
+ },
+ {
+  "name": "mu5",
+  "category": "music",
+  "sr": 44100,
+  "sec": 14,
+  "sha256": "437cf5c57420cce810976a2145359ab56b05c1bbb2a86c8084d294b2b2288923",
+  "source": "https://archive.org/details/MusopenCollectionAsFlac",
+  "file": "Mozart_MarriageOfFigaro/WolfgangAmadeusMozart-MarriageOfFigaro.flac",
+  "start": 25,
+  "license": "Public Domain Mark 1.0"
+ },
+ {
+  "name": "mu6",
+  "category": "music",
+  "sr": 44100,
+  "sec": 14,
+  "sha256": "0b040fc5916be2bff7744b35e72872ab2484c8a568c451ef72bbd9d27f945b06",
+  "source": "https://archive.org/details/MusopenCollectionAsFlac",
+  "file": "Mendelssohn_ScottishSymphony/FelixMendelssohn-SymphonyNo.3InAMinorscottishOp.56-02-VivaceNonTroppo.flac",
+  "start": 30,
+  "license": "Public Domain Mark 1.0"
+ },
+ {
+  "name": "mu7",
+  "category": "music",
+  "sr": 44100,
+  "sec": 14,
+  "sha256": "4d906e256edad62d1b5c659f51136d11c03e0c345436e61372889301a71c5d17",
+  "source": "https://archive.org/details/MusopenCollectionAsFlac",
+  "file": "Schubert_SonataInCMinorD.958/FranzSchubert-SonataInCMinorD.958-03-MenuettoAllegro.flac",
+  "start": 30,
+  "license": "Public Domain Mark 1.0"
+ },
+ {
+  "name": "mix1",
+  "category": "mixed",
+  "sr": 44100,
+  "sec": 14,
+  "sha256": "c7ae3cf40869c967bf5301c60207339085375e0530673bdd4967891c72c7ad12",
+  "source": "sp2 + mu3（本集自己混音，音樂低 14 dB）",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "name": "mix2",
+  "category": "mixed",
+  "sr": 44100,
+  "sec": 14,
+  "sha256": "93ac7c3fcb3496c656024e39b8247ee3c473307be904ffebaa0d6aa05dd91066",
+  "source": "sp4 + mu5（本集自己混音，音樂低 14 dB）",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "name": "mix3",
+  "category": "mixed",
+  "sr": 44100,
+  "sec": 14,
+  "sha256": "f72f7098c1540bf69aa4ad7e74d66b8eb982ef82c43a4575d63fe748b2daa047",
+  "source": "sp6 + mu1（本集自己混音，音樂低 14 dB）",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "name": "mix4",
+  "category": "mixed",
+  "sr": 44100,
+  "sec": 14,
+  "sha256": "af8ce82ede638d24dee223f7e162007317e5aa46684b2ebb4e2c360bfd716ccc",
+  "source": "sp9 + mu6（本集自己混音，音樂低 14 dB）",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "name": "mix5",
+  "category": "mixed",
+  "sr": 44100,
+  "sec": 14,
+  "sha256": "20336d1d2a0df1a1324ec74b1d91bc52a488e4dfe67b02c27f859f226374660c",
+  "source": "sp7 + mu2（本集自己混音，音樂低 14 dB）",
+  "license": "CC BY-SA 4.0"
+ }
+]
