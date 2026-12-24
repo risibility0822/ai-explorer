@@ -257,7 +257,9 @@
   $('#fsDl').onclick = () => { const a = document.createElement('a'), stem = src.file ? src.file.name.replace(/\.[^.]+$/, '') : EX[Object.keys(EX).find(k => EX[k] === src)].stem; a.href = urlOut; a.download = `${stem}-${result.pick.kbps}k.mp3`; a.click(); };
   $('#fsCopy').onclick = async () => {
     const t = `lame --cbr -b ${result.pick.kbps} -q 2${result.n === 1 ? ' -m m' : ''} input.wav output.mp3`;
-    try { await navigator.clipboard.writeText(t); $('#fsCopied').textContent = `已複製：${t}（要用 FLAME 編譯出來的 lame，原版的結果不一樣）`; } catch { $('#fsCopied').textContent = '請手動複製：' + t; }
+    let head = '已複製';
+    try { await navigator.clipboard.writeText(t); } catch { head = '請手動複製'; }
+    $('#fsCopied').textContent = `${head}：${t}（要用 FLAME 編譯出來的 lame，原版的結果不一樣）`;
   };
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (result) draw(); });
   window.__flame = { get result() { return result; }, run: (file, name) => { choose({ file: new File([file], name), name }, null); return start(); }, clean };

@@ -76,3 +76,6 @@
 - 2026-12-23：做「比對／偵測」類原型時，凡是「這行跳過不比」的規則都是漏洞：先寫一支動手腳測試（lab/attack_cases.js 這種），把限制藏進每一種被跳過的行，再送審；#008 兩輪審查都是在這裡被退
 - 2026-12-23：頁面上的統計數字要用跟頁面同一支函式算（例如共用 grade()），不要在 lab 另寫一套分級，否則畫面顯示 13、文章寫 11
 - 2026-12-23：sandbox_guard 會掃整段 Bash 文字，heredoc 裡名叫 go 的函式也會被當成 Go 指令擋下：腳本用 Write 存檔，函式別取 go；ai.py sandbox pull 的目的地是相對本集資料夾
+- 2026-12-24：沙盒掛載資料夾不能 chown 也不能建符號連結，emsdk install 會失敗：直接解開 wasm-binaries 壓縮檔並設 EM_CONFIG 就能用；autoconf 專案用 emconfigure 時 --host 要給中性的 riscv32-unknown-linux-gnu，否則會硬開 SSE2
+- 2026-12-24：C 程式編成 WASM 在瀏覽器出現 unreachable，先懷疑堆疊太小（Emscripten 預設 64 KB），加 -sSTACK_SIZE=8MB
+- 2026-12-24：量測不能只報對主角有利的設定：原型實際用的格式（例如單聲道）要另外量，parity 要報頁面真正走的路徑；ai.py review 的 --fixed 是一個旗標後面接多條，重複寫旗標只會留最後一條
