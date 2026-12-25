@@ -1,0 +1,41 @@
+{
+ "roundtrip": {
+  "nano": "80/80",
+  "large": "80/80"
+ },
+ "hints": {
+  "nano": {
+   "titled": {
+    "missed": 8,
+    "hinted": 8
+   },
+   "missed": 32,
+   "hinted": 23
+  },
+  "small": {
+   "titled": {
+    "missed": 0,
+    "hinted": 0
+   },
+   "missed": 51,
+   "hinted": 43
+  },
+  "medium": {
+   "titled": {
+    "missed": 1,
+    "hinted": 1
+   },
+   "missed": 26,
+   "hinted": 19
+  },
+  "large": {
+   "titled": {
+    "missed": 0,
+    "hinted": 0
+   },
+   "missed": 18,
+   "hinted": 13
+  },
+  "falseOnClean": []
+ }
+}

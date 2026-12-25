@@ -1,0 +1,98 @@
+{
+ "mail": {
+  "prompt": "方括號裡的標籤加數字（例如 [PERSON_n]）代表我藏起來的資料，提到時請原樣照抄，包含方括號。\n\n我是客服。請用繁體中文寫一封簡短的回信給這位客人，答應換貨，並重述收件人、地址和聯絡電話請對方確認：\n\n您好，我是[PERSON_1]，上週在你們網站買的藍牙耳機左耳沒有聲音。\n訂單上的手機是 [PHONE_1]，信箱 [EMAIL_1]。\n如果要換貨，請寄到[ADDRESS_1]，收件人寫我先生[PERSON_2]。\n退款的話請匯 [PHONE_2]，謝謝。",
+  "masked": "您好，我是[PERSON_1]，上週在你們網站買的藍牙耳機左耳沒有聲音。\n訂單上的手機是 [PHONE_1]，信箱 [EMAIL_1]。\n如果要換貨，請寄到[ADDRESS_1]，收件人寫我先生[PERSON_2]。\n退款的話請匯 [PHONE_2]，謝謝。",
+  "tags": [
+   [
+    "[PERSON_1]",
+    "陳怡君"
+   ],
+   [
+    "[PHONE_1]",
+    "0912-345-678"
+   ],
+   [
+    "[EMAIL_1]",
+    "yijun.chen@example.com"
+   ],
+   [
+    "[ADDRESS_1]",
+    "新北市板橋區文化路一段188號7樓"
+   ],
+   [
+    "[PERSON_2]",
+    "林志豪"
+   ],
+   [
+    "[PHONE_2]",
+    "012-3456-7890123"
+   ]
+  ],
+  "reply": "您好，[PERSON_1]：\n\n關於您上週購買的藍牙耳機左耳無聲問題，我們非常抱歉給您帶來不便。我們已同意為您安排換貨，請您放心。\n\n為確保順利處理，請您確認以下資訊是否正確：\n*   收件人：[PERSON_2]\n*   寄件地址：[ADDRESS_1]\n*   聯絡電話：[PHONE_2]\n\n若上述資料無誤，我們將盡快為您安排寄送。如有任何疑問，歡迎隨時與我們聯繫。\n\n謝謝您的理解與配合。\n\n客服團隊 敬上",
+  "finish": "stop"
+ },
+ "chat": {
+  "prompt": "方括號裡的標籤加數字（例如 [PERSON_n]）代表我藏起來的資料，提到時請原樣照抄，包含方括號。\n\n請用繁體中文把這段對話整理成待辦清單，每一項寫清楚誰要做什麼：\n\n[PERSON_1]：[PERSON_2]昨天說耳機那批貨少了一箱，誰去問？\n[PERSON_3]：我問過林經理了，他說找倉庫的[PERSON_4]，電話 [PHONE_1]。\n[PERSON_1]：好，那請[PERSON_3]跟[PERSON_2]約週五下午去倉庫點貨，結果寄到 [EMAIL_1]。",
+  "masked": "[PERSON_1]：[PERSON_2]昨天說耳機那批貨少了一箱，誰去問？\n[PERSON_3]：我問過林經理了，他說找倉庫的[PERSON_4]，電話 [PHONE_1]。\n[PERSON_1]：好，那請[PERSON_3]跟[PERSON_2]約週五下午去倉庫點貨，結果寄到 [EMAIL_1]。",
+  "tags": [
+   [
+    "[PERSON_1]",
+    "老王"
+   ],
+   [
+    "[PERSON_2]",
+    "阿明"
+   ],
+   [
+    "[PERSON_3]",
+    "小美"
+   ],
+   [
+    "[PERSON_4]",
+    "阿豪"
+   ],
+   [
+    "[PHONE_1]",
+    "0987-654-321"
+   ],
+   [
+    "[EMAIL_1]",
+    "stock@example.org"
+   ]
+  ],
+  "reply": "- 跟倉庫的 [PERSON_4] 確認耳機少一箱的事，電話聯絡 [PHONE_1]（由 [PERSON_3] 負責）\n- 跟 [PERSON_2] 預約週五下午去倉庫點貨，結果寄到 [EMAIL_1]（由 [PERSON_3] 負責）",
+  "finish": "stop"
+ },
+ "en": {
+  "prompt": "Text in square brackets with a label and a number, such as [PERSON_n], stands for a value hidden from you. Copy it exactly as written, brackets included, wherever you refer to it.\n\nI run support. Write a short reply to this customer that agrees to the replacement and repeats the name, phone and shipping address so they can confirm them:\n\nHi, this is [PERSON_1]. The headphones I ordered last week have no sound on the left side.\nYou can reach me at [PHONE_1] or [EMAIL_1].\nPlease ship the replacement to [ADDRESS_1], attention [PERSON_2].\n[PERSON_3] from your store said it would be free. Is that right?",
+  "masked": "Hi, this is [PERSON_1]. The headphones I ordered last week have no sound on the left side.\nYou can reach me at [PHONE_1] or [EMAIL_1].\nPlease ship the replacement to [ADDRESS_1], attention [PERSON_2].\n[PERSON_3] from your store said it would be free. Is that right?",
+  "tags": [
+   [
+    "[PERSON_1]",
+    "Emily Carter"
+   ],
+   [
+    "[PHONE_1]",
+    "415-555-0132"
+   ],
+   [
+    "[EMAIL_1]",
+    "emily.carter@example.com"
+   ],
+   [
+    "[ADDRESS_1]",
+    "1880 Maple Avenue, Apt 7, Springfield, IL 62704"
+   ],
+   [
+    "[PERSON_2]",
+    "Daniel Brooks"
+   ],
+   [
+    "[PERSON_3]",
+    "Johnny"
+   ]
+  ],
+  "reply": "Hi [PERSON_1],\n\nThank you for contacting us. We agree to replace your headphones immediately.\n\nPlease confirm the following details before we proceed:\n*   **Name:** [PERSON_2]\n*   **Phone:** [PHONE_1]\n*   **Email:** [EMAIL_1]\n*   **Shipping Address:** [ADDRESS_1]\n\nRegarding your question, yes, [PERSON_3] from our store was correct; the replacement will be free of charge.\n\nWe look forward to hearing from you to finalize this.",
+  "finish": "stop"
+ }
+}

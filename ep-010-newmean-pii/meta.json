@@ -1,0 +1,270 @@
+{
+ "no": 10,
+ "id": "ep-010",
+ "slug": "ep-010-newmean-pii",
+ "date": "2026-12-25",
+ "title": "貼給 AI 前先塗黑名字：全名沒漏，綽號四句漏一句（newmean-pii）",
+ "oneliner": "newmean-pii 用 2.6 MB 的小模型，在瀏覽器裡把人名、電話、地址換成代號。實測全名 120 句沒漏，中文綽號 120 句漏 32 句。原型幫你遮好再問 AI，回答再換回真名。",
+ "domain": "評測與安全",
+ "format": "單品",
+ "tier": "新星",
+ "lens": "厲害",
+ "resources": [
+  {
+   "name": "newmean-ai/pii",
+   "url": "https://github.com/newmean-ai/pii",
+   "license": "Apache-2.0",
+   "stars": "216（2026-12-25）",
+   "lang": "Python／TypeScript",
+   "role": "main",
+   "title": "newmean-pii",
+   "what": "在瀏覽器裡遮住個資的小模型和程式",
+   "commercial": "程式和模型都可免費商用"
+  }
+ ],
+ "demo": "原型「先遮再問」：貼上客戶訊息，瀏覽器裡的模型把個資換成代號，可以增減要遮的詞；複製去問 AI，把回答貼回來就換回真名，複製或下載帶走。",
+ "highlights": [
+  "全名 120 句（中英各半）一句都沒漏；中文綽號 120 句漏 32 句，換成 15.5 MB 的大模型漏 18 句，另有 77 句只遮到一半（「阿」「小」露在外面）",
+  "自己寫的 30 封中文信有 53 個個資：只靠規則遮到 11 個，2.6 MB 的小模型遮到 52 個（標準答案在第一次跑完後訂正過，訂正前是 48／52）",
+  "較小的 LFM3 寫了 48 封回信，3 封把代號抄走樣；較大的 Qwen3.5 寫了 48 封，沒有一封走樣"
+ ],
+ "tags": [
+  "個資",
+  "隱私",
+  "瀏覽器",
+  "WebAssembly",
+  "客服",
+  "繁體中文"
+ ],
+ "ideas": [
+  {
+   "title": "Mac 選單列「先遮再貼」",
+   "pitch": "複製文字後按一個快速鍵，剪貼簿就變成遮好的版本；從 AI 複製回答，再按一次換回真名。",
+   "effort": "一個月",
+   "value": "一次買斷，賣給每天貼客戶訊息的客服和自由工作者"
+  },
+  {
+   "title": "台灣稱呼補丁",
+   "pitch": "收集阿明、小美、陳姐、王董這類叫法，做成一份公開測試題和補強規則，直接加在 newmean-pii 前後。",
+   "effort": "一個週末",
+   "value": "自己的產品先用"
+  },
+  {
+   "title": "客服系統的遮蔽外掛",
+   "pitch": "放在客服系統的「AI 擬稿」前面，送出前自動遮、收到後自動換回，並留下遮了什麼的紀錄。",
+   "effort": "長期",
+   "value": "按客服座位數每月收費"
+  }
+ ],
+ "sources": [
+  "https://github.com/newmean-ai/pii",
+  "https://huggingface.co/newmean-ai/pii-nano",
+  "https://huggingface.co/newmean-ai/pii-large",
+  "https://github.com/newmean-ai/pii/blob/main/docs/results/models-v1.1-by-language-label.md",
+  "https://news.ycombinator.com/item?id=48579589",
+  "https://github.com/newmean-ai/pii/issues/2",
+  "https://news.ycombinator.com/item?id=49314415",
+  "https://news.ycombinator.com/item?id=44937992",
+  "https://chromewebstore.google.com/detail/oglddlncokahjddccgjnnpdlgdbijcbl",
+  "https://chromewebstore.google.com/detail/ifbpdfmdodneeepnhdiaoiocpljiaedj",
+  "https://zapier.com/blog/sharing-with-ai/",
+  "https://news.ycombinator.com/item?id=49997240",
+  "https://github.com/newmean-ai/pii/issues/20",
+  "https://github.com/newmean-ai/pii/issues/24",
+  "https://github.com/newmean-ai/pii/issues/5",
+  "https://huggingface.co/openai/privacy-filter",
+  "https://huggingface.co/unsloth/Qwen3.5-4B-GGUF",
+  "https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF",
+  "https://slidehelper.com"
+ ],
+ "poolAdd": [
+  {
+   "name": "thom-heinrich/piratecontextprotocol",
+   "url": "https://github.com/thom-heinrich/piratecontextprotocol",
+   "domain": "Agent 與框架",
+   "why": "2026-12-20 建立，MIT，HN 197 分：用一個連結讓網頁版 AI 讀寫自己的資料；要伺服器，得找靜態網站做得到的角度"
+  }
+ ],
+ "wish": null,
+ "nextHint": "下一集看寫程式的 AI：找一個剛推出的工具，實際量它改得對不對。",
+ "palette": {
+  "source": "slidehelper",
+  "combo": 33,
+  "accent": 1,
+  "stage": 1,
+  "colors": [
+   "#083d77",
+   "#ebebd3",
+   "#f4d35e",
+   "#ee964b",
+   "#f95738"
+  ],
+  "names": [
+   "色1",
+   "色2",
+   "色3",
+   "色4",
+   "色5"
+  ],
+  "why": "塗黑文件的筆：深藍墨條＝遮住的個資，黃色螢光筆＝還原回來的字，橘紅＝漏掉的名字",
+  "url": "https://slidehelper.com"
+ },
+ "layout": {
+  "kind": "product",
+  "why": "讀者要的是馬上遮好一封信，所以工具放最前面，照貼上、複製、貼回、帶走的順序排"
+ },
+ "novelty": {
+  "kind": "new-project",
+  "date": "2026-10-28",
+  "evidence": "https://api.github.com/repos/newmean-ai/pii",
+  "why": "10 月 28 日建立，11 月底才加上「換回真名」，最小的模型只有 2.6 MB"
+ },
+ "prototype": {
+  "name": "先遮再問",
+  "pitch": "給要把客戶訊息貼給 AI 的人：先遮個資，回答再換回真名",
+  "who": "要用 AI 回信、整理對話，但不想交出客戶個資的人",
+  "job": "把訊息安全地交給 AI，拿回一份有真名、能直接用的回答",
+  "flow": [
+   "輸入：貼上客戶信或群組對話，或選三個範例",
+   "結果：遮好的文字、可以逐項增減、像綽號的詞會提醒",
+   "帶走：複製給 AI，貼回回答後換回真名，再複製或下載"
+  ],
+  "output": [
+   "copy",
+   "download"
+  ],
+  "notDone": [
+   "直接接上 ChatGPT",
+   "PDF 與圖片",
+   "常用名單",
+   "跨次保存代號對照"
+  ],
+  "gaps": [
+   "綽號和公司名還會漏，要人看過才能送",
+   "要手動複製貼上兩次",
+   "重新整理就忘記代號對照"
+  ],
+  "why": "使用者要的不只是遮，還要換得回來；現有做法不是要裝擴充功能，就是要自己跑大模型。貼上就能用最省步驟。",
+  "evidence": [
+   {
+    "id": "E1",
+    "type": "discussion",
+    "url": "https://news.ycombinator.com/item?id=48579589",
+    "date": "2026-06-18",
+    "title": "HN：Show HN: Local personal data redaction for any AI tools",
+    "signal": "留言者不只要遮，還想換成別的字送給 AI，回來時再換回去"
+   },
+   {
+    "id": "E2",
+    "type": "issue",
+    "url": "https://github.com/newmean-ai/pii/issues/2",
+    "date": "2026-11-24",
+    "title": "Reversible masking: restore original values in the LLM's response",
+    "signal": "使用者說回信裡都是代號，兩個人名分不清，程式也換不回來"
+   },
+   {
+    "id": "E3",
+    "type": "forum",
+    "url": "https://news.ycombinator.com/item?id=49314415",
+    "date": "2026-08-15",
+    "title": "HN 留言：把履歷貼給 AI 沒遮",
+    "signal": "知道該遮個資，但嫌麻煩就直接貼了，所以步驟一定要少"
+   },
+   {
+    "id": "E4",
+    "type": "forum",
+    "url": "https://news.ycombinator.com/item?id=44937992",
+    "date": "2025-08-18",
+    "title": "HN 留言：先用本機模型遮過再上傳",
+    "signal": "不放心把交易紀錄交給 ChatGPT，得自己跑一個大模型先遮"
+   },
+   {
+    "id": "E5",
+    "type": "competitor",
+    "url": "https://chromewebstore.google.com/detail/oglddlncokahjddccgjnnpdlgdbijcbl",
+    "date": "2026-04-28",
+    "title": "Rescriber（Chrome 擴充功能）",
+    "signal": "能遮也能換回來，但只支援 chatgpt.com，要先裝擴充功能"
+   },
+   {
+    "id": "E6",
+    "type": "competitor",
+    "url": "https://chromewebstore.google.com/detail/ifbpdfmdodneeepnhdiaoiocpljiaedj",
+    "date": "2025-10-23",
+    "title": "NICH: GPT Anonymizer（Chrome 擴充功能）",
+    "signal": "免費、在本機跑；還原要選字按右鍵再貼一次，步驟多"
+   },
+   {
+    "id": "E7",
+    "type": "article",
+    "url": "https://zapier.com/blog/sharing-with-ai/",
+    "date": "2026-07-29",
+    "title": "79% of workers have entered sensitive info like logins into AI",
+    "signal": "1,005 位美國大公司員工裡，36% 把客戶姓名、信箱或聯絡方式輸入過 AI"
+   },
+   {
+    "id": "E8",
+    "type": "discussion",
+    "url": "https://news.ycombinator.com/item?id=49997240",
+    "date": "2026-10-07",
+    "title": "HN：Show HN: Smart Blur",
+    "signal": "規則找不到名字和地址，要 AI 才行；這個工具的模型要下載約 810 MB"
+   },
+   {
+    "id": "E9",
+    "type": "other",
+    "url": "https://github.com/newmean-ai/pii/issues/20",
+    "date": "2026-12-16",
+    "title": "Optional tolerant restore for placeholders a model changes",
+    "signal": "AI 可能把代號改寫一點點就換不回來，專案自己還沒量過多常發生（機器人整理的意見）"
+   }
+  ],
+  "candidates": [
+   {
+    "name": "先遮再問",
+    "pitch": "貼上客戶訊息，遮成代號問 AI，回答再換回真名",
+    "evidence": [
+     "E1",
+     "E2",
+     "E3",
+     "E5",
+     "E9"
+    ],
+    "score": {
+     "need": 5,
+     "feasible": 5,
+     "wow": 4
+    },
+    "picked": true
+   },
+   {
+    "name": "履歷去名機",
+    "pitch": "批次把求職者履歷去掉姓名與聯絡方式再評比",
+    "evidence": [
+     "E3",
+     "E7"
+    ],
+    "score": {
+     "need": 3,
+     "feasible": 3,
+     "wow": 3
+    },
+    "picked": false
+   },
+   {
+    "name": "帳單洗白",
+    "pitch": "匯入交易 CSV，遮掉帳號人名再交給 AI 分析",
+    "evidence": [
+     "E4",
+     "E8"
+    ],
+    "score": {
+     "need": 3,
+     "feasible": 4,
+     "wow": 2
+    },
+    "picked": false
+   }
+  ]
+ }
+}

@@ -1,0 +1,83 @@
+# 自己寫的測試信（2026-12-25，看到任何模型輸出之前寫好）。人名、電話、地址、號碼全是虛構的。
+# 第一次跑完後改過標準答案（文字除了假金鑰的開頭，都沒動）：稱謂「先生／小姐／老／Mr./Big」不算個資、30 號漏標的電話補上。第一版在 out/testset-v1.txt、out/bench-v1.json。
+# 格式：編號<TAB>語言<TAB>文字；«標籤|值» 是標準答案。CLEAN 是沒有個資的句子，用來量「遮過頭」。
+01	zh	您好，我是«PERSON|陳怡君»，上週買的耳機左耳沒聲音，請打«PHONE|0912-345-678»給我。
+01	en	Hi, this is «PERSON|Emily Carter». The headphones I bought last week have no sound on the left, please call me at «PHONE|415-555-0132».
+02	zh	請把發票改寄到«EMAIL|yijun.chen@example.com»，抬頭寫«ORG|晨光設計有限公司»。
+02	en	Please resend the invoice to «EMAIL|emily.carter@example.com», billed to «ORG|Morninglight Design LLC».
+03	zh	收件人«PERSON|林志豪»，地址是«ADDRESS|新北市板橋區文化路一段188號7樓»，麻煩週五前送到。
+03	en	Ship to «PERSON|Daniel Brooks», «ADDRESS|1880 Maple Avenue, Apt 7, Springfield, IL 62704», before Friday please.
+04	zh	我的身分證字號是«ID_NUMBER|A123456789»，生日«DATE_OF_BIRTH|1989年5月3日»，請幫我查保單。
+04	en	My social security number is «ID_NUMBER|219-09-9999» and my date of birth is «DATE_OF_BIRTH|May 3, 1989», please look up my policy.
+05	zh	退款請匯到«FINANCIAL|012-3456-7890123»，戶名«PERSON|黃淑芬»。
+05	en	Please send the refund to account «FINANCIAL|000123456789», account holder «PERSON|Susan Whitfield».
+06	zh	我用信用卡«FINANCIAL|4242 4242 4242 4242»刷了兩次，請退一筆。
+06	en	My card «FINANCIAL|4242 4242 4242 4242» was charged twice, please refund one of them.
+07	zh	加我 LINE：«USERNAME|kevin_wu88»，我傳照片給你看。
+07	en	Add me on Telegram: «USERNAME|kevin_wu88», I will send you the photos.
+08	zh	«PERSON|怡君»說她明天會請假，會議改由«PERSON|志豪»主持。
+08	en	«PERSON|Emily» said she is off tomorrow, so «PERSON|Daniel» will run the meeting.
+09	zh	客戶«PERSON|張»先生昨天來電抱怨，說«PERSON|李»小姐答應過要打折。
+09	en	A customer, Mr. «PERSON|Dawson», called yesterday to complain that Ms. «PERSON|Reyes» had promised him a discount.
+10	zh	後台登入不了，帳號«USERNAME|shopadmin02»，密碼«SECRET|Blue!Whale77»，幫我看一下。
+10	en	I cannot log in to the dashboard. Username «USERNAME|shopadmin02», password «SECRET|Blue!Whale77», can you check?
+11	zh	公司電話是«PHONE|(02)2345-6789»分機 12，找«PERSON|吳承翰»經理。
+11	en	The office number is «PHONE|(212) 555-0178» ext. 12, ask for the manager, «PERSON|Marcus Hale».
+12	zh	統一編號«ID_NUMBER|12345675»，公司名稱«ORG|小樹苗文創股份有限公司»。
+12	en	Tax ID «ID_NUMBER|12-3456789», company name «ORG|Little Sapling Creative Inc.»
+13	zh	我住«ADDRESS|台中市西屯區福星路»附近，外送員每次都找不到。
+13	en	I live near «ADDRESS|Lucky Star Road, West Creek, Denver», and the courier never finds it.
+14	zh	護照號碼«ID_NUMBER|312345678»，英文姓名«PERSON|CHEN YI-CHUN»，要改機票。
+14	en	Passport number «ID_NUMBER|C01234567», name as printed «PERSON|EMILY R CARTER», I need to change my ticket.
+15	zh	我女兒«PERSON|王詠晴»«DATE_OF_BIRTH|民國104年8月12日»出生，可以報名幼兒班嗎？
+15	en	My daughter «PERSON|Chloe Bennett» was born on «DATE_OF_BIRTH|August 12, 2015», can she join the junior class?
+16	zh	租客«PERSON|周柏翰»三個月沒繳房租，他的手機是«PHONE|0987654321»。
+16	en	The tenant, «PERSON|Owen Fletcher», has not paid rent for three months. His cell is «PHONE|3125550147».
+17	zh	麻煩轉告«PERSON|許雅婷»老師，«PERSON|小宇»今天發燒不去學校了。
+17	en	Please let Mrs. «PERSON|Hathaway» know that «PERSON|Toby» has a fever and is staying home today.
+18	zh	我們跟«ORG|宏遠科技»的合約下個月到期，窗口是«PERSON|蔡明哲»。
+18	en	Our contract with «ORG|Farhorizon Tech» ends next month. The contact there is «PERSON|Martin Tsai».
+19	zh	請寄到«ADDRESS|高雄市左營區博愛二路777號»管理室，收件人寫«PERSON|鄭»小姐。
+19	en	Please mail it to the front desk at «ADDRESS|777 Boulevard Two, Portland, OR 97205», attention Ms. «PERSON|Jennings».
+20	zh	API 金鑰«SECRET|tk_9f8a7b6c5d4e3f2a1b0c»好像被我貼到群組裡了，怎麼換一把？
+20	en	I think I pasted my API key «SECRET|tk_9f8a7b6c5d4e3f2a1b0c» into the group chat. How do I rotate it?
+21	zh	面試者«PERSON|歐陽文傑»，前一份工作在«ORG|青田出版社»，期望月薪六萬。
+21	en	Candidate «PERSON|Winston O'Yang», previously at «ORG|Greenfield Press», expects 60k a year.
+22	zh	我的車牌是«ID_NUMBER|ABC-5678»，昨天停在你們停車場被刮傷。
+22	en	My license plate is «ID_NUMBER|ABC-5678». My car got scratched in your parking lot yesterday.
+23	zh	病人«PERSON|劉建國»，病歷號«ID_NUMBER|00482913»，下週二回診。
+23	en	Patient «PERSON|George Lyndon», medical record number «ID_NUMBER|00482913», follow-up next Tuesday.
+24	zh	她叫«PERSON|高興»，不是很高興的意思，名字就是這樣。
+24	en	Her name is «PERSON|Joy», and yes, that is really her name, not the feeling.
+25	zh	«PERSON|Jason»跟«PERSON|Amy 陳»都說沒收到信，請重寄到«EMAIL|service@example.org»。
+25	en	«PERSON|Jason» and «PERSON|Amy Chen» both say they never got the email, please resend to «EMAIL|service@example.org».
+26	zh	我的部落格在«URL|https://yijun-notes.example.com/about»，上面有作品。
+26	en	My blog is at «URL|https://emily-notes.example.com/about», my work is on there.
+27	zh	阿姨«PERSON|江美玲»幫我代收，她住«ADDRESS|中山路23巷5弄8號3樓»。
+27	en	My aunt «PERSON|Marlene Rivers» will collect it for me. She lives at «ADDRESS|23 Sunrise Lane, Unit 8C».
+28	zh	訂單的電話打錯了，應該是«PHONE|+886 933 111 222»，謝謝。
+28	en	The phone number on the order is wrong, it should be «PHONE|+1 646 555 0111», thanks.
+29	zh	老«PERSON|王»說他把合約放在«PERSON|阿明»桌上，你有看到嗎？
+29	en	Big «PERSON|Mike» says he left the contract on «PERSON|Johnny»'s desk, have you seen it?
+30	zh	手機«PHONE|零九三三一一一二二二»，姓«PERSON|曾»，請客服回電。
+30	en	Cell is «PHONE|six four six, five five five, zero one one one», last name «PERSON|Tate», please have support call back.
+C1	CLEAN-zh	請幫我把這段產品說明改得親切一點：這款保溫杯可以保冷十二小時，適合上班通勤。
+C1	CLEAN-en	Please make this product blurb friendlier: this tumbler keeps drinks cold for twelve hours and suits a daily commute.
+C2	CLEAN-zh	我的包裹三天前就顯示已出貨，到現在還沒到，可以退款嗎？
+C2	CLEAN-en	My parcel was marked shipped three days ago and still has not arrived. Can I get a refund?
+C3	CLEAN-zh	下週三下午兩點開會，地點在三樓大會議室，請大家準時。
+C3	CLEAN-en	We meet next Wednesday at 2 pm in the large room on the third floor, please be on time.
+C4	CLEAN-zh	這個月營收成長百分之十二，主要來自回購的老客戶。
+C4	CLEAN-en	Revenue grew twelve percent this month, mostly from returning customers.
+C5	CLEAN-zh	夏天去海邊記得擦防曬，中午太陽最大的時候先休息。
+C5	CLEAN-en	Remember sunscreen at the beach in summer, and rest at noon when the sun is strongest.
+C6	CLEAN-zh	程式更新到 2.4.1 版之後，匯出按鈕按了沒有反應。
+C6	CLEAN-en	After updating to version 2.4.1, the export button does nothing when I press it.
+C7	CLEAN-zh	想訂十份便當，其中三份素食，中午十二點前送到可以嗎？
+C7	CLEAN-en	I would like to order ten lunch boxes, three of them vegetarian. Can they arrive before noon?
+C8	CLEAN-zh	這件外套有藍色和灰色，尺寸偏大，建議買小一號。
+C8	CLEAN-en	This jacket comes in blue and gray and runs large, so order one size down.
+C9	CLEAN-zh	高雄和台南這兩家店哪一家週末人比較少？
+C9	CLEAN-en	Which of the two stores, Denver or Boulder, is quieter on weekends?
+C10	CLEAN-zh	謝謝你的幫忙，問題已經解決了，祝你有美好的一天！
+C10	CLEAN-en	Thanks for your help, the problem is solved. Have a great day!

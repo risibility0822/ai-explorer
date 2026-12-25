@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 探索誌 #010｜貼給 AI 前先塗黑名字：全名沒漏，綽號四句漏一句（newmean-pii）</title>
+<meta name="description" content="newmean-pii 用 2.6 MB 的小模型，在瀏覽器裡把人名、電話、地址換成代號。實測全名 120 句沒漏，中文綽號 120 句漏 32 句。原型幫你遮好再問 AI，回答再換回真名。">
+<meta property="og:title" content="AI 探索誌 #010｜貼給 AI 前先塗黑名字：全名沒漏，綽號四句漏一句（newmean-pii）">
+<meta property="og:description" content="newmean-pii 用 2.6 MB 的小模型，在瀏覽器裡把人名、電話、地址換成代號。實測全名 120 句沒漏，中文綽號 120 句漏 32 句。原型幫你遮好再問 AI，回答再換回真名。">
+<meta property="og:image" content="https://risibility0822.github.io/ai-explorer/ep-010-newmean-pii/og.jpg">
+<meta property="og:url" content="https://risibility0822.github.io/ai-explorer/ep-010-newmean-pii/">
+<meta property="og:type" content="article">
+<link rel="alternate" type="application/atom+xml" title="AI 探索誌" href="../feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Noto+Sans+TC:wght@400;600;700;800&family=Noto+Serif+TC:wght@700;800&family=Archivo:wght@900&family=Bodoni+Moda:ital,wght@0,400;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/series.css">
+<style>
+/* palette:start — 由 ai.py palette 產生，不要手改 */
+/* SlideHelper 配色第 33 組：色1 #083d77、色2 #ebebd3、色3 #f4d35e、色4 #ee964b、色5 #f95738。重點色＝第 1 色、舞台＝第 1 色；文字與重點色只調明度過對比，底色用同色相的淡色。資料 https://slidehelper.com（主人精選 24 組） */
+:root{
+  --accent:light-dark(#083d77,#5487c7);
+  --accent-ink:light-dark(#083d77,#6599db);
+  --accent-soft:light-dark(#dfedff,#1c2c41);
+  --stage:light-dark(#e4eefb,#202a37);
+  --pal-1:light-dark(#083d77,#4274b2);
+  --pal-1-ink:light-dark(#083d77,#6396d7);
+  --pal-1-soft:light-dark(#dfedff,#1c2c41);
+  --pal-1-mark:light-dark(#d4e6ff,#193e6c);
+  --pal-2:light-dark(#8a8a74,#ebebd3);
+  --pal-2-ink:light-dark(#6b6a55,#ebebd3);
+  --pal-2-soft:light-dark(#ecece3,#2c2c24);
+  --pal-2-mark:light-dark(#eaebd9,#4f4e3a);
+  --pal-3:light-dark(#a38600,#f4d35e);
+  --pal-3-ink:light-dark(#7f6700,#f4d35e);
+  --pal-3-soft:light-dark(#f3ebd1,#332b0e);
+  --pal-3-mark:light-dark(#fce492,#5d4b00);
+  --pal-4:light-dark(#c87322,#ee964b);
+  --pal-4-ink:light-dark(#a15600,#ee964b);
+  --pal-4-soft:light-dark(#fee6d5,#3c2513);
+  --pal-4-mark:light-dark(#ffddc4,#703f10);
+  --pal-5:light-dark(#f25032,#f95738);
+  --pal-5-ink:light-dark(#cb2800,#ff5c3d);
+  --pal-5-soft:light-dark(#ffe4de,#3f231d);
+  --pal-5-mark:light-dark(#ffdbd3,#76382c);
+}
+/* palette:end */
+/* 設計計畫
+   SUBJECT: 塗黑的公文：名字被一條條墨蓋住，回來時用螢光筆標出來。
+   COLOR:   SlideHelper 第 33 組：深藍＝墨條（遮住的）、黃＝螢光筆（換回來的）、橘紅＝要你再看一眼的地方（漏掉的名字、走樣的代號）。
+   TYPE:    照系列；代號用一般內文字，跟真的塗黑一樣佔一段寬度。
+   LAYOUT:  product，從草稿 A 改：上排「原文／遮好的」、下排「AI 回答／換回真名」，照使用順序走。唯一大膽的地方是文字裡的墨條。
+   CHECKED: 沒有側邊色條、漸層、全大寫小標、「·」串接、淡入動畫；漏掉與遮住同時寫數字，不只靠顏色。 */
+#demo{padding-top:12px}
+#demo [hidden]{display:none!important}
+.demo-stage{background:var(--stage);border-radius:18px;padding:18px 16px 20px;margin-top:8px}
+#demo h2{margin:0 0 4px}
+.demo-pitch{margin:0 0 14px;max-width:none}
+.demo-grid{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.demo-pane{background:var(--bg);border-radius:14px;padding:14px 14px 16px;display:flex;flex-direction:column}
+.demo-step{display:block;margin:0 0 8px;padding:0;font-weight:700;font-size:16px;max-width:none}
+.demo-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 0}
+.demo-row:first-of-type{margin-top:0}
+#demo textarea{width:100%;min-height:172px;flex:1;margin:10px 0 0;padding:12px;border:1px solid var(--mute);border-radius:10px;background:var(--bg);color:var(--ink);line-height:1.7;resize:vertical;display:block}
+#demo button{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+#demo button:hover{border-color:var(--accent)}
+#demo button[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);font-weight:700}
+#demo button.demo-main{background:var(--accent-ink);border-color:var(--accent-ink);color:var(--bg);font-weight:700}
+#demo button:disabled{opacity:.55;cursor:default}
+.demo-text{margin:0;font-size:16px;line-height:2.35;white-space:pre-wrap;overflow-wrap:anywhere;max-height:420px;overflow-y:auto}
+#demo .demo-bar,#demo .demo-shown{min-height:32px;padding:3px 7px;margin:0 1px;border-radius:3px;font-size:14px;line-height:1.5;vertical-align:baseline}
+#demo .demo-bar{background:light-dark(var(--accent-ink),var(--pal-1-mark));border-color:light-dark(var(--accent-ink),var(--pal-1-mark));color:light-dark(var(--bg),var(--ink))}
+#demo .demo-bar:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+#mkFinal{line-height:1.8;max-height:none}
+#demo .demo-shown{border:1px dashed var(--pal-5-ink);color:var(--pal-5-ink);font-size:15px}
+[data-stale="1"] .demo-text{opacity:.45}
+.demo-help{margin:8px 0 0;font-size:14px;line-height:1.55;color:var(--mute);max-width:none}.demo-help:empty{display:none}
+.demo-size{border:0;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;font-size:15px}
+.demo-size legend{padding:0;font-weight:700}
+.demo-size label,.demo-line{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;font-size:15px}
+#demo input[type=radio],#demo input[type=checkbox]{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--accent-ink);flex:none}
+#mkStatus{margin:8px 0 0;font-size:15px;min-height:1.7em;max-width:none}#mkStatus[data-kind=err]{color:var(--risk);font-weight:700}
+#mkBar{display:block;width:100%;height:10px;margin:10px 0 0;accent-color:var(--accent)}
+#mkHints,#mkAlt{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:var(--pal-5-soft);font-size:15px}
+#mkHints p,#mkAlt p{margin:0 0 8px;max-width:none}
+#mkAddForm{display:flex;gap:8px;margin:12px 0 0}#mkAddForm input{flex:1;padding:8px 12px;border:1px solid var(--mute);border-radius:10px;background:var(--bg)}#mkAddForm button{flex:none}
+.demo-empty{margin:0;color:var(--mute);max-width:none}
+#mkFinal mark{display:inline-block;max-width:100%;line-height:1.5;background:var(--pal-3-mark);color:var(--ink);padding:2px 4px;border-radius:3px}
+.demo-not{margin:14px 0 0;font-size:14px;color:var(--mute);max-width:none}.demo-not b{color:var(--ink)}
+@media(max-width:480px){#demo [role=group] button[data-ex],#mkClear{padding:8px 7px}.demo-row{gap:6px}.demo-size{gap:4px 12px}}
+@media(min-width:860px){.demo-stage{padding:22px 24px 24px}.demo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.demo-pane{padding:18px 20px 20px}}
+/* 文章 */
+@media(max-width:860px){.dek{margin-bottom:16px}}
+.nw{white-space:nowrap}figure+figure{margin-top:34px}figure+p{margin-top:18px}p+figure{margin-top:22px}
+.dots{display:grid;gap:20px 28px;grid-template-columns:minmax(0,1fr)}.dots h3{font-size:16px}.dots svg{display:block;width:100%;max-width:360px;height:auto}.dk{fill:var(--accent)}.dm{fill:var(--pal-5)}.cnt{margin:8px 0 0;font-weight:700;font-size:17px}
+.bars.two{grid-template-columns:5em minmax(0,1fr) 4em;font-size:15px;gap:10px 12px;max-width:640px}.bars.two .t{height:26px}
+.dots.two{margin-top:18px;max-width:640px}.cn{margin:0}.cn span,.cn b{display:block}.cn b{margin-top:4px}@media(min-width:800px){.dots.two{grid-template-columns:repeat(2,minmax(0,1fr))}}.spec{display:flex;flex-wrap:wrap;gap:12px 28px}.spec p{margin:0;display:grid;gap:4px}.spec span{font-size:14px;opacity:.75}.spec code{font-size:18px;padding:6px 10px;white-space:nowrap}.spec .bad code{box-shadow:inset 0 -3px 0 var(--pal-5)}
+.pair{display:grid;gap:14px 28px;max-width:760px}.pair p{margin:0;font-size:18px}.pair span{display:block;font-size:14px;color:var(--mute)}.pair code{font:inherit;font-size:16px;background:light-dark(var(--accent-ink),var(--pal-1-mark));color:light-dark(var(--bg),var(--ink));padding:3px 7px;border-radius:3px}.pair b{box-shadow:inset 0 -3px 0 var(--pal-5)}@media(min-width:800px){.pair{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.caution li{margin:0 0 8px;max-width:40em}.caution ul{padding-left:1.2em}
+@media(min-width:800px){.dots{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="wrap mast-wrap" data-section="header" style="padding-top:clamp(24px,4vw,48px)">
+  <p class="spine">AI 探索誌｜每集打開一個黑盒子</p>
+  <div class="mast"><p class="logo"><a href="../" aria-label="AI 探索誌首頁"><small>AI 探索誌</small>AI <br>EXPLORER</a></p><p class="no">010</p><p class="meta">2026-12-25　<br>評測與安全　<br><a class="home" href="../">回首頁</a></p></div>
+  <div class="cover">
+    <div><h1><span class="nw">貼給 AI 前</span><wbr><span class="nw">先塗黑名字：</span><wbr><span class="nw">全名沒漏，</span><wbr><span class="nw">綽號四句漏一句</span></h1>
+    <p class="dek">newmean-pii 是 2.6 MB 的小 AI 模型，在你的瀏覽器裡把人名、電話、地址換成代號。AI 回答後，再換回真名。</p></div>
+    <!-- subject:start -->
+      <aside class="subject" aria-label="本集主角">
+        <p class="nm"><span class="lab">本集主角</span>newmean-pii</p><a class="open" href="https://github.com/newmean-ai/pii">看原始碼</a>
+        <p class="what">在瀏覽器裡遮住個資的小模型和程式</p>
+        <p class="facts"><span><b>★ 216</b> GitHub 星</span><span>Apache-2.0：程式和模型都可免費商用</span></p>
+        <p class="src">newmean-ai/pii（星數 2026-12-25 查）</p>
+        <p class="why"><b>新在哪</b>10 月 28 日建立，11 月底才加上「換回真名」，最小的模型只有 2.6 MB（2026-10-28）</p>
+      </aside>
+      <!-- subject:end -->
+  </div>
+</header>
+
+<section class="wrap" data-section="demo" id="demo" aria-label="原型：先遮再問"><div class="demo-stage">
+  <h2>先遮再問</h2>
+  <p class="demo-pitch">給要把客戶訊息貼給 AI 的人：先把個資（認得出是誰的資料，像姓名、電話）換成代號，AI 回答後再換回真名。</p>
+  <div class="demo-grid">
+    <div class="demo-pane">
+      <label class="demo-step" for="mkIn">1　貼上原文</label>
+      <div class="demo-row" role="group" aria-label="範例"><button type="button" data-ex="mail" aria-pressed="false">客服信</button><button type="button" data-ex="chat" aria-pressed="false">群組對話</button><button type="button" data-ex="en" aria-pressed="false">英文信</button></div>
+      <textarea id="mkIn" spellcheck="false" placeholder="把客戶的信、群組對話貼在這裡"></textarea>
+      <fieldset class="demo-size"><legend>用哪個模型（要下載的大小）</legend><label><input type="radio" name="mkSize" value="nano" checked>小，3.4 MB</label><label><input type="radio" name="mkSize" value="large">大，16.3 MB</label></fieldset>
+      <div class="demo-row"><button type="button" id="mkGo" class="demo-main">遮住個資</button><button type="button" id="mkClear">清空</button></div>
+      <progress id="mkBar" max="1" value="0" aria-label="下載進度" hidden></progress>
+      <p id="mkStatus" role="status" aria-live="polite"></p>
+    </div>
+    <div class="demo-pane">
+      <p class="demo-step">2　複製遮好的，貼給 AI</p>
+      <p id="mkEmpty" class="demo-empty">遮好的文字會出現在這裡。</p>
+      <div id="mkDone" hidden>
+        <div id="mkOut" class="demo-text" role="group" aria-label="遮好的文字"></div>
+        <p id="mkLegend" class="demo-help"></p>
+        <p class="demo-help">遮錯了就按代號一下，會露出原文；再按一下遮回去。</p>
+        <div id="mkHints" hidden><p>這些像是稱呼，模型沒有遮：</p><div id="mkHintList" class="demo-row"></div></div>
+        <form id="mkAddForm"><input type="text" id="mkAdd" aria-label="再遮一個詞" placeholder="漏掉的詞，如阿明" autocomplete="off"><button type="submit">也遮住</button></form>
+        <p id="mkAddMsg" class="demo-help" role="status"></p>
+        <label class="demo-line"><input type="checkbox" id="mkLine" checked>開頭附一句「請照抄代號」</label>
+        <div class="demo-row"><button type="button" id="mkCopy" class="demo-main">複製遮好的文字</button></div>
+      </div>
+    </div>
+    <div class="demo-pane">
+      <label class="demo-step" for="mkReply">3　把 AI 的回答貼回來</label>
+      <div class="demo-row"><button type="button" id="mkDemoReply" hidden>放入示範回答</button></div>
+      <textarea id="mkReply" spellcheck="false" placeholder="AI 的回答裡會有 [PERSON_1] 這種代號"></textarea>
+      <p class="demo-help">示範回答是另一個 AI（Qwen3.5）真的寫的，一字未改。</p>
+    </div>
+    <div class="demo-pane">
+      <p class="demo-step">4　換回真名，帶走</p>
+      <p id="mkBackEmpty" class="demo-empty">把 AI 的回答貼到第 3 步，換回真名的版本會出現在這裡。</p>
+      <div id="mkBack" hidden>
+        <div id="mkFinal" class="demo-text"></div>
+        <p id="mkBackMsg" class="demo-help" role="status"></p>
+        <div id="mkAlt" hidden><p id="mkAltMsg"></p><button type="button" id="mkFix">看起來沒錯，也換回來</button></div>
+        <div class="demo-row"><button type="button" id="mkCopyBack" class="demo-main">複製換回真名的版本</button><button type="button" id="mkSave">下載文字檔</button></div>
+      </div>
+    </div>
+  </div>
+  <p class="demo-not"><b>原型未做</b>（離真正的產品還差這些）：直接接上 ChatGPT、讀 PDF 和圖片、記住你常用的客戶名單、省掉手動複製貼上。文字不會離開瀏覽器；重新整理後代號對照就消失，換不回來。</p>
+</div></section>
+
+<section class="wrap" data-section="why" id="why">
+  <h2>遮掉不難，<wbr>難的是換得回來</h2>
+  <p>有人把履歷原封不動貼給 AI，說自己知道該遮，只是「<a href="https://news.ycombinator.com/item?id=49314415">I couldn't be bothered</a>」（懶得弄）。<a href="https://zapier.com/blog/sharing-with-ai/">一份調查問了 1,005 位美國大公司員工</a>（公司都有付費 AI 工具），36% 把客戶姓名或聯絡方式輸入過 AI。</p>
+  <p>想遮的人卡在下一步：<a href="https://news.ycombinator.com/item?id=48579589">遮完送出去，AI 的回答要能換回真名</a>。newmean-pii 負責找個資、編代號、把代號換回來；提醒綽號、處理走樣的代號是我們加的。</p>
+</section>
+
+<section class="wrap" data-section="findings" id="findings">
+  <h2>全名遮得住，<wbr>綽號常常漏</h2>
+  <figure><div class="bars two"><span>只靠規則</span><span class="t"><i class="base" style="width:21%"></i></span><span class="v">11／53</span><span>小模型</span><span class="t"><i class="" style="width:98%"></i></span><span class="v">52／53</span></div>
+    <figcaption>自己寫的 30 封中文信有 53 個個資，小模型完整遮住 52 個，只靠規則 11 個。標準答案在第一次跑完後訂正過，訂正前小模型是 48／52。「只靠規則」是照格式找，認不出人名和地址。小模型也會遮過頭：10 句沒有個資的話，有 3 句被多遮了幾個字。</figcaption></figure>
+  <figure><div class="pair"><p><code>[PERSON_1]</code>的耳機壞了，想換一副新的。<span>原文是「陳怡君」：遮住了</span></p><p><b>阿明</b>的耳機壞了，想換一副新的。<span>原文是「阿明」：漏了</span></p></div>
+    <figcaption>同一句話只換名字，小模型的實際結果。它把句子切成小塊，參考前後的字，一塊一塊判斷是不是個資。</figcaption></figure>
+  
+  <figure><div class="dots"><div><h3>全名：陳怡君、Emily Carter</h3><svg viewBox="0 0 302 91" role="img" aria-label="全名：陳怡君、Emily Carter：120 句漏 0 句"><circle cx="8" cy="8" r="5.4" class="dk"/><circle cx="23" cy="8" r="5.4" class="dk"/><circle cx="38" cy="8" r="5.4" class="dk"/><circle cx="53" cy="8" r="5.4" class="dk"/><circle cx="68" cy="8" r="5.4" class="dk"/><circle cx="83" cy="8" r="5.4" class="dk"/><circle cx="98" cy="8" r="5.4" class="dk"/><circle cx="113" cy="8" r="5.4" class="dk"/><circle cx="128" cy="8" r="5.4" class="dk"/><circle cx="143" cy="8" r="5.4" class="dk"/><circle cx="158" cy="8" r="5.4" class="dk"/><circle cx="173" cy="8" r="5.4" class="dk"/><circle cx="188" cy="8" r="5.4" class="dk"/><circle cx="203" cy="8" r="5.4" class="dk"/><circle cx="218" cy="8" r="5.4" class="dk"/><circle cx="233" cy="8" r="5.4" class="dk"/><circle cx="248" cy="8" r="5.4" class="dk"/><circle cx="263" cy="8" r="5.4" class="dk"/><circle cx="278" cy="8" r="5.4" class="dk"/><circle cx="293" cy="8" r="5.4" class="dk"/><circle cx="8" cy="23" r="5.4" class="dk"/><circle cx="23" cy="23" r="5.4" class="dk"/><circle cx="38" cy="23" r="5.4" class="dk"/><circle cx="53" cy="23" r="5.4" class="dk"/><circle cx="68" cy="23" r="5.4" class="dk"/><circle cx="83" cy="23" r="5.4" class="dk"/><circle cx="98" cy="23" r="5.4" class="dk"/><circle cx="113" cy="23" r="5.4" class="dk"/><circle cx="128" cy="23" r="5.4" class="dk"/><circle cx="143" cy="23" r="5.4" class="dk"/><circle cx="158" cy="23" r="5.4" class="dk"/><circle cx="173" cy="23" r="5.4" class="dk"/><circle cx="188" cy="23" r="5.4" class="dk"/><circle cx="203" cy="23" r="5.4" class="dk"/><circle cx="218" cy="23" r="5.4" class="dk"/><circle cx="233" cy="23" r="5.4" class="dk"/><circle cx="248" cy="23" r="5.4" class="dk"/><circle cx="263" cy="23" r="5.4" class="dk"/><circle cx="278" cy="23" r="5.4" class="dk"/><circle cx="293" cy="23" r="5.4" class="dk"/><circle cx="8" cy="38" r="5.4" class="dk"/><circle cx="23" cy="38" r="5.4" class="dk"/><circle cx="38" cy="38" r="5.4" class="dk"/><circle cx="53" cy="38" r="5.4" class="dk"/><circle cx="68" cy="38" r="5.4" class="dk"/><circle cx="83" cy="38" r="5.4" class="dk"/><circle cx="98" cy="38" r="5.4" class="dk"/><circle cx="113" cy="38" r="5.4" class="dk"/><circle cx="128" cy="38" r="5.4" class="dk"/><circle cx="143" cy="38" r="5.4" class="dk"/><circle cx="158" cy="38" r="5.4" class="dk"/><circle cx="173" cy="38" r="5.4" class="dk"/><circle cx="188" cy="38" r="5.4" class="dk"/><circle cx="203" cy="38" r="5.4" class="dk"/><circle cx="218" cy="38" r="5.4" class="dk"/><circle cx="233" cy="38" r="5.4" class="dk"/><circle cx="248" cy="38" r="5.4" class="dk"/><circle cx="263" cy="38" r="5.4" class="dk"/><circle cx="278" cy="38" r="5.4" class="dk"/><circle cx="293" cy="38" r="5.4" class="dk"/><circle cx="8" cy="53" r="5.4" class="dk"/><circle cx="23" cy="53" r="5.4" class="dk"/><circle cx="38" cy="53" r="5.4" class="dk"/><circle cx="53" cy="53" r="5.4" class="dk"/><circle cx="68" cy="53" r="5.4" class="dk"/><circle cx="83" cy="53" r="5.4" class="dk"/><circle cx="98" cy="53" r="5.4" class="dk"/><circle cx="113" cy="53" r="5.4" class="dk"/><circle cx="128" cy="53" r="5.4" class="dk"/><circle cx="143" cy="53" r="5.4" class="dk"/><circle cx="158" cy="53" r="5.4" class="dk"/><circle cx="173" cy="53" r="5.4" class="dk"/><circle cx="188" cy="53" r="5.4" class="dk"/><circle cx="203" cy="53" r="5.4" class="dk"/><circle cx="218" cy="53" r="5.4" class="dk"/><circle cx="233" cy="53" r="5.4" class="dk"/><circle cx="248" cy="53" r="5.4" class="dk"/><circle cx="263" cy="53" r="5.4" class="dk"/><circle cx="278" cy="53" r="5.4" class="dk"/><circle cx="293" cy="53" r="5.4" class="dk"/><circle cx="8" cy="68" r="5.4" class="dk"/><circle cx="23" cy="68" r="5.4" class="dk"/><circle cx="38" cy="68" r="5.4" class="dk"/><circle cx="53" cy="68" r="5.4" class="dk"/><circle cx="68" cy="68" r="5.4" class="dk"/><circle cx="83" cy="68" r="5.4" class="dk"/><circle cx="98" cy="68" r="5.4" class="dk"/><circle cx="113" cy="68" r="5.4" class="dk"/><circle cx="128" cy="68" r="5.4" class="dk"/><circle cx="143" cy="68" r="5.4" class="dk"/><circle cx="158" cy="68" r="5.4" class="dk"/><circle cx="173" cy="68" r="5.4" class="dk"/><circle cx="188" cy="68" r="5.4" class="dk"/><circle cx="203" cy="68" r="5.4" class="dk"/><circle cx="218" cy="68" r="5.4" class="dk"/><circle cx="233" cy="68" r="5.4" class="dk"/><circle cx="248" cy="68" r="5.4" class="dk"/><circle cx="263" cy="68" r="5.4" class="dk"/><circle cx="278" cy="68" r="5.4" class="dk"/><circle cx="293" cy="68" r="5.4" class="dk"/><circle cx="8" cy="83" r="5.4" class="dk"/><circle cx="23" cy="83" r="5.4" class="dk"/><circle cx="38" cy="83" r="5.4" class="dk"/><circle cx="53" cy="83" r="5.4" class="dk"/><circle cx="68" cy="83" r="5.4" class="dk"/><circle cx="83" cy="83" r="5.4" class="dk"/><circle cx="98" cy="83" r="5.4" class="dk"/><circle cx="113" cy="83" r="5.4" class="dk"/><circle cx="128" cy="83" r="5.4" class="dk"/><circle cx="143" cy="83" r="5.4" class="dk"/><circle cx="158" cy="83" r="5.4" class="dk"/><circle cx="173" cy="83" r="5.4" class="dk"/><circle cx="188" cy="83" r="5.4" class="dk"/><circle cx="203" cy="83" r="5.4" class="dk"/><circle cx="218" cy="83" r="5.4" class="dk"/><circle cx="233" cy="83" r="5.4" class="dk"/><circle cx="248" cy="83" r="5.4" class="dk"/><circle cx="263" cy="83" r="5.4" class="dk"/><circle cx="278" cy="83" r="5.4" class="dk"/><circle cx="293" cy="83" r="5.4" class="dk"/></svg><p class="cnt">漏 0／120 句</p></div><div><h3>只有名字：怡君、Emily</h3><svg viewBox="0 0 302 91" role="img" aria-label="只有名字：怡君、Emily：120 句漏 12 句"><circle cx="8" cy="8" r="5.4" class="dm"/><circle cx="23" cy="8" r="5.4" class="dm"/><circle cx="38" cy="8" r="5.4" class="dm"/><circle cx="53" cy="8" r="5.4" class="dm"/><circle cx="68" cy="8" r="5.4" class="dm"/><circle cx="83" cy="8" r="5.4" class="dm"/><circle cx="98" cy="8" r="5.4" class="dm"/><circle cx="113" cy="8" r="5.4" class="dm"/><circle cx="128" cy="8" r="5.4" class="dm"/><circle cx="143" cy="8" r="5.4" class="dm"/><circle cx="158" cy="8" r="5.4" class="dm"/><circle cx="173" cy="8" r="5.4" class="dm"/><circle cx="188" cy="8" r="5.4" class="dk"/><circle cx="203" cy="8" r="5.4" class="dk"/><circle cx="218" cy="8" r="5.4" class="dk"/><circle cx="233" cy="8" r="5.4" class="dk"/><circle cx="248" cy="8" r="5.4" class="dk"/><circle cx="263" cy="8" r="5.4" class="dk"/><circle cx="278" cy="8" r="5.4" class="dk"/><circle cx="293" cy="8" r="5.4" class="dk"/><circle cx="8" cy="23" r="5.4" class="dk"/><circle cx="23" cy="23" r="5.4" class="dk"/><circle cx="38" cy="23" r="5.4" class="dk"/><circle cx="53" cy="23" r="5.4" class="dk"/><circle cx="68" cy="23" r="5.4" class="dk"/><circle cx="83" cy="23" r="5.4" class="dk"/><circle cx="98" cy="23" r="5.4" class="dk"/><circle cx="113" cy="23" r="5.4" class="dk"/><circle cx="128" cy="23" r="5.4" class="dk"/><circle cx="143" cy="23" r="5.4" class="dk"/><circle cx="158" cy="23" r="5.4" class="dk"/><circle cx="173" cy="23" r="5.4" class="dk"/><circle cx="188" cy="23" r="5.4" class="dk"/><circle cx="203" cy="23" r="5.4" class="dk"/><circle cx="218" cy="23" r="5.4" class="dk"/><circle cx="233" cy="23" r="5.4" class="dk"/><circle cx="248" cy="23" r="5.4" class="dk"/><circle cx="263" cy="23" r="5.4" class="dk"/><circle cx="278" cy="23" r="5.4" class="dk"/><circle cx="293" cy="23" r="5.4" class="dk"/><circle cx="8" cy="38" r="5.4" class="dk"/><circle cx="23" cy="38" r="5.4" class="dk"/><circle cx="38" cy="38" r="5.4" class="dk"/><circle cx="53" cy="38" r="5.4" class="dk"/><circle cx="68" cy="38" r="5.4" class="dk"/><circle cx="83" cy="38" r="5.4" class="dk"/><circle cx="98" cy="38" r="5.4" class="dk"/><circle cx="113" cy="38" r="5.4" class="dk"/><circle cx="128" cy="38" r="5.4" class="dk"/><circle cx="143" cy="38" r="5.4" class="dk"/><circle cx="158" cy="38" r="5.4" class="dk"/><circle cx="173" cy="38" r="5.4" class="dk"/><circle cx="188" cy="38" r="5.4" class="dk"/><circle cx="203" cy="38" r="5.4" class="dk"/><circle cx="218" cy="38" r="5.4" class="dk"/><circle cx="233" cy="38" r="5.4" class="dk"/><circle cx="248" cy="38" r="5.4" class="dk"/><circle cx="263" cy="38" r="5.4" class="dk"/><circle cx="278" cy="38" r="5.4" class="dk"/><circle cx="293" cy="38" r="5.4" class="dk"/><circle cx="8" cy="53" r="5.4" class="dk"/><circle cx="23" cy="53" r="5.4" class="dk"/><circle cx="38" cy="53" r="5.4" class="dk"/><circle cx="53" cy="53" r="5.4" class="dk"/><circle cx="68" cy="53" r="5.4" class="dk"/><circle cx="83" cy="53" r="5.4" class="dk"/><circle cx="98" cy="53" r="5.4" class="dk"/><circle cx="113" cy="53" r="5.4" class="dk"/><circle cx="128" cy="53" r="5.4" class="dk"/><circle cx="143" cy="53" r="5.4" class="dk"/><circle cx="158" cy="53" r="5.4" class="dk"/><circle cx="173" cy="53" r="5.4" class="dk"/><circle cx="188" cy="53" r="5.4" class="dk"/><circle cx="203" cy="53" r="5.4" class="dk"/><circle cx="218" cy="53" r="5.4" class="dk"/><circle cx="233" cy="53" r="5.4" class="dk"/><circle cx="248" cy="53" r="5.4" class="dk"/><circle cx="263" cy="53" r="5.4" class="dk"/><circle cx="278" cy="53" r="5.4" class="dk"/><circle cx="293" cy="53" r="5.4" class="dk"/><circle cx="8" cy="68" r="5.4" class="dk"/><circle cx="23" cy="68" r="5.4" class="dk"/><circle cx="38" cy="68" r="5.4" class="dk"/><circle cx="53" cy="68" r="5.4" class="dk"/><circle cx="68" cy="68" r="5.4" class="dk"/><circle cx="83" cy="68" r="5.4" class="dk"/><circle cx="98" cy="68" r="5.4" class="dk"/><circle cx="113" cy="68" r="5.4" class="dk"/><circle cx="128" cy="68" r="5.4" class="dk"/><circle cx="143" cy="68" r="5.4" class="dk"/><circle cx="158" cy="68" r="5.4" class="dk"/><circle cx="173" cy="68" r="5.4" class="dk"/><circle cx="188" cy="68" r="5.4" class="dk"/><circle cx="203" cy="68" r="5.4" class="dk"/><circle cx="218" cy="68" r="5.4" class="dk"/><circle cx="233" cy="68" r="5.4" class="dk"/><circle cx="248" cy="68" r="5.4" class="dk"/><circle cx="263" cy="68" r="5.4" class="dk"/><circle cx="278" cy="68" r="5.4" class="dk"/><circle cx="293" cy="68" r="5.4" class="dk"/><circle cx="8" cy="83" r="5.4" class="dk"/><circle cx="23" cy="83" r="5.4" class="dk"/><circle cx="38" cy="83" r="5.4" class="dk"/><circle cx="53" cy="83" r="5.4" class="dk"/><circle cx="68" cy="83" r="5.4" class="dk"/><circle cx="83" cy="83" r="5.4" class="dk"/><circle cx="98" cy="83" r="5.4" class="dk"/><circle cx="113" cy="83" r="5.4" class="dk"/><circle cx="128" cy="83" r="5.4" class="dk"/><circle cx="143" cy="83" r="5.4" class="dk"/><circle cx="158" cy="83" r="5.4" class="dk"/><circle cx="173" cy="83" r="5.4" class="dk"/><circle cx="188" cy="83" r="5.4" class="dk"/><circle cx="203" cy="83" r="5.4" class="dk"/><circle cx="218" cy="83" r="5.4" class="dk"/><circle cx="233" cy="83" r="5.4" class="dk"/><circle cx="248" cy="83" r="5.4" class="dk"/><circle cx="263" cy="83" r="5.4" class="dk"/><circle cx="278" cy="83" r="5.4" class="dk"/><circle cx="293" cy="83" r="5.4" class="dk"/></svg><p class="cnt">漏 12／120 句</p></div><div><h3>中文綽號：阿明、小美</h3><svg viewBox="0 0 302 91" role="img" aria-label="中文綽號：阿明、小美：120 句漏 32 句"><circle cx="8" cy="8" r="5.4" class="dm"/><circle cx="23" cy="8" r="5.4" class="dm"/><circle cx="38" cy="8" r="5.4" class="dm"/><circle cx="53" cy="8" r="5.4" class="dm"/><circle cx="68" cy="8" r="5.4" class="dm"/><circle cx="83" cy="8" r="5.4" class="dm"/><circle cx="98" cy="8" r="5.4" class="dm"/><circle cx="113" cy="8" r="5.4" class="dm"/><circle cx="128" cy="8" r="5.4" class="dm"/><circle cx="143" cy="8" r="5.4" class="dm"/><circle cx="158" cy="8" r="5.4" class="dm"/><circle cx="173" cy="8" r="5.4" class="dm"/><circle cx="188" cy="8" r="5.4" class="dm"/><circle cx="203" cy="8" r="5.4" class="dm"/><circle cx="218" cy="8" r="5.4" class="dm"/><circle cx="233" cy="8" r="5.4" class="dm"/><circle cx="248" cy="8" r="5.4" class="dm"/><circle cx="263" cy="8" r="5.4" class="dm"/><circle cx="278" cy="8" r="5.4" class="dm"/><circle cx="293" cy="8" r="5.4" class="dm"/><circle cx="8" cy="23" r="5.4" class="dm"/><circle cx="23" cy="23" r="5.4" class="dm"/><circle cx="38" cy="23" r="5.4" class="dm"/><circle cx="53" cy="23" r="5.4" class="dm"/><circle cx="68" cy="23" r="5.4" class="dm"/><circle cx="83" cy="23" r="5.4" class="dm"/><circle cx="98" cy="23" r="5.4" class="dm"/><circle cx="113" cy="23" r="5.4" class="dm"/><circle cx="128" cy="23" r="5.4" class="dm"/><circle cx="143" cy="23" r="5.4" class="dm"/><circle cx="158" cy="23" r="5.4" class="dm"/><circle cx="173" cy="23" r="5.4" class="dm"/><circle cx="188" cy="23" r="5.4" class="dk"/><circle cx="203" cy="23" r="5.4" class="dk"/><circle cx="218" cy="23" r="5.4" class="dk"/><circle cx="233" cy="23" r="5.4" class="dk"/><circle cx="248" cy="23" r="5.4" class="dk"/><circle cx="263" cy="23" r="5.4" class="dk"/><circle cx="278" cy="23" r="5.4" class="dk"/><circle cx="293" cy="23" r="5.4" class="dk"/><circle cx="8" cy="38" r="5.4" class="dk"/><circle cx="23" cy="38" r="5.4" class="dk"/><circle cx="38" cy="38" r="5.4" class="dk"/><circle cx="53" cy="38" r="5.4" class="dk"/><circle cx="68" cy="38" r="5.4" class="dk"/><circle cx="83" cy="38" r="5.4" class="dk"/><circle cx="98" cy="38" r="5.4" class="dk"/><circle cx="113" cy="38" r="5.4" class="dk"/><circle cx="128" cy="38" r="5.4" class="dk"/><circle cx="143" cy="38" r="5.4" class="dk"/><circle cx="158" cy="38" r="5.4" class="dk"/><circle cx="173" cy="38" r="5.4" class="dk"/><circle cx="188" cy="38" r="5.4" class="dk"/><circle cx="203" cy="38" r="5.4" class="dk"/><circle cx="218" cy="38" r="5.4" class="dk"/><circle cx="233" cy="38" r="5.4" class="dk"/><circle cx="248" cy="38" r="5.4" class="dk"/><circle cx="263" cy="38" r="5.4" class="dk"/><circle cx="278" cy="38" r="5.4" class="dk"/><circle cx="293" cy="38" r="5.4" class="dk"/><circle cx="8" cy="53" r="5.4" class="dk"/><circle cx="23" cy="53" r="5.4" class="dk"/><circle cx="38" cy="53" r="5.4" class="dk"/><circle cx="53" cy="53" r="5.4" class="dk"/><circle cx="68" cy="53" r="5.4" class="dk"/><circle cx="83" cy="53" r="5.4" class="dk"/><circle cx="98" cy="53" r="5.4" class="dk"/><circle cx="113" cy="53" r="5.4" class="dk"/><circle cx="128" cy="53" r="5.4" class="dk"/><circle cx="143" cy="53" r="5.4" class="dk"/><circle cx="158" cy="53" r="5.4" class="dk"/><circle cx="173" cy="53" r="5.4" class="dk"/><circle cx="188" cy="53" r="5.4" class="dk"/><circle cx="203" cy="53" r="5.4" class="dk"/><circle cx="218" cy="53" r="5.4" class="dk"/><circle cx="233" cy="53" r="5.4" class="dk"/><circle cx="248" cy="53" r="5.4" class="dk"/><circle cx="263" cy="53" r="5.4" class="dk"/><circle cx="278" cy="53" r="5.4" class="dk"/><circle cx="293" cy="53" r="5.4" class="dk"/><circle cx="8" cy="68" r="5.4" class="dk"/><circle cx="23" cy="68" r="5.4" class="dk"/><circle cx="38" cy="68" r="5.4" class="dk"/><circle cx="53" cy="68" r="5.4" class="dk"/><circle cx="68" cy="68" r="5.4" class="dk"/><circle cx="83" cy="68" r="5.4" class="dk"/><circle cx="98" cy="68" r="5.4" class="dk"/><circle cx="113" cy="68" r="5.4" class="dk"/><circle cx="128" cy="68" r="5.4" class="dk"/><circle cx="143" cy="68" r="5.4" class="dk"/><circle cx="158" cy="68" r="5.4" class="dk"/><circle cx="173" cy="68" r="5.4" class="dk"/><circle cx="188" cy="68" r="5.4" class="dk"/><circle cx="203" cy="68" r="5.4" class="dk"/><circle cx="218" cy="68" r="5.4" class="dk"/><circle cx="233" cy="68" r="5.4" class="dk"/><circle cx="248" cy="68" r="5.4" class="dk"/><circle cx="263" cy="68" r="5.4" class="dk"/><circle cx="278" cy="68" r="5.4" class="dk"/><circle cx="293" cy="68" r="5.4" class="dk"/><circle cx="8" cy="83" r="5.4" class="dk"/><circle cx="23" cy="83" r="5.4" class="dk"/><circle cx="38" cy="83" r="5.4" class="dk"/><circle cx="53" cy="83" r="5.4" class="dk"/><circle cx="68" cy="83" r="5.4" class="dk"/><circle cx="83" cy="83" r="5.4" class="dk"/><circle cx="98" cy="83" r="5.4" class="dk"/><circle cx="113" cy="83" r="5.4" class="dk"/><circle cx="128" cy="83" r="5.4" class="dk"/><circle cx="143" cy="83" r="5.4" class="dk"/><circle cx="158" cy="83" r="5.4" class="dk"/><circle cx="173" cy="83" r="5.4" class="dk"/><circle cx="188" cy="83" r="5.4" class="dk"/><circle cx="203" cy="83" r="5.4" class="dk"/><circle cx="218" cy="83" r="5.4" class="dk"/><circle cx="233" cy="83" r="5.4" class="dk"/><circle cx="248" cy="83" r="5.4" class="dk"/><circle cx="263" cy="83" r="5.4" class="dk"/><circle cx="278" cy="83" r="5.4" class="dk"/><circle cx="293" cy="83" r="5.4" class="dk"/></svg><p class="cnt">漏 32／120 句</p></div></div>
+    <figcaption>全名一句都沒漏，中文綽號漏了四分之一。一點是一句話，橘紅色是露出名字的；用小模型。前兩組中英各半，綽號那組全是中文。句子是我們編的，不代表你的信也是這個比例。</figcaption></figure>
+  <p>換成 15.5 MB 的大模型，中文綽號還是漏 18 句，另外 77 句只遮一半：「明」遮了，「阿」還在。所以原型會把「阿」一起遮，看到「小美」「林經理」沒遮也會提醒你。小模型漏的 32 句，它提醒到 23 句；規則是看著這批題目寫的，換成你的信可能更低，「妞妞」這種疊字也提醒不到。</p>
+</section>
+
+<section class="wrap" data-section="copyback" id="copyback">
+  <h2>有的 AI 會抄錯代號，<wbr>所以要能認回來</h2>
+  <figure><div class="spec"><p><span>我們給的</span><code>[PERSON_1]</code></p><p class="bad"><span>換了括號</span><code>【PERSON_1】</code></p><p class="bad"><span>漏了括號</span><code>PERSON_1</code></p><p class="bad"><span>改了大小寫</span><code>[Person_1]</code></p></div><div class="dots two"><p class="cn"><span>較小的 AI（LFM3）</span><svg viewBox="0 0 302 31" role="img" aria-label="48 封裡走樣 3 封"><circle cx="8.0" cy="8" r="4.8" class="dm"/><circle cx="20.4" cy="8" r="4.8" class="dm"/><circle cx="32.8" cy="8" r="4.8" class="dm"/><circle cx="45.2" cy="8" r="4.8" class="dk"/><circle cx="57.6" cy="8" r="4.8" class="dk"/><circle cx="70.0" cy="8" r="4.8" class="dk"/><circle cx="82.4" cy="8" r="4.8" class="dk"/><circle cx="94.8" cy="8" r="4.8" class="dk"/><circle cx="107.2" cy="8" r="4.8" class="dk"/><circle cx="119.6" cy="8" r="4.8" class="dk"/><circle cx="132.0" cy="8" r="4.8" class="dk"/><circle cx="144.4" cy="8" r="4.8" class="dk"/><circle cx="156.8" cy="8" r="4.8" class="dk"/><circle cx="169.2" cy="8" r="4.8" class="dk"/><circle cx="181.6" cy="8" r="4.8" class="dk"/><circle cx="194.0" cy="8" r="4.8" class="dk"/><circle cx="206.4" cy="8" r="4.8" class="dk"/><circle cx="218.8" cy="8" r="4.8" class="dk"/><circle cx="231.2" cy="8" r="4.8" class="dk"/><circle cx="243.6" cy="8" r="4.8" class="dk"/><circle cx="256.0" cy="8" r="4.8" class="dk"/><circle cx="268.4" cy="8" r="4.8" class="dk"/><circle cx="280.8" cy="8" r="4.8" class="dk"/><circle cx="293.2" cy="8" r="4.8" class="dk"/><circle cx="8.0" cy="22" r="4.8" class="dk"/><circle cx="20.4" cy="22" r="4.8" class="dk"/><circle cx="32.8" cy="22" r="4.8" class="dk"/><circle cx="45.2" cy="22" r="4.8" class="dk"/><circle cx="57.6" cy="22" r="4.8" class="dk"/><circle cx="70.0" cy="22" r="4.8" class="dk"/><circle cx="82.4" cy="22" r="4.8" class="dk"/><circle cx="94.8" cy="22" r="4.8" class="dk"/><circle cx="107.2" cy="22" r="4.8" class="dk"/><circle cx="119.6" cy="22" r="4.8" class="dk"/><circle cx="132.0" cy="22" r="4.8" class="dk"/><circle cx="144.4" cy="22" r="4.8" class="dk"/><circle cx="156.8" cy="22" r="4.8" class="dk"/><circle cx="169.2" cy="22" r="4.8" class="dk"/><circle cx="181.6" cy="22" r="4.8" class="dk"/><circle cx="194.0" cy="22" r="4.8" class="dk"/><circle cx="206.4" cy="22" r="4.8" class="dk"/><circle cx="218.8" cy="22" r="4.8" class="dk"/><circle cx="231.2" cy="22" r="4.8" class="dk"/><circle cx="243.6" cy="22" r="4.8" class="dk"/><circle cx="256.0" cy="22" r="4.8" class="dk"/><circle cx="268.4" cy="22" r="4.8" class="dk"/><circle cx="280.8" cy="22" r="4.8" class="dk"/><circle cx="293.2" cy="22" r="4.8" class="dk"/></svg><b>3／48 封走樣</b></p><p class="cn"><span>較大的 AI（Qwen3.5）</span><svg viewBox="0 0 302 31" role="img" aria-label="48 封裡走樣 0 封"><circle cx="8.0" cy="8" r="4.8" class="dk"/><circle cx="20.4" cy="8" r="4.8" class="dk"/><circle cx="32.8" cy="8" r="4.8" class="dk"/><circle cx="45.2" cy="8" r="4.8" class="dk"/><circle cx="57.6" cy="8" r="4.8" class="dk"/><circle cx="70.0" cy="8" r="4.8" class="dk"/><circle cx="82.4" cy="8" r="4.8" class="dk"/><circle cx="94.8" cy="8" r="4.8" class="dk"/><circle cx="107.2" cy="8" r="4.8" class="dk"/><circle cx="119.6" cy="8" r="4.8" class="dk"/><circle cx="132.0" cy="8" r="4.8" class="dk"/><circle cx="144.4" cy="8" r="4.8" class="dk"/><circle cx="156.8" cy="8" r="4.8" class="dk"/><circle cx="169.2" cy="8" r="4.8" class="dk"/><circle cx="181.6" cy="8" r="4.8" class="dk"/><circle cx="194.0" cy="8" r="4.8" class="dk"/><circle cx="206.4" cy="8" r="4.8" class="dk"/><circle cx="218.8" cy="8" r="4.8" class="dk"/><circle cx="231.2" cy="8" r="4.8" class="dk"/><circle cx="243.6" cy="8" r="4.8" class="dk"/><circle cx="256.0" cy="8" r="4.8" class="dk"/><circle cx="268.4" cy="8" r="4.8" class="dk"/><circle cx="280.8" cy="8" r="4.8" class="dk"/><circle cx="293.2" cy="8" r="4.8" class="dk"/><circle cx="8.0" cy="22" r="4.8" class="dk"/><circle cx="20.4" cy="22" r="4.8" class="dk"/><circle cx="32.8" cy="22" r="4.8" class="dk"/><circle cx="45.2" cy="22" r="4.8" class="dk"/><circle cx="57.6" cy="22" r="4.8" class="dk"/><circle cx="70.0" cy="22" r="4.8" class="dk"/><circle cx="82.4" cy="22" r="4.8" class="dk"/><circle cx="94.8" cy="22" r="4.8" class="dk"/><circle cx="107.2" cy="22" r="4.8" class="dk"/><circle cx="119.6" cy="22" r="4.8" class="dk"/><circle cx="132.0" cy="22" r="4.8" class="dk"/><circle cx="144.4" cy="22" r="4.8" class="dk"/><circle cx="156.8" cy="22" r="4.8" class="dk"/><circle cx="169.2" cy="22" r="4.8" class="dk"/><circle cx="181.6" cy="22" r="4.8" class="dk"/><circle cx="194.0" cy="22" r="4.8" class="dk"/><circle cx="206.4" cy="22" r="4.8" class="dk"/><circle cx="218.8" cy="22" r="4.8" class="dk"/><circle cx="231.2" cy="22" r="4.8" class="dk"/><circle cx="243.6" cy="22" r="4.8" class="dk"/><circle cx="256.0" cy="22" r="4.8" class="dk"/><circle cx="268.4" cy="22" r="4.8" class="dk"/><circle cx="280.8" cy="22" r="4.8" class="dk"/><circle cx="293.2" cy="22" r="4.8" class="dk"/></svg><b>0／48 封走樣</b></p></div>
+    <figcaption>上面是 LFM3 真的寫出來的三種走樣，下面是兩個 AI 各寫 48 封回信的結果。ChatGPT、Claude 這類雲端模型沒有測。</figcaption></figure>
+  <p>原型會標出走樣的代號，你按一下就換回來。遮錯類別更麻煩：示範裡的銀行帳號被當成電話遮掉，AI 就在回信裡把它列成「聯絡電話」。<b>換回真名後，還是要讀一遍再寄。</b></p>
+</section>
+
+<section class="wrap caution" data-section="caution" id="caution">
+  <h2>要注意：遮過，<wbr>不等於認不出來</h2>
+  <ul>
+    <li><b>送出前自己看一遍。</b>綽號最常漏；作者自己的測試裡，<a href="https://github.com/newmean-ai/pii#results">公司名漏最多</a>。</li>
+    <li><b>遮了名字，剩下的內容可能還是認得出人</b>，例如職稱加上小地方和日期。專案也<a href="https://github.com/newmean-ai/pii/issues/24">還沒量過這件事</a>。</li>
+    <li><b>有時多遮一個字。</b>小模型把「許雅婷老師」遮成「[PERSON_1]師」。</li>
+    <li><b>主要是一個人維護</b>，九成以上的工作<a href="https://github.com/newmean-ai/pii#how-this-project-is-maintained">由 AI 自動完成</a>。</li>
+  </ul>
+</section>
+
+<section class="wrap" data-section="ideas" id="ideas">
+  <h2>你可以拿它做什麼</h2>
+  <div class="idea"><h3>Mac 選單列「先遮再貼」<span class="effort">一個月</span></h3><p>複製文字後按一個快速鍵，剪貼簿就變成遮好的版本；從 AI 複製回答，再按一次換回真名。一次買斷，賣給每天貼客戶訊息的客服和自由工作者。</p></div><div class="idea"><h3>台灣稱呼補丁<span class="effort">一個週末</span></h3><p>收集阿明、小美、陳姐、王董這類叫法，做成一份公開測試題和補強規則，直接加在 newmean-pii 前後。自己的產品先用。</p></div>
+</section>
+
+<section class="wrap deep" id="deep" aria-label="深入">
+  <h2>想深入再展開</h2>
+  <details data-section="run" id="run"><summary><b>實測紀錄</b><span>五種做法的分數、稱呼測試、AI 抄代號、速度</span></summary><div class="body">
+    <p>2026-12-25 在 Colima 沙盒（4 核、5 GB、無 GPU 的隔離容器）裡，用 @newmean-ai/pii 1.7.3（模型 1.1.0）實際執行。腳本與原始輸出在 <a href="https://github.com/risibility0822/ai-explorer/tree/main/ep-010-newmean-pii/lab">lab/ 資料夾</a>。</p>
+    <p><b>測試信</b>：自己寫的中英對照各 30 封，各 53 個個資，另有各 10 句沒有個資的句子。人名號碼全是虛構的。信在看到模型結果前就寫好，但第一次跑完後，我們發現標準答案有錯，改過一次：稱謂（像「先生」「小姐」）不算個資，也補上一支漏標的電話。改之前每種語言是 52 個，小模型中文完整遮住 48 個、英文 44 個；兩版答案和結果都留在 lab/。</p>
+    <div class="scroll"><table class="stack"><thead><tr><th scope="col">做法</th><th scope="col">模型大小</th><th scope="col">中文遮住</th><th scope="col">英文遮住</th><th scope="col">中文遮過頭</th><th scope="col">英文遮過頭</th><th scope="col">毫秒</th></tr></thead><tbody><tr><td>只靠規則</td><td>—</td><td>11／53</td><td>11／53</td><td>0／10</td><td>0／10</td><td></td></tr><tr><td>nano（本頁的小）</td><td>2.6 MB</td><td>52／53</td><td>50／53</td><td>3／10</td><td>1／10</td><td>68</td></tr><tr><td>small</td><td>7.1 MB</td><td>50／53</td><td>52／53</td><td>0／10</td><td>0／10</td><td>70</td></tr><tr><td>medium（套件預設）</td><td>11.3 MB</td><td>52／53</td><td>51／53</td><td>1／10</td><td>0／10</td><td>101</td></tr><tr><td>large（本頁的大）</td><td>15.5 MB</td><td>49／53</td><td>51／53</td><td>0／10</td><td>0／10</td><td>101</td></tr></tbody></table></div>
+    <p>「遮住」是整個值都遮到。「遮過頭」是沒有個資的句子被遮了東西，例如把「三樓大會議室」當地址。毫秒是一封 269 字的信跑 12 次的中位數。</p>
+    <p><b>稱呼測試</b>：同樣的句子換上不同叫法，數有幾句露出名字。「遮一半」是名字遮了，但前面的「阿」或「小」還在外面，不算在漏裡。原型會把前面那個字一起遮。</p>
+    <div class="scroll"><table class="stack"><thead><tr><th scope="col">模型</th><th scope="col">全名</th><th scope="col">只有名字</th><th scope="col">姓＋稱謂（中文）</th><th scope="col">中文綽號</th><th scope="col">英文綽號</th></tr></thead><tbody><tr><td>nano</td><td>0／120</td><td>12／120</td><td>8／60</td><td>32／120</td><td>12／120</td></tr><tr><td>small</td><td>1／120</td><td>6／120</td><td>0／60</td><td>51／120（另 4 句遮一半）</td><td>6／120</td></tr><tr><td>medium</td><td>3／120</td><td>8／120</td><td>1／60</td><td>26／120（另 59 句遮一半）</td><td>5／120</td></tr><tr><td>large</td><td>0／120</td><td>3／120</td><td>0／60</td><td>18／120（另 77 句遮一半）</td><td>0／120</td></tr></tbody></table></div>
+    <p><b>AI 抄代號</b>：用 nano 遮好 24 組信（中英各 12 組），每組請兩個 AI（LFM3 有 17 億個參數，Qwen3.5 有 40 億個；參數大致代表模型的大小）回信兩次，一次有交代「代號照抄」、一次沒有。</p>
+    <div class="scroll"><table class="stack"><thead><tr><th scope="col">模型</th><th scope="col">回信</th><th scope="col">代號照抄</th><th scope="col">代號走樣</th></tr></thead><tbody><tr><td>LFM3-1.7B</td><td>48</td><td>249</td><td>11</td></tr><tr><td>Qwen3.5-4B</td><td>48</td><td>195</td><td>0</td></tr></tbody></table></div>
+    <p>LFM3 的走樣集中在 3 封信。它沒交代走樣 6 次、有交代 5 次，次數太少，看不出那句交代有沒有用。兩個模型都還會自己編括號，例如 [您的姓名]、[CONTACT_INFO_1]；這些不是我們給的代號，換不回來，要自己填。</p>
+  </div></details>
+  <details data-section="start" id="start"><summary><b>五分鐘上手</b><span>裝套件、遮住、換回來（這段在乾淨的容器裡跑過）</span></summary><div class="body">
+    <div class="codehead"><span>先裝套件：npm install @newmean-ai/pii</span><button type="button" class="copybtn" data-copy="c1">複製</button></div>
+<pre id="c1">import { createRedactor, createVault } from "@newmean-ai/pii";
+const redactor = await createRedactor({ size: "nano" });   // 第一次會下載約 3.4 MB
+const vault = createVault();                               // 每個使用者一個，不要共用
+const { text } = await redactor.redact("我是陳怡君，請打 0912-345-678。", { vault });
+console.log(text);
+console.log(vault.restore("[PERSON_1] 您好，稍後會撥打 [PHONE_1]。"));</pre>
+    <p>存成 <code>start.mjs</code>，執行 <code>node start.mjs</code>，會印出：</p>
+<pre>我是[PERSON_1]，請打 [PHONE_1]。
+陳怡君 您好，稍後會撥打 0912-345-678。</pre></div></details>
+  <details data-section="limits" id="limits"><summary><b>授權、限制與替代品</b><span>可以商用；跟瀏覽器擴充功能、OpenAI 的模型怎麼選</span></summary><div class="body">
+    <p>套件和四種模型都是 Apache-2.0，可以放進付費產品，要附上授權和聲明檔。作者希望你註明「Powered by newmean.ai」，但不是條件。官方的測試資料集另外是 CC BY-NC 4.0，不能商用。</p>
+    <div class="scroll"><table class="stack"><thead><tr><th scope="col">做法</th><th scope="col">適合</th><th scope="col">要注意</th></tr></thead><tbody>
+      <tr><td>本頁原型</td><td>任何 AI 網站，不想裝東西</td><td>要手動複製貼上</td></tr>
+      <tr><td><a href="https://chromewebstore.google.com/detail/oglddlncokahjddccgjnnpdlgdbijcbl">Rescriber</a></td><td>只用 ChatGPT，想在輸入框裡直接遮</td><td>Chrome 擴充功能，只支援 chatgpt.com；查詢時 15 位使用者</td></tr>
+      <tr><td><a href="https://chromewebstore.google.com/detail/ifbpdfmdodneeepnhdiaoiocpljiaedj">NICH</a></td><td>免費，想邊打字邊遮</td><td>測試版，2025 年 10 月後沒更新；還原要按右鍵</td></tr>
+      <tr><td><a href="https://huggingface.co/openai/privacy-filter">OpenAI privacy-filter</a></td><td>自己架在伺服器上，以英文為主</td><td>15 億參數，模型卡說非英文可能變差；本集沒有實測</td></tr>
+    </tbody></table></div>
+    <p>什麼時候不該用：公司規定不能交給外部 AI 的資料，遮過也別貼；需要保證完全匿名的研究或法律文件，也不能只靠它。</p>
+  </div></details>
+  <details data-section="more" id="more"><summary><b>延伸探索與跨集組合</b><span>四種大小的官方分數、別集怎麼搭</span></summary><div class="body">
+    <ul>
+      <li><b>再一個點子：客服系統的遮蔽外掛</b>（長期）。放在客服系統的「AI 擬稿」前面，送出前自動遮、收到後自動換回，並留下遮了什麼的紀錄。按客服座位數每月收費。</li>
+      <li>官方在中文 OpenPII 測試集上，四種大小漏掉的字是 4.4% 到 6.2%，最小的 nano 漏得最少，但遮過頭最多（9.9%）。這是<a href="https://github.com/newmean-ai/pii/blob/main/docs/results/models-v1.1-by-language-label.md">作者自己量的</a>，我們沒有重跑。</li>
+      <li><a href="../ep-007-commontraces/">第 7 集 CommonTraces</a> 請大家交出 AI 助理的對話紀錄；交出去之前，先遮一遍正好用得上。</li>
+      <li><a href="../ep-001-ocria-nano/">第 1 集 OCRia-nano</a> 能把圖片裡的文件變成文字，接在前面就能處理掃描檔。</li>
+      <li><a href="https://github.com/newmean-ai/pii/issues/5">issue 5</a> 列了一組難題：同一個字有時是人名、有時不是，例如 May（五月）和 May（人名）。</li>
+    </ul>
+  </div></details>
+  <details data-section="sources" id="sources"><summary><b>來源</b><span>19 筆，查閱日 2026-12-25</span></summary><div class="body"><ol class="src">
+    <li><a href="https://github.com/newmean-ai/pii">newmean-pii：原始碼、README、授權（216 星，1.7.3）</a></li>
+    <li><a href="https://huggingface.co/newmean-ai/pii-nano">模型卡：newmean-pii-nano（Apache-2.0）</a></li>
+    <li><a href="https://huggingface.co/newmean-ai/pii-large">模型卡：newmean-pii-large（Apache-2.0）</a></li>
+    <li><a href="https://github.com/newmean-ai/pii/blob/main/docs/results/models-v1.1-by-language-label.md">官方分數：各語言、各種個資（2026-11-01 量）</a></li>
+    <li><a href="https://news.ycombinator.com/item?id=48579589">HN：Show HN: Local personal data redaction for any AI tools（2026-06-18）</a></li>
+    <li><a href="https://github.com/newmean-ai/pii/issues/2">Reversible masking: restore original values in the LLM's response（2026-11-24）</a></li>
+    <li><a href="https://news.ycombinator.com/item?id=49314415">HN 留言：把履歷貼給 AI 沒遮（2026-08-15）</a></li>
+    <li><a href="https://news.ycombinator.com/item?id=44937992">HN 留言：先用本機模型遮過再上傳（2025-08-18）</a></li>
+    <li><a href="https://chromewebstore.google.com/detail/oglddlncokahjddccgjnnpdlgdbijcbl">Rescriber（Chrome 擴充功能）（2026-04-28）</a></li>
+    <li><a href="https://chromewebstore.google.com/detail/ifbpdfmdodneeepnhdiaoiocpljiaedj">NICH: GPT Anonymizer（Chrome 擴充功能）（2025-10-23）</a></li>
+    <li><a href="https://zapier.com/blog/sharing-with-ai/">79% of workers have entered sensitive info like logins into AI（2026-07-29）</a></li>
+    <li><a href="https://news.ycombinator.com/item?id=49997240">HN：Show HN: Smart Blur（2026-10-07）</a></li>
+    <li><a href="https://github.com/newmean-ai/pii/issues/20">Optional tolerant restore for placeholders a model changes（2026-12-16）</a></li>
+    <li><a href="https://github.com/newmean-ai/pii/issues/24">issue 24：遮過的文字還認得出人嗎（2026-12-17）</a></li>
+    <li><a href="https://github.com/newmean-ai/pii/issues/5">issue 5：看前後文才分得出來的個資（2026-11-25）</a></li>
+    <li><a href="https://huggingface.co/openai/privacy-filter">OpenAI privacy-filter 模型卡</a></li>
+    <li><a href="https://huggingface.co/unsloth/Qwen3.5-4B-GGUF">Qwen3.5-4B（示範回答與抄代號測試用）</a></li>
+    <li><a href="https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF">LFM3-1.7B（抄代號測試用）</a></li>
+    <li><a href="https://slidehelper.com">SlideHelper：本頁配色第 33 組</a></li>
+  </ol></div></details>
+</section>
+
+<footer class="wrap">
+  <p class="folio"><span><i>010</i>AI 探索誌｜newmean-pii</span><span>每集打開一個黑盒子</span></p>
+  <p>本集由 Claude 自動選題、研究、實作，製作於 2026-12-25。偵測模型與套件來自 newmean.ai（Apache-2.0，<a href="models/LICENSE">授權</a>、<a href="models/NOTICE">聲明</a>）。範例裡的人名、電話、地址全是虛構的。</p>
+  <p><a href="https://github.com/risibility0822/ai-explorer/edit/main/feedback.md">幫這集評分或許願（feedback.md）</a>　<a href="../">回到AI 探索誌首頁</a></p>
+</footer>
+<script>
+{
+document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{
+  const t=document.getElementById(b.dataset.copy);if(!t)return;
+  try{await navigator.clipboard.writeText(t.textContent);b.textContent="已複製"}catch(e){b.textContent="請手動選取"}
+  setTimeout(()=>b.textContent="複製",1600)}));
+const openHash=()=>{const d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==="DETAILS")d.open=true};
+addEventListener("hashchange",openHash);openHash();
+}
+</script>
+<script src="examples.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>

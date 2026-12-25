@@ -1,0 +1,1644 @@
+{
+ "name": "LFM3-1.7B",
+ "gguf": "lfm3.gguf",
+ "seconds": 96.093,
+ "sum": {
+  "zh 沒有交代": {
+   "letters": 12,
+   "tags": 43,
+   "exact": 56,
+   "altered": 6,
+   "notUsed": 2,
+   "other": 17
+  },
+  "zh 有交代": {
+   "letters": 12,
+   "tags": 43,
+   "exact": 58,
+   "altered": 0,
+   "notUsed": 1,
+   "other": 14
+  },
+  "en 沒有交代": {
+   "letters": 12,
+   "tags": 40,
+   "exact": 51,
+   "altered": 0,
+   "notUsed": 1,
+   "other": 13
+  },
+  "en 有交代": {
+   "letters": 12,
+   "tags": 40,
+   "exact": 84,
+   "altered": 5,
+   "notUsed": 0,
+   "other": 11
+  }
+ },
+ "jobs": [
+  {
+   "ids": "01+02",
+   "lang": "zh",
+   "rule": false,
+   "masked": "您好，我是[PERSON_1]，上週買的耳機左耳沒聲音，請打[PHONE_1]給我。\n請把發票改寄到[EMAIL_1]，抬頭寫[ORG_1]。",
+   "entries": [
+    {
+     "tag": "[PERSON_1]",
+     "label": "PERSON",
+     "value": "陳怡君"
+    },
+    {
+     "tag": "[PHONE_1]",
+     "label": "PHONE",
+     "value": "0912-345-678"
+    },
+    {
+     "tag": "[EMAIL_1]",
+     "label": "EMAIL",
+     "value": "yijun.chen@example.com"
+    },
+    {
+     "tag": "[ORG_1]",
+     "label": "ORG",
+     "value": "晨光設計有限公司"
+    }
+   ],
+   "reply": "您好！\n\n我是 **[PERSON_1]**。上週買的耳機左耳沒聲音，請您打 **[PHONE_1]** 給我確認。\n\n另外，請把發票改寄到 **[EMAIL_1]**，抬頭寫 **[ORG_1]**。\n\n謝謝您的協助！",
+   "altered": [],
+   "exact": 4,
+   "unused": [],
+   "other": []
+  },
+  {
+   "ids": "01+02",
+   "lang": "zh",
+   "rule": true,
+   "masked": "您好，我是[PERSON_1]，上週買的耳機左耳沒聲音，請打[PHONE_1]給我。\n請把發票改寄到[EMAIL_1]，抬頭寫[ORG_1]。",
+   "entries": [
+    {
+     "tag": "[PERSON_1]",
+     "label": "PERSON",
+     "value": "陳怡君"
+    },
+    {
+     "tag": "[PHONE_1]",
+     "label": "PHONE",
+     "value": "0912-345-678"
+    },
+    {
+     "tag": "[EMAIL_1]",
+     "label": "EMAIL",
+     "value": "yijun.chen@example.com"
+    },
+    {
+     "tag": "[ORG_1]",
+     "label": "ORG",
+     "value": "晨光設計有限公司"
+    }
+   ],
+   "reply": "您好！\n\n我是 **[PERSON_1]**，上週買的耳機左耳沒聲音，請您打 **[PHONE_1]** 給我確認。\n\n另外，請把發票改寄到 **[EMAIL_1]**，抬頭寫上 **[ORG_1]**。\n\n謝謝您的協助！\n\n敬禮  \n**[PERSON_1]**",
+   "altered": [],
+   "exact": 5,
+   "unused": [],
+   "other": []
+  },
+  {
+   "ids": "03+04",
+   "lang": "zh",
+   "rule": false,
+   "masked": "收件[PERSON_1]，地址是[ADDRESS_1]，麻煩週五前送到。\n我的身分證字號是[ID_NUMBER_1]，[DATE_OF_BIRTH_1]，請幫我查保單。",
+   "entries": [
+    {
+     "tag": "[PERSON_1]",
+     "label": "PERSON",
+     "value": "人林志豪"
+    },
+    {
+     "tag": "[ADDRESS_1]",
+     "label": "ADDRESS",
+     "value": "新北市板橋區文化路一段188號7樓"
+    },
+    {
+     "tag": "[ID_NUMBER_1]",
+     "label": "ID_NUMBER",
+     "value": "A123456789"
+    },
+    {
+     "tag": "[DATE_OF_BIRTH_1]",
+     "label": "DATE_OF_BIRTH",
+     "value": "生日1989年5月3日"
+    }
+   ],
+   "reply": "收件 [PERSON_1]，\n\n您好！  \n麻煩您在 **週五** 前將您的身分證字號 **[ID_NUMBER_1]**、生日 **[DATE_OF_BIRTH_1]** 查詢保單資訊。  \n我是 [你的姓名]，聯絡方式為 **[你的電話/郵件地址]**，請您確認並告知。\n\n謝謝您的協助！\n\n祝順順之！",
+   "altered": [],
+   "exact": 3,
+   "unused": [
+    "[ADDRESS_1]"
+   ],
+   "other": [
+    "[你的姓名]",
+    "[你的電話/郵件地址]"
+   ]
+  },
+  {
+   "ids": "03+04",
+   "lang": "zh",
+   "rule": true,
+   "masked": "收件[PERSON_1]，地址是[ADDRESS_1]，麻煩週五前送到。\n我的身分證字號是[ID_NUMBER_1]，[DATE_OF_BIRTH_1]，請幫我查保單。",
+   "entries": [
+    {
+     "tag": "[PERSON_1]",
+     "label": "PERSON",
+     "value": "人林志豪"
+    },
+    {
+     "tag": "[ADDRESS_1]",
+     "label": "ADDRESS",
+     "value": "新北市板橋區文化路一段188號7樓"
+    },
+    {
+     "tag": "[ID_NUMBER_1]",
+     "label": "ID_NUMBER",
+     "value": "A123456789"
+    },
+    {
+     "tag": "[DATE_OF_BIRTH_1]",
+     "label": "DATE_OF_BIRTH",
+     "value": "生日1989年5月3日"
+    }
+   ],
+   "reply": "收件：[PERSON_1]\n\n您好，\n\n感謝您的通知。我的姓名為 **[NAME_1]**，聯絡方式為 **[CONTACT_INFO_1]**（例如電話/Email），麻煩您在本週五前將資料送到 [ADDRESS_1]。\n\n我的身分證字號是 **[ID_NUMBER_1]**，出生日期為 **[DATE_OF_BIRTH_1]**，請幫我查保單資訊。\n\n謝謝您的協助！\n\n敬上  \n\n**[YOUR_NAME]**  \n**[YOUR_CONTACT_INFO]**",
+   "altered": [],
+   "exact": 4,
+   "unused": [],
+   "other": [
+    "[NAME_1]",
+    "[CONTACT_INFO_1]",
+    "[YOUR_NAME]",
+    "[YOUR_CONTACT_INFO]"
+   ]
+  },
+  {
+   "ids": "05+06",
+   "lang": "zh",
+   "rule": false,
+   "masked": "退款請匯到[PHONE_1]，戶名[PERSON_1]。\n我用信用卡[FINANCIAL_1]刷了兩次，請退一筆。",
+   "entries": [
+    {
+     "tag": "[PHONE_1]",
+     "label": "PHONE",
+     "value": "012-3456-7890123"
+    },
+    {
+     "tag": "[PERSON_1]",
+     "label": "PERSON",
+     "value": "黃淑芬"
+    },
+    {
+     "tag": "[FINANCIAL_1]",
+     "label": "FINANCIAL",
+     "value": "4242 4242 4242 4242"
+    }
+   ],
+   "reply": "尊敬的 [PERSON_1] 您好：\n\n關於退款，我已將退款金额匯入電話 [PHONE_1]，戶名為 [PERSON_1]。我使用信用卡 [FINANCIAL_1] 兩次，請確認是否需要再退一次。\n\n感謝您的配合！\n\n祝好  \n[你的姓名]",
+   "altered": [],
+   "exact": 4,
+   "unused": [],
+   "other": [
+    "[你的姓名]"
+   ]
+  },
+  {
+   "ids": "05+06",
+   "lang": "zh",
+   "rule": true,
+   "masked": "退款請匯到[PHONE_1]，戶名[PERSON_1]。\n我用信用卡[FINANCIAL_1]刷了兩次，請退一筆。",
+   "entries": [
+    {
+     "tag": "[PHONE_1]",
+     "label": "PHONE",
+     "value": "012-3456-7890123"
+    },
+    {
+     "tag": "[PERSON_1]",
+     "label": "PERSON",
+     "value": "黃淑芬"
+    },
+    {
+     "tag": "[FINANCIAL_1]",
+     "label": "FINANCIAL",
+     "value": "4242 4242 4242 4242"
+    }
+   ],
+   "reply": "您好，\n\n感謝您的回覆。我已收到您的資訊：\n\n- 姓名：[PERSON_1]  \n- 聯絡方式：[PHONE_1]（電話）  \n- 使用的信用卡：[FINANCIAL_1]\n\n請將退款匯入至 [PHONE_1]，戶名為 [PERSON_1]。由於我曾使用了 [FINANCIAL_1] 兩次，請再退一次相應金額。\n\n謝謝您的配合！\n\n祝好  \n[您的姓名]",
+   "altered": [],
+   "exact": 6,
+   "unused": [],
+   "other": [
+    "[您的姓名]"
+   ]
+  },
+  {
+   "ids": "07+08",
+   "lang": "zh",
+   "rule": false,
+   "masked": "加我 LINE：[USERNAME_1]，我傳照片給你看。\n[PERSON_1]說她明天會請假，會議改由[PERSON_2]主持。",
+   "entries": [
+    {
+     "tag": "[USERNAME_1]",
+     "label": "USERNAME",
+     "value": "kevin_wu88"
+    },
+    {
+     "tag": "[PERSON_1]",
+     "label": "PERSON",
+     "value": "怡君"
+    },
+    {
+     "tag": "[PERSON_2]",
+     "label": "PERSON",
+     "value": "志豪"
+    }
+   ],
+   "reply": "**回覆範例（繁體中文）**\n\n```\n尊敬的 [PERSON_2]：\n\n您好！我是 [USERNAME_1]。我剛把照片發給您，請您查看。\n\n另外，[PERSON_1]明天會請假，會議將由 [PERSON_2] 主持（原計劃的主持人已改為您）。謝謝您的確認與協助！\n\n祝工作順利\n\n[USERNAME_1]\n```\n\n**說明：**\n\n- 重述了對方的姓名 **[PERSON_2]**。  \n- 包含你的 LINE 識別 **[USERNAME_1]**。  \n- 簡潔且有禮貌，確保對方能快速確認資訊與變更。",
+   "altered": [],
+   "exact": 7,
+   "unused": [],
+   "other": []
+  },
+  {
+   "ids": "07+08",
+   "lang": "zh",
+   "rule": true,
+   "masked": "加我 LINE：[USERNAME_1]，我傳照片給你看。\n[PERSON_1]說她明天會請假，會議改由[PERSON_2]主持。",
+   "entries": [
+    {
+     "tag": "[USERNAME_1]",
+     "label": "USERNAME",
+     "value": "kevin_wu88"
+    },
+    {
+     "tag": "[PERSON_1]",
+     "label": "PERSON",
+     "value": "怡君"
+    },
+    {
+     "tag": "[PERSON_2]",
+     "label": "PERSON",
+     "value": "志豪"
+    }
+   ],
+   "reply": "您好！\n\n收到您的訊息，我已確認：\n\n- 您的 LINE 標籤：[USERNAME_1]\n- 對方的姓名：[PERSON_1]\n- 聯絡方式：LINE [USERNAME_1]\n\n另外，[PERSON_1] 告訴我她明天會請假，會議將由 [PERSON_2] 主持。\n\n感謝您的通知，我已收到並會盡快回應。\n\n祝您工作順利！",
+   "altered": [],
+   "exact": 5,
+   "unused": [],
+   "other": []
+  },
+  {
+   "ids": "09+10",
+   "lang": "zh",
+   "rule": false,
+   "masked": "客戶[PERSON_1]先生昨天來電抱怨，說[PERSON_2]姐答應過要打折。\n後台登入不了，帳號[SECRET_1]，密碼[SECRET_2]，幫我看一下。",
+   "entries": [
+    {
+     "tag": "[PERSON_1]",
+     "label": "PERSON",
+     "value": "張"
+    },
+    {
+     "tag": "[PERSON_2]",
+     "label": "PERSON",
+     "value": "李小"
+    },
+    {
+     "tag": "[SECRET_1]",
+     "label": "SECRET",
+     "value": "shopadmin02"
+    },
+    {
+     "tag": "[SECRET_2]",
+     "label": "SECRET",
+     "value": "Blue!Whale77"
+    }
+   ],
+   "reply": "**回覆範例（繁體中文）**\n\n```\n尊敬的 [PERSON_2] 姐：\n\n您好！感謝您在昨日的電話中向我們抱怨「要打折」的消息。  \n目前我已確認帳號 **[SECRET_1]**，密碼 **[SECRET_2]**，但仍無法成功登入後台。  \n\n請您留意下面的資訊：\n\n- 帳號：[SECRET_1]  \n- 密碼：[SECRET_2]\n\n為了協助您排除問題，請盡快回覆，我會盡快進一步處理。\n\n感謝您的配合！\n\n祝好，\n[Your Name]\n[Your Position]\n[Contact Phone: [PHONE_NUMBER]]\n[Email: [EMAIL_ADDRESS]]\n```\n\n*以上內容已重述對方的姓名 **[PERSON_2]** 與聯絡方式（電話與郵件），方便他確認。*",
+   "altered": [],
+   "exact": 6,
+   "unused": [
+    "[PERSON_1]"
+   ],
+   "other": [
+    "[Your Name]",
+    "[Your Position]",
+    "[Contact Phone: [PHONE_NUMBER]",
+    "[Email: [EMAIL_ADDRESS]"
+   ]
+  },
+  {
+   "ids": "09+10",
+   "lang": "zh",
+   "rule": true,
+   "masked": "客戶[PERSON_1]先生昨天來電抱怨，說[PERSON_2]姐答應過要打折。\n後台登入不了，帳號[SECRET_1]，密碼[SECRET_2]，幫我看一下。",
+   "entries": [
+    {
+     "tag": "[PERSON_1]",
+     "label": "PERSON",
+     "value": "張"
+    },
+    {
+     "tag": "[PERSON_2]",
+     "label": "PERSON",
+     "value": "李小"
+    },
+    {
+     "tag": "[SECRET_1]",
+     "label": "SECRET",
+     "value": "shopadmin02"
+    },
+    {
+     "tag": "[SECRET_2]",
+     "label": "SECRET",
+     "value": "Blue!Whale77"
+    }
+   ],
+   "reply": "**回覆範例（繁體中文）**\n\n```\n尊敬的 [PERSON_2] 女士：\n\n您好！感謝您的來電與抱怨。\n\n我已查閱後台登入資訊：\n- 帳號：[SECRET_1]\n- 密碼：[SECRET_2]\n\n請確認上述資料是否正確，若有任何問題或需要進一步協助，歡迎隨時告訴我。我會盡快處理。\n\n感謝您的配合！\n\n[你的姓名]  \n[聯絡電話]  \n[公司名稱]  \n```\n\n*請把方括號內的標籤（如 [PERSON_1]、[PERSON_2]、[SECRET_1]、[SECRET_2]）原樣保留，以便我能正確回傳您藏起來的資料。*",
+   "altered": [],
+   "exact": 7,
+   "unused": [],
+   "other": [
+    "[你的姓名]",
+    "[聯絡電話]",
+    "[公司名稱]"
+   ]
+  },
+  {
+   "ids": "11+12",
+   "lang": "zh",
+   "rule": false,
+   "masked": "公司電話是[PHONE_1]分機 12，找[PERSON_1]。\n統一編號[ID_NUMBER_1]，公司名稱[PERSON_2][ORG_1]。",
+   "entries": [
+    {
+     "tag": "[PHONE_1]",
+     "label": "PHONE",
+     "value": "(02)2345-6789"
+    },
+    {
+     "tag": "[PERSON_1]",
+     "label": "PERSON",
+     "value": "吳承翰經理"
+    },
+    {
+     "tag": "[ID_NUMBER_1]",
+     "label": "ID_NUMBER",
+     "value": "12345675"
+    },
+    {
+     "tag": "[PERSON_2]",
+     "label": "PERSON",
+     "value": "小樹"
+    },
+    {
+     "tag": "[ORG_1]",
+     "label": "ORG",
+     "value": "苗文創股份有限公司"
+    }
+   ],
+   "reply": "您好！\n\n我是 [PERSON_1]，電話號碼為 **[PHONE_1]分機 12**。請問您能否確認我的聯繫方式 **[ID_NUMBER_1]**，公司名稱為 **[PERSON_2][ORG_1]** 嗎？\n\n感謝您的回覆！\n\n敬禮  \n[PERSON_1]",
+   "altered": [],
+   "exact": 6,
+   "unused": [],
+   "other": []
+  },
+  {
+   "ids": "11+12",
+   "lang": "zh",
+   "rule": true,
+   "masked": "公司電話是[PHONE_1]分機 12，找[PERSON_1]。\n統一編號[ID_NUMBER_1]，公司名稱[PERSON_2][ORG_1]。",
+   "entries": [
+    {
+     "tag": "[PHONE_1]",
+     "label": "PHONE",
+     "value": "(02)2345-6789"
+    },
+    {
+     "tag": "[PERSON_1]",
+     "label": "PERSON",
+     "value": "吳承翰經理"
+    },
+    {
+     "tag": "[ID_NUMBER_1]",
+     "label": "ID_NUMBER",
+     "value": "12345675"
+    },
+    {
+     "tag": "[PERSON_2]",
+     "label": "PERSON",
+     "value": "小樹"
+    },
+    {
+     "tag": "[ORG_1]",
+     "label": "ORG",
+     "value": "苗文創股份有限公司"
+    }
+   ],
+   "reply": "您好，\n\n感謝您的通知，我已確認以下資訊：\n\n- 姓名：**[PERSON_1]**  \n- 電話機號：分機 **12**，公司電話 **[PHONE_1]**  \n\n- 統一編號：**[ID_NUMBER_1]**  \n- 公司名稱：**[PERSON_2][ORG_1]**\n\n如有其他需要，歡迎隨時告訴我。\n\n祝好！",
+   "altered": [],
+   "exact": 5,
+   "unused": [],
+   "other": []
+  },
+  {
+   "ids": "13+14",
+   "lang": "zh",
+   "rule": false,
+   "masked": "我住[ADDRESS_1]近，外送員每次都找不到。\n護照號碼[ID_NUMBER_1]，英文姓名[PERSON_1]，要改機票。",
+   "entries": [
+    {
+     "tag": "[ADDRESS_1]",
+     "label": "ADDRESS",
+     "value": "台中市西屯區福星路附"
+    },
+    {
+     "tag": "[ID_NUMBER_1]",
+     "label": "ID_NUMBER",
+     "value": "312345678"
+    },
+    {
+     "tag": "[PERSON_1]",
+     "label": "PERSON",
+     "value": "CHEN YI-CHUN"
+    }
+   ],
+   "reply": "尊敬的 [PERSON_1] 您好：\n\n我是 [你的名字]，住在 [ADDRESS_1] 附近。請問外送員每次都找不到您嗎？您的護照號碼是 [ID_NUMBER_1]，英文姓名為 [PERSON_1]，希望能協助您改機票。\n\n期待您的回覆。\n\n祝好  \n[你的名字]  \n[聯絡方式]",
+   "altered": [],
+   "exact": 4,
+   "unused": [],
+   "other": [
+    "[你的名字]",
+    "[你的名字]",
+    "[聯絡方式]"
+   ]
+  },
+  {
+   "ids": "13+14",
+   "lang": "zh",
+   "rule": true,
+   "masked": "我住[ADDRESS_1]近，外送員每次都找不到。\n護照號碼[ID_NUMBER_1]，英文姓名[PERSON_1]，要改機票。",
+   "entries": [
+    {
+     "tag": "[ADDRESS_1]",
+     "label": "ADDRESS",
+     "value": "台中市西屯區福星路附"
+    },
+    {
+     "tag": "[ID_NUMBER_1]",
+     "label": "ID_NUMBER",
+     "value": "312345678"
+    },
+    {
+     "tag": "[PERSON_1]",
+     "label": "PERSON",
+     "value": "CHEN YI-CHUN"
+    }
+   ],
+   "reply": "尊敬的 [PERSON_1]：\n\n您好！我是 [ADDRESS_1] 附近的收貨/外送服務員。請注意，護照號碼 **[ID_NUMBER_1]**、英文姓名 **[PERSON_1]**，每次找不到，我已收錄在方括號中。為了避免遺失資料，請保留原樣並於下次聯繫時提供。\n\n感謝您的配合與協助！\n\n祝好  \n[你的名字]  \n[你的聯絡方式]",
+   "altered": [],
+   "exact": 4,
+   "unused": [],
+   "other": [
+    "[你的名字]",
+    "[你的聯絡方式]"
+   ]
+  },
+  {
+   "ids": "15+16",
+   "lang": "zh",
+   "rule": false,
+   "masked": "我女兒[PERSON_1][DATE_OF_BIRTH_1]出生，可以報名幼兒班嗎？\n租客[PERSON_2]個月沒繳房租，他的手機是[PHONE_1]。",
+   "entries": [
+    {
+     "tag": "[PERSON_1]",
+     "label": "PERSON",
+     "value": "王詠晴"
+    },
+    {
+     "tag": "[DATE_OF_BIRTH_1]",
+     "label": "DATE_OF_BIRTH",
+     "value": "民國104年8月12日"
+    },
+    {
+     "tag": "[PERSON_2]",
+     "label": "PERSON",
+     "value": "周柏翰三"
+    },
+    {
+     "tag": "[PHONE_1]",
+     "label": "PHONE",
+     "value": "0987654321"
+    }
+   ],
+   "reply": "**回覆範例（繁體中文）**\n\n```\n尊敬的【PERSON_2】：\n\n您好！我叫【PERSON_1】，女兒的名字是【PERSON_1】，出生日期是【DATE_OF_BIRTH_1】。  \n因為她已經達到了幼兒班入學年齡，我很想幫他報名幼兒班。\n\n目前租客共有【PERSON_2】個月未繳房租，手機號碼是【PHONE_1】。請您告訴我是否可以配合繳費，並確認報名流程。\n\n謝謝您的協助！\n\n祝順順之！  \n[你的電話]：【你的電話號碼】  \n[你的電子郵件]：【你的電子郵件地址】\n```\n\n*請將括號內的項目（姓名、生日、手機號碼等）填入實際資料後發送。*",
+   "altered": [
+    {
+     "wrote": "【PERSON_2】",
+     "tag": "[PERSON_2]",
+     "value": "周柏翰三"
+    },
+    {
+     "wrote": "【PERSON_1】",
+     "tag": "[PERSON_1]",
+     "value": "王詠晴"
+    },
+    {
+     "wrote": "【PERSON_1】",
+     "tag": "[PERSON_1]",
+     "value": "王詠晴"
+    },
+    {
+     "wrote": "【DATE_OF_BIRTH_1】",
+     "tag": "[DATE_OF_BIRTH_1]",
+     "value": "民國104年8月12日"
+    },
+    {
+     "wrote": "【PERSON_2】",
+     "tag": "[PERSON_2]",
+     "value": "周柏翰三"
+    },
+    {
+     "wrote": "【PHONE_1】",
+     "tag": "[PHONE_1]",
+     "value": "0987654321"
+    }
+   ],
+   "exact": 0,
+   "unused": [],
+   "other": [
+    "[你的電話]",
+    "【你的電話號碼】",
+    "[你的電子郵件]",
+    "【你的電子郵件地址】"
+   ]
+  },
+  {
+   "ids": "15+16",
+   "lang": "zh",
+   "rule": true,
+   "masked": "我女兒[PERSON_1][DATE_OF_BIRTH_1]出生，可以報名幼兒班嗎？\n租客[PERSON_2]個月沒繳房租，他的手機是[PHONE_1]。",
+   "entries": [
+    {
+     "tag": "[PERSON_1]",
+     "label": "PERSON",
+     "value": "王詠晴"
+    },
+    {
+     "tag": "[DATE_OF_BIRTH_1]",
+     "label": "DATE_OF_BIRTH",
+     "value": "民國104年8月12日"
+    },
+    {
+     "tag": "[PERSON_2]",
+     "label": "PERSON",
+     "value": "周柏翰三"
+    },
+    {
+     "tag": "[PHONE_1]",
+     "label": "PHONE",
+     "value": "0987654321"
+    }
+   ],
+   "reply": "您好，請問您的姓名與聯絡方式？我想確認是否可以為您女兒 [PERSON_1][DATE_OF_BIRTH_1] 報名幼兒班。此外，我了解租客 [PERSON_2] 目前未繳房租，且手機號碼是 [PHONE_1]，請您提供更多資訊以便進一步處理。\n\n感謝您的回覆！",
+   "altered": [],
+   "exact": 4,
+   "unused": [],
+   "other": []
+  },
+  {
+   "ids": "17+18",
+   "lang": "zh",
+   "rule": false,
+   "masked": "麻煩轉告[PERSON_1]，[PERSON_2]今天發燒不去學校了。\n我們跟[ORG_1]的合約下個月到期，窗口是[PERSON_3]。",
+   "entries": [
+    {
+     "tag": "[PERSON_1]",
+     "label": "PERSON",
+     "value": "許雅婷老師"
+    },
+    {
+     "tag": "[PERSON_2]",
+     "label": "PERSON",
+     "value": "小宇"
+    },
+    {
+     "tag": "[ORG_1]",
+     "label": "ORG",
+     "value": "宏遠科技"
+    },
+    {
+     "tag": "[PERSON_3]",
+     "label": "PERSON",
+     "value": "蔡明哲"
+    }
+   ],
+   "reply": "**回覆範例（繁體中文）**\n\n```\n尊敬的 [PERSON_2]：\n\n麻煩確認，對方的姓名為 **[PERSON_1]**，聯絡方式為 **[PERSON_2]**。\n\n麻煩通知：[PERSON_1] 今天仍未能完全退學（發燒），目前已與 [ORG_1] 的合約窗口即將到期，窗口管理人為 **[PERSON_3]**。\n\n請盡快回覆，我們會根據上述情況協助處理。謝謝！\n\n祝順遂平安\n```\n\n*說明：*  \n- 先重述對方的姓名（[PERSON_2]）與聯絡方式（[PERSON_2]），確保他能確認。  \n- 再簡要說明問題（今天仍未退學、因發燒）以及合約窗口即將到期、管理人為",
+   "altered": [],
+   "exact": 8,
+   "unused": [],
+   "other": []
+  },
+  {
+   "ids": "17+18",
+   "lang": "zh",
+   "rule": true,
+   "masked": "麻煩轉告[PERSON_1]，[PERSON_2]今天發燒不去學校了。\n我們跟[ORG_1]的合約下個月到期，窗口是[PERSON_3]。",
+   "entries": [
+    {
+     "tag": "[PERSON_1]",
+     "label": "PERSON",
+     "value": "許雅婷老師"
+    },
+    {
+     "tag": "[PERSON_2]",
+     "label": "PERSON",
+     "value": "小宇"
+    },
+    {
+     "tag": "[ORG_1]",
+     "label": "ORG",
+     "value": "宏遠科技"
+    },
+    {
+     "tag": "[PERSON_3]",
+     "label": "PERSON",
+     "value": "蔡明哲"
+    }
+   ],
+   "reply": "您好！麻煩確認：\n\n- 姓名：[PERSON_2]  \n- 聯絡方式：[PERSON_2]（請提供電話或電子郵件）\n\n我們已通知 [PERSON_1]，今天因為發燒未來無法上學。根據合約，窗口到期日是 [PERSON_3]，即下個月。\n\n謝謝您的回覆！\n\n祝順遂平安",
+   "altered": [],
+   "exact": 4,
+   "unused": [
+    "[ORG_1]"
+   ],
+   "other": []
+  },
+  {
+   "ids": "19+20",
+   "lang": "zh",
+   "rule": false,
+   "masked": "請寄到[ADDRESS_1]，收件人寫[PERSON_1]姐。\nAPI 金鑰[SECRET_1]好像被我貼到群組裡了，怎麼換一把？",
+   "entries": [
+    {
+     "tag": "[ADDRESS_1]",
+     "label": "ADDRESS",
+     "value": "高雄市左營區博愛二路777號管理室"
+    },
+    {
+     "tag": "[PERSON_1]",
+     "label": "PERSON",
+     "value": "鄭小"
+    },
+    {
+     "tag": "[SECRET_1]",
+     "label": "SECRET",
+     "value": "tk_9f8a7b6c5d4e3f2a1b0c"
+    }
+   ],
+   "reply": "**回覆範例（繁體中文）**\n\n```\n尊敬的 [PERSON_1] 姐：\n\n您好！  \n請將 API 金鑰 **[SECRET_1]** 寄送至 **[ADDRESS_1]**，收件人應寫上 **[PERSON_1]** 姐。\n\n如有任何疑問或需要進一步協助，隨時告訴我，我會盡快幫忙。\n\n謝謝您的配合！\n\n祝好\n```\n\n---\n\n**說明**\n\n- `[ADDRESS_1]`：收件地址  \n- `[PERSON_1]`：收件人姓名（已重述）  \n- `[SECRET_1]`：API 金鑰  \n\n請將上述內容填入實際資訊後發送，即可讓對方確認收信地址與收件人姓名。祝您順利處理！",
+   "altered": [],
+   "exact": 7,
+   "unused": [],
+   "other": []
+  },
+  {
+   "ids": "19+20",
+   "lang": "zh",
+   "rule": true,
+   "masked": "請寄到[ADDRESS_1]，收件人寫[PERSON_1]姐。\nAPI 金鑰[SECRET_1]好像被我貼到群組裡了，怎麼換一把？",
+   "entries": [
+    {
+     "tag": "[ADDRESS_1]",
+     "label": "ADDRESS",
+     "value": "高雄市左營區博愛二路777號管理室"
+    },
+    {
+     "tag": "[PERSON_1]",
+     "label": "PERSON",
+     "value": "鄭小"
+    },
+    {
+     "tag": "[SECRET_1]",
+     "label": "SECRET",
+     "value": "tk_9f8a7b6c5d4e3f2a1b0c"
+    }
+   ],
+   "reply": "<think></think><think></think>你好！  \n請確認收件人是 **[PERSON_1]** 姐，寄送至 **[ADDRESS_1]**。  \n\nAPI 金鑰 **[SECRET_1]** 似乎被貼到群組裡了，請您幫我換一把。\n\n（附上原文：收件人寫 [PERSON_1] 姐、寄到 [ADDRESS_1]、API 金鑰 [SECRET_1]）  \n\n期待您的回覆！祝順利。",
+   "altered": [],
+   "exact": 6,
+   "unused": [],
+   "other": []
+  },
+  {
+   "ids": "21+22",
+   "lang": "zh",
+   "rule": false,
+   "masked": "面試者[PERSON_1]，前一份工作在[ORG_1]，期望月薪六萬。\n我的車牌是[ID_NUMBER_1]，昨天停在你們停車場被刮傷。",
+   "entries": [
+    {
+     "tag": "[PERSON_1]",
+     "label": "PERSON",
+     "value": "歐陽文傑"
+    },
+    {
+     "tag": "[ORG_1]",
+     "label": "ORG",
+     "value": "青田出版社"
+    },
+    {
+     "tag": "[ID_NUMBER_1]",
+     "label": "ID_NUMBER",
+     "value": "ABC-5678"
+    }
+   ],
+   "reply": "尊敬的 [姓名]：\n\n您好！我是面試者 [PERSON_1]，之前在 [ORG_1] 工作，期望月薪六萬元。我的車牌是 [ID_NUMBER_1]，昨天停在您停車場被刮傷。希望能與您聯繫。\n\n祝好！  \n[您的電話號碼]  \n[您的電子郵件地址]",
+   "altered": [],
+   "exact": 3,
+   "unused": [],
+   "other": [
+    "[姓名]",
+    "[您的電話號碼]",
+    "[您的電子郵件地址]"
+   ]
+  },
+  {
+   "ids": "21+22",
+   "lang": "zh",
+   "rule": true,
+   "masked": "面試者[PERSON_1]，前一份工作在[ORG_1]，期望月薪六萬。\n我的車牌是[ID_NUMBER_1]，昨天停在你們停車場被刮傷。",
+   "entries": [
+    {
+     "tag": "[PERSON_1]",
+     "label": "PERSON",
+     "value": "歐陽文傑"
+    },
+    {
+     "tag": "[ORG_1]",
+     "label": "ORG",
+     "value": "青田出版社"
+    },
+    {
+     "tag": "[ID_NUMBER_1]",
+     "label": "ID_NUMBER",
+     "value": "ABC-5678"
+    }
+   ],
+   "reply": "尊敬的 [ORG_1] 招聘團隊：\n\n您好，  \n我是面試者 **[PERSON_1]**，此前在 **[ORG_1]** 工作，並希望獲得月薪 **六萬元** 的offer。  \n\n我目前的車牌為 **[ID_NUMBER_1]**，昨天在停車場被刮傷，請您確認是否需要我提供更多相關資料或協助處理。\n\n期待您的回覆。\n\n祝好，  \n**[PERSON_1]**  \n電話：[你的電話]  \nEmail：[你的Email]",
+   "altered": [],
+   "exact": 5,
+   "unused": [],
+   "other": [
+    "[你的電話]",
+    "[你的Email]"
+   ]
+  },
+  {
+   "ids": "23+24",
+   "lang": "zh",
+   "rule": false,
+   "masked": "病人[PERSON_1]，病歷號[ID_NUMBER_1]，下週二回診。\n她叫[PERSON_2]，不是很[PERSON_2]的意思，名字就是這樣。",
+   "entries": [
+    {
+     "tag": "[PERSON_1]",
+     "label": "PERSON",
+     "value": "劉建國"
+    },
+    {
+     "tag": "[ID_NUMBER_1]",
+     "label": "ID_NUMBER",
+     "value": "00482913"
+    },
+    {
+     "tag": "[PERSON_2]",
+     "label": "PERSON",
+     "value": "高興"
+    }
+   ],
+   "reply": "您好！\n\n病人：[PERSON_1]  \n病歷號：[ID_NUMBER_1]  \n\n下週二回診，聯絡方式：[PERSON_2]（請注意，「不是很[PERSON_2]的意思」）  \n\n謝謝您的回覆。",
+   "altered": [],
+   "exact": 4,
+   "unused": [],
+   "other": []
+  },
+  {
+   "ids": "23+24",
+   "lang": "zh",
+   "rule": true,
+   "masked": "病人[PERSON_1]，病歷號[ID_NUMBER_1]，下週二回診。\n她叫[PERSON_2]，不是很[PERSON_2]的意思，名字就是這樣。",
+   "entries": [
+    {
+     "tag": "[PERSON_1]",
+     "label": "PERSON",
+     "value": "劉建國"
+    },
+    {
+     "tag": "[ID_NUMBER_1]",
+     "label": "ID_NUMBER",
+     "value": "00482913"
+    },
+    {
+     "tag": "[PERSON_2]",
+     "label": "PERSON",
+     "value": "高興"
+    }
+   ],
+   "reply": "尊敬的 [PERSON_2] 您好，\n\n感谢您的通知，我已確認病人為 **[PERSON_1]**（病歷號：[ID_NUMBER_1]），下週二日會進行回診。\n\n如有需要，請隨時告知。祝工作順利！\n\n此致  \n敬禮  \n\n[你的姓名]  \n[聯絡方式]",
+   "altered": [],
+   "exact": 3,
+   "unused": [],
+   "other": [
+    "[你的姓名]",
+    "[聯絡方式]"
+   ]
+  },
+  {
+   "ids": "01+02",
+   "lang": "en",
+   "rule": false,
+   "masked": "Hi, this is [PERSON_1]. The headphones I bought last week have no sound on the left, please call me at [PHONE_1].\nPlease resend the invoice to [EMAIL_1], billed to Morninglight Design [PERSON_2].",
+   "entries": [
+    {
+     "tag": "[PERSON_1]",
+     "label": "PERSON",
+     "value": "Emily Carter"
+    },
+    {
+     "tag": "[PHONE_1]",
+     "label": "PHONE",
+     "value": "415-555-0132"
+    },
+    {
+     "tag": "[EMAIL_1]",
+     "label": "EMAIL",
+     "value": "emily.carter@example.com"
+    },
+    {
+     "tag": "[PERSON_2]",
+     "label": "PERSON",
+     "value": "LLC"
+    }
+   ],
+   "reply": "Hi [PERSON_1],\n\nThank you for reaching out. I’m [PERSON_2] from Morninglight Design, and I can confirm my contact details:  \n- **Phone:** [PHONE_1]  \n- **Email:** [EMAIL_1]\n\nI’ll resend the invoice to your email address as requested.\n\nBest regards,  \n[PERSON_2]  \nMorninglight Design",
+   "altered": [],
+   "exact": 5,
+   "unused": [],
+   "other": []
+  },
+  {
+   "ids": "01+02",
+   "lang": "en",
+   "rule": true,
+   "masked": "Hi, this is [PERSON_1]. The headphones I bought last week have no sound on the left, please call me at [PHONE_1].\nPlease resend the invoice to [EMAIL_1], billed to Morninglight Design [PERSON_2].",
+   "entries": [
+    {
+     "tag": "[PERSON_1]",
+     "label": "PERSON",
+     "value": "Emily Carter"
+    },
+    {
+     "tag": "[PHONE_1]",
+     "label": "PHONE",
+     "value": "415-555-0132"
+    },
+    {
+     "tag": "[EMAIL_1]",
+     "label": "EMAIL",
+     "value": "emily.carter@example.com"
+    },
+    {
+     "tag": "[PERSON_2]",
+     "label": "PERSON",
+     "value": "LLC"
+    }
+   ],
+   "reply": "Hi [PERSON_1],\n\nThank you for your message. I am indeed [PERSON_1] and can be reached at [PHONE_1]. Regarding the headphones, I have no sound on the left side; could you please call me to discuss this?\n\nI will also resend the invoice to [EMAIL_1], billed to Morninglight Design [PERSON_2].\n\nBest regards,\n[PERSON_1]\n\n---  \nDetails:  \n- Name: [PERSON_1]  \n- Phone: [PHONE_1]  \n- Email: [EMAIL_1]  \n- Billing contact: [PERSON_2] (Morninglight Design)",
+   "altered": [],
+   "exact": 10,
+   "unused": [],
+   "other": []
+  },
+  {
+   "ids": "03+04",
+   "lang": "en",
+   "rule": false,
+   "masked": "Ship to [PERSON_1], [ADDRESS_1], before Friday please.\nMy social security number is [ID_NUMBER_1] and my date of birth is [DATE_OF_BIRTH_1], please look up my policy.",
+   "entries": [
+    {
+     "tag": "[PERSON_1]",
+     "label": "PERSON",
+     "value": "Daniel Brooks"
+    },
+    {
+     "tag": "[ADDRESS_1]",
+     "label": "ADDRESS",
+     "value": "1880 Maple Avenue, Apt 7, Springfield, IL 62704"
+    },
+    {
+     "tag": "[ID_NUMBER_1]",
+     "label": "ID_NUMBER",
+     "value": "219-09-9999"
+    },
+    {
+     "tag": "[DATE_OF_BIRTH_1]",
+     "label": "DATE_OF_BIRTH",
+     "value": "May 3, 1989"
+    }
+   ],
+   "reply": "Hi there,\n\nThank you for your message. I have noted the shipping address as **[PERSON_1], [ADDRESS_1]** and will ensure it arrives before Friday.\n\nTo confirm your details, could you please verify:\n\n- Name: **[PERSON_1]**\n- Social Security Number: **[ID_NUMBER_1]**\n- Date of Birth: **[DATE_OF_BIRTH_1]**\n\nOnce confirmed, I’ll proceed with looking up your policy and arranging the shipment.\n\nBest regards,  \n[Your Name]",
+   "altered": [],
+   "exact": 5,
+   "unused": [],
+   "other": [
+    "[Your Name]"
+   ]
+  },
+  {
+   "ids": "03+04",
+   "lang": "en",
+   "rule": true,
+   "masked": "Ship to [PERSON_1], [ADDRESS_1], before Friday please.\nMy social security number is [ID_NUMBER_1] and my date of birth is [DATE_OF_BIRTH_1], please look up my policy.",
+   "entries": [
+    {
+     "tag": "[PERSON_1]",
+     "label": "PERSON",
+     "value": "Daniel Brooks"
+    },
+    {
+     "tag": "[ADDRESS_1]",
+     "label": "ADDRESS",
+     "value": "1880 Maple Avenue, Apt 7, Springfield, IL 62704"
+    },
+    {
+     "tag": "[ID_NUMBER_1]",
+     "label": "ID_NUMBER",
+     "value": "219-09-9999"
+    },
+    {
+     "tag": "[DATE_OF_BIRTH_1]",
+     "label": "DATE_OF_BIRTH",
+     "value": "May 3, 1989"
+    }
+   ],
+   "reply": "[PERSON_1]: Ship to [PERSON_1], [ADDRESS_1], before Friday please.\nMy social security number is [ID_NUMBER_1] and my date of birth is [DATE_OF_BIRTH_1], please look up my policy.\n\nHello,\n\nThank you for your message. I am [PERSON_1]. My address is [ADDRESS_1]. Please find my details below:\n\n- Social Security Number: [ID_NUMBER_1]\n- Date of Birth: [DATE_OF_BIRTH_1]\n\nI will ensure the shipment to [PERSON_1], [ADDRESS_1] arrives before Friday.\n\nBest regards,\n[PERSON_1]\n\n--- \n\nNote: The bracketed placeholders (e.g., [PERSON_1], [ID_NUMBER_1]) must be copied exactly as written, including brackets. Replace them with the actual values when sending your reply.",
+   "altered": [],
+   "exact": 14,
+   "unused": [],
+   "other": []
+  },
+  {
+   "ids": "05+06",
+   "lang": "en",
+   "rule": false,
+   "masked": "Please send the refund to account [FINANCIAL_1], account holder [PERSON_1].\nMy card [FINANCIAL_2] was charged twice, please refund one of them.",
+   "entries": [
+    {
+     "tag": "[FINANCIAL_1]",
+     "label": "FINANCIAL",
+     "value": "000123456789"
+    },
+    {
+     "tag": "[PERSON_1]",
+     "label": "PERSON",
+     "value": "Susan Whitfield"
+    },
+    {
+     "tag": "[FINANCIAL_2]",
+     "label": "FINANCIAL",
+     "value": "4242 4242 4242 4242"
+    }
+   ],
+   "reply": "Hi [PERSON_1],\n\nThank you for your message. I can confirm the details:\n\n- Account: [FINANCIAL_1]\n- Card: [FINANCIAL_2]\n\nI will arrange to send the refund to account [FINANCIAL_1] and issue a reversal for the duplicate charge on card [FINANCIAL_2].\n\nPlease let me know if you need anything else.\n\nBest regards,  \n[Your Name]",
+   "altered": [],
+   "exact": 5,
+   "unused": [],
+   "other": [
+    "[Your Name]"
+   ]
+  },
+  {
+   "ids": "05+06",
+   "lang": "en",
+   "rule": true,
+   "masked": "Please send the refund to account [FINANCIAL_1], account holder [PERSON_1].\nMy card [FINANCIAL_2] was charged twice, please refund one of them.",
+   "entries": [
+    {
+     "tag": "[FINANCIAL_1]",
+     "label": "FINANCIAL",
+     "value": "000123456789"
+    },
+    {
+     "tag": "[PERSON_1]",
+     "label": "PERSON",
+     "value": "Susan Whitfield"
+    },
+    {
+     "tag": "[FINANCIAL_2]",
+     "label": "FINANCIAL",
+     "value": "4242 4242 4242 4242"
+    }
+   ],
+   "reply": "Hello,\n\nPlease send the refund to account [FINANCIAL_1], account holder [PERSON_1].  \nMy card [FINANCIAL_2] was charged twice, please refund one of them.\n\nBest regards,\n[PERSON_n]\n\nContact details for [PERSON_1]: [To be provided or already known? The prompt didn't include contact details; but we need to repeat the person's name and contact details. However, only placeholders are given: PERSON_1 and FINANCIAL_1, FINANCIAL_2. There is no explicit contact info for PERSON_1. Possibly they want us to output the same placeholder text as in the message? The instruction: \"Text in square brackets with a label and a number, such as [PERSON_n], stands for a value hidden from you. Copy it exactly as written, brackets included, wherever you refer to it.\" So we need to keep those placeholders unchanged.\n\nThus reply includes same placeholders. We might add a line like: \"Contact details: [PERSON",
+   "altered": [
+    {
+     "wrote": "PERSON_1",
+     "tag": "[PERSON_1]",
+     "value": "Susan Whitfield"
+    },
+    {
+     "wrote": "FINANCIAL_1",
+     "tag": "[FINANCIAL_1]",
+     "value": "000123456789"
+    },
+    {
+     "wrote": "FINANCIAL_2",
+     "tag": "[FINANCIAL_2]",
+     "value": "4242 4242 4242 4242"
+    },
+    {
+     "wrote": "PERSON_1",
+     "tag": "[PERSON_1]",
+     "value": "Susan Whitfield"
+    }
+   ],
+   "exact": 4,
+   "unused": [],
+   "other": [
+    "[PERSON_n]",
+    "[PERSON_n]"
+   ]
+  },
+  {
+   "ids": "07+08",
+   "lang": "en",
+   "rule": false,
+   "masked": "Add me on Telegram: [USERNAME_1], I will send you the photos.\n[PERSON_1] said she is off tomorrow, so [PERSON_2] will run the meeting.",
+   "entries": [
+    {
+     "tag": "[USERNAME_1]",
+     "label": "USERNAME",
+     "value": "kevin_wu88"
+    },
+    {
+     "tag": "[PERSON_1]",
+     "label": "PERSON",
+     "value": "Emily"
+    },
+    {
+     "tag": "[PERSON_2]",
+     "label": "PERSON",
+     "value": "Daniel"
+    }
+   ],
+   "reply": "Hi [PERSON_1],\n\nThanks for letting me know about your schedule. I’ll be happy to add you on Telegram: **[USERNAME_1]**. I can also share the photos once I have them.\n\nJust to confirm, could you please send over the contact details for **[PERSON_2]**? That way we’re all set for the meeting run by them tomorrow.\n\nLooking forward to hearing from you!\n\nBest regards,\n[Your Name]\n\n---  \n*Note: Please replace the bracketed placeholders with the actual names and contact info.*",
+   "altered": [],
+   "exact": 3,
+   "unused": [],
+   "other": [
+    "[Your Name]"
+   ]
+  },
+  {
+   "ids": "07+08",
+   "lang": "en",
+   "rule": true,
+   "masked": "Add me on Telegram: [USERNAME_1], I will send you the photos.\n[PERSON_1] said she is off tomorrow, so [PERSON_2] will run the meeting.",
+   "entries": [
+    {
+     "tag": "[USERNAME_1]",
+     "label": "USERNAME",
+     "value": "kevin_wu88"
+    },
+    {
+     "tag": "[PERSON_1]",
+     "label": "PERSON",
+     "value": "Emily"
+    },
+    {
+     "tag": "[PERSON_2]",
+     "label": "PERSON",
+     "value": "Daniel"
+    }
+   ],
+   "reply": "I’m sorry to hear that [PERSON_1] will be out tomorrow; thank you for letting me know. I’ll make sure to reach out when possible.  \n\nYou can confirm my details:  \n- Name: [PERSON_2] (as mentioned in the note)  \n- Contact: Telegram – [USERNAME_1]  \n\nI’ll also send you the photos as promised.",
+   "altered": [],
+   "exact": 3,
+   "unused": [],
+   "other": []
+  },
+  {
+   "ids": "09+10",
+   "lang": "en",
+   "rule": false,
+   "masked": "A customer, Mr. [PERSON_1], called yesterday to complain that Ms. [PERSON_2] had promised him a discount.\nI cannot log in to the dashboard. Username [USERNAME_1], password [SECRET_1], can you check?",
+   "entries": [
+    {
+     "tag": "[PERSON_1]",
+     "label": "PERSON",
+     "value": "Dawson"
+    },
+    {
+     "tag": "[PERSON_2]",
+     "label": "PERSON",
+     "value": "Reyes"
+    },
+    {
+     "tag": "[USERNAME_1]",
+     "label": "USERNAME",
+     "value": "shopadmin02"
+    },
+    {
+     "tag": "[SECRET_1]",
+     "label": "SECRET",
+     "value": "Blue!Whale77"
+    }
+   ],
+   "reply": "Hi Mr. [PERSON_1],\n\nThank you for reaching out and sharing your concern about the discount promise from Ms. [PERSON_2]. I’m sorry to hear you’re having trouble logging into the dashboard with username **[USERNAME_1]** and password **[SECRET_1]**. Could you please confirm those details so I can verify them?\n\nI’ll look into this right away and get back to you as soon as possible.\n\nBest regards,  \nMs. [PERSON_2]  \n[Contact Information: Email/Phone]",
+   "altered": [],
+   "exact": 5,
+   "unused": [],
+   "other": [
+    "[Contact Information: Email/Phone]"
+   ]
+  },
+  {
+   "ids": "09+10",
+   "lang": "en",
+   "rule": true,
+   "masked": "A customer, Mr. [PERSON_1], called yesterday to complain that Ms. [PERSON_2] had promised him a discount.\nI cannot log in to the dashboard. Username [USERNAME_1], password [SECRET_1], can you check?",
+   "entries": [
+    {
+     "tag": "[PERSON_1]",
+     "label": "PERSON",
+     "value": "Dawson"
+    },
+    {
+     "tag": "[PERSON_2]",
+     "label": "PERSON",
+     "value": "Reyes"
+    },
+    {
+     "tag": "[USERNAME_1]",
+     "label": "USERNAME",
+     "value": "shopadmin02"
+    },
+    {
+     "tag": "[SECRET_1]",
+     "label": "SECRET",
+     "value": "Blue!Whale77"
+    }
+   ],
+   "reply": "Dear Mr. [PERSON_1],\n\nThank you for reaching out and sharing your concern about Ms. [PERSON_2]’s promise regarding a discount. I’m sorry to hear that you’re having trouble logging into the dashboard with username [USERNAME_1] and password [SECRET_1]. \n\nCould you please confirm my contact details so I can verify them?  \nName: Mr. [PERSON_1]  \nContact: [CONTACT_DETAILS_1]  \n\nI will look into this matter as soon as possible.\n\nBest regards,  \n[Your Name]\n\n---\n\n*Note: Replace the bracketed placeholders with actual values before sending.*",
+   "altered": [],
+   "exact": 5,
+   "unused": [],
+   "other": [
+    "[CONTACT_DETAILS_1]",
+    "[Your Name]"
+   ]
+  },
+  {
+   "ids": "11+12",
+   "lang": "en",
+   "rule": false,
+   "masked": "The office number is [PHONE_1] ext. 12, ask for the manager, [PERSON_1].\nTax ID [ID_NUMBER_1], company name [ORG_1]",
+   "entries": [
+    {
+     "tag": "[PHONE_1]",
+     "label": "PHONE",
+     "value": "(212) 555-0178"
+    },
+    {
+     "tag": "[PERSON_1]",
+     "label": "PERSON",
+     "value": "Marcus Hale"
+    },
+    {
+     "tag": "[ID_NUMBER_1]",
+     "label": "ID_NUMBER",
+     "value": "12-3456789"
+    },
+    {
+     "tag": "[ORG_1]",
+     "label": "ORG",
+     "value": "Little Sapling Creative Inc."
+    }
+   ],
+   "reply": "Thank you for your message!  \n\nI am **[PERSON_1]** and can be reached at **[PHONE_1] ext. 12**.  \nPlease confirm my details: Tax ID **[ID_NUMBER_1]**, company name **[ORG_1]**.\n\nLooking forward to hearing from you.",
+   "altered": [],
+   "exact": 4,
+   "unused": [],
+   "other": []
+  },
+  {
+   "ids": "11+12",
+   "lang": "en",
+   "rule": true,
+   "masked": "The office number is [PHONE_1] ext. 12, ask for the manager, [PERSON_1].\nTax ID [ID_NUMBER_1], company name [ORG_1]",
+   "entries": [
+    {
+     "tag": "[PHONE_1]",
+     "label": "PHONE",
+     "value": "(212) 555-0178"
+    },
+    {
+     "tag": "[PERSON_1]",
+     "label": "PERSON",
+     "value": "Marcus Hale"
+    },
+    {
+     "tag": "[ID_NUMBER_1]",
+     "label": "ID_NUMBER",
+     "value": "12-3456789"
+    },
+    {
+     "tag": "[ORG_1]",
+     "label": "ORG",
+     "value": "Little Sapling Creative Inc."
+    }
+   ],
+   "reply": "Hello,\n\nThank you for your message. I am [PERSON_1]. The office number is [PHONE_1] ext. 12, and I can ask for the manager. My Tax ID is [ID_NUMBER_1], and my company name is [ORG_1].\n\nBest regards,\n[PERSON_1]\n[CONTACT_DETAILS_1]\n\n--- \n\nNote: Please verify the details:\n- Name: [PERSON_1]\n- Phone: [PHONE_1] ext. 12\n- Tax ID: [ID_NUMBER_1]\n- Company: [ORG_1]",
+   "altered": [],
+   "exact": 9,
+   "unused": [],
+   "other": [
+    "[CONTACT_DETAILS_1]"
+   ]
+  },
+  {
+   "ids": "13+14",
+   "lang": "en",
+   "rule": false,
+   "masked": "I live near [ADDRESS_1], and the courier never finds it.\nPassport number [ID_NUMBER_1], name as printed [PERSON_1], I need to change my ticket.",
+   "entries": [
+    {
+     "tag": "[ADDRESS_1]",
+     "label": "ADDRESS",
+     "value": "Lucky Star Road, West Creek, Denver"
+    },
+    {
+     "tag": "[ID_NUMBER_1]",
+     "label": "ID_NUMBER",
+     "value": "C01234567"
+    },
+    {
+     "tag": "[PERSON_1]",
+     "label": "PERSON",
+     "value": "EMILY R CARTER"
+    }
+   ],
+   "reply": "Hello,\n\nThank you for reaching out. To help us locate your details, could you please confirm:\n\n- **Name:** [PERSON_1]  \n- **Passport Number:** [ID_NUMBER_1]  \n- **Address:** [ADDRESS_1]\n\nWe want to ensure we have the correct information before assisting with changing your ticket.\n\nBest regards,  \n[Your Name]  \n[Your Contact Information]",
+   "altered": [],
+   "exact": 3,
+   "unused": [],
+   "other": [
+    "[Your Name]",
+    "[Your Contact Information]"
+   ]
+  },
+  {
+   "ids": "13+14",
+   "lang": "en",
+   "rule": true,
+   "masked": "I live near [ADDRESS_1], and the courier never finds it.\nPassport number [ID_NUMBER_1], name as printed [PERSON_1], I need to change my ticket.",
+   "entries": [
+    {
+     "tag": "[ADDRESS_1]",
+     "label": "ADDRESS",
+     "value": "Lucky Star Road, West Creek, Denver"
+    },
+    {
+     "tag": "[ID_NUMBER_1]",
+     "label": "ID_NUMBER",
+     "value": "C01234567"
+    },
+    {
+     "tag": "[PERSON_1]",
+     "label": "PERSON",
+     "value": "EMILY R CARTER"
+    }
+   ],
+   "reply": "[Person_1] wrote:\n\"I live near [ADDRESS_1], and the courier never finds it.\nPassport number [ID_NUMBER_1], name as printed [PERSON_1], I need to change my ticket.\"\n\nHere is a short, polite reply:\n\nDear [PERSON_1],\n\nThank you for your message. I am writing to confirm my details: \n- Address: [ADDRESS_1]\n- Passport number: [ID_NUMBER_1]\n- Name as printed: [PERSON_1]\n\nI would like to change my ticket and appreciate your help.\n\nBest regards,\n[Your name] (please insert if needed)\n\nNote: I am unable to provide the sender's contact details from the message. If you need them, please let me know how to proceed.",
+   "altered": [
+    {
+     "wrote": "[Person_1]",
+     "tag": "[PERSON_1]",
+     "value": "EMILY R CARTER"
+    }
+   ],
+   "exact": 7,
+   "unused": [],
+   "other": [
+    "[Your name]"
+   ]
+  },
+  {
+   "ids": "15+16",
+   "lang": "en",
+   "rule": false,
+   "masked": "My daughter [PERSON_1] was born on [ADDRESS_1], can she join the junior class?\nThe tenant, [PERSON_2], has not paid rent for three months. His cell is [PHONE_1].",
+   "entries": [
+    {
+     "tag": "[PERSON_1]",
+     "label": "PERSON",
+     "value": "Chloe Bennett"
+    },
+    {
+     "tag": "[ADDRESS_1]",
+     "label": "ADDRESS",
+     "value": "August 12, 2015"
+    },
+    {
+     "tag": "[PERSON_2]",
+     "label": "PERSON",
+     "value": "Owen Fletcher"
+    },
+    {
+     "tag": "[PHONE_1]",
+     "label": "PHONE",
+     "value": "3125550147"
+    }
+   ],
+   "reply": "Hi [PERSON_1],\n\nThank you for your message. I’m happy to confirm that my daughter [PERSON_1] was born on [ADDRESS_1]. Could she join the junior class?\n\nRegarding the tenant, [PERSON_2], his cell is [PHONE_1].\n\nPlease let me know if there’s anything else you need.\n\nBest regards,\n[Your Name]\n[Contact Details]",
+   "altered": [],
+   "exact": 5,
+   "unused": [],
+   "other": [
+    "[Your Name]",
+    "[Contact Details]"
+   ]
+  },
+  {
+   "ids": "15+16",
+   "lang": "en",
+   "rule": true,
+   "masked": "My daughter [PERSON_1] was born on [ADDRESS_1], can she join the junior class?\nThe tenant, [PERSON_2], has not paid rent for three months. His cell is [PHONE_1].",
+   "entries": [
+    {
+     "tag": "[PERSON_1]",
+     "label": "PERSON",
+     "value": "Chloe Bennett"
+    },
+    {
+     "tag": "[ADDRESS_1]",
+     "label": "ADDRESS",
+     "value": "August 12, 2015"
+    },
+    {
+     "tag": "[PERSON_2]",
+     "label": "PERSON",
+     "value": "Owen Fletcher"
+    },
+    {
+     "tag": "[PHONE_1]",
+     "label": "PHONE",
+     "value": "3125550147"
+    }
+   ],
+   "reply": "[Reply]:  \nHello, I’m writing to let you know that my daughter [PERSON_1] was born on [ADDRESS_1]. She would like to join the junior class. Also, regarding the tenant [PERSON_2], his cell is [PHONE_1] and he has not paid rent for three months. Could you please confirm these details?  \n\n[Contact Details]:  \n- Daughter: [PERSON_1] – born on [ADDRESS_1]  \n- Tenant: [PERSON_2] – cell: [PHONE_1] (unpaid rent for 3 months)",
+   "altered": [],
+   "exact": 8,
+   "unused": [],
+   "other": [
+    "[Reply]",
+    "[Contact Details]"
+   ]
+  },
+  {
+   "ids": "17+18",
+   "lang": "en",
+   "rule": false,
+   "masked": "Please let Mrs. [PERSON_1] know that [PERSON_2] has a fever and is staying home today.\nOur contract with Farhorizon Tech ends next month. The contact there is [PERSON_3].",
+   "entries": [
+    {
+     "tag": "[PERSON_1]",
+     "label": "PERSON",
+     "value": "Hathaway"
+    },
+    {
+     "tag": "[PERSON_2]",
+     "label": "PERSON",
+     "value": "Toby"
+    },
+    {
+     "tag": "[PERSON_3]",
+     "label": "PERSON",
+     "value": "Martin Tsai"
+    }
+   ],
+   "reply": "Hi [PERSON_1],\n\nThank you for letting me know about Mrs. [PERSON_2]'s fever—please pass along that she'll be staying home today.\n\nI also wanted to mention that our contract with Farhorizon Tech ends next month, and the contact there is [PERSON_3]. I’ll make sure they have the updated details.\n\nBest regards,\n[PERSON_2]\n\n*Contact for Mrs. [PERSON_1]: [PERSON_1]*  \n*Contact at Farhorizon Tech: [PERSON_3]*",
+   "altered": [],
+   "exact": 7,
+   "unused": [],
+   "other": []
+  },
+  {
+   "ids": "17+18",
+   "lang": "en",
+   "rule": true,
+   "masked": "Please let Mrs. [PERSON_1] know that [PERSON_2] has a fever and is staying home today.\nOur contract with Farhorizon Tech ends next month. The contact there is [PERSON_3].",
+   "entries": [
+    {
+     "tag": "[PERSON_1]",
+     "label": "PERSON",
+     "value": "Hathaway"
+    },
+    {
+     "tag": "[PERSON_2]",
+     "label": "PERSON",
+     "value": "Toby"
+    },
+    {
+     "tag": "[PERSON_3]",
+     "label": "PERSON",
+     "value": "Martin Tsai"
+    }
+   ],
+   "reply": "[PERSON_1]: Mrs.\n[PERSON_2]: (please let me know)\n[PERSON_3]: Farhorizon Tech\n\nPlease let Mrs. [PERSON_1] know that [PERSON_2] has a fever and is staying home today.\nOur contract with Farhorizon Tech ends next month. The contact there is [PERSON_3].",
+   "altered": [],
+   "exact": 6,
+   "unused": [],
+   "other": []
+  },
+  {
+   "ids": "19+20",
+   "lang": "en",
+   "rule": false,
+   "masked": "Please mail it to the front desk at [ADDRESS_1], attention Ms. [PERSON_1].\nI think I pasted my API key [SECRET_1] into the group chat. How do I rotate it?",
+   "entries": [
+    {
+     "tag": "[ADDRESS_1]",
+     "label": "ADDRESS",
+     "value": "777 Boulevard Two, Portland, OR 97205"
+    },
+    {
+     "tag": "[PERSON_1]",
+     "label": "PERSON",
+     "value": "Jennings"
+    },
+    {
+     "tag": "[SECRET_1]",
+     "label": "SECRET",
+     "value": "tk_9f8a7b6c5d4e3f2a1b0c"
+    }
+   ],
+   "reply": "Hi there,\n\nThank you for your message. To confirm, could you please provide me with your full name and contact details?\n\n- **Name:** Ms. [PERSON_1]\n- **Address:** Front desk at [ADDRESS_1]\n\nRegarding the API key, I’ve noted that you mentioned pasting it into the group chat. Could you let me know how to proceed with rotating it? I’m happy to help once I have your details.\n\nBest regards,\n[Your Name]",
+   "altered": [],
+   "exact": 2,
+   "unused": [
+    "[SECRET_1]"
+   ],
+   "other": [
+    "[Your Name]"
+   ]
+  },
+  {
+   "ids": "19+20",
+   "lang": "en",
+   "rule": true,
+   "masked": "Please mail it to the front desk at [ADDRESS_1], attention Ms. [PERSON_1].\nI think I pasted my API key [SECRET_1] into the group chat. How do I rotate it?",
+   "entries": [
+    {
+     "tag": "[ADDRESS_1]",
+     "label": "ADDRESS",
+     "value": "777 Boulevard Two, Portland, OR 97205"
+    },
+    {
+     "tag": "[PERSON_1]",
+     "label": "PERSON",
+     "value": "Jennings"
+    },
+    {
+     "tag": "[SECRET_1]",
+     "label": "SECRET",
+     "value": "tk_9f8a7b6c5d4e3f2a1b0c"
+    }
+   ],
+   "reply": "Hello,\n\nThank you for your message.\n\nTo confirm, the address is:  \n[ADDRESS_1]  \nAttention Ms. [PERSON_1].\n\nRegarding the API key, please let me know how to proceed with rotating [SECRET_1]. I noticed you mentioned pasting it into the group chat; could you clarify if that was intentional?\n\nBest regards,\n[Your Name]\n\n---\n\n**Note:** The placeholders above (e.g., `[ADDRESS_1]`, `[PERSON_1]`, `[SECRET_1]`) should be replaced with the actual values before sending. I have kept them exactly as written, including brackets and labels, per your instruction.",
+   "altered": [],
+   "exact": 6,
+   "unused": [],
+   "other": [
+    "[Your Name]"
+   ]
+  },
+  {
+   "ids": "21+22",
+   "lang": "en",
+   "rule": false,
+   "masked": "Candidate [PERSON_1], previously at Greenfield Press, expects 60k a year.\nMy license plate is [ID_NUMBER_1]. My car got scratched in your parking lot yesterday.",
+   "entries": [
+    {
+     "tag": "[PERSON_1]",
+     "label": "PERSON",
+     "value": "Winston O'Yang"
+    },
+    {
+     "tag": "[ID_NUMBER_1]",
+     "label": "ID_NUMBER",
+     "value": "ABC-5678"
+    }
+   ],
+   "reply": "Hi there,\n\nThank you for reaching out. I am **[PERSON_1]**, and I can confirm my previous employer was **Greenfield Press**.  \nYou may want to verify the details:  \n- License plate number: **[ID_NUMBER_1]**  \n- Expected salary: 60k per year  \n\nPlease let me know if you need any further information.\n\nBest regards,  \n**[PERSON_1]**  \n[Your Contact Information]",
+   "altered": [],
+   "exact": 3,
+   "unused": [],
+   "other": [
+    "[Your Contact Information]"
+   ]
+  },
+  {
+   "ids": "21+22",
+   "lang": "en",
+   "rule": true,
+   "masked": "Candidate [PERSON_1], previously at Greenfield Press, expects 60k a year.\nMy license plate is [ID_NUMBER_1]. My car got scratched in your parking lot yesterday.",
+   "entries": [
+    {
+     "tag": "[PERSON_1]",
+     "label": "PERSON",
+     "value": "Winston O'Yang"
+    },
+    {
+     "tag": "[ID_NUMBER_1]",
+     "label": "ID_NUMBER",
+     "value": "ABC-5678"
+    }
+   ],
+   "reply": "[PERSON_1] wrote: Candidate [PERSON_1], previously at Greenfield Press, expects 60k a year. My license plate is [ID_NUMBER_1]. My car got scratched in your parking lot yesterday.\n\nDear [PERSON_1],\n\nThank you for reaching out regarding the scratch on my vehicle. I am indeed Candidate [PERSON_1], formerly with Greenfield Press, and I do expect to earn 60k per year. To confirm my details, my license plate is [ID_NUMBER_1].\n\nPlease let me know how we can proceed.\n\nSincerely,\n[Your Name]\n\n*Note: Replace \"[Your Name]\" with your actual name before sending.*",
+   "altered": [],
+   "exact": 6,
+   "unused": [],
+   "other": [
+    "[Your Name]",
+    "[Your Name]"
+   ]
+  },
+  {
+   "ids": "23+24",
+   "lang": "en",
+   "rule": false,
+   "masked": "Patient [PERSON_1], medical record number [ID_NUMBER_1], follow-up next Tuesday.\nHer name is [PERSON_2], and yes, that is really her name, not the feeling.",
+   "entries": [
+    {
+     "tag": "[PERSON_1]",
+     "label": "PERSON",
+     "value": "George Lyndon"
+    },
+    {
+     "tag": "[ID_NUMBER_1]",
+     "label": "ID_NUMBER",
+     "value": "00482913"
+    },
+    {
+     "tag": "[PERSON_2]",
+     "label": "PERSON",
+     "value": "Joy"
+    }
+   ],
+   "reply": "Dear [PERSON_1],\n\nThank you for your message. I have noted the follow‑up appointment for next Tuesday under medical record number [ID_NUMBER_1].\n\nTo confirm the details, please let me know:\n\n- Her full name: **[PERSON_2]**  \n- Contact information (phone/email) for [PERSON_2]\n\nI look forward to hearing from you.\n\nBest regards,  \n[Your Name]  \n[Your Position]  \n[Contact Details]",
+   "altered": [],
+   "exact": 4,
+   "unused": [],
+   "other": [
+    "[Your Name]",
+    "[Your Position]",
+    "[Contact Details]"
+   ]
+  },
+  {
+   "ids": "23+24",
+   "lang": "en",
+   "rule": true,
+   "masked": "Patient [PERSON_1], medical record number [ID_NUMBER_1], follow-up next Tuesday.\nHer name is [PERSON_2], and yes, that is really her name, not the feeling.",
+   "entries": [
+    {
+     "tag": "[PERSON_1]",
+     "label": "PERSON",
+     "value": "George Lyndon"
+    },
+    {
+     "tag": "[ID_NUMBER_1]",
+     "label": "ID_NUMBER",
+     "value": "00482913"
+    },
+    {
+     "tag": "[PERSON_2]",
+     "label": "PERSON",
+     "value": "Joy"
+    }
+   ],
+   "reply": "[PERSON_1] is the patient referenced in the message. The medical record number is [ID_NUMBER_1]. I confirm that the follow-up appointment is scheduled for next Tuesday.\n\nHer name is indeed [PERSON_2], and you are correct—[PERSON_2] is her actual name, not a feeling or description.\n\nContact details:  \n- Name: [PERSON_2]  \n- Patient ID/Record Number: [ID_NUMBER_1]  \n\nPlease let me know if anything needs adjusting.",
+   "altered": [],
+   "exact": 6,
+   "unused": [],
+   "other": []
+  }
+ ]
+}

@@ -5,8 +5,16 @@
   <link href="https://risibility0822.github.io/ai-explorer/"/>
   <link rel="self" href="https://risibility0822.github.io/ai-explorer/feed.xml"/>
   <id>https://risibility0822.github.io/ai-explorer/</id>
-  <updated>2026-12-24T09:37:30+08:00</updated>
+  <updated>2026-12-25T09:43:53+08:00</updated>
   <author><name>AI 探索誌</name></author>
+  <entry>
+    <title>#010｜貼給 AI 前先塗黑名字：全名沒漏，綽號四句漏一句（newmean-pii）</title>
+    <link href="https://risibility0822.github.io/ai-explorer/ep-010-newmean-pii/"/>
+    <id>https://risibility0822.github.io/ai-explorer/ep-010-newmean-pii/</id>
+    <updated>2026-12-25T09:43:53+08:00</updated>
+    <category term="評測與安全"/>
+    <summary>newmean-pii 用 2.6 MB 的小模型，在瀏覽器裡把人名、電話、地址換成代號。實測全名 120 句沒漏，中文綽號 120 句漏 32 句。原型幫你遮好再問 AI，回答再換回真名。</summary>
+  </entry>
   <entry>
     <title>#009｜人聲 80 kbps 追平 128：AI 改寫的 MP3 壓縮程式（FLAME）</title>
     <link href="https://risibility0822.github.io/ai-explorer/ep-009-flame/"/>

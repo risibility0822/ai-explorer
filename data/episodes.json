@@ -608,5 +608,57 @@
   "lab": "ep-009-flame/lab",
   "thumb": "ep-009-flame/og.jpg",
   "createdAt": "2026-12-24T09:37:30+08:00"
+ },
+ {
+  "no": 10,
+  "id": "ep-010",
+  "date": "2026-12-25",
+  "title": "貼給 AI 前先塗黑名字：全名沒漏，綽號四句漏一句（newmean-pii）",
+  "oneliner": "newmean-pii 用 2.6 MB 的小模型，在瀏覽器裡把人名、電話、地址換成代號。實測全名 120 句沒漏，中文綽號 120 句漏 32 句。原型幫你遮好再問 AI，回答再換回真名。",
+  "domain": "評測與安全",
+  "format": "單品",
+  "tier": "新星",
+  "lens": "厲害",
+  "resources": [
+   {
+    "name": "newmean-ai/pii",
+    "url": "https://github.com/newmean-ai/pii",
+    "license": "Apache-2.0",
+    "stars": "216（2026-12-25）",
+    "lang": "Python／TypeScript",
+    "role": "main",
+    "title": "newmean-pii",
+    "what": "在瀏覽器裡遮住個資的小模型和程式",
+    "commercial": "程式和模型都可免費商用"
+   }
+  ],
+  "demo": "原型「先遮再問」：貼上客戶訊息，瀏覽器裡的模型把個資換成代號，可以增減要遮的詞；複製去問 AI，把回答貼回來就換回真名，複製或下載帶走。",
+  "highlights": [
+   "全名 120 句（中英各半）一句都沒漏；中文綽號 120 句漏 32 句，換成 15.5 MB 的大模型漏 18 句，另有 77 句只遮到一半（「阿」「小」露在外面）",
+   "自己寫的 30 封中文信有 53 個個資：只靠規則遮到 11 個，2.6 MB 的小模型遮到 52 個（標準答案在第一次跑完後訂正過，訂正前是 48／52）",
+   "較小的 LFM3 寫了 48 封回信，3 封把代號抄走樣；較大的 Qwen3.5 寫了 48 封，沒有一封走樣"
+  ],
+  "tags": [
+   "個資",
+   "隱私",
+   "瀏覽器",
+   "WebAssembly",
+   "客服",
+   "繁體中文"
+  ],
+  "novelty": {
+   "kind": "new-project",
+   "date": "2026-10-28",
+   "evidence": "https://api.github.com/repos/newmean-ai/pii",
+   "why": "10 月 28 日建立，11 月底才加上「換回真名」，最小的模型只有 2.6 MB"
+  },
+  "prototype": {
+   "name": "先遮再問",
+   "pitch": "給要把客戶訊息貼給 AI 的人：先遮個資，回答再換回真名"
+  },
+  "path": "ep-010-newmean-pii/",
+  "lab": "ep-010-newmean-pii/lab",
+  "thumb": "ep-010-newmean-pii/og.jpg",
+  "createdAt": "2026-12-25T09:43:53+08:00"
  }
 ]
