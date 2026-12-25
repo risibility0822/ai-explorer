@@ -28,3 +28,4 @@ for s in [\"nano\",\"small\",\"medium\",\"
 [2026-12-25 09:33] exit 0（2 秒，ai-explorer-box:2，網路開）$ cd /work/build && node lab/core_test.mjs /work/build/models lab/names.json lab/testset.txt lab/core_test.json && node_modules/.bin/esbuild lab/worker-entry.mjs --bundle --minify --format=iife --external:onnxruntime-web --outfile=out/pii-worker.js
 [2026-12-25 09:39] exit 0（0 秒，ai-explorer-box:2，網路開）$ cd /work/build && node lab/rev2.mjs
 [2026-12-25 09:40] exit 0（2 秒，ai-explorer-box:2，網路開）$ cd /work/build && node lab/core_test.mjs /work/build/models lab/names.json lab/testset.txt lab/core_test.json && node_modules/.bin/esbuild lab/worker-entry.mjs --bundle --minify --format=iife --external:onnxruntime-web --outfile=out/pii-worker.js
+[2026-12-25 09:47] exit 0（3 秒，ai-explorer-box:2，網路開）$ du -sh /work/llm; rm -rf /work/llm; du -sh /work
