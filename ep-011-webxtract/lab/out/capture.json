@@ -1,0 +1,145 @@
+{
+ "capturedAt": "2026-12-28 00:36 UTC",
+ "pages": {
+  "cna": {
+   "url": "https://www.cna.com.tw/news/ait/202612270168.aspx",
+   "status": 200,
+   "htmlBytes": 125385,
+   "visibleChars": 1664,
+   "title": "國際太空站太空人再度出艙漫步　繼續更換冷卻泵 | 科技 | 中央社 CNA"
+  },
+  "ltn": {
+   "url": "https://news.ltn.com.tw/news/life/breakingnews/5685422",
+   "status": 200,
+   "htmlBytes": 470727,
+   "visibleChars": 1875,
+   "title": "新竹關西清晨7度　吳德榮：今至30日逐漸回溫 - 生活 - 自由時報電子報"
+  },
+  "technews": {
+   "url": "https://finance.technews.tw/2026/12/28/ai-scam-tactics-upgrade/",
+   "status": 200,
+   "htmlBytes": 196185,
+   "visibleChars": 3724,
+   "title": "AI 詐騙再進化！光靠強密碼不夠看，專家點名「簡訊驗證碼」成最大破口 | TechNews 科技新報"
+  },
+  "ithome": {
+   "url": "https://www.ithome.com.tw/news/181670",
+   "status": 200,
+   "htmlBytes": 70271,
+   "visibleChars": 2354,
+   "title": "G7籲大型企業透過採購要求強化供應鏈安全，並藉金融保險機制鼓勵中小企業投資資安 | iThome"
+  },
+  "inside": {
+   "url": "https://www.inside.com.tw/article/43266-chu-bong-foo-cangjie-input-method-inventor-dies-december-25-studio-announcement",
+   "status": 403,
+   "htmlBytes": 45463,
+   "visibleChars": 138,
+   "title": "請稍候..."
+  },
+  "pts": {
+   "url": "https://news.pts.org.tw/article/841885",
+   "status": 200,
+   "htmlBytes": 331092,
+   "visibleChars": 3323,
+   "title": "黎巴嫩真主黨參謀長遭擊斃 支持者送行誓言抵抗以色列 ｜ 公視新聞 PNN"
+  },
+  "pansci": {
+   "url": "https://pansci.asia/archives/383004",
+   "status": 403,
+   "htmlBytes": 45082,
+   "visibleChars": 132,
+   "title": "請稍候..."
+  },
+  "newtalk": {
+   "url": "https://newtalk.tw/news/view/2026-12-28/1079003",
+   "status": 200,
+   "htmlBytes": 232935,
+   "visibleChars": 2123,
+   "title": "14縣市低溫特報! 新竹關西僅7.4度「白天回溫有感」元旦另一波冷氣團報到 | Newtalk新聞"
+  },
+  "ey": {
+   "url": "https://www.ey.gov.tw/Page/9277F759E41CCD91//db348069-f5fb-471c-a132-648e0f474bdf",
+   "status": 200,
+   "htmlBytes": 167343,
+   "visibleChars": 2725,
+   "title": "鄭副院長主持國家都市林推動委員會議 通過「國土綠蔭氣候調適整體計畫(草案)」，並提出《國土綠蔭推動法》草案架構 ，建構「專業、專責、長期」的國家都市林治理體系 (行政院全球資訊網-本院一般新聞)"
+  },
+  "techbang": {
+   "url": "https://www.techbang.com/posts/135802-microsoft-exec-prompts-obsolete-five-years",
+   "status": 200,
+   "htmlBytes": 117236,
+   "visibleChars": 2723,
+   "title": "微軟高層預言五年後提示詞將成笑話！聊天框只是過渡設計，AI將轉向目標導向背景自主作業 | T客邦"
+  },
+  "ettoday": {
+   "url": "https://www.ettoday.net/news/20261228/3295643.htm",
+   "status": 200,
+   "htmlBytes": 202717,
+   "visibleChars": 3920,
+   "title": "藍營2028人選10天內大變　沈富雄：可能只剩2人出戰"
+  },
+  "twreporter": {
+   "url": "https://www.twreporter.org/a/photo-gwangju-biennale-2026-body-and-care",
+   "status": 200,
+   "htmlBytes": 326135,
+   "visibleChars": 7924,
+   "title": "沈柏逸／你必須改變「誰」的生活？第16屆光州雙年展，從革命到復健 - 報導者 The Reporter"
+  },
+  "huli": {
+   "url": "https://blog.huli.tw/2026/06/23/learn-network-from-attack-dns/",
+   "status": 200,
+   "htmlBytes": 63485,
+   "visibleChars": 14685,
+   "title": "從攻擊手法開始重新認識網路 - DNS 篇 - Huli's blog"
+  },
+  "cw": {
+   "url": "https://www.cw.com.tw/article/5118296",
+   "status": 403,
+   "htmlBytes": 45081,
+   "visibleChars": 134,
+   "title": "請稍候..."
+  },
+  "tfc": {
+   "url": "https://tfc-taiwan.org.tw/ukraine-cognitive-warfare-ai-deepfake-podcast/",
+   "status": 200,
+   "htmlBytes": 278539,
+   "visibleChars": 1479,
+   "title": "AI假總統、無人機警報、新聞馬拉松 直擊空襲下的烏克蘭韌性 - 台灣事實查核中心"
+  },
+  "techorange": {
+   "url": "https://techorange.com/2026/12/28/nike-digital-print/",
+   "status": 403,
+   "htmlBytes": 5981,
+   "visibleChars": 691,
+   "title": "Attention Required! | Cloudflare"
+  },
+  "kocpc": {
+   "url": "https://www.kocpc.com.tw/archives/708857",
+   "status": 200,
+   "htmlBytes": 636211,
+   "visibleChars": 2190,
+   "title": "你檢查了嗎？LINE「帳號設定檢查」新功能！3 步驟就能知道你的帳號安不安全 - 電腦王阿達"
+  },
+  "free": {
+   "url": "https://free.com.tw/epic-games-monument-valley-3-free/",
+   "status": 200,
+   "htmlBytes": 285931,
+   "visibleChars": 2657,
+   "title": "紀念碑谷 3 限免一天，12/29 凌晨前領取"
+  },
+  "mygopen": {
+   "url": "https://www.mygopen.com/2026/12/RathaYatra.html",
+   "status": 200,
+   "htmlBytes": 513077,
+   "visibleChars": 2645,
+   "title": "【錯誤】網傳西門町大批印度移工載歌載舞影片？誤導描述！實為奎師那學會壇車節活動 | MyGoPen"
+  },
+  "playpcesor": {
+   "url": "https://www.playpcesor.com/2026/12/chatgpt-evernote-mcp-second-brain.html",
+   "status": 200,
+   "htmlBytes": 1018290,
+   "visibleChars": 12723,
+   "title": "最佳 AI 提示詞是你寫過的筆記！我用 ChatGPT 串接 Evernote，讓第二大腦發揮複利的 5 種應用"
+  }
+ }
+}

@@ -1,0 +1,154 @@
+{
+ "summary": {
+  "meanF1": 0.95,
+  "pass90": 14,
+  "title": 12,
+  "date": 12
+ },
+ "pages": {
+  "cna": {
+   "f1": 0.865,
+   "recall": 0.998,
+   "precision": 0.764,
+   "title": true,
+   "titleGot": "國際太空站太空人再度出艙漫步 繼續更換冷卻泵",
+   "date": "2026-12-27",
+   "isArticle": true
+  },
+  "ltn": {
+   "f1": 0.945,
+   "recall": 1.0,
+   "precision": 0.896,
+   "title": true,
+   "titleGot": "新竹關西清晨7度 吳德榮：今至30日逐漸回溫",
+   "date": "2026-12-28",
+   "isArticle": true
+  },
+  "technews": {
+   "f1": 0.957,
+   "recall": 1.0,
+   "precision": 0.917,
+   "title": true,
+   "titleGot": "AI 詐騙再進化！光靠強密碼不夠看，專家點名「簡訊驗證碼」成最大破口",
+   "date": "2026-12-28",
+   "isArticle": true
+  },
+  "ithome": {
+   "f1": 1.0,
+   "recall": 1.0,
+   "precision": 1.0,
+   "title": true,
+   "titleGot": "G7籲大型企業透過採購要求強化供應鏈安全，並藉金融保險機制鼓勵中小企業投資資安",
+   "date": null,
+   "isArticle": true
+  },
+  "pts": {
+   "f1": 0.997,
+   "recall": 1.0,
+   "precision": 0.994,
+   "title": true,
+   "titleGot": "黎巴嫩真主黨參謀長遭擊斃 支持者送行誓言抵抗以色列",
+   "date": null,
+   "isArticle": true
+  },
+  "newtalk": {
+   "f1": 0.957,
+   "recall": 0.998,
+   "precision": 0.92,
+   "title": true,
+   "titleGot": "14縣市低溫特報! 新竹關西僅7.4度「白天回溫有感」元旦另一波冷氣團報到",
+   "date": "2026-12-28",
+   "isArticle": true
+  },
+  "ey": {
+   "f1": 0.968,
+   "recall": 1.0,
+   "precision": 0.938,
+   "title": false,
+   "titleGot": "行政院全球資訊網",
+   "date": null,
+   "isArticle": true
+  },
+  "techbang": {
+   "f1": 0.932,
+   "recall": 0.988,
+   "precision": 0.881,
+   "title": true,
+   "titleGot": "微軟高層預言五年後提示詞將成笑話！聊天框只是過渡設計，AI將轉向目標導向背景自主作業",
+   "date": "2026-12-28",
+   "isArticle": true
+  },
+  "ettoday": {
+   "f1": 0.884,
+   "recall": 0.998,
+   "precision": 0.793,
+   "title": true,
+   "titleGot": "藍營2028人選10天內大變 沈富雄：可能只剩2人出戰",
+   "date": "2026-12-28",
+   "isArticle": true
+  },
+  "tfc": {
+   "f1": 0.914,
+   "recall": 0.917,
+   "precision": 0.911,
+   "title": false,
+   "titleGot": "EP275｜直擊空襲警報下如常生活的韌性！從烏克蘭「AI假總統喊投降」、「新聞馬拉松」，看台灣如何抵抗認知作戰與深偽選舉操弄。專訪賴秀如（中央廣播電臺董事長）",
+   "date": "2026-12-22",
+   "isArticle": true
+  },
+  "kocpc": {
+   "f1": 0.994,
+   "recall": 0.996,
+   "precision": 0.992,
+   "title": true,
+   "titleGot": "你檢查了嗎？LINE「帳號設定檢查」新功能！3 步驟就能知道你的帳號安不安全",
+   "date": "2026-12-27",
+   "isArticle": true
+  },
+  "free": {
+   "f1": 0.977,
+   "recall": 0.984,
+   "precision": 0.971,
+   "title": true,
+   "titleGot": "Epic Games 限時免費《紀念碑谷 3》只送一天，轉換視角解開立體謎題的解謎遊戲",
+   "date": "2026-12-28",
+   "isArticle": true
+  },
+  "mygopen": {
+   "f1": 0.92,
+   "recall": 1.0,
+   "precision": 0.852,
+   "title": true,
+   "titleGot": "【錯誤】網傳西門町大批印度移工載歌載舞影片？誤導描述！實為奎師那學會壇車節活動",
+   "date": "2026-12-24",
+   "isArticle": true
+  },
+  "twreporter": {
+   "f1": 0.979,
+   "recall": 1.0,
+   "precision": 0.959,
+   "title": false,
+   "titleGot": "循著時間，走沒有回程的路──專訪行為藝術家謝德慶",
+   "date": "2026-12-26",
+   "isArticle": true
+  },
+  "huli": {
+   "f1": 0.944,
+   "recall": 0.898,
+   "precision": 0.996,
+   "title": true,
+   "titleGot": "從攻擊手法開始重新認識網路 - DNS 篇",
+   "date": "2026-06-23",
+   "isArticle": true
+  },
+  "playpcesor": {
+   "f1": 0.959,
+   "recall": 1.0,
+   "precision": 0.922,
+   "title": false,
+   "titleGot": "電腦玩物",
+   "date": null,
+   "isArticle": true
+  }
+ }
+}

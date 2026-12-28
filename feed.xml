@@ -5,8 +5,16 @@
   <link href="https://risibility0822.github.io/ai-explorer/"/>
   <link rel="self" href="https://risibility0822.github.io/ai-explorer/feed.xml"/>
   <id>https://risibility0822.github.io/ai-explorer/</id>
-  <updated>2026-12-25T09:43:53+08:00</updated>
+  <updated>2026-12-28T09:07:27+08:00</updated>
   <author><name>AI 探索誌</name></author>
+  <entry>
+    <title>#011｜整頁餵給 AI，98% 是殼：99 KB 小模型剝出正文（webxtract）</title>
+    <link href="https://risibility0822.github.io/ai-explorer/ep-011-webxtract/"/>
+    <id>https://risibility0822.github.io/ai-explorer/ep-011-webxtract/</id>
+    <updated>2026-12-28T09:07:27+08:00</updated>
+    <category term="模型"/>
+    <summary>webxtract 用 99 KB 的小模型，從網頁裡剝出正文、作者和日期。實測 16 個台灣網站，14 頁剝得乾淨，但有一頁把程式碼全弄丟。原型讓你一次剝好幾頁，合成一份給 AI。</summary>
+  </entry>
   <entry>
     <title>#010｜貼給 AI 前先塗黑名字：全名沒漏，綽號四句漏一句（newmean-pii）</title>
     <link href="https://risibility0822.github.io/ai-explorer/ep-010-newmean-pii/"/>

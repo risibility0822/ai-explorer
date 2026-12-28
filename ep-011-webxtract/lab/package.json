@@ -1,0 +1,22 @@
+{
+  "name": "t",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@mozilla/readability": "^0.6.0",
+    "defuddle": "^0.19.13",
+    "gpt-tokenizer": "^4.1.2",
+    "jsdom": "^31.3.0",
+    "linkedom": "^0.18.15",
+    "turndown": "^7.2.5",
+    "webxtract": "^0.0.7"
+  }
+}

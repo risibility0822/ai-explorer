@@ -660,5 +660,87 @@
   "lab": "ep-010-newmean-pii/lab",
   "thumb": "ep-010-newmean-pii/og.jpg",
   "createdAt": "2026-12-25T09:43:53+08:00"
+ },
+ {
+  "no": 11,
+  "id": "ep-011",
+  "date": "2026-12-28",
+  "title": "整頁餵給 AI，98% 是殼：99 KB 小模型剝出正文（webxtract）",
+  "oneliner": "webxtract 用 99 KB 的小模型，從網頁裡剝出正文、作者和日期。實測 16 個台灣網站，14 頁剝得乾淨，但有一頁把程式碼全弄丟。原型讓你一次剝好幾頁，合成一份給 AI。",
+  "domain": "模型",
+  "format": "單品",
+  "tier": "新星",
+  "lens": "好玩",
+  "resources": [
+   {
+    "name": "taehnkim/webxtract",
+    "url": "https://github.com/taehnkim/webxtract",
+    "license": "MIT",
+    "stars": "974（2026-12-28）",
+    "lang": "JavaScript",
+    "role": "main",
+    "title": "webxtract",
+    "what": "從網頁剝出正文的小模型",
+    "commercial": "可免費商用"
+   },
+   {
+    "name": "mozilla/readability",
+    "url": "https://github.com/mozilla/readability",
+    "license": "Apache-2.0",
+    "stars": "11.6k（2026-12-28）",
+    "lang": "JavaScript",
+    "role": "support",
+    "title": "Readability",
+    "what": "對照組：Firefox 閱讀模式的核心"
+   },
+   {
+    "name": "kepano/defuddle",
+    "url": "https://github.com/kepano/defuddle",
+    "license": "MIT",
+    "stars": "10.6k（2026-12-28）",
+    "lang": "TypeScript",
+    "role": "support",
+    "title": "Defuddle",
+    "what": "對照組：Obsidian 剪藏用的工具"
+   }
+  ],
+  "demo": "原型「網頁去殼機」：在任何網頁全選複製、貼進來，就剝出正文、標題、作者、日期；多頁可以合成一份，逐段拿掉混進來的東西，再複製給 AI 或下載成筆記。",
+  "highlights": [
+   "16 個台灣網站各取一頁：網頁原始檔中位數 91,304 個 token，剝完再拿掉網址只剩 984 個；自己全選複製則是 2,118 個",
+   "正文平均 0.937 分，Readability 0.882、Defuddle 0.852；拿掉 Readability 失常的一頁，前兩名幾乎平手",
+   "失手也很明顯：一篇技術文的 10 段程式碼全部不見，另一個部落格混進整串熱門文章"
+  ],
+  "tags": [
+   "網頁",
+   "Markdown",
+   "AI 閱讀",
+   "筆記",
+   "瀏覽器",
+   "繁體中文"
+  ],
+  "trend": {
+   "kind": "dev",
+   "topic": "給 AI 讀的網頁：webxtract 一週 974 星",
+   "source": "GitHub 新專案搜尋",
+   "url": "https://github.com/taehnkim/webxtract",
+   "date": "2026-12-28",
+   "traffic": "一週 974 星",
+   "why": "大家忙著讓 AI 讀網頁，這個上週才公開的小模型一週拿到 974 顆星"
+  },
+  "novelty": {
+   "kind": "new-project",
+   "date": "2026-12-21",
+   "evidence": "https://api.github.com/repos/taehnkim/webxtract",
+   "why": "12 月 21 日公開，24 日的 0.0.7 版大幅補強中文網頁",
+   "version": "0.0.7"
+  },
+  "prototype": {
+   "name": "網頁去殼機",
+   "pitch": "給常把網頁貼給 AI 的人：剝掉選單廣告，好幾頁合成一份"
+  },
+  "path": "ep-011-webxtract/",
+  "lab": "ep-011-webxtract/lab",
+  "thumb": "ep-011-webxtract/og.jpg",
+  "createdAt": "2026-12-28T09:07:27+08:00"
  }
 ]

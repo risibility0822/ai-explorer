@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 探索誌 #011｜整頁餵給 AI，98% 是殼：99 KB 小模型剝出正文（webxtract）</title>
+<meta name="description" content="webxtract 用 99 KB 的小模型，從網頁裡剝出正文、作者和日期。實測 16 個台灣網站，14 頁剝得乾淨，但有一頁把程式碼全弄丟。原型讓你一次剝好幾頁，合成一份給 AI。">
+<meta property="og:title" content="AI 探索誌 #011｜整頁餵給 AI，98% 是殼：99 KB 小模型剝出正文（webxtract）">
+<meta property="og:description" content="webxtract 用 99 KB 的小模型，從網頁裡剝出正文、作者和日期。實測 16 個台灣網站，14 頁剝得乾淨，但有一頁把程式碼全弄丟。原型讓你一次剝好幾頁，合成一份給 AI。">
+<meta property="og:image" content="https://risibility0822.github.io/ai-explorer/ep-011-webxtract/og.jpg">
+<meta property="og:url" content="https://risibility0822.github.io/ai-explorer/ep-011-webxtract/">
+<meta property="og:type" content="article">
+<link rel="alternate" type="application/atom+xml" title="AI 探索誌" href="../feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Noto+Sans+TC:wght@400;600;700;800&family=Noto+Serif+TC:wght@700;800&family=Archivo:wght@900&family=Bodoni+Moda:ital,wght@0,400;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/series.css">
+<style>
+/* palette:start — 由 ai.py palette 產生，不要手改 */
+/* SlideHelper 配色第 77 組：色1 #695d46、色2 #ff712c、色3 #a1e8d9、色4 #fff6c5、色5 #cfc291。重點色＝第 1 色、舞台＝第 5 色；文字與重點色只調明度過對比，底色用同色相的淡色。資料 https://slidehelper.com（主人精選 24 組） */
+:root{
+  --accent:light-dark(#695d46,#90846b);
+  --accent-ink:light-dark(#695d46,#a2967c);
+  --accent-soft:light-dark(#efebe1,#2f2b22);
+  --stage:light-dark(#f1edde,#2d291a);
+  --pal-1:light-dark(#695d46,#7d7059);
+  --pal-1-ink:light-dark(#695d46,#9f9279);
+  --pal-1-soft:light-dark(#efebe1,#2f2b22);
+  --pal-1-mark:light-dark(#eee3d0,#574b35);
+  --pal-2:light-dark(#e85c07,#ff712c);
+  --pal-2-ink:light-dark(#b54500,#ff712c);
+  --pal-2-soft:light-dark(#ffe5da,#3e2419);
+  --pal-2-mark:light-dark(#ffdcce,#753a21);
+  --pal-3:light-dark(#4f9487,#a1e8d9);
+  --pal-3-ink:light-dark(#2d7468,#a1e8d9);
+  --pal-3-soft:light-dark(#daf1ec,#17312c);
+  --pal-3-mark:light-dark(#bdf1e6,#065a4e);
+  --pal-4:light-dark(#92895c,#fff6c5);
+  --pal-4-ink:light-dark(#72693d,#fff6c5);
+  --pal-4-soft:light-dark(#efecdb,#2f2c1b);
+  --pal-4-mark:light-dark(#fcf6d1,#564e21);
+  --pal-5:light-dark(#958859,#cfc291);
+  --pal-5-ink:light-dark(#75683a,#cfc291);
+  --pal-5-soft:light-dark(#f0ebda,#302b1a);
+  --pal-5-mark:light-dark(#efe5c0,#584d1e);
+}
+/* palette:end */
+/* 設計計畫
+   SUBJECT: 剝花生：一整顆殼裡只有一小粒仁。
+   COLOR:   SlideHelper 第 77 組：褐＝殼、淡黃＝仁、橘紅＝混進來或弄丟的東西。整頁的圖都照這個意思上色。
+   TYPE:    照系列；Demo 裡的正文用內文字，讓人像讀文章一樣檢查。
+   LAYOUT:  product，從草稿 A 改：左邊放進去，右邊看結果和帶走。唯一大膽的地方是那條「殼與仁」的比例條，照真實比例畫，仁常常只剩一條細線。
+   CHECKED: 沒有側邊色條、漸層、全大寫小標、「·」串接、淡入動畫；好壞用填滿與空心加數字，不只靠顏色。 */
+:root{--kern:light-dark(var(--pal-4-mark),var(--pal-4))}
+#demo{padding-top:12px}#hkOut{scroll-margin-top:12px}
+#demo [hidden]{display:none!important}
+.demo-stage{background:var(--stage);border-radius:18px;padding:18px 16px 20px;margin-top:8px}
+#demo h2{margin:0 0 4px}
+.demo-pitch{margin:0 0 14px;max-width:none}
+.demo-grid{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.demo-pane{background:var(--bg);border-radius:14px;padding:14px 14px 16px}
+.demo-step{display:block;margin:0 0 6px;font-weight:700;font-size:16px;max-width:none}
+.demo-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 0}
+#demo textarea,#demo input[type=text],#demo input[type=date]{width:100%;padding:10px 12px;border:1px solid var(--mute);border-radius:10px;background:var(--bg);color:var(--ink);display:block}
+#demo textarea{height:84px;margin:6px 0 0;resize:none;line-height:1.6}
+#demo button,.demo-file,#hkMark{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:15px;cursor:pointer;text-decoration:none}
+#demo button:hover,.demo-file:hover,#hkMark:hover{border-color:var(--accent)}
+#demo button[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);font-weight:700}
+#demo button.demo-main{background:var(--accent-ink);border-color:var(--accent-ink);color:var(--bg);font-weight:700}
+.demo-file{position:relative}.demo-file input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}.demo-file:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+#hkMark{cursor:grab;background:var(--accent-soft);border-color:var(--accent);font-weight:700}
+.demo-help{margin:8px 0 0;font-size:14px;line-height:1.6;color:var(--mute);max-width:none}
+.demo-more{margin-top:12px;font-size:15px}.demo-more summary{min-height:44px;display:flex;align-items:center;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--accent)}
+#hkStatus{margin:10px 0 0;font-size:15px;min-height:1.7em;max-width:none}#hkStatus[data-kind=err]{color:var(--risk);font-weight:700}
+#hkList{display:flex;gap:8px;overflow-x:auto;margin:0 0 12px;padding:4px}#hkList:empty{display:none}#hkList button{flex:none;max-width:13em;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo-pct{font-family:var(--disp);font-weight:800;font-size:30px;line-height:1.2;margin:0}
+.demo-bar{height:30px;border-radius:6px;background:var(--pal-1);margin:8px 4px 14px 0;display:flex;justify-content:flex-end}
+.demo-bar i{position:relative;display:block;min-width:2px;background:var(--kern);border-radius:1px;box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--pal-4-ink)}.demo-bar i::after{content:"";position:absolute;right:0;top:100%;height:12px;border-right:2px solid var(--pal-4-ink)}
+.demo-ends{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 14px;font-size:14px;margin:0;max-width:none}
+.demo-meta{display:grid;gap:8px 10px;grid-template-columns:repeat(2,minmax(0,1fr));margin:14px 0 0}.demo-meta label{font-size:14px;color:var(--mute)}.demo-meta label:first-child{grid-column:1/-1}#demo .demo-meta input{color:var(--ink);margin-top:2px}
+.demo-warn{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--pal-2-soft);font-size:15px;max-width:none}
+.trees{display:block;width:100%;max-width:420px;height:auto}.trees .pg{fill:none;stroke:var(--mute);stroke-width:1.5}.trees .sh{fill:var(--pal-1)}.trees .kn{fill:var(--kern);stroke:var(--pal-4-ink)}.trees text{fill:var(--ink)}.trees .h{font-size:15px;font-weight:700}.trees .t{font-size:15px;font-weight:700}.trees .c{font-size:15px;fill:var(--mute)}.trees .r{font-size:15px;font-weight:700}.trees .in{fill:var(--pal-4-mark);stroke:var(--pal-4)}.trees .out{fill:var(--accent-soft)}.trees .ln{fill:none;stroke:var(--mute);stroke-width:1.5}.trees .nd{fill:var(--mute)}.trees .yes{fill:var(--kern);stroke:var(--pal-4-ink);stroke-width:2}.trees .no{fill:var(--pal-1)}.trees .un{fill:var(--bg);stroke:var(--mute)}
+.demo-text{margin:12px 0 0;max-height:360px;overflow-y:auto;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.demo-block{padding:10px 2px;border-top:1px solid var(--line)}.demo-block:first-child{border-top:0}
+.demo-tx{display:block;font-size:16px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
+.demo-block.off .demo-tx{text-decoration:line-through;color:var(--mute);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+#demo .demo-block button{font-size:14px;padding:4px 10px;margin:6px 8px 0 0;color:var(--mute)}
+.demo-shell{display:flex;flex-wrap:wrap;gap:6px;max-height:220px;overflow-y:auto}.demo-shell span{background:var(--accent-soft);border-radius:4px;padding:2px 8px;font-size:14px;overflow-wrap:anywhere}
+.demo-empty{margin:0;color:var(--mute);max-width:none}
+.demo-not{margin:14px 0 0;font-size:14px;color:var(--mute);max-width:none}.demo-not b{color:var(--ink)}
+@media(max-width:480px){.demo-meta{grid-template-columns:minmax(0,1fr)}}
+#demo .demo-say{margin:8px 0 0;font-size:15px;font-weight:700;max-width:none}.demo-say:empty{display:none}.demo-say[data-kind=err]{color:var(--risk)}
+@media(min-width:900px){.demo-stage{padding:22px 24px 24px}.demo-grid{grid-template-columns:minmax(0,4fr) minmax(0,7fr);align-items:start}.demo-pane{padding:18px 20px 20px}#demo textarea{height:120px}}
+/* 文章 */
+@media(max-width:860px){.dek{margin-bottom:16px}}
+.nw{white-space:nowrap}figure+figure{margin-top:36px}p+figure{margin-top:22px}figure+p{margin-top:18px}
+.bars.two{grid-template-columns:5.2em minmax(0,1fr) 4em;font-size:15px;gap:10px 12px;max-width:680px}.bars.two .t{height:26px}
+.tools{display:grid;gap:20px 28px;grid-template-columns:minmax(0,1fr);max-width:820px}.tools h3{font-size:16px}
+.pages{display:grid;gap:5px;grid-template-columns:repeat(8,minmax(0,1fr));max-width:260px}.pages.code{grid-template-columns:repeat(5,minmax(0,1fr))}
+.bars .t i.sh{background:var(--pal-1)}.bars .t i.kn{background:var(--kern);box-shadow:0 0 0 1.5px var(--pal-4-ink);min-width:2px}.zoom{margin:18px 0 8px;font-size:15px;font-weight:700}
+.keep{display:grid;grid-template-columns:7.4em minmax(0,1fr) auto;gap:14px 12px;align-items:center;font-size:15px}.keep .nm{max-width:14em}.keep .nm span{display:block;font-size:14px;line-height:1.4;color:var(--mute)}.keep .n{white-space:nowrap}@media(min-width:600px){.keep{grid-template-columns:auto minmax(0,260px) auto;justify-content:start}}.who{margin:0 0 8px}
+.pages i{display:block;height:24px;border-radius:3px;background:var(--kern);border:2px solid var(--pal-4-ink)}.pages i.ng{background:transparent;border-color:var(--pal-2);border-style:dashed}
+.cnt{margin:8px 0 0;font-weight:700;font-size:17px}.sub2{margin:0;font-size:14px;color:var(--mute)}
+.caution li{margin:0 0 8px;max-width:40em}.caution ul{padding-left:1.2em}
+@media(min-width:760px){.tools{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="wrap mast-wrap" data-section="header" style="padding-top:clamp(24px,4vw,48px)">
+  <p class="spine">AI 探索誌｜每集打開一個黑盒子</p>
+  <div class="mast"><p class="logo"><a href="../" aria-label="AI 探索誌首頁"><small>AI 探索誌</small>AI <br>EXPLORER</a></p><p class="no">011</p><p class="meta">2026-12-28　<br>模型　<br><a class="home" href="../">回首頁</a></p></div>
+  <div class="cover">
+    <div><h1><span class="nw">整頁餵給 AI，</span><wbr><span class="nw">98% 是殼：</span><wbr><span class="nw">99 KB 小模型</span><wbr><span class="nw">剝出正文</span></h1>
+    <p class="dek">webxtract 是一個很小的 AI 模型，會從網頁裡挑出正文、作者和日期，把選單、廣告、推薦文章剝掉。程式加模型只有 99 KB，比手機照片還小。</p></div>
+    <!-- subject:start -->
+      <aside class="subject" aria-label="本集主角">
+        <p class="nm"><span class="lab">本集主角</span>webxtract</p><a class="open" href="https://github.com/taehnkim/webxtract">看原始碼</a>
+        <p class="what">從網頁剝出正文的小模型</p>
+        <p class="facts"><span><b>★ 974</b> GitHub 星</span><span>MIT：可免費商用</span></p>
+        <p class="src">taehnkim/webxtract（星數 2026-12-28 查）</p>
+        <p class="also">搭配：<a href="https://github.com/mozilla/readability">Readability</a>（對照組：Firefox 閱讀模式的核心）、<a href="https://github.com/kepano/defuddle">Defuddle</a>（對照組：Obsidian 剪藏用的工具）</p>
+        <p class="why"><b>為什麼是現在</b>大家忙著讓 AI 讀網頁，這個上週才公開的小模型一週拿到 974 顆星（GitHub 新專案搜尋，2026-12-28）</p>
+      </aside>
+      <!-- subject:end -->
+    
+  </div>
+</header>
+
+<section class="wrap" data-section="demo" id="demo" aria-label="原型：網頁去殼機"><div class="demo-stage">
+  <h2>網頁去殼機</h2>
+  <p class="demo-pitch">給常把網頁貼給 AI 的人：剝掉選單廣告，好幾頁合成一份。</p>
+  <div class="demo-grid">
+    <div class="demo-pane">
+      <label class="demo-step" for="hkPaste">1　把網頁放進來</label>
+      <p class="demo-help">打開任何文章，全選、複製，回來貼在這裡。</p>
+      <textarea id="hkPaste" spellcheck="false" placeholder="在這裡貼上"></textarea>
+      <div class="demo-row"><label class="demo-file">上傳 .html 檔<input type="file" id="hkFile" multiple accept=".html,.htm,.xhtml,.txt" aria-label="上傳 .html 檔"></label></div>
+      <p class="demo-help">或試範例：</p>
+      <div class="demo-row" role="group" aria-label="範例"><button type="button" data-sample="ey">新聞稿</button><button type="button" data-sample="wiki">維基條目</button><button type="button" data-sample="own">本刊</button></div>
+      <details class="demo-more"><summary>附上網址，或裝成書籤按鈕</summary>
+        <label class="demo-help" for="hkUrl">貼上前先填網址，筆記就會記得來源（選填）</label>
+        <input type="text" id="hkUrl" inputmode="url" placeholder="https://" autocomplete="off">
+        <p class="demo-help">電腦上可以把下面這顆拖到書籤列。之後在任何文章按一下，整頁就會傳過來，網址也會一起記下。</p>
+        <div class="demo-row"><a id="hkMark" href="#demo">網頁去殼</a></div>
+      </details>
+      <p id="hkStatus" role="status" aria-live="polite"></p>
+    </div>
+    <div class="demo-pane" id="hkOut">
+      <p class="demo-step">2　檢查，然後帶走</p>
+      <p id="hkEmpty" class="demo-empty">剝好的正文會出現在這裡。先貼一頁，或按一個範例。</p>
+      <div id="hkResult" hidden>
+        <div id="hkList" role="group" aria-label="已放進來的網頁"></div>
+        <p id="hkPct" class="demo-pct"></p>
+        <div class="demo-bar" aria-hidden="true"><i id="hkKernel"></i></div>
+        <p class="demo-ends"><span id="hkFrom"></span><b id="hkTo"></b></p>
+        <div class="demo-row"><button type="button" id="hkCopy" class="demo-main">複製給 AI</button><button type="button" id="hkSaveAI">下載一份（給 AI）</button><button type="button" id="hkSaveNote">下載筆記（.md）</button></div>
+        <p id="hkDone" class="demo-say" role="status"></p>
+        <p id="hkNotArticle" class="demo-warn">這頁看起來不像一篇文章（可能是首頁、商品頁或清單），剝出來的東西請多看一眼。</p>
+        <div class="demo-meta"><label>標題<input type="text" id="hkTitle"></label><label>作者<input type="text" id="hkAuthor"></label><label>日期<input type="date" id="hkDate"></label></div>
+        <p id="hkUtc" class="demo-help">這頁的日期用的是國際標準時間，換成台灣時間可能差一天，請對一下原頁。</p>
+        <p id="hkCut" class="demo-say" role="status"></p>
+        <div id="hkBody" class="demo-text" role="group" aria-label="剝出來的正文" tabindex="0"></div>
+        <p id="hkPics" class="demo-help" hidden></p>
+        <div class="demo-row"><button type="button" id="hkRestore" hidden>全部放回來</button><button type="button" id="hkRemove">移除這一頁</button><button type="button" id="hkClear">清空</button></div>
+        <details class="demo-more"><summary id="hkShellSum">看剝掉的殼</summary><div id="hkShell" class="demo-shell" tabindex="0" role="group" aria-label="剝掉的文字"></div></details>
+      </div>
+    </div>
+  </div>
+  <p class="demo-not"><b>原型未做</b>：直接貼網址去抓、程式碼弄丟時主動警告、把圖片存下來、讀 PDF、原頁改了自動更新。網頁內容只留在你的瀏覽器，下次打開還在，按「清空」就刪掉。</p>
+</div></section>
+
+<section class="wrap" data-section="why" id="why">
+  <h2>最浪費的，<wbr>是整個網頁檔直接丟給 AI</h2>
+  <p><a href="https://news.ycombinator.com/item?id=45643083">有人算過</a>，自己一天要把網頁內容搬給 AI 十幾到二十次，每次都得先刪廣告和選單。整個網頁檔裡，大多是排版和追蹤用的程式碼。</p>
+  <figure><div class="bars two"><span>網頁原始檔</span><span class="t"><i class="sh" style="width:100%"></i></span><span class="v">91,304</span><span>全選複製</span><span class="t"><i class="sh" style="width:2.32%"></i></span><span class="v">2,118</span><span>去殼後</span><span class="t"><i class="kn" style="width:1.08%"></i></span><span class="v">984</span></div><p class="zoom">放大看後面兩條</p><div class="bars two"><span>全選複製</span><span class="t"><i class="sh" style="width:100%"></i></span><span class="v">2,118</span><span>去殼後</span><span class="t"><i class="kn" style="width:46.4%"></i></span><span class="v">984</span></div>
+    <figcaption>網頁原始檔通常 98% 以上是殼。數字是 <dfn>token</dfn><span class="gloss">（AI 計價和計算長度的小字塊）</span>，16 個台灣網站各取一頁，由小排到大取正中間。自己全選複製就省掉絕大部分；去殼通常再省四成多，長文章幾乎不省。</figcaption></figure>
+</section>
+
+<section class="wrap" data-section="how" id="how">
+  <h2>它一塊一塊看，<wbr>投票決定去留</h2>
+  <figure><svg class="trees" viewBox="0 0 324 404" role="img" aria-label="一整頁網頁變成只剩正文。做法：切成三塊，每塊交給很多棵判斷樹投票：選單剝掉、正文留下、推薦文章剝掉"><rect x="1" y="1" width="50" height="62" rx="5" class="pg"/><rect x="8" y="8" width="36" height="7" rx="2" class="sh"/><rect x="8" y="19" width="36" height="7" rx="2" class="kn"/><rect x="8" y="30" width="36" height="7" rx="2" class="kn"/><rect x="8" y="41" width="22" height="7" rx="2" class="sh"/><rect x="8" y="52" width="36" height="7" rx="2" class="sh"/><text x="60" y="37" class="t">一整頁網頁</text><path d="M146 32h20m-6 -6l6 6l-6 6" class="ln"/><rect x="180" y="1" width="50" height="62" rx="5" class="pg"/><rect x="187" y="19" width="36" height="7" rx="2" class="kn"/><rect x="187" y="30" width="36" height="7" rx="2" class="kn"/><text x="239" y="37" class="t">只剩正文</text><text x="0" y="100" class="h">1 切成塊</text><text x="196" y="100" class="h" text-anchor="middle">2 每棵樹投一票</text><text x="324" y="100" class="h" text-anchor="end">3 合計</text><rect x="1" y="112" width="128" height="68" rx="6" class="out"/><text x="10" y="141" class="t">首頁｜政治</text><text x="10" y="164" class="c">全是連結</text><path d="M158 126L148 158M158 126L168 158" class="ln"/><circle cx="158" cy="126" r="4" class="nd"/><circle cx="148" cy="160" r="8" class="no"/><circle cx="168" cy="160" r="4" class="un"/><path d="M198 126L188 158M198 126L208 158" class="ln"/><circle cx="198" cy="126" r="4" class="nd"/><circle cx="188" cy="160" r="8" class="no"/><circle cx="208" cy="160" r="4" class="un"/><path d="M238 126L228 158M238 126L248 158" class="ln"/><circle cx="238" cy="126" r="4" class="nd"/><circle cx="228" cy="160" r="8" class="no"/><circle cx="248" cy="160" r="4" class="un"/><path d="M264 146h14m-5 -5l5 5l-5 5" class="ln"/><text x="324" y="152" text-anchor="end" class="r">剝掉</text><rect x="1" y="196" width="128" height="68" rx="6" class="in"/><text x="10" y="225" class="t">先捏住花生…</text><text x="10" y="248" class="c">字多、沒有連結</text><path d="M158 210L148 242M158 210L168 242" class="ln"/><circle cx="158" cy="210" r="4" class="nd"/><circle cx="148" cy="244" r="4" class="un"/><circle cx="168" cy="244" r="8" class="yes"/><path d="M198 210L188 242M198 210L208 242" class="ln"/><circle cx="198" cy="210" r="4" class="nd"/><circle cx="188" cy="244" r="4" class="un"/><circle cx="208" cy="244" r="8" class="yes"/><path d="M238 210L228 242M238 210L248 242" class="ln"/><circle cx="238" cy="210" r="4" class="nd"/><circle cx="228" cy="244" r="8" class="no"/><circle cx="248" cy="244" r="4" class="un"/><path d="M264 230h14m-5 -5l5 5l-5 5" class="ln"/><text x="324" y="236" text-anchor="end" class="r">留下</text><rect x="1" y="280" width="128" height="68" rx="6" class="out"/><text x="10" y="309" class="t">猜你喜歡：零食</text><text x="10" y="332" class="c">區塊名稱像推薦</text><path d="M158 294L148 326M158 294L168 326" class="ln"/><circle cx="158" cy="294" r="4" class="nd"/><circle cx="148" cy="328" r="8" class="no"/><circle cx="168" cy="328" r="4" class="un"/><path d="M198 294L188 326M198 294L208 326" class="ln"/><circle cx="198" cy="294" r="4" class="nd"/><circle cx="188" cy="328" r="4" class="un"/><circle cx="208" cy="328" r="8" class="yes"/><path d="M238 294L228 326M238 294L248 326" class="ln"/><circle cx="238" cy="294" r="4" class="nd"/><circle cx="228" cy="328" r="8" class="no"/><circle cx="248" cy="328" r="4" class="un"/><path d="M264 314h14m-5 -5l5 5l-5 5" class="ln"/><text x="324" y="320" text-anchor="end" class="r">剝掉</text><circle cx="9" cy="389" r="8" class="no"/><text x="23" y="394" class="c">投剝掉</text><circle cx="99" cy="389" r="8" class="yes"/><text x="113" y="394" class="c">投留下</text><circle cx="187" cy="389" r="4" class="un"/><text x="198" y="394" class="c">沒走到這邊</text></svg>
+    <figcaption>示意：webxtract 把網頁切成一塊一塊，用很多棵小小的「如果…就…」判斷樹，看每塊有多少字、連結多不多、放在哪一區，再合起來投票。它讀不懂內容，所以才能這麼小，也才會看走眼。</figcaption></figure>
+</section>
+
+<section class="wrap" data-section="findings" id="findings">
+  <h2>比兩個常用工具少翻車，<wbr>但弄丟了程式碼</h2>
+  <figure><div class="tools"><div><h3>webxtract</h3><p class="sub2 who">本集主角</p><div class="pages" role="img" aria-label="16 頁有 14 頁剝得乾淨"><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ng"></i><i class="ng"></i></div><p class="cnt">14／16 頁乾淨</p><p class="sub2">平均 0.937 分</p></div><div><h3>Readability</h3><p class="sub2 who">Firefox 閱讀模式的核心</p><div class="pages" role="img" aria-label="16 頁有 12 頁剝得乾淨"><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ng"></i><i class="ng"></i><i class="ng"></i><i class="ng"></i></div><p class="cnt">12／16 頁乾淨</p><p class="sub2">平均 0.882 分</p></div><div><h3>Defuddle</h3><p class="sub2 who">筆記軟體 Obsidian 的剪藏工具</p><div class="pages" role="img" aria-label="16 頁有 10 頁剝得乾淨"><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ng"></i><i class="ng"></i><i class="ng"></i><i class="ng"></i><i class="ng"></i><i class="ng"></i></div><p class="cnt">10／16 頁乾淨</p><p class="sub2">平均 0.852 分</p></div></div>
+    <figcaption>每格是一頁，實心代表正文分數有 0.9 以上（滿分 1，漏字和混進雜字都會扣）。只有 16 頁，差一兩頁不算定論：Readability 的平均幾乎是被一頁拖垮，拿掉那頁，前兩名就打平。</figcaption></figure>
+  <figure><div class="keep"><div class="nm"><b>webxtract</b><span>本集主角</span></div><div class="pages code" role="img" aria-label="留下 0 段"><i class="ng"></i><i class="ng"></i><i class="ng"></i><i class="ng"></i><i class="ng"></i><i class="ng"></i><i class="ng"></i><i class="ng"></i><i class="ng"></i><i class="ng"></i></div><b class="n">留下<br>0／10 段</b><div class="nm"><b>Readability</b><span>Firefox 閱讀模式的核心</span></div><div class="pages code" role="img" aria-label="留下 10 段"><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i></div><b class="n">留下<br>10／10 段</b><div class="nm"><b>Defuddle</b><span>筆記軟體 Obsidian 的剪藏工具</span></div><div class="pages code" role="img" aria-label="留下 10 段"><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i></div><b class="n">留下<br>10／10 段</b></div>
+    <figcaption>同一篇技術文章裡的 10 段程式碼，webxtract 全部弄丟，沒有任何提示。我們只在這一頁遇到；自己寫的小測試頁，程式碼有留下來，還不知道原因。</figcaption></figure>
+</section>
+
+<section class="wrap caution" data-section="caution" id="caution">
+  <h2>要注意：剝完看一眼再用</h2>
+  <ul>
+    <li><b>技術文章先檢查程式碼。</b>原型不會主動警告，請跟原頁對一下。</li>
+    <li><b>尾巴常黏著別的東西。</b>「電腦玩物」那頁用整頁原始檔去剝，拿到的字有一半是熱門文章清單。遇到時按「以下全拿掉」。</li>
+    <li><b>清晨的新聞日期可能少一天。</b>一篇早上 7 點 44 分的報導，三個工具都寫成前一天，因為網頁裡記的是國際標準時間。</li>
+    <li><b>別拿它判斷「這是不是文章」。</b><a href="https://github.com/taehnkim/webxtract/blob/v0.0.7/packages/dom-extractor/research/v10/README.md">作者自己測</a>，986 個商品頁有 466 個被當成文章。</li>
+  </ul>
+</section>
+
+<section class="wrap" data-section="ideas" id="ideas">
+  <h2>你可以拿它做什麼</h2>
+  <div class="idea"><h3>剝完自動驗貨<span class="effort">一個週末</span></h3><p>剝完後比對原頁，只要程式碼、表格、圖片的數量變少就跳出警告，補上這集抓到的洞。開源換名聲，也能直接回報給 webxtract。</p></div><div class="idea"><h3>一鍵閱讀包<span class="effort">一個月</span></h3><p>手機分享選單裡的一顆按鈕：看到好文章就丟進去，每天早上自動合成一份，交給 AI 整理成重點。訂閱制，賣給每天追新聞的人。</p></div>
+</section>
+
+<section class="wrap deep" id="deep" aria-label="深入">
+  <h2>想深入再展開</h2>
+  <details data-section="run" id="run"><summary><b>實測紀錄</b><span>16 頁的分數、怎麼打分、貼上和整頁哪個好</span></summary><div class="body">
+    <p>2026-12-28 在 Colima 沙盒（4 核、5 GB、無 GPU 的隔離容器，Node 26.15.0）裡執行 webxtract 0.0.7、Readability 0.6.0、Defuddle 0.19.13。腳本與分數在 <a href="https://github.com/risibility0822/ai-explorer/tree/main/ep-011-webxtract/lab">lab/ 資料夾</a>。</p>
+    <p><b>選頁</b>：先訂好 20 個台灣網站，各從訂閱清單（RSS）最前面幾篇裡取一篇，還沒跑任何工具就選好，再用沙盒的 Chromium 打開。Huli 的部落格更新比較少，取到的是 2026 年 6 月的文章，程式碼全丟就是這一頁。其中 4 個（Inside、泛科學、天下、科技報橘）擋自動瀏覽，沒有算進來。文章有著作權，所以 repo 只放網址和分數，不放內容。</p>
+    <p><b>打分</b>：正文從哪一句到哪一句、標題、作者、日期，都在看結果之前先標好。分數照作者測中文的算法：去掉標點後，比相鄰兩個字有多少重疊（F1）。標題去掉標點和空白後要完全相同，多了網站名稱就算錯。沒有署名的頁面，工具只要報了作者（例如網站自己的名字）也算錯。</p>
+    <div class="scroll"><table class="stack"><thead><tr><th scope="col">工具</th><th scope="col">平均分數</th><th scope="col">0.9 以上</th><th scope="col">正文留住</th><th scope="col">拿到的是正文</th><th scope="col">標題</th><th scope="col">作者</th><th scope="col">日期</th><th scope="col">毫秒</th></tr></thead><tbody><tr><td>webxtract</td><td>0.937</td><td>14／16</td><td>98.6%</td><td>90.2%</td><td>14／16</td><td>14／16</td><td>14／16</td><td>6.5</td></tr><tr><td>Readability</td><td>0.882</td><td>12／16</td><td>93.1%</td><td>84.4%</td><td>12／16</td><td>13／16</td><td>12／16</td><td>11.7</td></tr><tr><td>Defuddle</td><td>0.852</td><td>10／16</td><td>93.5%</td><td>79.0%</td><td>8／16</td><td>11／16</td><td>12／16</td><td>67.5</td></tr></tbody></table></div>
+    <p>毫秒是每頁跑 7 次、去掉前 2 次後的中位數，再取 16 頁的中位數。三個工具都在 Node 裡跑；Readability 和 Defuddle 另外需要 linkedom 解析網頁，時間算在內。Defuddle 在行政院那頁幾乎沒抓到東西（0 分），我們沒有換設定或換解析器再試，它在瀏覽器擴充功能裡的表現可能不同。Readability 在 MyGoPen 那頁也只有 0.061 分。拿掉 MyGoPen，webxtract 平均 0.938、Readability 0.936；拿掉行政院，Defuddle 平均 0.908。16 頁裡有 6 頁是 Readability 比 webxtract 高分。</p>
+    <p>「98% 是殼」是 token 的比例：去殼後（拿掉圖片和連結網址）跟網頁原始檔比，逐頁從 57% 到 99.5%，中位數約 99%。原型上的百分比算的是字數，所以數字會有點不同。去殼後跟全選複製比，逐頁的中位數是 56%；報導者那頁完全沒省到。</p>
+    <div class="scroll"><table class="stack"><thead><tr><th scope="col">網站</th><th scope="col">原始檔 token</th><th scope="col">全選複製 token</th><th scope="col">去殼後 token</th><th scope="col">webxtract</th><th scope="col">Readability</th><th scope="col">Defuddle</th><th scope="col">webxtract（貼上）</th></tr></thead><tbody><tr><td>中央社</td><td>49,429</td><td>1,278</td><td>392</td><td>0.977</td><td>0.824</td><td>0.744</td><td>0.865</td></tr><tr><td>自由時報</td><td>142,338</td><td>1,703</td><td>668</td><td>0.928</td><td>0.967</td><td>0.776</td><td>0.945</td></tr><tr><td>科技新報</td><td>63,976</td><td>3,092</td><td>951</td><td>0.957</td><td>0.880</td><td>0.870</td><td>0.957</td></tr><tr><td>iThome</td><td>20,917</td><td>1,674</td><td>550</td><td>1.000</td><td>0.918</td><td>0.991</td><td>1.000</td></tr><tr><td>公視新聞</td><td>101,068</td><td>2,995</td><td>829</td><td>0.997</td><td>0.980</td><td>1.000</td><td>0.997</td></tr><tr><td>新頭殼</td><td>95,293</td><td>1,965</td><td>761</td><td>0.983</td><td>1.000</td><td>0.894</td><td>0.957</td></tr><tr><td>行政院</td><td>81,295</td><td>2,438</td><td>1,451</td><td>0.968</td><td>1.000</td><td>0.000</td><td>0.968</td></tr><tr><td>T客邦</td><td>42,587</td><td>2,187</td><td>1,278</td><td>0.938</td><td>0.920</td><td>0.938</td><td>0.932</td></tr><tr><td>ETtoday</td><td>58,866</td><td>3,693</td><td>581</td><td>0.884</td><td>0.893</td><td>0.793</td><td>0.884</td></tr><tr><td>台灣事實查核中心</td><td>91,553</td><td>1,209</td><td>729</td><td>0.927</td><td>0.912</td><td>0.900</td><td>0.914</td></tr><tr><td>電腦王阿達</td><td>198,265</td><td>1,662</td><td>1,025</td><td>0.994</td><td>0.983</td><td>0.993</td><td>0.994</td></tr><tr><td>免費資源網</td><td>91,054</td><td>1,906</td><td>1,016</td><td>0.977</td><td>0.922</td><td>0.938</td><td>0.977</td></tr><tr><td>MyGoPen</td><td>187,657</td><td>2,048</td><td>1,439</td><td>0.920</td><td>0.061</td><td>0.920</td><td>0.920</td></tr><tr><td>報導者</td><td>124,970</td><td>6,715</td><td>6,733</td><td>0.928</td><td>0.910</td><td>0.903</td><td>0.979</td></tr><tr><td>Huli 的部落格</td><td>19,115</td><td>8,926</td><td>8,234</td><td>0.944</td><td>0.998</td><td>0.997</td><td>0.944</td></tr><tr><td>電腦玩物</td><td>344,510</td><td>9,173</td><td>8,582</td><td>0.666</td><td>0.936</td><td>0.968</td><td>0.959</td></tr></tbody></table></div>
+    <p>最後一欄是模擬你在原型裡做的事：全選、複製、貼上，再交給 webxtract。平均 0.950 分，跟整頁原始檔差不多；標題和日期則都從 14 頁對掉到 12 頁，因為複製不到網頁檔開頭的資料。token 用 o200k_base 計算，不同 AI 的算法會有出入。</p>
+    <p>程式碼那頁是 Huli 的部落格，比對方法在 <code>lab/codeblock.mjs</code>。書籤按鈕只在 Chromium 用程式觸發測過，iPhone 和 Android 實機沒有測。</p>
+  </div></details>
+  <details data-section="research" id="research"><summary><b>原型是怎麼決定的</b><span>9 個來源、三個構想</span></summary><div class="body">
+    <ul><li><a href="https://news.ycombinator.com/item?id=45643083">HN 貼文：把網頁搬進 Claude 很花時間</a>：一天要把網頁內容搬給 AI 15 到 20 次，每次都得手動刪廣告和選單（發文者後來自己做了工具）</li><li><a href="https://news.ycombinator.com/item?id=44074813">HN 留言：能不能做成書籤按鈕</a>：有人問：同類工具既然是 JavaScript 寫的，能不能包成書籤小工具</li><li><a href="https://news.ycombinator.com/item?id=44068897">HN 留言：剪藏很好用，只差發布日期</a>：用 Obsidian 剪藏很滿意，唯一沒做好的是匯入發布日期，但說這完全可以原諒</li><li><a href="https://github.com/taehnkim/webxtract/issues/8">webxtract issue 8：自訂筆記開頭的欄位</a>：要把結果存進 Obsidian 這類筆記，需要自己的標籤和欄位</li><li><a href="https://github.com/taehnkim/webxtract/issues/1">webxtract issue 1：中文官網抽不完整</a>：舊版測 10 頁中文官方網站，沒有一頁完全乾淨完整，要再做後處理</li><li><a href="https://obsidian.md/clipper">Obsidian Web Clipper</a>：免費的瀏覽器擴充功能，一次存一頁；要先裝好才能用</li><li><a href="https://www.firecrawl.dev/pricing">Firecrawl 價目頁</a>：給程式用的抓網頁服務：每月 1,000 點免費，15,000 點每月 16 美元（年繳）</li><li><a href="https://steadylinedata.com/tools/web-page-to-llm-context/">Steadyline：網頁轉 AI 用的文字</a>：賣點就是省 token：連結網址、圖片、選單都拿掉，每頁 0.001 美元</li><li><a href="https://webxtract.taekim.dev/">webxtract 官方展示頁</a>：貼網址，由它的伺服器去抓，一次看一頁；不能貼自己登入後才看得到的內容</li></ul>
+    <p>三個構想（1 到 5 分）：</p><ul><li><b>網頁去殼機</b>：把幾頁網頁剝成正文，合成一份給 AI 或存成筆記（需求 5、做得出來 5、想玩 4）　← 選這個</li><li><b>日期補完員</b>：替舊的網頁筆記補上作者、日期和來源（需求 3、做得出來 4、想玩 2）</li><li><b>官網公告比對</b>：把同一頁公告的新舊版去殼後比出改了哪裡（需求 3、做得出來 4、想玩 3）</li></ul>
+    <p>官方展示頁是貼網址、由伺服器去抓，一次一頁。原型改做它沒有的：貼上自己看得到的頁面、多頁合一、逐段拿掉。完整紀錄在 <a href="https://github.com/risibility0822/ai-explorer/blob/main/ep-011-webxtract/lab/research/prototype.md">prototype.md</a>。</p>
+  </div></details>
+  <details data-section="start" id="start"><summary><b>五分鐘上手</b><span>裝套件、剝一頁（這段在乾淨的資料夾裡跑過）</span></summary><div class="body">
+    <div class="codehead"><span>先裝套件：npm install webxtract@0.0.7</span><button type="button" class="copybtn" data-copy="c1">複製</button></div>
+<pre id="c1">import { extract } from 'webxtract'
+
+const page = `&lt;nav>&lt;a href="/">首頁&lt;/a>&lt;a href="/hot">熱門&lt;/a>&lt;/nav>
+&lt;article>&lt;h1>花生怎麼剝最快&lt;/h1>&lt;time datetime="2026-12-28">12 月 28 日&lt;/time>
+&lt;p>先捏住花生中間的凹痕，兩手往反方向輕輕一轉，殼就會裂成兩半。&lt;/p>
+&lt;p>剩下的薄膜用手指搓一搓就會掉，不必一顆一顆慢慢撕。&lt;/p>&lt;/article>
+&lt;aside>猜你喜歡：十大零食排行榜&lt;/aside>`
+
+const r = await extract(page, { formats: ['markdown'] })
+console.log(r.title, r.publishedAt, r.isArticle)
+console.log(r.markdown)
+</pre>
+    <p>存成 <code>start.mjs</code>，執行 <code>node start.mjs</code>，會印出：</p>
+<pre>花生怎麼剝最快 2026-12-28 true
+12 月 28 日
+
+先捏住花生中間的凹痕，兩手往反方向輕輕一轉，殼就會裂成兩半。
+
+剩下的薄膜用手指搓一搓就會掉，不必一顆一顆慢慢撕。</pre></div></details>
+  <details data-section="limits" id="limits"><summary><b>授權、限制與替代品</b><span>可以商用；跟擴充功能、付費服務怎麼選</span></summary><div class="body">
+    <p>webxtract 是 MIT，可以放進付費產品，要附上授權和 <a href="THIRD_PARTY_LICENSES.txt">第三方授權清單</a>。訓練資料和部分訓練用的權重沒有公開，所以沒辦法自己從頭重練出同一個模型。「99 KB」是整包程式加模型壓縮後的大小（我們量到 99,580 位元組），不是只有模型。專案才公開一週，幾乎都是一個人寫的。</p>
+    <div class="scroll"><table class="stack"><thead><tr><th scope="col">做法</th><th scope="col">適合</th><th scope="col">要注意</th></tr></thead><tbody>
+      <tr><td>本頁原型</td><td>先試試看，或想一次合併好幾頁</td><td>要自己複製貼上</td></tr>
+      <tr><td><a href="https://obsidian.md/clipper">Obsidian Web Clipper</a></td><td>天天存文章進 Obsidian</td><td>要裝擴充功能，一次一頁；底層是 Defuddle</td></tr>
+      <tr><td><a href="https://www.firecrawl.dev/pricing">Firecrawl</a></td><td>寫程式大量抓網頁</td><td>按量計費；本集沒有實測</td></tr>
+      <tr><td><a href="https://github.com/mozilla/readability">Readability</a></td><td>放進自己的程式，要穩定、用的人多</td><td>只給 HTML，轉文字要另外接工具</td></tr>
+    </tbody></table></div>
+    <p>什麼時候不該用：要一字不漏的法律或研究引用，請回原頁核對。別人的文章去殼後仍然有著作權，自己讀、自己整理可以，不要整篇轉貼。</p>
+  </div></details>
+  <details data-section="more" id="more"><summary><b>延伸探索與跨集組合</b><span>別集怎麼搭、再一個點子</span></summary><div class="body">
+    <ul>
+      <li><b>再一個點子：官網公告追蹤</b>（一個月）。定時抓政府和供應商的公告頁，去殼後只比正文，內容真的改了才通知，不會被廣告和日期騙到。按追蹤頁數收月費，賣給法務和採購。</li>
+      <li><a href="../ep-010-newmean-pii/">第 10 集 newmean-pii</a>：網頁裡有客戶名字時，去殼後先遮一遍再給 AI。</li>
+      <li><a href="../ep-001-ocria-nano/">第 1 集 OCRia-nano</a>：內容是圖片或掃描檔時，去殼幫不上忙，要先把圖變成文字。</li>
+      <li>作者的測試裡，webxtract 也不是每次都贏：在 Newspaper 這組資料上 <a href="https://github.com/taehnkim/webxtract/blob/v0.0.7/packages/dom-extractor/research/v10/README.md">Readability 分數比較高</a>。這是作者量的，我們沒有重跑。</li>
+    </ul>
+  </div></details>
+  <details data-section="sources" id="sources"><summary><b>來源</b><span>18 筆，查閱日 2026-12-28</span></summary><div class="body"><ol class="src"><li><a href="https://github.com/taehnkim/webxtract">webxtract：原始碼、README（974 星，0.0.7 版）</a></li><li><a href="https://github.com/taehnkim/webxtract/blob/main/LICENSE">webxtract 授權原文（MIT）</a></li><li><a href="https://github.com/taehnkim/webxtract/blob/v0.0.7/packages/dom-extractor/research/v10/README.md">作者的訓練方法與測試數字（v0.0.7）</a></li><li><a href="https://github.com/taehnkim/webxtract/releases/tag/v0.0.7">0.0.7 版更新說明（2026-12-24）</a></li><li><a href="https://news.ycombinator.com/item?id=45643083">HN 貼文：把網頁搬進 Claude 很花時間（2025-10-20）</a></li><li><a href="https://news.ycombinator.com/item?id=44074813">HN 留言：能不能做成書籤按鈕（2025-05-23）</a></li><li><a href="https://news.ycombinator.com/item?id=44068897">HN 留言：剪藏很好用，只差發布日期（2025-05-23）</a></li><li><a href="https://github.com/taehnkim/webxtract/issues/8">webxtract issue 8：自訂筆記開頭的欄位（2026-12-26）</a></li><li><a href="https://github.com/taehnkim/webxtract/issues/1">webxtract issue 1：中文官網抽不完整（2026-12-22）</a></li><li><a href="https://obsidian.md/clipper">Obsidian Web Clipper（2026-12-28）</a></li><li><a href="https://www.firecrawl.dev/pricing">Firecrawl 價目頁（2026-12-28）</a></li><li><a href="https://steadylinedata.com/tools/web-page-to-llm-context/">Steadyline：網頁轉 AI 用的文字（2026-12-28）</a></li><li><a href="https://webxtract.taekim.dev/">webxtract 官方展示頁（2026-12-28）</a></li><li><a href="https://github.com/mozilla/readability">Readability：對照組（0.6.0，Apache-2.0）</a></li><li><a href="https://github.com/kepano/defuddle">Defuddle：對照組（0.19.13，MIT）</a></li><li><a href="https://www.ey.gov.tw/Page/2EADDBFEDDB6357E">行政院：政府網站資料開放宣告（範例新聞稿的授權）</a></li><li><a href="https://zh.wikipedia.org/zh-tw/花生">維基百科「花生」（範例，CC BY-SA 4.0）</a></li><li><a href="https://slidehelper.com">SlideHelper：本頁配色第 77 組</a></li></ol><p>配色：參考 SlideHelper 配色第 77 組。</p></div></details>
+</section>
+
+<footer class="wrap">
+  <p class="folio"><span><i>011</i>AI 探索誌｜webxtract</span><span>每集打開一個黑盒子</span></p>
+  <p>本集由 Claude 自動選題、研究、實作，製作於 2026-12-28。抽取模型來自 Tae Kim 的 webxtract（<a href="LICENSE-webxtract.txt">MIT 授權</a>）。範例新聞稿來自<a href="https://www.ey.gov.tw/Page/9277F759E41CCD91/db348069-f5fb-471c-a132-648e0f474bdf">行政院</a>（政府資料開放授權條款第 1 版），「花生」來自<a href="https://zh.wikipedia.org/zh-tw/花生">維基百科</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant">CC BY-SA 4.0</a>）。</p>
+  <p><a href="https://github.com/risibility0822/ai-explorer/edit/main/feedback.md">幫這集評分或許願（feedback.md）</a>　<a href="../">回到AI 探索誌首頁</a></p>
+</footer>
+<script>
+{
+document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{
+  const t=document.getElementById(b.dataset.copy);if(!t)return;
+  try{await navigator.clipboard.writeText(t.textContent);b.textContent="已複製"}catch(e){b.textContent="請手動選取"}
+  setTimeout(()=>b.textContent="複製",1600)}));
+const openHash=()=>{const d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==="DETAILS")d.open=true};
+addEventListener("hashchange",openHash);openHash();
+}
+</script>
+<script type="module" src="app.js?v=1"></script>
+</body>
+</html>

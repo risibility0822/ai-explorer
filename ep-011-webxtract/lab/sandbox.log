@@ -1,0 +1,16 @@
+[2026-12-28 08:35] exit 0（13 秒，ai-explorer-box:2，網路開）$ git clone --depth=200 https://github.com/taehnkim/webxtract src/webxtract 2>&1 | tail -1; cd src/webxtract; git log -3 --format="%H %ci %s"; git log --oneline | wc -l; git shortlog -sne HEAD; git tag | tail; sed -n 1,25p LICENSE; cat packages/dom-extractor/package.json; gzip -9c packages/dom-extractor/dist/browser.js | wc -c; wc -c packages/dom-extractor/dist/*.js; ls site 2>/dev/null; mkdir -p /work/t && cd /work/t && npm init -y >/dev/null && npm install --ignore-scripts webxtract@0.0.7 @mozil
+[2026-12-28 08:36] exit 0（32 秒，ai-explorer-box:2，網路開）$ python3 lab/capture.py
+[2026-12-28 08:37] exit 0（0 秒，ai-explorer-box:2，網路開）$ cd pages; for k in cna ltn technews ithome pts newtalk ey techbang; do echo "=== $k"; grep -v "^\s*$" $k.txt | cut -c1-150 | head -c 5200; echo; done
+[2026-12-28 08:37] exit 0（0 秒，ai-explorer-box:2，網路開）$ cd pages; for k in ettoday tfc kocpc free mygopen; do echo "=== $k"; grep -v "^\s*$" $k.txt | cut -c1-150 | head -c 6000; echo; done; for k in twreporter huli playpcesor; do echo "=== $k"; grep -v "^\s*$" $k.txt | cut -c1-90 | head -45; echo ......; grep -v "^\s*$" $k.txt | cut -c1-110 | tail -60; done
+[2026-12-28 08:37] exit 0（16 秒，ai-explorer-box:2，網路開）$ time node lab/extract.mjs
+[2026-12-28 08:38] exit 0（0 秒，ai-explorer-box:2，網路開）$ cd pages; s(){ grep -v "^\s*$" $1.txt | cut -c1-${3:-70} | sed -n "$2p"; echo ------; }; echo TB; grep -v "^\s*$" techbang.txt | cut -c1-80 | sed -n "/捨棄聊天框/,/捨棄聊天框/!d" | head -2; grep -v "^\s*$" techbang.txt | cut -c1-80 | awk "/捨棄聊天框/{p=1}p" | head -30; echo; echo HULI; grep -v "^\s*$" huli.txt | cut -c1-80 | tail -32; echo PP; grep -v "^\s*$" playpcesor.txt | cut -c1-90 | head -40; echo ...; grep -v "^\s*$" playpcesor.txt | cut -c1-90 | tail -75; echo TW; grep -v "^\s*$" twreporter.txt | cut 
+[2026-12-28 08:38] exit 0（0 秒，ai-explorer-box:2，網路開）$ python3 lab/score.py
+[2026-12-28 08:39] exit 0（0 秒，ai-explorer-box:2，網路開）$ node lab/probe.mjs
+[2026-12-28 08:39] exit 0（8 秒，ai-explorer-box:2，網路開）$ python3 lab/clipboard.py
+[2026-12-28 08:39] exit 0（0 秒，ai-explorer-box:2，網路開）$ node lab/clip_score.mjs && python3 lab/clip_score.py
+[2026-12-28 08:40] exit 0（3 秒，ai-explorer-box:2，網路開）$ python3 lab/fetch_samples.py && node lab/samples.mjs
+[2026-12-28 08:41] exit 0（0 秒，ai-explorer-box:2，網路開）$ node lab/codeblock.mjs
+[2026-12-28 08:41] exit 0（0 秒，ai-explorer-box:2，網路開）$ cd src/webxtract/site; ls api samples | head -20; grep -oE "(placeholder|aria-label)=\"[^\"]+\"" index.html | sort -u | head -30; grep -nE "fetch\(|paste|clipboard" app.js | cut -c1-160 | head; cat ../docs/v0.0.7.md; git -C .. log -1 --format=%ci v0.0.7; git -C .. log --reverse --format=%ci | head -1
+[2026-12-28 08:42] exit 0（0 秒，ai-explorer-box:2，網路開）$ cd src/webxtract/packages/dom-extractor/research/v10; sed -n 1,110p features.js | cut -c1-170
+[2026-12-28 08:42] exit 0（0 秒，ai-explorer-box:2，網路開）$ rm -rf /tmp/s && mkdir /tmp/s && cd /tmp/s && npm init -y >/dev/null && npm install --ignore-scripts webxtract@0.0.7 2>&1 | tail -2; cp /work/lab/start.mjs . && node start.mjs
+[2026-12-28 08:54] exit 0（1 秒，ai-explorer-box:2，網路開）$ python3 lab/score.py | head -45; node lab/codeblock.mjs; gzip -9c src/webxtract/packages/dom-extractor/dist/browser.js | wc -c; gzip -9c t/node_modules/webxtract/dist/browser.js | wc -c

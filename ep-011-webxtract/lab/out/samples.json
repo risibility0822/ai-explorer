@@ -1,0 +1,12 @@
+{
+ "sample-ey.txt": {
+  "url": "https://www.ey.gov.tw/Page/9277F759E41CCD91/db348069-f5fb-471c-a132-648e0f474bdf",
+  "bytes": 147909,
+  "sha256": "7b26271b111b7fdcc887c0d65280eac384450d990ed3a25aad76aa2b740dc270"
+ },
+ "sample-wiki.txt": {
+  "url": "https://zh.wikipedia.org/zh-tw/%E8%8A%B1%E7%94%9F",
+  "bytes": 251246,
+  "sha256": "5a212873908e04ed7ff63c03544646d5d81f5111a4b33cc6f97ce2c1b46654b9"
+ }
+}

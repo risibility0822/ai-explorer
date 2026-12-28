@@ -1,0 +1,305 @@
+{
+ "no": 11,
+ "id": "ep-011",
+ "slug": "ep-011-webxtract",
+ "date": "2026-12-28",
+ "title": "整頁餵給 AI，98% 是殼：99 KB 小模型剝出正文（webxtract）",
+ "oneliner": "webxtract 用 99 KB 的小模型，從網頁裡剝出正文、作者和日期。實測 16 個台灣網站，14 頁剝得乾淨，但有一頁把程式碼全弄丟。原型讓你一次剝好幾頁，合成一份給 AI。",
+ "domain": "模型",
+ "format": "單品",
+ "tier": "新星",
+ "lens": "好玩",
+ "resources": [
+  {
+   "name": "taehnkim/webxtract",
+   "url": "https://github.com/taehnkim/webxtract",
+   "license": "MIT",
+   "stars": "974（2026-12-28）",
+   "lang": "JavaScript",
+   "role": "main",
+   "title": "webxtract",
+   "what": "從網頁剝出正文的小模型",
+   "commercial": "可免費商用"
+  },
+  {
+   "name": "mozilla/readability",
+   "url": "https://github.com/mozilla/readability",
+   "license": "Apache-2.0",
+   "stars": "11.6k（2026-12-28）",
+   "lang": "JavaScript",
+   "role": "support",
+   "title": "Readability",
+   "what": "對照組：Firefox 閱讀模式的核心"
+  },
+  {
+   "name": "kepano/defuddle",
+   "url": "https://github.com/kepano/defuddle",
+   "license": "MIT",
+   "stars": "10.6k（2026-12-28）",
+   "lang": "TypeScript",
+   "role": "support",
+   "title": "Defuddle",
+   "what": "對照組：Obsidian 剪藏用的工具"
+  }
+ ],
+ "demo": "原型「網頁去殼機」：在任何網頁全選複製、貼進來，就剝出正文、標題、作者、日期；多頁可以合成一份，逐段拿掉混進來的東西，再複製給 AI 或下載成筆記。",
+ "highlights": [
+  "16 個台灣網站各取一頁：網頁原始檔中位數 91,304 個 token，剝完再拿掉網址只剩 984 個；自己全選複製則是 2,118 個",
+  "正文平均 0.937 分，Readability 0.882、Defuddle 0.852；拿掉 Readability 失常的一頁，前兩名幾乎平手",
+  "失手也很明顯：一篇技術文的 10 段程式碼全部不見，另一個部落格混進整串熱門文章"
+ ],
+ "tags": [
+  "網頁",
+  "Markdown",
+  "AI 閱讀",
+  "筆記",
+  "瀏覽器",
+  "繁體中文"
+ ],
+ "ideas": [
+  {
+   "title": "一鍵閱讀包",
+   "pitch": "手機分享選單裡的一顆按鈕：看到好文章就丟進去，每天早上自動合成一份，交給 AI 整理成重點。",
+   "effort": "一個月",
+   "value": "訂閱制，賣給每天追新聞的人"
+  },
+  {
+   "title": "剝完自動驗貨",
+   "pitch": "剝完後比對原頁，只要程式碼、表格、圖片的數量變少就跳出警告，補上這集抓到的洞。",
+   "effort": "一個週末",
+   "value": "開源換名聲，也能直接回報給 webxtract"
+  },
+  {
+   "title": "官網公告追蹤",
+   "pitch": "定時抓政府和供應商的公告頁，去殼後只比正文，內容真的改了才通知，不會被廣告和日期騙到。",
+   "effort": "一個月",
+   "value": "按追蹤頁數收月費，賣給法務和採購"
+  }
+ ],
+ "sources": [
+  "https://github.com/taehnkim/webxtract",
+  "https://github.com/taehnkim/webxtract/blob/main/LICENSE",
+  "https://github.com/taehnkim/webxtract/blob/v0.0.7/packages/dom-extractor/research/v10/README.md",
+  "https://github.com/taehnkim/webxtract/releases/tag/v0.0.7",
+  "https://news.ycombinator.com/item?id=45643083",
+  "https://news.ycombinator.com/item?id=44074813",
+  "https://news.ycombinator.com/item?id=44068897",
+  "https://github.com/taehnkim/webxtract/issues/8",
+  "https://github.com/taehnkim/webxtract/issues/1",
+  "https://obsidian.md/clipper",
+  "https://www.firecrawl.dev/pricing",
+  "https://steadylinedata.com/tools/web-page-to-llm-context/",
+  "https://webxtract.taekim.dev/",
+  "https://github.com/mozilla/readability",
+  "https://github.com/kepano/defuddle",
+  "https://www.ey.gov.tw/Page/2EADDBFEDDB6357E",
+  "https://zh.wikipedia.org/zh-tw/花生",
+  "https://slidehelper.com"
+ ],
+ "poolAdd": [
+  {
+   "name": "TelegramMessenger/TinyASR",
+   "url": "https://huggingface.co/TelegramMessenger/TinyASR",
+   "domain": "語音・影像・影片",
+   "why": "2026-12-17 發布，GPL-3.0，75 種語言、每個語音模型約 30–38 MB，有瀏覽器版；過幾集可做本機字幕"
+  },
+  {
+   "name": "context-dot-dev/slopsans",
+   "url": "https://github.com/context-dot-dev/slopsans",
+   "domain": "評測與安全",
+   "why": "打字時會替 AI 陳腔濫調畫底線的字型；repo 沒有總授權，要先確認能不能用"
+  }
+ ],
+ "wish": null,
+ "nextHint": "下一集想看寫程式的 AI：找一個剛推出的工具，實際量它改得對不對。",
+ "palette": {
+  "source": "slidehelper",
+  "combo": 77,
+  "accent": 1,
+  "stage": 5,
+  "colors": [
+   "#695d46",
+   "#ff712c",
+   "#a1e8d9",
+   "#fff6c5",
+   "#cfc291"
+  ],
+  "names": [
+   "色1",
+   "色2",
+   "色3",
+   "色4",
+   "色5"
+  ],
+  "why": "花生：褐色是殼，淡黃是仁，橘紅標出混進來或弄丟的東西",
+  "url": "https://slidehelper.com"
+ },
+ "layout": {
+  "kind": "product",
+  "why": "讀者想馬上剝一頁試試，所以工具放最前面，貼上、檢查、帶走一條線走完"
+ },
+ "novelty": {
+  "kind": "new-project",
+  "date": "2026-12-21",
+  "evidence": "https://api.github.com/repos/taehnkim/webxtract",
+  "why": "12 月 21 日公開，24 日的 0.0.7 版大幅補強中文網頁",
+  "version": "0.0.7"
+ },
+ "trend": {
+  "kind": "dev",
+  "topic": "給 AI 讀的網頁：webxtract 一週 974 星",
+  "source": "GitHub 新專案搜尋",
+  "url": "https://github.com/taehnkim/webxtract",
+  "date": "2026-12-28",
+  "traffic": "一週 974 星",
+  "why": "大家忙著讓 AI 讀網頁，這個上週才公開的小模型一週拿到 974 顆星"
+ },
+ "prototype": {
+  "name": "網頁去殼機",
+  "pitch": "給常把網頁貼給 AI 的人：剝掉選單廣告，好幾頁合成一份",
+  "who": "常把文章貼給 AI、或存成筆記的人",
+  "job": "把幾頁網頁變成乾淨的一份文字，交給 AI 或收進筆記",
+  "flow": [
+   "輸入：全選複製貼上、上傳 .html，或按書籤按鈕傳過來",
+   "結果：正文、標題、作者、日期，可以逐段拿掉，也看得到剝掉了什麼",
+   "帶走：複製給 AI，或下載成一份文字、Obsidian 用的筆記"
+  ],
+  "output": [
+   "copy",
+   "download"
+  ],
+  "notDone": [
+   "直接貼網址",
+   "自動更新",
+   "圖片存檔",
+   "PDF"
+  ],
+  "gaps": [
+   "不能只貼網址，要自己複製",
+   "程式碼被弄丟時不會主動警告",
+   "圖片只留網址，原站刪了就沒了"
+  ],
+  "why": "有人說自己一天要搬 15 到 20 次網頁給 AI，現有做法要裝擴充功能或付費接服務；貼上就能用、又能一次放好幾頁，最省事。",
+  "evidence": [
+   {
+    "id": "E1",
+    "type": "forum",
+    "url": "https://news.ycombinator.com/item?id=45643083",
+    "date": "2025-10-20",
+    "title": "HN 貼文：把網頁搬進 Claude 很花時間",
+    "signal": "一天要把網頁內容搬給 AI 15 到 20 次，每次都得手動刪廣告和選單（發文者後來自己做了工具）"
+   },
+   {
+    "id": "E2",
+    "type": "forum",
+    "url": "https://news.ycombinator.com/item?id=44074813",
+    "date": "2025-05-23",
+    "title": "HN 留言：能不能做成書籤按鈕",
+    "signal": "有人問：同類工具既然是 JavaScript 寫的，能不能包成書籤小工具"
+   },
+   {
+    "id": "E3",
+    "type": "forum",
+    "url": "https://news.ycombinator.com/item?id=44068897",
+    "date": "2025-05-23",
+    "title": "HN 留言：剪藏很好用，只差發布日期",
+    "signal": "用 Obsidian 剪藏很滿意，唯一沒做好的是匯入發布日期，但說這完全可以原諒"
+   },
+   {
+    "id": "E4",
+    "type": "issue",
+    "url": "https://github.com/taehnkim/webxtract/issues/8",
+    "date": "2026-12-26",
+    "title": "webxtract issue 8：自訂筆記開頭的欄位",
+    "signal": "要把結果存進 Obsidian 這類筆記，需要自己的標籤和欄位"
+   },
+   {
+    "id": "E5",
+    "type": "issue",
+    "url": "https://github.com/taehnkim/webxtract/issues/1",
+    "date": "2026-12-22",
+    "title": "webxtract issue 1：中文官網抽不完整",
+    "signal": "舊版測 10 頁中文官方網站，沒有一頁完全乾淨完整，要再做後處理"
+   },
+   {
+    "id": "E6",
+    "type": "competitor",
+    "url": "https://obsidian.md/clipper",
+    "date": "2026-12-28",
+    "title": "Obsidian Web Clipper",
+    "signal": "免費的瀏覽器擴充功能，一次存一頁；要先裝好才能用"
+   },
+   {
+    "id": "E7",
+    "type": "competitor",
+    "url": "https://www.firecrawl.dev/pricing",
+    "date": "2026-12-28",
+    "title": "Firecrawl 價目頁",
+    "signal": "給程式用的抓網頁服務：每月 1,000 點免費，15,000 點每月 16 美元（年繳）"
+   },
+   {
+    "id": "E8",
+    "type": "competitor",
+    "url": "https://steadylinedata.com/tools/web-page-to-llm-context/",
+    "date": "2026-12-28",
+    "title": "Steadyline：網頁轉 AI 用的文字",
+    "signal": "賣點就是省 token：連結網址、圖片、選單都拿掉，每頁 0.001 美元"
+   },
+   {
+    "id": "E9",
+    "type": "other",
+    "url": "https://webxtract.taekim.dev/",
+    "date": "2026-12-28",
+    "title": "webxtract 官方展示頁",
+    "signal": "貼網址，由它的伺服器去抓，一次看一頁；不能貼自己登入後才看得到的內容"
+   }
+  ],
+  "candidates": [
+   {
+    "name": "網頁去殼機",
+    "pitch": "把幾頁網頁剝成正文，合成一份給 AI 或存成筆記",
+    "evidence": [
+     "E1",
+     "E2",
+     "E4",
+     "E5",
+     "E8"
+    ],
+    "score": {
+     "need": 5,
+     "feasible": 5,
+     "wow": 4
+    },
+    "picked": true
+   },
+   {
+    "name": "日期補完員",
+    "pitch": "替舊的網頁筆記補上作者、日期和來源",
+    "evidence": [
+     "E3",
+     "E4"
+    ],
+    "score": {
+     "need": 3,
+     "feasible": 4,
+     "wow": 2
+    },
+    "picked": false
+   },
+   {
+    "name": "官網公告比對",
+    "pitch": "把同一頁公告的新舊版去殼後比出改了哪裡",
+    "evidence": [
+     "E5",
+     "E7"
+    ],
+    "score": {
+     "need": 3,
+     "feasible": 4,
+     "wow": 3
+    },
+    "picked": false
+   }
+  ]
+ }
+}

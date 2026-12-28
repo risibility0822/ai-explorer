@@ -1,0 +1,146 @@
+{
+ "cna": {
+  "slimTokens": 392,
+  "mdTokens": 470,
+  "raw": "2026-12-27T22:14:00+08:00",
+  "date": "2026-12-27",
+  "isArticle": true,
+  "conf": 0.9417118865101946,
+  "type": "article"
+ },
+ "ltn": {
+  "slimTokens": 668,
+  "mdTokens": 720,
+  "raw": "2026-12-28T08:21:03+08:00",
+  "date": "2026-12-28",
+  "isArticle": true,
+  "conf": 0.9607156392065269,
+  "type": "article"
+ },
+ "technews": {
+  "slimTokens": 951,
+  "mdTokens": 1004,
+  "raw": "2026-12-28",
+  "date": "2026-12-28",
+  "isArticle": true,
+  "conf": 0.964508339274047,
+  "type": "article"
+ },
+ "ithome": {
+  "slimTokens": 550,
+  "mdTokens": 611,
+  "raw": null,
+  "date": null,
+  "isArticle": true,
+  "conf": 0.9599999735152164,
+  "type": "article"
+ },
+ "pts": {
+  "slimTokens": 829,
+  "mdTokens": 829,
+  "raw": "2026-12-28T08:19:06+08:00",
+  "date": "2026-12-28",
+  "isArticle": true,
+  "conf": 0.9664049912260954,
+  "type": "article"
+ },
+ "newtalk": {
+  "slimTokens": 761,
+  "mdTokens": 912,
+  "raw": "2026-12-27T23:44:52.000Z",
+  "date": "2026-12-27",
+  "isArticle": true,
+  "conf": 0.962920641564618,
+  "type": "article"
+ },
+ "ey": {
+  "slimTokens": 1451,
+  "mdTokens": 1451,
+  "raw": "2026-12-25T13:48:52+08:00",
+  "date": "2026-12-25",
+  "isArticle": true,
+  "conf": 0.6841218923697555,
+  "type": "article"
+ },
+ "techbang": {
+  "slimTokens": 1278,
+  "mdTokens": 1375,
+  "raw": "2026-12-28T08:30:00+0800",
+  "date": "2026-12-28",
+  "isArticle": true,
+  "conf": 0.9696657572675723,
+  "type": "article"
+ },
+ "ettoday": {
+  "slimTokens": 581,
+  "mdTokens": 770,
+  "raw": "2026-12-28T06:56:00+08:00",
+  "date": "2026-12-28",
+  "isArticle": true,
+  "conf": 0.957040596663295,
+  "type": "article"
+ },
+ "twreporter": {
+  "slimTokens": 6733,
+  "mdTokens": 10592,
+  "raw": "2026-12-26T16:00:00Z",
+  "date": "2026-12-26",
+  "isArticle": true,
+  "conf": 0.9720210817824398,
+  "type": "article"
+ },
+ "huli": {
+  "slimTokens": 8234,
+  "mdTokens": 9115,
+  "raw": "2026-06-23T03:11:30.000Z",
+  "date": "2026-06-23",
+  "isArticle": true,
+  "conf": 0.9825252918713104,
+  "type": "article"
+ },
+ "tfc": {
+  "slimTokens": 729,
+  "mdTokens": 731,
+  "raw": "2026-12-22T09:17:58+00:00",
+  "date": "2026-12-22",
+  "isArticle": true,
+  "conf": 0.9781422597495637,
+  "type": "article"
+ },
+ "kocpc": {
+  "slimTokens": 1025,
+  "mdTokens": 1561,
+  "raw": "2026-12-27T12:47:11+08:00",
+  "date": "2026-12-27",
+  "isArticle": true,
+  "conf": 0.9291887084006827,
+  "type": "article"
+ },
+ "free": {
+  "slimTokens": 1016,
+  "mdTokens": 1315,
+  "raw": "2026-12-28T00:14:35+08:00",
+  "date": "2026-12-28",
+  "isArticle": true,
+  "conf": 0.9701078385854772,
+  "type": "article"
+ },
+ "mygopen": {
+  "slimTokens": 1439,
+  "mdTokens": 2786,
+  "raw": "2026/12/24",
+  "date": "2026-12-24",
+  "isArticle": true,
+  "conf": 0.9623763896628914,
+  "type": "article"
+ },
+ "playpcesor": {
+  "slimTokens": 8582,
+  "mdTokens": 17017,
+  "raw": "2026-12-24T22:42:00+08:00",
+  "date": "2026-12-24",
+  "isArticle": true,
+  "conf": 0.9479386956984859,
+  "type": "article"
+ }
+}
