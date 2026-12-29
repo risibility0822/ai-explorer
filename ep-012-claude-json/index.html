@@ -184,8 +184,9 @@
   <h2>斷掉的 JSON，<wbr>千萬別硬補</h2>
   <p>有些程式會用修復工具，把斷掉的 JSON 補到讀得懂。<a href="https://github.com/mlauf-labs/SAIDEX/pull/117">有個專案的 0.8.0 版</a>在某種設定下，就這樣把半個名字「Alice Sm」當成正常結果。拉拉看：</p>
   <figure><div class="knife">
-    <p class="lb">AI 寫到這裡斷掉</p><div class="pair"><div class="ln slip tornedge"><code id="knifeKeep"></code></div><div class="ln off"><code id="knifeLost"></code></div></div>
+    <p class="lb">左右拉，選 AI 在哪裡斷掉</p>
     <input type="range" id="knife" min="1" max="80" value="38" aria-label="在第幾個字斷掉">
+    <div class="pair"><div class="ln slip tornedge"><code id="knifeKeep"></code></div><div class="ln off"><code id="knifeLost"></code></div></div>
     <p class="lb">修復工具補成</p><div class="ln"><code id="knifeFix"></code></div>
     <p id="knifeSay" role="status"></p></div>
     <figcaption>信箱只剩半截，格式檢查照樣放行。這裡只有名字必填，用的是真的修復工具（jsonrepair）。</figcaption></figure>
@@ -283,8 +284,8 @@ const openHash=()=>{const d=document.getElementById(location.hash.slice(1));if(d
 addEventListener("hashchange",openHash);openHash();
 }
 </script>
-<script src="engine.bundle.js"></script>
-<script src="examples.js"></script>
-<script src="app.js"></script>
+<script src="engine.bundle.js?v=2"></script>
+<script src="examples.js?v=2"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

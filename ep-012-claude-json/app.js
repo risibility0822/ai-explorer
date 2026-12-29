@@ -6,7 +6,7 @@ const el = (tag, props = {}, ...kids) => { const n = document.createElement(tag)
 const pretty = (v) => JSON.stringify(v, null, 2);
 const TRAYS = [['use', '可以用', '正常結束，格式也對'], ['retry', '丟掉重送', '被切斷，或格式不對'], ['human', '給人看', '重送也沒用，或看不出來']];
 const NAMES = { use: '可以用', retry: '丟掉重送', human: '給人看', done: '已經補到' };
-const pool = [];
+const pool = [], more = {}; // 按鈕都重用，重畫時才不會丟掉焦點
 let rows = [], picked = -1, schema = null, missing = new Set(), fixed = null;
 
 const say = (id, text, err = false) => { const n = $(id); n.textContent = text; n.dataset.kind = err ? 'err' : ''; };
@@ -52,7 +52,7 @@ function drawTrays() {
     if (!mine.length) slips.append(el('span', { className: 'demo-help' }, '沒有'));
     const tray = el('div', { className: `demo-tray ${k}` }, el('p', { className: 'demo-help' }, el('b', {}, name), `：${help}`), slips);
     if (mine.some(([r]) => r.trap?.passes)) tray.append(el('p', { className: 'demo-help demo-key' }, '硬補會混過檢查'));
-    if (mine.length > 6) { tray.classList.add('fold'); tray.append(el('button', { type: 'button', className: 'demo-more', onclick: () => tray.classList.remove('fold') }, `看全部 ${mine.length} 筆`)); }
+    if (mine.length > 6) { tray.classList.add('fold'); const m = more[k] ||= el('button', { type: 'button', className: 'demo-more' }); m.textContent = `看全部 ${mine.length} 筆`; m.onclick = () => tray.classList.remove('fold'); tray.append(m); }
     box.append(tray);
   }
 }
