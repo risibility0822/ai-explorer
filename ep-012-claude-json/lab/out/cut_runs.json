@@ -1,0 +1,338 @@
+[
+ {
+  "email": 1,
+  "max_tokens": 24,
+  "status": 200,
+  "ms": 1723,
+  "response": {
+   "choices": [
+    {
+     "finish_reason": "length",
+     "index": 0,
+     "message": {
+      "role": "assistant",
+      "content": "{\n  \"name\": \"John Smith\",\n  \"email\": \"john@example.com\",\n  \"plan"
+     }
+    }
+   ],
+   "created": 1798505131,
+   "model": "/work/qwen2b.gguf",
+   "system_fingerprint": "b1-4ce0974",
+   "object": "chat.completion",
+   "usage": {
+    "completion_tokens": 24,
+    "prompt_tokens": 110,
+    "total_tokens": 134,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "id": "chatcmpl-qN3wgWMFQJW8XVficIaCdfLtXH754t32",
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 110,
+    "prompt_ms": 1129.622,
+    "prompt_per_token_ms": 10.269290909090909,
+    "prompt_per_second": 97.37770687893826,
+    "predicted_n": 24,
+    "predicted_ms": 592.146,
+    "predicted_per_token_ms": 25.745478260869564,
+    "predicted_per_second": 38.84177213052187
+   }
+  }
+ },
+ {
+  "email": 2,
+  "max_tokens": 24,
+  "status": 200,
+  "ms": 1876,
+  "response": {
+   "choices": [
+    {
+     "finish_reason": "length",
+     "index": 0,
+     "message": {
+      "role": "assistant",
+      "content": "{\n  \"name\": \"Priya Nair\",\n  \"email\": \"priya.nair@example.org"
+     }
+    }
+   ],
+   "created": 1798505133,
+   "model": "/work/qwen2b.gguf",
+   "system_fingerprint": "b1-4ce0974",
+   "object": "chat.completion",
+   "usage": {
+    "completion_tokens": 24,
+    "prompt_tokens": 118,
+    "total_tokens": 142,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "id": "chatcmpl-0pDE8jAUAk9WsqrZXTb9iDyHzqsoymRW",
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 118,
+    "prompt_ms": 1260.156,
+    "prompt_per_token_ms": 10.67928813559322,
+    "prompt_per_second": 93.63920022600378,
+    "predicted_n": 24,
+    "predicted_ms": 613.134,
+    "predicted_per_token_ms": 26.658,
+    "predicted_per_second": 37.512191462225225
+   }
+  }
+ },
+ {
+  "email": 3,
+  "max_tokens": 24,
+  "status": 200,
+  "ms": 1799,
+  "response": {
+   "choices": [
+    {
+     "finish_reason": "length",
+     "index": 0,
+     "message": {
+      "role": "assistant",
+      "content": "{\n  \"name\": \"Marco Bellini\",\n  \"email\": \"marco@example.net\",\n "
+     }
+    }
+   ],
+   "created": 1798505135,
+   "model": "/work/qwen2b.gguf",
+   "system_fingerprint": "b1-4ce0974",
+   "object": "chat.completion",
+   "usage": {
+    "completion_tokens": 24,
+    "prompt_tokens": 106,
+    "total_tokens": 130,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "id": "chatcmpl-SQQtV1dOJQAIIwe9hTZ947Dug9id24PY",
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 106,
+    "prompt_ms": 1167.122,
+    "prompt_per_token_ms": 11.010584905660378,
+    "prompt_per_second": 90.8216964464726,
+    "predicted_n": 24,
+    "predicted_ms": 630.359,
+    "predicted_per_token_ms": 27.406913043478262,
+    "predicted_per_second": 36.487144627109316
+   }
+  }
+ },
+ {
+  "email": 4,
+  "max_tokens": 24,
+  "status": 200,
+  "ms": 2165,
+  "response": {
+   "choices": [
+    {
+     "finish_reason": "length",
+     "index": 0,
+     "message": {
+      "role": "assistant",
+      "content": "{\n  \"name\": \"Aiko Tanaka\",\n  \"email\": \"aiko.tanaka@example"
+     }
+    }
+   ],
+   "created": 1798505137,
+   "model": "/work/qwen2b.gguf",
+   "system_fingerprint": "b1-4ce0974",
+   "object": "chat.completion",
+   "usage": {
+    "completion_tokens": 24,
+    "prompt_tokens": 111,
+    "total_tokens": 135,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "id": "chatcmpl-qNtOmnmqJAL4uC6buAWtcU8X4ZTtFx0G",
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 111,
+    "prompt_ms": 1520.069,
+    "prompt_per_token_ms": 13.694315315315315,
+    "prompt_per_second": 73.02300092956307,
+    "predicted_n": 24,
+    "predicted_ms": 642.368,
+    "predicted_per_token_ms": 27.929043478260873,
+    "predicted_per_second": 35.805021420743245
+   }
+  }
+ },
+ {
+  "email": 5,
+  "max_tokens": 24,
+  "status": 200,
+  "ms": 2094,
+  "response": {
+   "choices": [
+    {
+     "finish_reason": "length",
+     "index": 0,
+     "message": {
+      "role": "assistant",
+      "content": "{\n  \"name\": \"Tom Okafor\",\n  \"email\": \"tom.okafor@example.com"
+     }
+    }
+   ],
+   "created": 1798505139,
+   "model": "/work/qwen2b.gguf",
+   "system_fingerprint": "b1-4ce0974",
+   "object": "chat.completion",
+   "usage": {
+    "completion_tokens": 24,
+    "prompt_tokens": 118,
+    "total_tokens": 142,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "id": "chatcmpl-wAZk7WXNi33WZpjNRZotAtdYGO6SQ5F7",
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 118,
+    "prompt_ms": 1214.672,
+    "prompt_per_token_ms": 10.293830508474576,
+    "prompt_per_second": 97.1455668690807,
+    "predicted_n": 24,
+    "predicted_ms": 875.964,
+    "predicted_per_token_ms": 38.08539130434783,
+    "predicted_per_second": 26.256786808590306
+   }
+  }
+ },
+ {
+  "email": 6,
+  "max_tokens": 24,
+  "status": 200,
+  "ms": 2117,
+  "response": {
+   "choices": [
+    {
+     "finish_reason": "length",
+     "index": 0,
+     "message": {
+      "role": "assistant",
+      "content": "{\n  \"name\": \"Lena Fischer\",\n  \"email\": \"lena@example.de\",\n "
+     }
+    }
+   ],
+   "created": 1798505141,
+   "model": "/work/qwen2b.gguf",
+   "system_fingerprint": "b1-4ce0974",
+   "object": "chat.completion",
+   "usage": {
+    "completion_tokens": 24,
+    "prompt_tokens": 109,
+    "total_tokens": 133,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "id": "chatcmpl-NmvVcO2i4Rl2kQQFxFLT1OBuNoM0WTqN",
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 109,
+    "prompt_ms": 1503.34,
+    "prompt_per_token_ms": 13.792110091743119,
+    "prompt_per_second": 72.5052217063339,
+    "predicted_n": 24,
+    "predicted_ms": 609.678,
+    "predicted_per_token_ms": 26.507739130434782,
+    "predicted_per_second": 37.72483179645649
+   }
+  }
+ },
+ {
+  "email": 7,
+  "max_tokens": 24,
+  "status": 200,
+  "ms": 1688,
+  "response": {
+   "choices": [
+    {
+     "finish_reason": "length",
+     "index": 0,
+     "message": {
+      "role": "assistant",
+      "content": "{\n  \"name\": \"Daniel Cho\",\n  \"email\": \"dcho@example.com\",\n  \""
+     }
+    }
+   ],
+   "created": 1798505143,
+   "model": "/work/qwen2b.gguf",
+   "system_fingerprint": "b1-4ce0974",
+   "object": "chat.completion",
+   "usage": {
+    "completion_tokens": 24,
+    "prompt_tokens": 104,
+    "total_tokens": 128,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "id": "chatcmpl-bkUcdXacD6uhFUp6FSwbzKIt5ZSz9Xfa",
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 104,
+    "prompt_ms": 1075.575,
+    "prompt_per_token_ms": 10.342067307692307,
+    "prompt_per_second": 96.69246682007298,
+    "predicted_n": 24,
+    "predicted_ms": 608.695,
+    "predicted_per_token_ms": 26.465000000000003,
+    "predicted_per_second": 37.78575477045153
+   }
+  }
+ },
+ {
+  "email": 8,
+  "max_tokens": 24,
+  "status": 200,
+  "ms": 1693,
+  "response": {
+   "choices": [
+    {
+     "finish_reason": "length",
+     "index": 0,
+     "message": {
+      "role": "assistant",
+      "content": "{\n  \"name\": \"Sofia Reyes\",\n  \"email\": \"sofia.reyes@example.mx"
+     }
+    }
+   ],
+   "created": 1798505145,
+   "model": "/work/qwen2b.gguf",
+   "system_fingerprint": "b1-4ce0974",
+   "object": "chat.completion",
+   "usage": {
+    "completion_tokens": 24,
+    "prompt_tokens": 106,
+    "total_tokens": 130,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "id": "chatcmpl-uALWUr4BouynxkgiWiGVl9E1cKg6Q8Lc",
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 106,
+    "prompt_ms": 1100.038,
+    "prompt_per_token_ms": 10.377716981132076,
+    "prompt_per_second": 96.3603075530118,
+    "predicted_n": 24,
+    "predicted_ms": 590.441,
+    "predicted_per_token_ms": 25.671347826086958,
+    "predicted_per_second": 38.9539344320601
+   }
+  }
+ }
+]

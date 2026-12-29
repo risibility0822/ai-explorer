@@ -1,0 +1,11 @@
+{
+ "status": 500,
+ "ms": 4,
+ "response": {
+  "error": {
+   "code": 500,
+   "message": "JSON schema error at #/properties/next: unsupported $ref #, only references into the same document are supported",
+   "type": "server_error"
+  }
+ }
+}

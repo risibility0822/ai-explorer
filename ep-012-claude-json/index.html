@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 探索誌 #012｜JSON 斷一截，硬補照樣過關：AI 回的資料要自己驗收（Claude 5.6）</title>
+<meta name="description" content="Claude 5.6 起，少數回覆會對不上你要的格式。實測：斷掉的 JSON 用工具硬補，最多 46% 會混過格式檢查，內容卻是錯的。原型幫你把整批回覆分三堆：可以用、重送、給人看。">
+<meta property="og:title" content="AI 探索誌 #012｜JSON 斷一截，硬補照樣過關：AI 回的資料要自己驗收（Claude 5.6）">
+<meta property="og:description" content="Claude 5.6 起，少數回覆會對不上你要的格式。實測：斷掉的 JSON 用工具硬補，最多 46% 會混過格式檢查，內容卻是錯的。原型幫你把整批回覆分三堆：可以用、重送、給人看。">
+<meta property="og:image" content="https://risibility0822.github.io/ai-explorer/ep-012-claude-json/og.jpg">
+<meta property="og:url" content="https://risibility0822.github.io/ai-explorer/ep-012-claude-json/">
+<meta property="og:type" content="article">
+<link rel="alternate" type="application/atom+xml" title="AI 探索誌" href="../feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<!-- 系列字型（固定）：Noto Serif TC（標題）＋Noto Sans TC（內文）＋Bricolage Grotesque（大數字）。Demo 需要特別字型可以再加一個 -->
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Noto+Sans+TC:wght@400;600;700;800&family=Noto+Serif+TC:wght@700;800&family=Archivo:wght@900&family=Bodoni+Moda:ital,wght@0,400;1,400;1,500&display=swap" rel="stylesheet">
+<!-- 系列骨架（固定，不要覆寫）：版面、字型、30 秒看懂、發現、圖說、步驟圖、點子、深入區 -->
+<link rel="stylesheet" href="../assets/series.css">
+<style>
+/* palette:start — 由 ai.py palette 產生，不要手改 */
+/* SlideHelper 配色第 28 組：色1 #ffbf00、色2 #e83f6f、色3 #2274a5、色4 #32936f、色5 #f1f1f1。重點色＝第 2 色、舞台＝第 5 色；文字與重點色只調明度過對比，底色用同色相的淡色。資料 https://slidehelper.com（主人精選 24 組） */
+:root{
+  --accent:light-dark(#d62b61,#ed4473);
+  --accent-ink:light-dark(#c61354,#ff5a83);
+  --accent-soft:light-dark(#ffe3e7,#3e2227);
+  --stage:light-dark(#ededed,#292929);
+  --pal-1:light-dark(#ae8100,#ffbf00);
+  --pal-1-ink:light-dark(#866200,#ffbf00);
+  --pal-1-soft:light-dark(#f6ead1,#36290e);
+  --pal-1-mark:light-dark(#ffe1a5,#634800);
+  --pal-2:light-dark(#e83f6f,#e83f6f);
+  --pal-2-ink:light-dark(#c91957,#fd5480);
+  --pal-2-soft:light-dark(#ffe3e7,#3e2227);
+  --pal-2-mark:light-dark(#ffdadf,#753643);
+  --pal-3:light-dark(#2274a5,#2678a9);
+  --pal-3-ink:light-dark(#1a6e9f,#4c99cc);
+  --pal-3-soft:light-dark(#d9efff,#142e3f);
+  --pal-3-mark:light-dark(#cce9ff,#0e5279);
+  --pal-4:light-dark(#32936f,#32936f);
+  --pal-4-ink:light-dark(#027755,#44a37e);
+  --pal-4-soft:light-dark(#d7f3e5,#123226);
+  --pal-4-mark:light-dark(#b3f6d7,#005b40);
+  --pal-5:light-dark(#898888,#f1f1f1);
+  --pal-5-ink:light-dark(#696868,#f1f1f1);
+  --pal-5-soft:light-dark(#ebebeb,#2b2b2b);
+  --pal-5-mark:light-dark(#f1f1f1,#4d4d4d);
+}
+/* palette:end */
+/* 設計計畫
+   SUBJECT: 倉庫收貨：每張回覆是一張貨單，先看有沒有撕破，再決定放哪一堆。
+   COLOR:   SlideHelper 第 28 組：綠＝可以用、黃＝丟掉重送、藍＝給人看；桃紅只標「斷掉」和「編出來」的地方。
+   TYPE:    照系列；貨單上的 JSON 用等寬字，因為它真的是程式資料。
+   LAYOUT:  product，從草稿 A 改：左邊放進去，右邊三堆。唯一大膽的地方是撕破的貨單：斷掉的那筆，下緣就是鋸齒。
+   CHECKED: 沒有側邊色條、漸層、全大寫小標、「·」串接、淡入動畫；三堆用形狀加文字分，不只靠顏色。 */
+#demo{padding-top:12px}#demo [hidden]{display:none!important}
+.demo-stage{background:var(--stage);border-radius:18px;padding:18px 14px 20px;margin-top:8px}
+#demo h2{margin:0 0 4px}.demo-pitch{margin:0 0 12px;max-width:none}
+.demo-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 0}
+#demo button,.demo-file{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+#demo button:hover,.demo-file:hover{border-color:var(--ink)}#demo button:disabled{cursor:default;color:var(--mute)}
+#demo button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:700}
+#demo button.demo-main{background:var(--pal-4-ink);border-color:var(--pal-4-ink);color:var(--bg);font-weight:700}#demo button.demo-main:disabled{background:var(--bg);color:var(--mute);border-color:var(--line)}
+.demo-file{position:relative}.demo-file input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}.demo-file:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.demo-grid{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);margin-top:14px}
+.demo-pane{background:var(--bg);border-radius:14px;padding:14px 14px 16px;min-width:0}
+.demo-step{display:block;margin:0 0 6px;font-weight:700;font-size:16px;max-width:none}.demo-samples{margin:0}.demo-samples .demo-help{margin:0}#jiNow{margin-bottom:12px}#jiDataBox{margin-top:14px}.demo-help.demo-tight{margin:0 0 6px}
+#demo textarea{display:block;width:100%;height:88px;padding:10px 12px;border:1px solid var(--mute);border-radius:10px;background:var(--bg);color:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;line-height:1.55;resize:vertical;overflow-wrap:anywhere}
+.demo-help{margin:6px 0 0;font-size:14px;line-height:1.6;color:var(--mute);max-width:none}
+.demo-say{margin:6px 0 0;font-size:15px;max-width:none}.demo-say:empty{display:none}.demo-say[data-kind=err]{color:var(--risk);font-weight:700}
+#jiSum{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}#jiTrays{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);margin-top:16px}
+#jiSum p{margin:0;padding-top:8px;border-top:4px solid var(--pal-4);font-size:15px;font-weight:700;line-height:1.4;max-width:none}#jiSum p.retry{border-color:var(--pal-1)}#jiSum p.human{border-color:var(--pal-3)}#jiSum b{display:block;font-family:var(--disp);font-size:32px;line-height:1.05}
+.demo-tray .demo-help{margin:0}.demo-tray .demo-help b{color:var(--ink)}.demo-key::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--pal-2);margin-right:5px}
+.demo-slips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#demo .demo-slip{width:44px;min-height:48px;padding:4px 4px 10px;justify-content:center;position:relative;border-radius:4px 4px 0 0;border:0;background:var(--pal-4-soft);color:var(--pal-4-ink);font-weight:700;font-size:15px}
+#demo .demo-slip.retry,#demo .demo-slip.done{background:var(--pal-1-soft);color:var(--pal-1-ink);clip-path:polygon(0 0,100% 0,100% 82%,87.5% 100%,75% 82%,62.5% 100%,50% 82%,37.5% 100%,25% 82%,12.5% 100%,0 82%)}
+#demo .demo-slip.human{background:transparent;border:2px dashed var(--pal-3);color:var(--pal-3-ink);border-radius:4px;padding-bottom:4px}
+#demo .demo-slip.trap::after{content:"";position:absolute;top:5px;right:5px;width:9px;height:9px;border-radius:50%;background:var(--pal-2)}
+#demo .demo-slip[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--ink)}#demo .demo-slip.retry[aria-pressed=true],#demo .demo-slip.done[aria-pressed=true]{background:var(--pal-1-ink);color:var(--bg);box-shadow:none}#demo .demo-slip.human[aria-pressed=true]{border:3px solid var(--ink);box-shadow:none}
+#demo .demo-more{display:none;margin-top:8px}@media(max-width:899px){#demo .demo-tray.fold .demo-slip:nth-child(n+7){display:none}#demo .demo-tray.fold .demo-more{display:inline-flex}}
+#jiDetail{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.demo-verdict{margin:0;font-size:16px;max-width:none}.demo-why{margin:2px 0 8px;font-size:15px;max-width:none}
+.demo-raw{margin:0;padding:10px 12px;border-radius:8px;background:var(--stage);color:var(--ink);font-size:14px;line-height:1.55;max-height:220px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.tornedge{padding-bottom:22px!important;mask:conic-gradient(from -45deg at bottom,transparent,black 1deg 89deg,transparent 90deg) 50%/18px 100%}
+.demo-torn{display:inline-block;margin-left:6px;padding:1px 8px;background:var(--accent-ink);color:var(--bg);font-family:var(--sans,inherit);font-size:13px;border-radius:3px}
+.demo-trap{margin-top:12px}.demo-trap p{margin:0 0 6px;font-size:15px;max-width:none}.demo-trap.bad p{color:var(--accent-ink)}.demo-trap.bad .demo-raw{background:var(--accent-soft)}
+.demo-lint-h{margin:0 0 6px;font-weight:700;max-width:none}.demo-lint-h.bad{color:var(--risk)}.demo-lint-h.ok{color:var(--ok)}.demo-lint{margin:0 0 14px;padding-left:1.2em;font-size:15px}.demo-lint li{margin:0 0 6px;max-width:none;overflow-wrap:anywhere}
+#jiFields{display:flex;flex-wrap:wrap;gap:4px 16px;margin:4px 0 12px}.demo-field{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px;cursor:pointer}.demo-field input{width:22px;height:22px;accent-color:var(--pal-4-ink)}
+.demo-vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;margin-top:18px;max-width:760px;font-size:14px}.demo-vs p{grid-column:1/-1;margin:0;max-width:none;color:var(--mute)}.demo-vs p b{color:var(--ink)}.demo-vs div{background:var(--bg);border-radius:10px;padding:10px 12px}.demo-vs div b{display:block;margin-bottom:4px}.demo-vs code{background:none;padding:0;font-size:14px;overflow-wrap:anywhere}
+.demo-not{margin:14px 0 0;font-size:14px;color:var(--mute);max-width:none}.demo-not b{color:var(--ink)}
+@media(min-width:900px){.demo-stage{padding:22px 24px 24px}.demo-grid{grid-template-columns:minmax(0,4fr) minmax(0,7fr);align-items:start}.demo-pane{padding:18px 20px 20px}#jiSum,#jiTrays{grid-template-columns:minmax(0,2fr) minmax(0,1.2fr) minmax(0,1fr);gap:18px}#demo #jiSchema{height:170px}#demo #jiData{height:190px}}
+.demo-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:420px}#demo .demo-modes button{justify-content:center;padding:8px 6px}
+/* 文章 */
+@media(max-width:860px){.dek{margin-bottom:16px}}
+.nw{white-space:nowrap}p+figure{margin-top:22px}figure+p,figure+h3{margin-top:26px}figure+figure{margin-top:34px}
+.knife{background:var(--stage);border-radius:14px;padding:16px 14px;max-width:760px}.knife .lb{margin:0 0 4px;font-size:14px;color:var(--mute);max-width:none}
+.knife code{display:block;background:none;padding:0;font-size:15px;line-height:1.7;overflow-wrap:anywhere;white-space:pre-wrap}.knife #knifeLost{color:var(--mute);text-decoration:line-through}.knife .ln{min-height:5.2em}.knife .pair{min-height:10em}.knife .pair .ln{min-height:0}.knife .off{padding:4px 12px 0}@media(min-width:700px){.knife .pair{min-height:6.6em}.knife .ln{min-height:3.4em}}.knife .ln code{display:inline}.knife .slip{background:var(--bg);border-radius:6px 6px 0 0;padding:10px 12px}
+.knife input{display:block;width:100%;height:44px;margin:6px 0 10px;accent-color:var(--accent-ink);cursor:ew-resize}
+#knifeSay{margin:10px 0 0;font-weight:700;font-size:17px;max-width:none}#knifeSay[data-b=bad]{color:var(--accent-ink)}#knifeSay[data-b=ok]{color:var(--ok)}
+.bars.cut{grid-template-columns:minmax(0,13em) minmax(0,1fr) 3.6em;font-size:15px;gap:12px;max-width:760px}.bars.cut .t{height:24px}.bars.cut .t i{background:var(--pal-2)}@media(max-width:600px){.bars.cut{grid-template-columns:minmax(0,1fr) 3.4em;gap:4px 10px}.bars.cut>span:nth-child(3n+1){grid-column:1/-1;margin-top:8px}}
+.fills{display:grid;gap:18px;max-width:760px}.fills .row b{font-size:16px}.fills .cells{display:grid;grid-template-columns:repeat(21,minmax(0,1fr));gap:3px;margin:6px 0 4px}.fills i{display:block;height:22px;border:2px solid var(--pal-4);border-radius:2px}.fills i.x{background:var(--pal-2);border-color:var(--pal-2)}.fills .row span{font-size:14px;color:var(--mute)}
+.made{display:grid;gap:8px;margin:0;padding:0;list-style:none;max-width:760px;font-size:15px}.made li{display:grid;gap:2px 16px;margin:0;max-width:none;padding:8px 0;border-top:1px solid var(--line)}.made em{font-style:normal;color:var(--accent-ink);font-weight:700;overflow-wrap:anywhere}@media(min-width:640px){.made li{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}}
+.caution li{margin:0 0 8px;max-width:40em}.caution ul{padding-left:1.2em}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="wrap mast-wrap" data-section="header" style="padding-top:clamp(24px,4vw,48px)">
+  <p class="spine">AI 探索誌｜每集打開一個黑盒子</p>
+  <div class="mast"><p class="logo"><a href="../" aria-label="AI 探索誌首頁"><small>AI 探索誌</small>AI <br>EXPLORER</a></p><p class="no">012</p><p class="meta">2026-12-29　<br>AI 產品　<br><a class="home" href="../">回首頁</a></p></div>
+  <div class="cover">
+    <div><h1><span class="nw">JSON 斷一截，</span><wbr><span class="nw">硬補照樣過關：</span><wbr><span class="nw">AI 回的資料</span><wbr><span class="nw">要自己驗收</span></h1>
+    <p class="dek">AI 交回的資料（JSON，一種「欄位：內容」清單）偶爾會斷在一半，官方說 Claude 5.6 也會。這個工具幫你分三堆：可以用、重送、給人看。</p>
+      <!-- 本集主角卡：填好 meta.json 後跑 `ai.py card` 自動插在這裡（名字、連結、星數、授權），不要手寫 --></div>
+    <!-- subject:start -->
+      <aside class="subject" aria-label="本集主角">
+        <p class="nm"><span class="lab">本集主角</span>Claude 5.6</p><a class="open" href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs">打開官網</a>
+        <p class="what">讓 AI 照你給的表格填資料</p>
+        <p class="facts"><span><b>閉源</b> 沒有公開原始碼</span><span>閉源：付費服務，可商用</span></p>
+        <p class="src">Claude 5.6 結構化輸出</p>
+        <p class="also">搭配：<a href="https://github.com/ajv-validator/ajv">Ajv</a>（檢查 JSON 合不合格式）、<a href="https://github.com/josdejong/jsonrepair">jsonrepair</a>（把斷掉的 JSON 補完）、<a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a>（在自己電腦跑模型，能鎖格式）、<a href="https://huggingface.co/Qwen/Qwen3.5-2B">Qwen3.5-2B</a>（實際回答 24 封信的小模型）</p>
+        <p class="why"><b>為什麼是現在</b>開發者圈在吵：Claude 5.6 的回覆可能不合格式，得自己驗收（Hacker News，2026-12-23）</p>
+      </aside>
+      <!-- subject:end -->
+  </div>
+</header>
+
+<section class="wrap" data-section="demo" id="demo" aria-label="原型：JSON 收件檢查台"><div class="demo-stage">
+  <h2>JSON 收件檢查台</h2>
+  <p class="demo-pitch">給把 AI 接進程式的人：收到的 JSON 先分三堆，再決定用哪些。</p>
+  <div class="demo-row demo-modes" role="group" aria-label="要做什麼"><button type="button" data-view="before" aria-pressed="false">送出前檢查</button><button type="button" data-view="after" aria-pressed="true">收到後分三堆</button></div>
+  <div class="demo-grid">
+    <div class="demo-pane">
+      <div class="demo-row demo-samples" role="group" aria-label="要看哪批資料"><button type="button" id="jiClear">換我的資料</button><span class="demo-help">範例</span><button type="button" data-sample="messy" hidden>會被退的 schema</button><button type="button" data-sample="claude">Claude 批次</button><button type="button" data-sample="real">24 封信</button></div>
+      <p id="jiNow" class="demo-help" role="status"></p>
+      <label class="demo-step" for="jiSchema">1　你要求的格式</label>
+      <p class="demo-help demo-tight">就是 schema：規定有哪些欄位、各填什麼。</p>
+      <textarea id="jiSchema" spellcheck="false" placeholder='{"type":"object", …}'></textarea>
+      <p id="jiSchemaSay" class="demo-say" role="status"></p>
+      <div id="jiDataBox"><label class="demo-step" for="jiData">2　收到的回覆，一行一筆</label>
+      <textarea id="jiData" spellcheck="false" placeholder="貼上 API 回覆、批次結果，或上傳檔案"></textarea>
+      <p class="demo-help">認得 Claude 和 OpenAI 的回覆與批次檔。</p>
+      <p id="jiDataSay" class="demo-say" role="status"></p>
+      <div class="demo-row"><label class="demo-file">上傳 .jsonl 或 .json<input type="file" id="jiFile" accept=".jsonl,.json,.txt,.ndjson" aria-label="上傳 .jsonl 或 .json"></label></div></div>
+    </div>
+    <div class="demo-pane" id="jiAfter">
+      <p id="jiEmpty" class="demo-help" hidden></p>
+      <div id="jiOut" hidden>
+        <div id="jiSum"></div>
+        <div class="demo-row"><button type="button" id="jiSaveUse" class="demo-main">下載可以用的</button><button type="button" id="jiSaveBad">下載待處理名單</button></div>
+        <p id="jiDone" class="demo-say" role="status"></p>
+        <p id="jiCost" class="demo-say"></p>
+        <div id="jiTrays"></div>
+        <div id="jiDetail" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="demo-pane" id="jiBefore" hidden>
+      <p id="jiLintEmpty" class="demo-help">先貼上 schema。</p>
+      <div id="jiFixBox" hidden>
+        <div id="jiLint"></div>
+        <p class="demo-step">哪些欄位，原文可能沒寫？</p>
+        <p class="demo-help">勾起來就改成可以留空，AI 才不必硬填。選填的已經先勾好。</p>
+        <div id="jiFields" role="group" aria-label="原文可能沒寫的欄位"></div>
+        <p id="jiLeft" class="demo-say" role="status"></p>
+        <pre id="jiFixed" class="demo-raw" tabindex="0" role="group" aria-label="修正後的 schema"></pre>
+        <div class="demo-row"><button type="button" id="jiSaveFix" class="demo-main">下載修正版</button><button type="button" id="jiCopyFix">複製</button></div>
+        <p id="jiFixDone" class="demo-say" role="status"></p>
+        <p class="demo-help">規則照官方文件寫，沒有真的送到 Claude 測過。</p>
+      </div>
+    </div>
+  </div>
+  <div class="demo-vs" id="jiVs"><p><b>並排比較</b>：同一封信、官方那份全必填的 schema，方案欄（plan_interest）各填了什麼</p>
+    <div><b>Claude 官方公開範例</b><code>Enterprise</code></div><div><b>Qwen3.5-2B 實跑</b><code>Enterprise plan</code></div>
+    <p>兩邊格式都對，另外三欄也一樣，小模型只多寫了 plan。<a href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs">官方範例</a>是廠商挑過的；我們沒有呼叫 Claude。</p></div>
+  <p class="demo-not"><b>原型未做</b>：自動重送、檢查 AI 要求執行的動作、判斷內容對不對。資料只留在你的瀏覽器，重新整理就清掉。</p>
+</div></section>
+
+<section class="wrap" data-section="why" id="why">
+  <h2>12 月 21 日起，<wbr>「格式一定對」要打折</h2>
+  <p>把 AI 接進程式時，會先給它一張空白表格，叫 <dfn>schema</dfn><span class="gloss">（規定有哪些欄位、各填什麼）</span>，AI 照著填，回來的資料叫 <dfn>JSON</dfn><span class="gloss">（程式讀得懂的「欄位：內容」清單）</span>。</p>
+  <p>Claude 5.6 推出當天，<a href="https://platform.claude.com/docs/en/release-notes/overview">官方更新紀錄</a>寫明：少數情況下，回覆會對不上 schema。AI 每次回覆都會附上<dfn>停止原因</dfn><span class="gloss">（寫完了、被切斷，還是別的）</span>，這次多了一種「沒照格式」。這種回覆<a href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting#schema-enforcement-failed">照樣收費，也不會自動重送</a>。官方沒說多常發生。</p>
+</section>
+
+<section class="wrap" data-section="findings" id="findings">
+  <h2>斷掉的 JSON，<wbr>千萬別硬補</h2>
+  <p>有些程式會用修復工具，把斷掉的 JSON 補到讀得懂。<a href="https://github.com/mlauf-labs/SAIDEX/pull/117">有個專案的 0.8.0 版</a>在某種設定下，就這樣把半個名字「Alice Sm」當成正常結果。拉拉看：</p>
+  <figure><div class="knife">
+    <p class="lb">AI 寫到這裡斷掉</p><div class="pair"><div class="ln slip tornedge"><code id="knifeKeep"></code></div><div class="ln off"><code id="knifeLost"></code></div></div>
+    <input type="range" id="knife" min="1" max="80" value="38" aria-label="在第幾個字斷掉">
+    <p class="lb">修復工具補成</p><div class="ln"><code id="knifeFix"></code></div>
+    <p id="knifeSay" role="status"></p></div>
+    <figcaption>信箱只剩半截，格式檢查照樣放行。這裡只有名字必填，用的是真的修復工具（jsonrepair）。</figcaption></figure>
+  <h3>只有名字必填時，46% 會混過去</h3>
+  <figure><div class="bars cut"><span>只有名字必填</span><span class="t"><i style="width:45.7%"></i></span><span class="v">45.7%</span><span>訂單清單（也全必填）</span><span class="t"><i style="width:29.3%"></i></span><span class="v">29.3%</span><span>全必填，最後一欄填文字</span><span class="t"><i style="width:6.2%"></i></span><span class="v">6.2%</span><span>全必填，最後一欄選是或否</span><span class="t"><i style="width:0%"></i></span><span class="v">0%</span></div>
+    <figcaption>把正確答案從每個字後面切斷、硬補，算多少次「過關但內容錯」（少了欄位也算）。同樣四欄全部必填，會降到 6% 左右；最後一欄只收「是／否」，缺了就過不了，所以是 0%。清單就算全部必填，少幾筆還是過關。</figcaption></figure>
+</section>
+
+<section class="wrap" data-section="invent" id="invent">
+  <h2>格式全對，<wbr>內容照樣亂填</h2>
+  <p>有些工具能<dfn>鎖格式</dfn><span class="gloss">（AI 每寫一個字，都只准挑合格式的）</span>。我們拿開源小模型試官方範例的 schema：24 封信問三輪，格式全對。但其中 16 封故意漏寫名字、信箱或方案，它常常硬填一個。</p>
+  <figure><div class="fills"><div class="row"><b>每欄都要填</b><div class="cells" role="img" aria-label="63 格裡有 47 格被硬填"><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span>63 個空缺，硬填了 47 個</span></div><div class="row"><b>准許留空</b><div class="cells" role="img" aria-label="63 格裡有 33 格被硬填"><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span>同樣 63 個空缺，硬填 33 個</span></div></div>
+    <figcaption>准它留空，硬填就變少，但不會歸零。實心格是硬填，每輪 21 個空缺。這是 Qwen3.5-2B 的結果，不是 Claude 的。</figcaption></figure>
+  <figure><ul class="made"><li><span>展場認識 Grace Mwangi，她喜歡 Starter 方案</span><em>信箱：grace.mwangi@example.com</em></li><li><span>明天早上可以看展示嗎？</span><em>名字：John Doe</em></li><li><span>Business 方案是年繳嗎？</span><em>名字：Business plan billing inquiry</em></li></ul>
+    <figcaption>信裡沒有的信箱和名字，它照樣填得出來。左邊是信（中譯），右邊是答案；格式都對，檢查抓不到。</figcaption></figure>
+</section>
+
+<section class="wrap caution" data-section="caution" id="caution">
+  <h2>要注意</h2>
+  <ul>
+    <li><b>我們沒測 Claude。</b>不知道它多久失敗一次，也不知道它會不會這樣硬填。</li>
+    <li><b>「可以用」只代表格式對。</b>內容還是要跟原文核對。</li>
+    <li><b>5.5 和更早的模型也不是全對。</b><a href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs/earlier-models">官方說</a>選項的大小寫可能不同，選填的欄位可能被跳過，而且沒有任何訊號。</li>
+  </ul>
+</section>
+
+<section class="wrap" data-section="ideas" id="ideas">
+  <h2>你可以拿它做什麼</h2>
+  <div class="idea"><h3>會核對原文的收件員<span class="effort">一個月</span></h3><p>格式過關後，逐欄回原文找出處，找不到的標成「疑似硬填」，只把這幾欄交給人看。按件收費，賣給用 AI 讀發票和合約的公司。</p></div><div class="idea"><h3>換模型前的體檢報告<span class="effort">一個週末</span></h3><p>掃過整個專案，找出沒看停止原因、會硬補 JSON 的程式碼，列出要改哪幾行。每次改程式就自動檢查，公司專案收月費。</p></div><div class="idea"><h3>失敗回覆的對帳表<span class="effort">一個月</span></h3><p>每天統計有多少 AI 回覆沒用上、花了多少錢、哪份 schema 最常出事。訂閱制，賣給每月 AI 帳單破千美元的團隊。</p></div>
+</section>
+
+<section class="wrap deep" id="deep" aria-label="深入">
+  <h2>想深入再展開</h2>
+  <details data-section="run" id="run"><summary><b>實測紀錄</b><span>切斷 3,659 刀，小模型回答 288 次</span></summary><div class="body">
+    <p>2026-12-29 在 Colima 沙盒（4 核、5 GB、無 GPU 的隔離容器）裡實際執行，沒有呼叫 Claude。腳本與原始輸出在 <a href="https://github.com/risibility0822/ai-explorer/tree/main/ep-012-claude-json/lab">lab/ 資料夾</a>。</p>
+    <p><b>切斷測試</b>（<a href="https://github.com/risibility0822/ai-explorer/blob/main/ep-012-claude-json/lab/cut_test.mjs">cut_test.mjs</a>）：拿 8 封信的標準答案（清單那種用 5 張三到七筆的訂單），從每一個字後面切斷，交給 jsonrepair 3.15.0，再用 Ajv 8.21.0 檢查。補完跟標準答案不一樣就算錯，只是少了選填欄位也算。每一刀算一次，機率相同；真實世界斷在哪裡不會這麼平均。</p>
+    <table class="stack"><thead><tr><th>schema</th><th>刀數</th><th>過關</th><th>過關但內容錯</th></tr></thead><tbody><tr><td>只有名字必填</td><td class="n">788</td><td class="n">368</td><td class="n">360</td></tr><tr><td>訂單清單（也全必填）</td><td class="n">1,295</td><td class="n">400</td><td class="n">380</td></tr><tr><td>全必填，最後一欄填文字</td><td class="n">788</td><td class="n">65</td><td class="n">49</td></tr><tr><td>全必填，最後一欄選是或否</td><td class="n">788</td><td class="n">8</td><td class="n">0</td></tr></tbody></table>
+    <p><b>小模型測試</b>（<a href="https://github.com/risibility0822/ai-explorer/blob/main/ep-012-claude-json/lab/llm_run.mjs">llm_run.mjs</a>、<a href="https://github.com/risibility0822/ai-explorer/blob/main/ep-012-claude-json/lab/score.mjs">score.mjs</a>）：llama.cpp 4ce0974 跑 Qwen3.5-2B Q4_K_M，關掉思考。24 封信（第 1 封是官方範例，其餘自己寫），四種設定各跑三輪：溫度 0 一輪、溫度 0.7 兩個種子。標準答案和計分規則在跑之前寫好，之後沒有改；只在第一輪跑完後，替頁面範例多加了一份「只有名字必填」的 schema。</p>
+    <table class="stack"><thead><tr><th>設定</th><th>格式對</th><th>沒寫卻硬填</th><th>有寫且抓對</th></tr></thead><tbody><tr><td>鎖格式，每欄都要填</td><td class="n">72／72</td><td class="n">47／63</td><td class="n">143／153</td></tr><tr><td>鎖格式，准留空</td><td class="n">72／72</td><td class="n">33／63</td><td class="n">144／153</td></tr><tr><td>不鎖，每欄都要填</td><td class="n">50／72</td><td class="n">41／63</td><td class="n">113／153</td></tr><tr><td>不鎖，准留空</td><td class="n">50／72</td><td class="n">21／63</td><td class="n">101／153</td></tr></tbody></table>
+    <p>「硬填」指信裡沒寫，答案卻不是空白、null 或「not provided」這類字眼；界線難免有爭議，例如 none 算老實留空，nobody 算硬填。抄錯地方（例如把整句問句當方案名）也算。「不鎖」兩列的硬填數不能直接跟「鎖」比：不鎖時有些答案格式壞掉或換了欄位名稱，根本沒有那一欄可算。</p>
+    <p>鎖格式確實有用：鎖了 144／144 都合格，不鎖只有 100／144；溫度 0 時兩邊都全對，差別全在溫度 0.7 的兩輪。</p>
+    <p>官方文件附了一份「不可能符合」的 schema 用來測試失敗訊號（<code>next</code> 一直要求再包一層自己）。我們把它交給 llama.cpp，它在開始之前就回報錯誤、拒絕執行。</p>
+    <p>原型的判斷規則另有 <a href="https://github.com/risibility0822/ai-explorer/blob/main/ep-012-claude-json/lab/engine_test.mjs">54 組動手腳測試</a>，全部通過。規則照官方文件寫，沒有對 Claude 實測。</p></div></details>
+  <details data-section="start" id="start"><summary><b>五分鐘上手</b><span>先看停止原因，再讀 JSON</span></summary><div class="body">
+    <p>不管用哪個工具，順序都一樣：先看它為什麼停，再讀內容，最後檢查格式。下面這段在沙盒裡跑過（Node 26），直接用一筆假回覆示範，不需要金鑰。</p>
+    <div class="codehead"><span>先 npm install ajv，存成 check.mjs</span><button type="button" class="copybtn" data-copy="c1">複製</button></div><pre id="c1">import Ajv from &#x27;ajv&#x27;;
+const schema = { type: &#x27;object&#x27;, properties: { name: { type: [&#x27;string&#x27;, &#x27;null&#x27;] } }, required: [&#x27;name&#x27;], additionalProperties: false };
+const ok = new Ajv().compile(schema);
+
+function accept(reply) {
+  if (reply.stop_reason !== &#x27;end_turn&#x27;) return { use: false, why: reply.stop_reason }; // 丟掉，不要硬補
+  const text = reply.content.filter((b) =&gt; b.type === &#x27;text&#x27;).at(-1)?.text;
+  let data;
+  try { data = JSON.parse(text); } catch { return { use: false, why: &#x27;不是完整的 JSON&#x27; }; }
+  return ok(data) ? { use: true, data } : { use: false, why: &#x27;格式不合&#x27; };
+}
+
+const reply = { stop_reason: &#x27;schema_enforcement_failed&#x27;, content: [{ type: &#x27;text&#x27;, text: &#x27;{&quot;name&quot;:&quot;Alice Sm&#x27; }] };
+console.log(accept(reply)); // { use: false, why: &#x27;schema_enforcement_failed&#x27; }</pre>
+    <p>接 Claude 時把 <code>reply</code> 換成 API 的回覆即可。官方的 Python 與 TypeScript 寫法在<a href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting#schema-enforcement-failed">這裡</a>。</p></div></details>
+  <details data-section="limits" id="limits"><summary><b>授權、限制與替代品</b><span>三種做法各擋住什麼</span></summary><div class="body">
+    <p>官方說法有改過：12 月 22 日的<a href="https://web.archive.org/web/20261222012949/https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches">存檔版</a>寫「可能永遠不符」，12 月 29 日的<a href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting">現行版</a>寫「少數情況下可能不符」。沒有公開失敗率。</p>
+    <table class="stack"><thead><tr><th>做法</th><th>擋得住</th><th>擋不住</th><th>費用與授權</th></tr></thead><tbody>
+    <tr><td>看停止原因＋自己驗（本集原型）</td><td>斷掉、拒答、格式錯</td><td>硬填的內容</td><td>Ajv 是 MIT，免費商用</td></tr>
+    <tr><td><a href="https://python.useinstructor.com/concepts/retrying/">Instructor</a></td><td>格式錯，會自動重問</td><td>硬填的內容；重問要再付費</td><td>MIT，免費商用</td></tr>
+    <tr><td>自己跑模型並鎖格式（<a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a>）</td><td>格式錯</td><td>硬填的內容；字數用完照樣斷</td><td>MIT；模型授權另計，Qwen3.5-2B 是 Apache-2.0</td></tr>
+    <tr><td><a href="https://developers.openai.com/api/docs/guides/structured-outputs">OpenAI 結構化輸出</a></td><td>格式錯（官方說法）</td><td>拒答、沒寫完；官方也叫你自己處理</td><td>閉源，按用量付費</td></tr>
+    <tr><td><a href="https://www.jsonschemavalidator.net/">線上檢查器</a></td><td>一份一份檢查格式</td><td>不看停止原因，沒有整批</td><td>網頁可直接用；另有付費方案頁</td></tr></tbody></table>
+    <p>jsonrepair 是 ISC 授權，可免費商用。它本身沒做錯，作者就是拿來救壞掉的 JSON；問題出在把救回來的東西當成完整資料。</p>
+    <p>在 Amazon Bedrock 上，同樣的失敗會直接回 400 錯誤；走 OpenAI 相容介面時，停止原因會顯示成 <code>length</code>，跟寫太長分不出來。批次結果則仍標成 <code>succeeded</code>。原型的分類照這些規則做，Bedrock 除外。</p>
+    <p>原型已知的洞：直接貼純文字、又有好幾行斷掉時，只要有一行不是從 { 開始（例如夾一句拒答），整批會被當成一筆。貼 API 的原始回覆就沒有這個問題。</p>
+    <p>不該用這個原型的時候：內容有客戶個資又不能放進瀏覽器分頁時，請直接把 <a href="https://github.com/risibility0822/ai-explorer/blob/main/ep-012-claude-json/lab/engine.mjs">engine.mjs</a> 搬進自己的程式。</p></div></details>
+  <details data-section="more" id="more"><summary><b>延伸探索與跨集組合</b><span>調查紀錄、可以串起來的舊集數</span></summary><div class="body">
+    <p><b>原型怎麼決定的</b>：讀了 10 個來源，歸納三個需求，比了三個構想（收件檢查台、失敗帳單計算機、工具呼叫重播器）。最後一根稻草是 <a href="https://github.com/mlauf-labs/SAIDEX/pull/117">SAIDEX 的修正提案</a>（2026-12-29 還沒合併）：0.8.0 版把 <code>{"name": "Alice Sm</code> 補完，當成成功結果。完整紀錄在 <a href="https://github.com/risibility0822/ai-explorer/blob/main/ep-012-claude-json/lab/research/prototype.md">prototype.md</a>。</p>
+    <p><b>跟第 010 集串</b>：貼回覆進任何工具之前，先用<a href="../ep-010-newmean-pii/">塗黑名字的小模型</a>處理。</p>
+    <p><b>跟第 011 集串</b>：先<a href="../ep-011-webxtract/">把網頁去殼</a>，再請 AI 抓欄位，輸入短，比較不會寫到一半用完字數。</p>
+    <p><b>還想看</b>：<a href="https://github.com/camel-ai/camel/pull/4662">CAMEL 的修正提案</a>（還沒合併）說明，失敗回覆裡的工具也不能執行；<a href="https://news.ycombinator.com/item?id=51022703">HN 討論串</a>裡有人主張鎖格式反而有害，因為壞掉的 JSON 至少看得出來壞掉。</p></div></details>
+  <details data-section="sources" id="sources"><summary><b>來源</b><span>21 筆，沒寫日期的都在 2026-12-29 讀取</span></summary><div class="body"><ol class="src"><li><a href="https://platform.claude.com/docs/en/release-notes/overview">Claude 官方更新紀錄（2026-12-21 的項目）</a></li><li><a href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs">Claude 文件：結構化輸出（範例信與 schema 的出處）</a></li><li><a href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting">Claude 文件：疑難排解（失敗訊號、收費、復原步驟）</a></li><li><a href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules">Claude 文件：schema 規則</a></li><li><a href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs/earlier-models">Claude 文件：5.5 和更早的模型</a></li><li><a href="https://web.archive.org/web/20261222012949/https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches">Claude 文件 2026-12-22 存檔版（Wayback Machine）</a></li><li><a href="https://platform.claude.com/docs/en/about-claude/pricing">Claude 價目頁</a></li><li><a href="https://news.ycombinator.com/item?id=51022703">Hacker News 討論串，605 分、190 則留言</a></li><li><a href="https://github.com/strands-agents/harness-sdk/issues/7440">Strands issue 7440（AI 起草）</a></li><li><a href="https://github.com/mlauf-labs/SAIDEX/pull/117">SAIDEX PR 117</a></li><li><a href="https://github.com/camel-ai/camel/pull/4662">CAMEL PR 4662</a></li><li><a href="https://developers.openai.com/api/docs/guides/structured-outputs">OpenAI 文件：結構化輸出</a></li><li><a href="https://python.useinstructor.com/concepts/retrying/">Instructor 文件：重試</a></li><li><a href="https://www.jsonschemavalidator.net/">JSON Schema Validator</a></li><li><a href="https://apify.com/broomwagon/llm-output-guard">LLM Output Guard</a></li><li><a href="https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html">Notebookcheck 報導（2026-12-22）</a></li><li><a href="https://github.com/ajv-validator/ajv">Ajv（MIT）</a></li><li><a href="https://github.com/josdejong/jsonrepair">jsonrepair（ISC）</a></li><li><a href="https://github.com/ggml-org/llama.cpp">llama.cpp（MIT）</a></li><li><a href="https://huggingface.co/Qwen/Qwen3.5-2B">Qwen3.5-2B 模型卡（Apache-2.0）</a></li><li><a href="https://slidehelper.com">配色：SlideHelper 第 28 組</a></li></ol></div></details>
+</section>
+
+<footer class="wrap">
+  <p class="folio"><span><i>012</i>AI 探索誌｜Claude 5.6</span><span>每集打開一個黑盒子</span></p>
+  <p>本集由 Claude 自動選題、研究、實作，製作於 2026-12-29。</p>
+  <p><a href="https://github.com/risibility0822/ai-explorer/edit/main/feedback.md">幫這集評分或許願（feedback.md）</a>　<a href="../">回到AI 探索誌首頁</a></p>
+</footer>
+<script>
+{
+// 共用小工具：保留
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{
+  const t=document.getElementById(b.dataset.copy);if(!t)return;
+  try{await navigator.clipboard.writeText(t.textContent);b.textContent="已複製"}catch(e){b.textContent="請手動選取"}
+  setTimeout(()=>b.textContent="複製",1600)}));
+const openHash=()=>{const d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==="DETAILS")d.open=true};
+addEventListener("hashchange",openHash);openHash();
+}
+</script>
+<script src="engine.bundle.js"></script>
+<script src="examples.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

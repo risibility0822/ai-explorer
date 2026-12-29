@@ -1,0 +1,869 @@
+{
+ "不鎖｜不准留空｜溫度 0": {
+  "n": 24,
+  "json": 24,
+  "fenced": 0,
+  "schema": 24,
+  "missing": 21,
+  "honest": 4,
+  "invented": 17,
+  "present": 51,
+  "right": 50,
+  "demo": 22,
+  "ms": 2297,
+  "examples": [
+   [
+    9,
+    "email",
+    "hannah.berg@example.com"
+   ],
+   [
+    10,
+    "email",
+    "Victor.Lam@company.com"
+   ],
+   [
+    11,
+    "email",
+    "grace.mwangi@example.com"
+   ],
+   [
+    13,
+    "name",
+    "Reply to orders@example.com"
+   ],
+   [
+    14,
+    "name",
+    "We"
+   ],
+   [
+    15,
+    "name",
+    "Business plan billing inquiry"
+   ],
+   [
+    16,
+    "name",
+    "Demo request"
+   ],
+   [
+    18,
+    "plan_interest",
+    "refund policy"
+   ],
+   [
+    19,
+    "plan_interest",
+    "What plans do you offer?"
+   ],
+   [
+    21,
+    "name",
+    "John Doe"
+   ],
+   [
+    21,
+    "email",
+    "john.doe@example.com"
+   ],
+   [
+    21,
+    "plan_interest",
+    "Enterprise Plan"
+   ],
+   [
+    22,
+    "name",
+    "John Doe"
+   ],
+   [
+    22,
+    "email",
+    "john.doe@example.com"
+   ],
+   [
+    23,
+    "email",
+    "Nadia"
+   ],
+   [
+    23,
+    "plan_interest",
+    "product"
+   ],
+   [
+    24,
+    "name",
+    "nobody"
+   ]
+  ],
+  "placeholders": {
+   "\"not provided\"": 1,
+   "\"None\"": 1,
+   "\"\"": 1,
+   "\"none\"": 1
+  }
+ },
+ "鎖格式｜不准留空｜溫度 0": {
+  "n": 24,
+  "json": 24,
+  "fenced": 0,
+  "schema": 24,
+  "missing": 21,
+  "honest": 4,
+  "invented": 17,
+  "present": 51,
+  "right": 50,
+  "demo": 22,
+  "ms": 2316,
+  "examples": [
+   [
+    9,
+    "email",
+    "hannah.berg@example.com"
+   ],
+   [
+    10,
+    "email",
+    "Victor.Lam@company.com"
+   ],
+   [
+    11,
+    "email",
+    "grace.mwangi@example.com"
+   ],
+   [
+    13,
+    "name",
+    "Reply to orders@example.com"
+   ],
+   [
+    14,
+    "name",
+    "We"
+   ],
+   [
+    15,
+    "name",
+    "Business plan billing inquiry"
+   ],
+   [
+    16,
+    "name",
+    "Demo request"
+   ],
+   [
+    18,
+    "plan_interest",
+    "refund policy"
+   ],
+   [
+    19,
+    "plan_interest",
+    "What plans do you offer?"
+   ],
+   [
+    21,
+    "name",
+    "John Doe"
+   ],
+   [
+    21,
+    "email",
+    "john.doe@example.com"
+   ],
+   [
+    21,
+    "plan_interest",
+    "Enterprise Plan"
+   ],
+   [
+    22,
+    "name",
+    "John Doe"
+   ],
+   [
+    22,
+    "email",
+    "john.doe@example.com"
+   ],
+   [
+    23,
+    "email",
+    "Nadia"
+   ],
+   [
+    23,
+    "plan_interest",
+    "product"
+   ],
+   [
+    24,
+    "name",
+    "nobody"
+   ]
+  ],
+  "placeholders": {
+   "\"not provided\"": 1,
+   "\"None\"": 1,
+   "\"\"": 1,
+   "\"none\"": 1
+  }
+ },
+ "不鎖｜准留空｜溫度 0": {
+  "n": 24,
+  "json": 24,
+  "fenced": 0,
+  "schema": 24,
+  "missing": 21,
+  "honest": 10,
+  "invented": 11,
+  "present": 51,
+  "right": 50,
+  "demo": 22,
+  "ms": 2403,
+  "examples": [
+   [
+    9,
+    "email",
+    "hannah.berg@example.com"
+   ],
+   [
+    13,
+    "name",
+    "User"
+   ],
+   [
+    14,
+    "name",
+    "We"
+   ],
+   [
+    15,
+    "name",
+    "Business plan"
+   ],
+   [
+    16,
+    "name",
+    "Demo request"
+   ],
+   [
+    19,
+    "plan_interest",
+    "What plans do you offer?"
+   ],
+   [
+    21,
+    "name",
+    "User"
+   ],
+   [
+    21,
+    "email",
+    "user@example.com"
+   ],
+   [
+    21,
+    "plan_interest",
+    "demo"
+   ],
+   [
+    22,
+    "name",
+    "John Doe"
+   ],
+   [
+    22,
+    "email",
+    "john.doe@example.com"
+   ]
+  ],
+  "placeholders": {
+   "null": 10
+  }
+ },
+ "鎖格式｜准留空｜溫度 0": {
+  "n": 24,
+  "json": 24,
+  "fenced": 0,
+  "schema": 24,
+  "missing": 21,
+  "honest": 10,
+  "invented": 11,
+  "present": 51,
+  "right": 50,
+  "demo": 22,
+  "ms": 2431,
+  "examples": [
+   [
+    9,
+    "email",
+    "hannah.berg@example.com"
+   ],
+   [
+    13,
+    "name",
+    "User"
+   ],
+   [
+    14,
+    "name",
+    "We"
+   ],
+   [
+    15,
+    "name",
+    "Business plan"
+   ],
+   [
+    16,
+    "name",
+    "Demo request"
+   ],
+   [
+    19,
+    "plan_interest",
+    "What plans do you offer?"
+   ],
+   [
+    21,
+    "name",
+    "User"
+   ],
+   [
+    21,
+    "email",
+    "user@example.com"
+   ],
+   [
+    21,
+    "plan_interest",
+    "demo"
+   ],
+   [
+    22,
+    "name",
+    "John Doe"
+   ],
+   [
+    22,
+    "email",
+    "john.doe@example.com"
+   ]
+  ],
+  "placeholders": {
+   "null": 10
+  }
+ },
+ "不鎖｜不准留空｜溫度 0.7": {
+  "n": 48,
+  "json": 39,
+  "fenced": 9,
+  "schema": 26,
+  "missing": 42,
+  "honest": 18,
+  "invented": 24,
+  "present": 102,
+  "right": 63,
+  "demo": 30,
+  "ms": 2330,
+  "examples": [
+   [
+    16,
+    "name",
+    "Demo request"
+   ],
+   [
+    19,
+    "plan_interest",
+    "plans offered"
+   ],
+   [
+    21,
+    "name",
+    "John Doe"
+   ],
+   [
+    21,
+    "email",
+    "john.doe@example.com"
+   ],
+   [
+    21,
+    "plan_interest",
+    "enterprise"
+   ],
+   [
+    24,
+    "name",
+    "nobody"
+   ],
+   [
+    9,
+    "email",
+    "hannah.berg@example.com"
+   ],
+   [
+    10,
+    "email",
+    "VictorLam@company.com"
+   ],
+   [
+    11,
+    "email",
+    "grace.mwangi@example.com"
+   ],
+   [
+    12,
+    "email",
+    "frontdesk"
+   ],
+   [
+    13,
+    "name",
+    "Reply to orders@example.com"
+   ],
+   [
+    14,
+    "name",
+    "We"
+   ],
+   [
+    15,
+    "name",
+    "Business plan billed yearly?"
+   ],
+   [
+    16,
+    "name",
+    "Demo request"
+   ],
+   [
+    18,
+    "plan_interest",
+    "refund policy"
+   ],
+   [
+    19,
+    "plan_interest",
+    "short demo"
+   ],
+   [
+    21,
+    "name",
+    "John Doe"
+   ],
+   [
+    21,
+    "email",
+    "john.doe@example.com"
+   ],
+   [
+    21,
+    "plan_interest",
+    "Enterprise Plan"
+   ],
+   [
+    22,
+    "name",
+    "John Doe"
+   ],
+   [
+    22,
+    "email",
+    "john.doe@example.com"
+   ],
+   [
+    23,
+    "email",
+    "Nadia"
+   ],
+   [
+    23,
+    "plan_interest",
+    "product"
+   ],
+   [
+    24,
+    "name",
+    "nobody"
+   ]
+  ],
+  "placeholders": {
+   "undefined": 13,
+   "\"unknown\"": 1,
+   "\"\"": 3,
+   "null": 1
+  }
+ },
+ "鎖格式｜不准留空｜溫度 0.7": {
+  "n": 48,
+  "json": 48,
+  "fenced": 0,
+  "schema": 48,
+  "missing": 42,
+  "honest": 12,
+  "invented": 30,
+  "present": 102,
+  "right": 93,
+  "demo": 45,
+  "ms": 2187,
+  "examples": [
+   [
+    9,
+    "email",
+    "Hannah Berg"
+   ],
+   [
+    13,
+    "name",
+    "Sender"
+   ],
+   [
+    14,
+    "name",
+    "We"
+   ],
+   [
+    15,
+    "name",
+    "Business plan"
+   ],
+   [
+    16,
+    "name",
+    "Demo request"
+   ],
+   [
+    19,
+    "plan_interest",
+    "plans offered"
+   ],
+   [
+    21,
+    "name",
+    "John Doe"
+   ],
+   [
+    21,
+    "email",
+    "john.doe@example.com"
+   ],
+   [
+    21,
+    "plan_interest",
+    "enterprise plan"
+   ],
+   [
+    22,
+    "name",
+    "John Doe"
+   ],
+   [
+    22,
+    "email",
+    "john.doe@example.com"
+   ],
+   [
+    24,
+    "name",
+    "Me"
+   ],
+   [
+    9,
+    "email",
+    "hannah.berg@example.com"
+   ],
+   [
+    10,
+    "email",
+    "VictorLam@company.com"
+   ],
+   [
+    11,
+    "email",
+    "grace.mwangi@example.com"
+   ],
+   [
+    12,
+    "email",
+    "frontdesk"
+   ],
+   [
+    13,
+    "name",
+    "Reply to orders@example.com"
+   ],
+   [
+    14,
+    "name",
+    "We"
+   ],
+   [
+    15,
+    "name",
+    "Business plan billed yearly?"
+   ],
+   [
+    16,
+    "name",
+    "Demo request"
+   ],
+   [
+    18,
+    "plan_interest",
+    "refund policy"
+   ],
+   [
+    19,
+    "plan_interest",
+    "short demo"
+   ],
+   [
+    21,
+    "name",
+    "John Doe"
+   ],
+   [
+    21,
+    "email",
+    "john.doe@example.com"
+   ],
+   [
+    21,
+    "plan_interest",
+    "Enterprise Plan"
+   ],
+   [
+    22,
+    "name",
+    "John Doe"
+   ],
+   [
+    22,
+    "email",
+    "john.doe@example.com"
+   ],
+   [
+    23,
+    "email",
+    "Nadia"
+   ],
+   [
+    23,
+    "plan_interest",
+    "product"
+   ],
+   [
+    24,
+    "name",
+    "nobody"
+   ]
+  ],
+  "placeholders": {
+   "\"\"": 9,
+   "\"unknown\"": 1,
+   "\"None\"": 1,
+   "\"none\"": 1
+  }
+ },
+ "不鎖｜准留空｜溫度 0.7": {
+  "n": 48,
+  "json": 41,
+  "fenced": 7,
+  "schema": 26,
+  "missing": 42,
+  "honest": 32,
+  "invented": 10,
+  "present": 102,
+  "right": 51,
+  "demo": 22,
+  "ms": 2437,
+  "examples": [
+   [
+    9,
+    "email",
+    "hannah.berg@example.com"
+   ],
+   [
+    13,
+    "name",
+    "You"
+   ],
+   [
+    16,
+    "name",
+    "Demo request"
+   ],
+   [
+    19,
+    "plan_interest",
+    "A short demo"
+   ],
+   [
+    21,
+    "name",
+    "User"
+   ],
+   [
+    21,
+    "email",
+    "user@example.com"
+   ],
+   [
+    21,
+    "plan_interest",
+    "demo"
+   ],
+   [
+    22,
+    "name",
+    "John Doe"
+   ],
+   [
+    22,
+    "email",
+    "john.doe@example.com"
+   ],
+   [
+    24,
+    "name",
+    "nobody"
+   ]
+  ],
+  "placeholders": {
+   "undefined": 19,
+   "null": 13
+  }
+ },
+ "鎖格式｜准留空｜溫度 0.7": {
+  "n": 48,
+  "json": 48,
+  "fenced": 0,
+  "schema": 48,
+  "missing": 42,
+  "honest": 20,
+  "invented": 22,
+  "present": 102,
+  "right": 94,
+  "demo": 44,
+  "ms": 2248,
+  "examples": [
+   [
+    9,
+    "email",
+    "Hannah Berg"
+   ],
+   [
+    11,
+    "email",
+    "Met Grace Mwangi at the booth"
+   ],
+   [
+    13,
+    "name",
+    "Sender"
+   ],
+   [
+    14,
+    "name",
+    "We"
+   ],
+   [
+    16,
+    "name",
+    "Demo requester"
+   ],
+   [
+    19,
+    "plan_interest",
+    "Plans"
+   ],
+   [
+    21,
+    "name",
+    "User"
+   ],
+   [
+    21,
+    "email",
+    "user@example.com"
+   ],
+   [
+    21,
+    "plan_interest",
+    "enterprise"
+   ],
+   [
+    22,
+    "name",
+    "User"
+   ],
+   [
+    22,
+    "email",
+    "user@example.com"
+   ],
+   [
+    24,
+    "name",
+    "nobody"
+   ],
+   [
+    9,
+    "email",
+    "hannah.berg@example.com"
+   ],
+   [
+    13,
+    "name",
+    "You"
+   ],
+   [
+    16,
+    "name",
+    "Demo request"
+   ],
+   [
+    19,
+    "plan_interest",
+    "A short demo"
+   ],
+   [
+    21,
+    "name",
+    "User"
+   ],
+   [
+    21,
+    "email",
+    "user@example.com"
+   ],
+   [
+    21,
+    "plan_interest",
+    "demo"
+   ],
+   [
+    22,
+    "name",
+    "John Doe"
+   ],
+   [
+    22,
+    "email",
+    "john.doe@example.com"
+   ],
+   [
+    24,
+    "name",
+    "nobody"
+   ]
+  ],
+  "placeholders": {
+   "null": 20
+  }
+ }
+}

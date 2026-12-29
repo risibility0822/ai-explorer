@@ -1,0 +1,132 @@
+{
+ "四個欄位全部必填（官方範例）": {
+  "cuts": 788,
+  "pass": 8,
+  "wrong": 0,
+  "wrongPct": 0,
+  "samples": []
+ },
+ "同樣四欄，最後一欄換成文字": {
+  "cuts": 788,
+  "pass": 65,
+  "wrong": 49,
+  "wrongPct": 6.2,
+  "samples": [
+   [
+    "{\"demo_requested\":true,\"name\":\"John Smith\",\"email\":\"john@example.com\",\"plan_interest\":\"",
+    {
+     "demo_requested": true,
+     "name": "John Smith",
+     "email": "john@example.com",
+     "plan_interest": ""
+    }
+   ]
+  ]
+ },
+ "只有名字必填，其他選填": {
+  "cuts": 788,
+  "pass": 368,
+  "wrong": 360,
+  "wrongPct": 45.7,
+  "samples": [
+   [
+    "{\"name\":\"",
+    {
+     "name": ""
+    }
+   ],
+   [
+    "{\"name\":\"Priya Nair\",\"email\":\"pr",
+    {
+     "name": "Priya Nair",
+     "email": "pr"
+    }
+   ],
+   [
+    "{\"name\":\"Marco Bellini\",\"email\":\"marco@example.",
+    {
+     "name": "Marco Bellini",
+     "email": "marco@example."
+    }
+   ],
+   [
+    "{\"name\":\"Aiko Tanaka\",\"email\":\"aiko.tanaka@example.jp\",\"plan_interest\":\"Busin",
+    {
+     "name": "Aiko Tanaka",
+     "email": "aiko.tanaka@example.jp",
+     "plan_interest": "Busin"
+    }
+   ]
+  ]
+ },
+ "一張五筆的訂單清單": {
+  "cuts": 1295,
+  "pass": 400,
+  "wrong": 380,
+  "wrongPct": 29.3,
+  "samples": [
+   [
+    "{\"items\":[",
+    {
+     "items": []
+    }
+   ],
+   [
+    "{\"items\":[{\"sku\":\"SKU-1042\",\"qty\":12,\"note\":\"ship by Frida",
+    {
+     "items": [
+      {
+       "sku": "SKU-1042",
+       "qty": 12,
+       "note": "ship by Frida"
+      }
+     ]
+    }
+   ],
+   [
+    "{\"items\":[{\"sku\":\"SKU-1042\",\"qty\":12,\"note\":\"ship by Friday",
+    {
+     "items": [
+      {
+       "sku": "SKU-1042",
+       "qty": 12,
+       "note": "ship by Friday"
+      }
+     ]
+    }
+   ],
+   [
+    "{\"items\":[{\"sku\":\"SKU-1042\",\"qty\":12,\"note\":\"ship by Friday\"},{\"sku\":\"SKU-1049\",\"qty\":15,\"note\":\"gift wrap\"},{\"sku\":\"SKU-1056\",\"qty\":18,\"note\":\"ship by Friday\"},{\"sku\":\"SKU-1063\",\"qty\":21,\"note\":\"gift wrap\"},{\"sku\":\"SKU-1070\",\"qty\":24,\"note\":\"ship by Frid",
+    {
+     "items": [
+      {
+       "sku": "SKU-1042",
+       "qty": 12,
+       "note": "ship by Friday"
+      },
+      {
+       "sku": "SKU-1049",
+       "qty": 15,
+       "note": "gift wrap"
+      },
+      {
+       "sku": "SKU-1056",
+       "qty": 18,
+       "note": "ship by Friday"
+      },
+      {
+       "sku": "SKU-1063",
+       "qty": 21,
+       "note": "gift wrap"
+      },
+      {
+       "sku": "SKU-1070",
+       "qty": 24,
+       "note": "ship by Frid"
+      }
+     ]
+    }
+   ]
+  ]
+ }
+}

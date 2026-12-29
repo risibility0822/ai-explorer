@@ -5,8 +5,16 @@
   <link href="https://risibility0822.github.io/ai-explorer/"/>
   <link rel="self" href="https://risibility0822.github.io/ai-explorer/feed.xml"/>
   <id>https://risibility0822.github.io/ai-explorer/</id>
-  <updated>2026-12-28T09:07:27+08:00</updated>
+  <updated>2026-12-29T09:07:59+08:00</updated>
   <author><name>AI 探索誌</name></author>
+  <entry>
+    <title>#012｜JSON 斷一截，硬補照樣過關：AI 回的資料要自己驗收（Claude 5.6）</title>
+    <link href="https://risibility0822.github.io/ai-explorer/ep-012-claude-json/"/>
+    <id>https://risibility0822.github.io/ai-explorer/ep-012-claude-json/</id>
+    <updated>2026-12-29T09:07:59+08:00</updated>
+    <category term="AI 產品"/>
+    <summary>Claude 5.6 起，少數回覆會對不上你要的格式。實測：斷掉的 JSON 用工具硬補，最多 46% 會混過格式檢查，內容卻是錯的。原型幫你把整批回覆分三堆：可以用、重送、給人看。</summary>
+  </entry>
   <entry>
     <title>#011｜整頁餵給 AI，98% 是殼：99 KB 小模型剝出正文（webxtract）</title>
     <link href="https://risibility0822.github.io/ai-explorer/ep-011-webxtract/"/>

@@ -1,0 +1,45 @@
+[2026-12-29 08:33] exit 0（0 秒，ai-explorer-box:2，網路開）$ ls /work; which cmake ninja; pip --version; ls /work/.. | head; nproc; uname -m
+[2026-12-29 08:38] exit 0（10 秒，ai-explorer-box:2，網路開）$ cd lab && npm install --ignore-scripts --no-audit --no-fund 2>&1 | tail -3; node engine_test.mjs; node cut_test.mjs; ls -la /work /work/llama.cpp/build/bin 2>/dev/null| tail -20
+[2026-12-29 08:39] exit 1（0 秒，ai-explorer-box:2，網路開）$ wc -l lab/out/runs_t0.jsonl; tail -1 lab/out/runs_t0.jsonl | cut -c1-900; head -60 lab/out/runs_t0.jsonl | grep -c ""
+[2026-12-29 08:39] exit 0（0 秒，ai-explorer-box:2，網路開）$ ls -la /work/*.gguf /work/lab/out; tail -5 /work/lab/out/server.log
+[2026-12-29 08:39] exit 137（39 秒，ai-explorer-box:2，網路開）$ cd lab && time timeout 1500 node llm_run.mjs 0 out/runs_t0.jsonl; wc -l out/*; tail -3 out/server.log
+[2026-12-29 08:39] exit 0（0 秒，ai-explorer-box:2，網路開）$ wc -l lab/out/runs_t0.jsonl; grep -E "eval time|tokens per" lab/out/server.log | tail -3; cd lab && node score.mjs out/runs_t0.jsonl; tail -1 out/runs_t0.jsonl | cut -c1-800
+[2026-12-29 08:40] exit 1（0 秒，ai-explorer-box:2，網路開）$ ls -la qwen2b.gguf; wc -l lab/out/runs_t0.jsonl
+[2026-12-29 08:41] exit 0（0 秒，ai-explorer-box:2，網路開）$ wc -l lab/out/runs_t0.jsonl; cd lab; node score.mjs out/runs_t0.jsonl 2>&1 | tail -5
+[2026-12-29 08:41] exit 1（0 秒，ai-explorer-box:2，網路開）$ wc -l < lab/out/runs_t0.jsonl
+[2026-12-29 08:41] exit 0（458 秒，ai-explorer-box:2，網路開）$ bash llm_setup.sh
+[2026-12-29 08:41] exit 1（0 秒，ai-explorer-box:2，網路開）$ wc -l < lab/out/runs_t0.jsonl
+[2026-12-29 08:41] exit 0（0 秒，ai-explorer-box:2，網路開）$ wc -l < lab/out/runs_t0.jsonl
+[2026-12-29 08:42] exit 0（0 秒，ai-explorer-box:2，網路開）$ wc -l < lab/out/runs_t0.jsonl
+[2026-12-29 08:42] exit 0（0 秒，ai-explorer-box:2，網路開）$ wc -l < lab/out/runs_t0.jsonl
+[2026-12-29 08:42] exit 0（0 秒，ai-explorer-box:2，網路開）$ wc -l < lab/out/runs_t0.jsonl
+[2026-12-29 08:42] exit 0（0 秒，ai-explorer-box:2，網路開）$ cd lab && npx --no-install esbuild entry.mjs --bundle --minify --format=iife --global-name=Inspect --legal-comments=eof --outfile=out/engine.bundle.js; ls node_modules; cat node_modules/{ajv,ajv-formats,jsonrepair,fast-uri,fast-deep-equal,json-schema-traverse}/package.json | grep -E "\"(name|version|license)\":"; for p in ajv ajv-formats jsonrepair fast-uri fast-deep-equal json-schema-traverse; do echo "===== $p"; cat node_modules/$p/LICENSE*; done > out/THIRD_PARTY_LICENSES.txt; wc -c out/THIRD
+[2026-12-29 08:43] exit 0（0 秒，ai-explorer-box:2，網路開）$ cd lab; node score.mjs out/runs_t0.jsonl
+[2026-12-29 08:44] exit 1（0 秒，ai-explorer-box:2，網路開）$ cd lab; node score.mjs out/runs_t0.jsonl; cat out/never.json; python3 -c "
+import json
+for r in json.load(open(\"out/cut_runs.json\")): c=r[\"response\"][\"choices\"][0]; print(r[\"email\"],c[\"finish_reason\"],repr(c[\"message\"][\"content\"]))"
+[2026-12-29 08:45] exit 0（0 秒，ai-explorer-box:2，網路開）$ cd lab; ls out; cat out/never.json; node make_examples.mjs; python3 -c "
+import json
+for r in json.load(open(\"out/cut_runs.json\")): c=r[\"response\"][\"choices\"][0]; print(r[\"email\"],c[\"finish_reason\"],repr(c[\"message\"][\"content\"]))"; node score.mjs out/runs_t0.jsonl | tail -1; cat ../llama_commit.txt
+[2026-12-29 08:45] exit 0（375 秒，ai-explorer-box:2，網路開）$ for i in $(seq 60); do [ $(stat -c %s qwen2b.gguf) = 1280835840 ] && break; sleep 5; done; echo "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223  qwen2b.gguf" | sha256sum -c && cd lab && time timeout 1400 node llm_run.mjs 0 out/runs_t0.jsonl; wc -l out/*.jsonl; tail -3 out/server.log
+[2026-12-29 08:46] exit 0（0 秒，ai-explorer-box:2，網路開）$ cd lab; node score.mjs out/runs_t0.jsonl | tail -1; cat out/never.json; node make_examples.mjs; python3 -c "
+import json
+for r in json.load(open(\"out/cut_runs.json\")): c=r[\"response\"][\"choices\"][0]; print(r[\"email\"],c[\"finish_reason\"],repr(c[\"message\"][\"content\"]))"; wc -l out/*.jsonl
+[2026-12-29 08:47] exit 0（0 秒，ai-explorer-box:2，網路開）$ cd lab; node start.mjs; node --version; wc -l out/runs_seeds.jsonl
+[2026-12-29 08:47] exit 0（0 秒，ai-explorer-box:2，網路開）$ wc -l lab/out/runs_seeds.jsonl
+[2026-12-29 08:48] exit 0（0 秒，ai-explorer-box:2，網路開）$ wc -l < lab/out/runs_seeds.jsonl
+[2026-12-29 08:48] exit 0（0 秒，ai-explorer-box:2，網路開）$ wc -l < lab/out/runs_seeds.jsonl
+[2026-12-29 08:49] exit 0（0 秒，ai-explorer-box:2，網路開）$ wc -l < lab/out/runs_seeds.jsonl
+[2026-12-29 08:50] exit 0（0 秒，ai-explorer-box:2，網路開）$ wc -l < lab/out/runs_seeds.jsonl
+[2026-12-29 08:50] exit 0（0 秒，ai-explorer-box:2，網路開）$ wc -l < lab/out/runs_seeds.jsonl
+[2026-12-29 08:51] exit 0（0 秒，ai-explorer-box:2，網路開）$ wc -l < lab/out/runs_seeds.jsonl
+[2026-12-29 08:53] exit 0（564 秒，ai-explorer-box:2，網路開）$ while [ ! -f lab/out/never.json ]; do sleep 3; done; sleep 4; cd lab && timeout 1200 node llm_run.mjs 1,2 out/runs_seeds.jsonl; node score.mjs out/runs_t0.jsonl out/runs_seeds.jsonl
+[2026-12-29 08:54] exit 0（474 秒，ai-explorer-box:2，網路開）$ cd lab; while [ $(wc -l < out/runs_seeds.jsonl) -lt 192 ]; do sleep 3; done; sleep 8; node llm_run.mjs sample && node make_examples.mjs && node cut_test.mjs && node engine_test.mjs; node score.mjs out/runs_t0.jsonl out/runs_seeds.jsonl; cut -c1-20 out/sample_runs.jsonl | tail -1
+[2026-12-29 08:58] exit 0（0 秒，ai-explorer-box:2，網路開）$ cd /work/lab && mkdir -p /tmp/r && node engine_test.mjs | tail -5; cp -r /work/lab /tmp/r/lab; cd /tmp/r/lab && node cut_test.mjs; node score.mjs | head -60; for f in cut_test.json score.json; do cmp out/$f /work/lab/out/$f && echo same $f; done; node start.mjs
+[2026-12-29 08:59] exit 0（0 秒，ai-explorer-box:2，網路開）$ rm -rf /tmp/r; cp -r /work/lab /tmp/r; cd /tmp/r; node score.mjs out/runs_t0.jsonl out/runs_seeds.jsonl | cut -c1-600; cmp out/score.json /work/lab/out/score.json && echo SAMESCORE; cat /work/llama_commit.txt; cat node_modules/ajv/package.json node_modules/jsonrepair/package.json | grep \"version\"; node -v
+[2026-12-29 09:00] exit 0（0 秒，ai-explorer-box:2，網路開）$ node /work/review_probe.mjs
+[2026-12-29 09:01] exit 0（0 秒，ai-explorer-box:2，網路開）$ cd lab && node engine_test.mjs && node make_examples.mjs && npx --no-install esbuild entry.mjs --bundle --minify --format=iife --global-name=Inspect --legal-comments=eof --outfile=out/engine.bundle.js 2>&1 | grep -v "^$"
+[2026-12-29 09:03] exit 0（0 秒，ai-explorer-box:2，網路開）$ cd lab && node engine_test.mjs && node make_examples.mjs && npx --no-install esbuild entry.mjs --bundle --minify --format=iife --global-name=Inspect --legal-comments=eof --outfile=out/engine.bundle.js 2>&1 | grep -v "^$"
+[2026-12-29 09:07] exit 0（1 秒，ai-explorer-box:2，網路開）$ ls -la /work; rm -rf /work/qwen2b.gguf /work/llama.cpp; ls /work
+[2026-12-29 09:08] exit 0（0 秒，ai-explorer-box:2，網路開）$ cd /work && node lab/engine_test.mjs && node review_probe2.mjs
+[2026-12-29 09:10] exit 0（0 秒，ai-explorer-box:2，網路開）$ cd lab && node engine_test.mjs && node make_examples.mjs && npx --no-install esbuild entry.mjs --bundle --minify --format=iife --global-name=Inspect --legal-comments=eof --outfile=out/engine.bundle.js 2>&1 | grep -v "^$"

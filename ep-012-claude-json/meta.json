@@ -1,0 +1,341 @@
+{
+ "no": 12,
+ "id": "ep-012",
+ "slug": "ep-012-claude-json",
+ "date": "2026-12-29",
+ "title": "JSON 斷一截，硬補照樣過關：AI 回的資料要自己驗收（Claude 5.6）",
+ "oneliner": "Claude 5.6 起，少數回覆會對不上你要的格式。實測：斷掉的 JSON 用工具硬補，最多 46% 會混過格式檢查，內容卻是錯的。原型幫你把整批回覆分三堆：可以用、重送、給人看。",
+ "domain": "AI 產品",
+ "format": "組合技",
+ "tier": "新星",
+ "lens": "商業潛力",
+ "resources": [
+  {
+   "name": "Claude 5.6 結構化輸出",
+   "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+   "license": "閉源（服務條款）",
+   "stars": "—",
+   "lang": "—",
+   "role": "main",
+   "closed": true,
+   "title": "Claude 5.6",
+   "what": "讓 AI 照你給的表格填資料",
+   "commercial": "付費服務，可商用"
+  },
+  {
+   "name": "ajv-validator/ajv",
+   "url": "https://github.com/ajv-validator/ajv",
+   "license": "MIT",
+   "stars": "14.9k（2026-12-29）",
+   "lang": "TypeScript",
+   "role": "support",
+   "title": "Ajv",
+   "what": "檢查 JSON 合不合格式"
+  },
+  {
+   "name": "josdejong/jsonrepair",
+   "url": "https://github.com/josdejong/jsonrepair",
+   "license": "ISC",
+   "stars": "2.4k（2026-12-29）",
+   "lang": "TypeScript",
+   "role": "support",
+   "title": "jsonrepair",
+   "what": "把斷掉的 JSON 補完"
+  },
+  {
+   "name": "ggml-org/llama.cpp",
+   "url": "https://github.com/ggml-org/llama.cpp",
+   "license": "MIT",
+   "stars": "141k（2026-12-29）",
+   "lang": "C++",
+   "role": "support",
+   "title": "llama.cpp",
+   "what": "在自己電腦跑模型，能鎖格式"
+  },
+  {
+   "name": "Qwen/Qwen3.5-2B",
+   "url": "https://huggingface.co/Qwen/Qwen3.5-2B",
+   "license": "Apache-2.0",
+   "stars": "—",
+   "lang": "模型",
+   "role": "support",
+   "title": "Qwen3.5-2B",
+   "what": "實際回答 24 封信的小模型"
+  }
+ ],
+ "demo": "原型「JSON 收件檢查台」：貼上 schema 和整批 AI 回覆，分成可以用、丟掉重送、給人看三堆，下載能用的資料和待處理名單；另外能在送出前檢查並修正 schema。",
+ "highlights": [
+  "斷掉的 JSON 硬補後，只有名字必填時 45.7% 會混過格式檢查但內容錯；全部必填、最後一欄是是／否則是 0%",
+  "開源小模型鎖住格式後，回答全部合格；但信裡沒寫的欄位，三輪共 63 個硬填了 47 個，准它留空後剩 33 個（Qwen3.5-2B，不是 Claude）",
+  "官方說這種失敗照樣收費、不會自動重送；要先看停止原因，再讀內容"
+ ],
+ "tags": [
+  "JSON",
+  "結構化輸出",
+  "Claude",
+  "資料擷取",
+  "llama.cpp"
+ ],
+ "ideas": [
+  {
+   "title": "會核對原文的收件員",
+   "pitch": "格式過關後，逐欄回原文找出處，找不到的標成「疑似硬填」，只把這幾欄交給人看。",
+   "effort": "一個月",
+   "value": "按件收費，賣給用 AI 讀發票和合約的公司"
+  },
+  {
+   "title": "換模型前的體檢報告",
+   "pitch": "掃過整個專案，找出沒看停止原因、會硬補 JSON 的程式碼，列出要改哪幾行。",
+   "effort": "一個週末",
+   "value": "每次改程式就自動檢查，公司專案收月費"
+  },
+  {
+   "title": "失敗回覆的對帳表",
+   "pitch": "每天統計有多少 AI 回覆沒用上、花了多少錢、哪份 schema 最常出事。",
+   "effort": "一個月",
+   "value": "訂閱制，賣給每月 AI 帳單破千美元的團隊"
+  }
+ ],
+ "sources": [
+  "https://platform.claude.com/docs/en/release-notes/overview",
+  "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+  "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting",
+  "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules",
+  "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/earlier-models",
+  "https://web.archive.org/web/20261222012949/https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches",
+  "https://platform.claude.com/docs/en/about-claude/pricing",
+  "https://news.ycombinator.com/item?id=51022703",
+  "https://github.com/strands-agents/harness-sdk/issues/7440",
+  "https://github.com/mlauf-labs/SAIDEX/pull/117",
+  "https://github.com/camel-ai/camel/pull/4662",
+  "https://developers.openai.com/api/docs/guides/structured-outputs",
+  "https://python.useinstructor.com/concepts/retrying/",
+  "https://www.jsonschemavalidator.net/",
+  "https://apify.com/broomwagon/llm-output-guard",
+  "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html",
+  "https://github.com/ajv-validator/ajv",
+  "https://github.com/josdejong/jsonrepair",
+  "https://github.com/ggml-org/llama.cpp",
+  "https://huggingface.co/Qwen/Qwen3.5-2B",
+  "https://slidehelper.com"
+ ],
+ "poolAdd": [
+  {
+   "name": "adaptyteam/paywall-expert",
+   "url": "https://github.com/adaptyteam/paywall-expert",
+   "domain": "AI 產品",
+   "why": "2026-12-24 建立（MIT，1.3k 星）：訂閱 app 定價測試的判決工具，計算是純 Python，可放進瀏覽器；可以用模擬資料量它誤判幾次"
+  },
+  {
+   "name": "xzx34/PaperDraw",
+   "url": "https://github.com/xzx34/PaperDraw",
+   "domain": "Agent 與框架",
+   "why": "2026-12-16 建立（Apache-2.0，1.3k 星）：讓 AI agent 畫論文圖表；要找不用金鑰的角度"
+  }
+ ],
+ "wish": null,
+ "nextHint": "下一集想看訂閱 app 的定價測試：讓 AI 判斷該不該漲價，用模擬資料量它誤判幾次。",
+ "palette": {
+  "source": "slidehelper",
+  "combo": 28,
+  "accent": 2,
+  "stage": 5,
+  "colors": [
+   "#ffbf00",
+   "#e83f6f",
+   "#2274a5",
+   "#32936f",
+   "#f1f1f1"
+  ],
+  "names": [
+   "色1",
+   "色2",
+   "色3",
+   "色4",
+   "色5"
+  ],
+  "why": "收件分三堆：綠可用、黃重送、藍給人看；桃紅只標切斷和編造的地方",
+  "url": "https://slidehelper.com"
+ },
+ "layout": {
+  "kind": "product",
+  "why": "讀者手上就有一批 AI 回覆，貼上、分堆、下載一次走完，所以工具放最前面"
+ },
+ "novelty": {
+  "kind": "product-release",
+  "date": "2026-12-21",
+  "evidence": "https://platform.claude.com/docs/en/release-notes/overview",
+  "why": "Claude 5.6 起，回覆可能不符合你給的格式，並新增一個失敗訊號",
+  "version": "Claude 5.6"
+ },
+ "demoSource": {
+  "kind": "side-by-side",
+  "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+  "note": "第 1 封信取自官方公開範例，schema 改自同一份，回答由開源小模型實跑，未呼叫 Claude"
+ },
+ "trend": {
+  "kind": "dev",
+  "topic": "Claude 5.6 的 JSON 可能不合格式",
+  "source": "Hacker News",
+  "url": "https://news.ycombinator.com/item?id=51022703",
+  "date": "2026-12-23",
+  "traffic": "605 分、190 則留言",
+  "why": "開發者圈在吵：Claude 5.6 的回覆可能不合格式，得自己驗收"
+ },
+ "prototype": {
+  "name": "JSON 收件檢查台",
+  "pitch": "給把 AI 接進程式的人：收到的 JSON 先分三堆，再決定用哪些",
+  "who": "用 AI 從信件、發票、表單抓資料的開發者",
+  "job": "收到一整批 JSON 後，挑出能用的，其他的知道該重送還是給人看",
+  "flow": [
+   "輸入：貼上 schema 和回覆，或上傳 .jsonl",
+   "結果：分成可以用、丟掉重送、給人看三堆，每筆寫出原因",
+   "帶走：下載可以用的資料、待處理名單，或修正後的 schema"
+  ],
+  "output": [
+   "download",
+   "copy"
+  ],
+  "notDone": [
+   "自動重送",
+   "檢查工具呼叫",
+   "判斷內容對不對",
+   "帳號與存檔"
+  ],
+  "gaps": [
+   "還不能接上 API 自動重送",
+   "工具呼叫的回覆只會請人看",
+   "格式對但內容錯，抓不出來"
+  ],
+  "why": "HN 討論串有人問要不要一直重送、成本會變幾倍；兩個開源專案正在補這個洞，其中 SAIDEX 會把斷掉的 JSON 補成假資料。這件事可以完全在瀏覽器裡做。",
+  "evidence": [
+   {
+    "id": "E1",
+    "type": "forum",
+    "url": "https://news.ycombinator.com/item?id=51025843",
+    "date": "2026-12-23",
+    "title": "HN 留言：考慮搬走客戶",
+    "signal": "有客戶在用 Claude API：如果要自己檢查 JSON，不如看看別家"
+   },
+   {
+    "id": "E2",
+    "type": "forum",
+    "url": "https://news.ycombinator.com/item?id=51026738",
+    "date": "2026-12-23",
+    "title": "HN 留言：該怎麼重送",
+    "signal": "該一直重送嗎？多久失敗一次？成本會變幾倍？"
+   },
+   {
+    "id": "E3",
+    "type": "forum",
+    "url": "https://news.ycombinator.com/item?id=51023967",
+    "date": "2026-12-23",
+    "title": "HN 留言：寧可收到錯誤",
+    "signal": "資料塞不進格式時，寧可收到錯誤，也不要亂填的答案"
+   },
+   {
+    "id": "E4",
+    "type": "issue",
+    "url": "https://github.com/strands-agents/harness-sdk/issues/7440",
+    "date": "2026-12-21",
+    "title": "Strands：沒處理新的停止原因",
+    "signal": "要丟掉失敗回覆、限次重送、說清楚原因（由 AI 起草，沒有真的呼叫模型）"
+   },
+   {
+    "id": "E5",
+    "type": "issue",
+    "url": "https://github.com/mlauf-labs/SAIDEX/pull/117",
+    "date": "2026-12-27",
+    "title": "SAIDEX：斷掉的 JSON 被補成成功",
+    "signal": "0.8.0 版用修復工具補完斷掉的 JSON，半個名字就當成正常結果（修正提案，尚未合併）"
+   },
+   {
+    "id": "E6",
+    "type": "issue",
+    "url": "https://github.com/camel-ai/camel/pull/4662",
+    "date": "2026-12-23",
+    "title": "CAMEL：失敗回覆仍被執行",
+    "signal": "失敗的回覆仍存進記憶，裡面的工具照樣執行（修正提案，尚未合併）"
+   },
+   {
+    "id": "E7",
+    "type": "competitor",
+    "url": "https://python.useinstructor.com/concepts/retrying/",
+    "date": "2026-12-29",
+    "title": "Instructor 的重試文件",
+    "signal": "驗證失敗就自動重問；要改寫程式，不能拿來檢查已經收到的一批"
+   },
+   {
+    "id": "E8",
+    "type": "competitor",
+    "url": "https://www.jsonschemavalidator.net/",
+    "date": "2026-12-29",
+    "title": "線上 JSON Schema 檢查器",
+    "signal": "一次貼一份 JSON，不看停止原因，也沒有整批處理"
+   },
+   {
+    "id": "E9",
+    "type": "competitor",
+    "url": "https://apify.com/broomwagon/llm-output-guard",
+    "date": "2026-12-29",
+    "title": "LLM Output Guard",
+    "signal": "代管的整批檢查服務，按平台用量收費；頁面顯示累計 2 個使用者"
+   },
+   {
+    "id": "E10",
+    "type": "article",
+    "url": "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html",
+    "date": "2026-12-22",
+    "title": "Notebookcheck 報導",
+    "signal": "保證沒了、失敗照收費、官方套件不會自動重送"
+   }
+  ],
+  "candidates": [
+   {
+    "name": "JSON 收件檢查台",
+    "pitch": "把 AI 回的 JSON 接進程式的人：整批分三堆再用",
+    "evidence": [
+     "E1",
+     "E2",
+     "E4",
+     "E5",
+     "E8"
+    ],
+    "score": {
+     "need": 5,
+     "feasible": 5,
+     "wow": 4
+    },
+    "picked": true
+   },
+   {
+    "name": "失敗帳單計算機",
+    "pitch": "估算失敗重送會多花多少錢",
+    "evidence": [
+     "E2",
+     "E10"
+    ],
+    "score": {
+     "need": 3,
+     "feasible": 5,
+     "wow": 2
+    },
+    "picked": false
+   },
+   {
+    "name": "工具呼叫重播器",
+    "pitch": "重播一段 agent 紀錄，找出不該執行的工具",
+    "evidence": [
+     "E4",
+     "E6"
+    ],
+    "score": {
+     "need": 4,
+     "feasible": 2,
+     "wow": 4
+    },
+    "picked": false
+   }
+  ]
+ }
+}

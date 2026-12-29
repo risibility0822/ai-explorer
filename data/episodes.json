@@ -742,5 +742,107 @@
   "lab": "ep-011-webxtract/lab",
   "thumb": "ep-011-webxtract/og.jpg",
   "createdAt": "2026-12-28T09:07:27+08:00"
+ },
+ {
+  "no": 12,
+  "id": "ep-012",
+  "date": "2026-12-29",
+  "title": "JSON 斷一截，硬補照樣過關：AI 回的資料要自己驗收（Claude 5.6）",
+  "oneliner": "Claude 5.6 起，少數回覆會對不上你要的格式。實測：斷掉的 JSON 用工具硬補，最多 46% 會混過格式檢查，內容卻是錯的。原型幫你把整批回覆分三堆：可以用、重送、給人看。",
+  "domain": "AI 產品",
+  "format": "組合技",
+  "tier": "新星",
+  "lens": "商業潛力",
+  "resources": [
+   {
+    "name": "Claude 5.6 結構化輸出",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+    "license": "閉源（服務條款）",
+    "stars": "—",
+    "lang": "—",
+    "role": "main",
+    "closed": true,
+    "title": "Claude 5.6",
+    "what": "讓 AI 照你給的表格填資料",
+    "commercial": "付費服務，可商用"
+   },
+   {
+    "name": "ajv-validator/ajv",
+    "url": "https://github.com/ajv-validator/ajv",
+    "license": "MIT",
+    "stars": "14.9k（2026-12-29）",
+    "lang": "TypeScript",
+    "role": "support",
+    "title": "Ajv",
+    "what": "檢查 JSON 合不合格式"
+   },
+   {
+    "name": "josdejong/jsonrepair",
+    "url": "https://github.com/josdejong/jsonrepair",
+    "license": "ISC",
+    "stars": "2.4k（2026-12-29）",
+    "lang": "TypeScript",
+    "role": "support",
+    "title": "jsonrepair",
+    "what": "把斷掉的 JSON 補完"
+   },
+   {
+    "name": "ggml-org/llama.cpp",
+    "url": "https://github.com/ggml-org/llama.cpp",
+    "license": "MIT",
+    "stars": "141k（2026-12-29）",
+    "lang": "C++",
+    "role": "support",
+    "title": "llama.cpp",
+    "what": "在自己電腦跑模型，能鎖格式"
+   },
+   {
+    "name": "Qwen/Qwen3.5-2B",
+    "url": "https://huggingface.co/Qwen/Qwen3.5-2B",
+    "license": "Apache-2.0",
+    "stars": "—",
+    "lang": "模型",
+    "role": "support",
+    "title": "Qwen3.5-2B",
+    "what": "實際回答 24 封信的小模型"
+   }
+  ],
+  "demo": "原型「JSON 收件檢查台」：貼上 schema 和整批 AI 回覆，分成可以用、丟掉重送、給人看三堆，下載能用的資料和待處理名單；另外能在送出前檢查並修正 schema。",
+  "highlights": [
+   "斷掉的 JSON 硬補後，只有名字必填時 45.7% 會混過格式檢查但內容錯；全部必填、最後一欄是是／否則是 0%",
+   "開源小模型鎖住格式後，回答全部合格；但信裡沒寫的欄位，三輪共 63 個硬填了 47 個，准它留空後剩 33 個（Qwen3.5-2B，不是 Claude）",
+   "官方說這種失敗照樣收費、不會自動重送；要先看停止原因，再讀內容"
+  ],
+  "tags": [
+   "JSON",
+   "結構化輸出",
+   "Claude",
+   "資料擷取",
+   "llama.cpp"
+  ],
+  "trend": {
+   "kind": "dev",
+   "topic": "Claude 5.6 的 JSON 可能不合格式",
+   "source": "Hacker News",
+   "url": "https://news.ycombinator.com/item?id=51022703",
+   "date": "2026-12-23",
+   "traffic": "605 分、190 則留言",
+   "why": "開發者圈在吵：Claude 5.6 的回覆可能不合格式，得自己驗收"
+  },
+  "novelty": {
+   "kind": "product-release",
+   "date": "2026-12-21",
+   "evidence": "https://platform.claude.com/docs/en/release-notes/overview",
+   "why": "Claude 5.6 起，回覆可能不符合你給的格式，並新增一個失敗訊號",
+   "version": "Claude 5.6"
+  },
+  "prototype": {
+   "name": "JSON 收件檢查台",
+   "pitch": "給把 AI 接進程式的人：收到的 JSON 先分三堆，再決定用哪些"
+  },
+  "path": "ep-012-claude-json/",
+  "lab": "ep-012-claude-json/lab",
+  "thumb": "ep-012-claude-json/og.jpg",
+  "createdAt": "2026-12-29T09:07:59+08:00"
  }
 ]
