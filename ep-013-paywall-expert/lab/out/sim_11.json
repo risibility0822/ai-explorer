@@ -1,0 +1,144 @@
+{
+ "seed": 11,
+ "runs": 4000,
+ "days": 28,
+ "daily_per_group": 300,
+ "p1": 0.08,
+ "old": 6.99,
+ "new": 8.99,
+ "keep": 0.85,
+ "result": {
+  "+0%": {
+   "looks": {
+    "once": {
+     "SHIP": 112,
+     "ROLL BACK": 115,
+     "HOLD": 3773,
+     "days": 112000
+    },
+    "weekly": {
+     "SHIP": 252,
+     "ROLL BACK": 285,
+     "HOLD": 3463,
+     "days": 104776
+    },
+    "daily": {
+     "SHIP": 482,
+     "ROLL BACK": 546,
+     "HOLD": 2972,
+     "days": 92321
+    }
+   },
+   "follow_needed": {
+    "SHIP": 139,
+    "ROLL BACK": 142,
+    "HOLD": 3719,
+    "extended": 636,
+    "too_big": 3137
+   },
+   "median_reported_gap_when_ship": {
+    "once": 0.13321263974127762,
+    "daily": 0.28612303290414887
+   }
+  },
+  "+10%": {
+   "looks": {
+    "once": {
+     "SHIP": 1604,
+     "ROLL BACK": 0,
+     "HOLD": 2396,
+     "days": 112000
+    },
+    "weekly": {
+     "SHIP": 1958,
+     "ROLL BACK": 17,
+     "HOLD": 2025,
+     "days": 89894
+    },
+    "daily": {
+     "SHIP": 2286,
+     "ROLL BACK": 81,
+     "HOLD": 1633,
+     "days": 73078
+    }
+   },
+   "follow_needed": {
+    "SHIP": 2568,
+    "ROLL BACK": 0,
+    "HOLD": 1432,
+    "extended": 1089,
+    "too_big": 1307
+   },
+   "median_reported_gap_when_ship": {
+    "once": 0.15001492052625554,
+    "daily": 0.21744656027334464
+   }
+  },
+  "-10%": {
+   "looks": {
+    "once": {
+     "SHIP": 0,
+     "ROLL BACK": 1824,
+     "HOLD": 2176,
+     "days": 112000
+    },
+    "weekly": {
+     "SHIP": 8,
+     "ROLL BACK": 2147,
+     "HOLD": 1845,
+     "days": 87255
+    },
+    "daily": {
+     "SHIP": 63,
+     "ROLL BACK": 2494,
+     "HOLD": 1443,
+     "days": 69984
+    }
+   },
+   "follow_needed": {
+    "SHIP": 0,
+    "ROLL BACK": 2787,
+    "HOLD": 1213,
+    "extended": 1052,
+    "too_big": 1124
+   },
+   "median_reported_gap_when_ship": {
+    "once": null,
+    "daily": 0.48786782237930915
+   }
+  },
+  "+20%": {
+   "looks": {
+    "once": {
+     "SHIP": 3671,
+     "ROLL BACK": 0,
+     "HOLD": 329,
+     "days": 112000
+    },
+    "weekly": {
+     "SHIP": 3742,
+     "ROLL BACK": 1,
+     "HOLD": 257,
+     "days": 58163
+    },
+    "daily": {
+     "SHIP": 3809,
+     "ROLL BACK": 16,
+     "HOLD": 175,
+     "days": 39669
+    }
+   },
+   "follow_needed": {
+    "SHIP": 3928,
+    "ROLL BACK": 0,
+    "HOLD": 72,
+    "extended": 258,
+    "too_big": 71
+   },
+   "median_reported_gap_when_ship": {
+    "once": 0.20721977935174696,
+    "daily": 0.26040057224606583
+   }
+  }
+ }
+}

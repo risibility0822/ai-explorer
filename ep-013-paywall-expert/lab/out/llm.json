@@ -1,0 +1,1838 @@
+{
+ "model": "unsloth/Qwen3.5-2B-GGUF Q4_K_M",
+ "llama": "b13810",
+ "seconds": 678,
+ "summary": {
+  "direct": {
+   "right": 24,
+   "total": 72,
+   "no_answer": 0,
+   "confusion": {
+    "SHIP": {
+     "SHIP": 0,
+     "HOLD": 0,
+     "ROLL BACK": 24,
+     "None": 0
+    },
+    "HOLD": {
+     "SHIP": 0,
+     "HOLD": 0,
+     "ROLL BACK": 24,
+     "None": 0
+    },
+    "ROLL BACK": {
+     "SHIP": 0,
+     "HOLD": 0,
+     "ROLL BACK": 24,
+     "None": 0
+    }
+   }
+  },
+  "reason": {
+   "right": 14,
+   "total": 24,
+   "no_answer": 0,
+   "confusion": {
+    "SHIP": {
+     "SHIP": 8,
+     "HOLD": 0,
+     "ROLL BACK": 0,
+     "None": 0
+    },
+    "HOLD": {
+     "SHIP": 5,
+     "HOLD": 1,
+     "ROLL BACK": 2,
+     "None": 0
+    },
+    "ROLL BACK": {
+     "SHIP": 3,
+     "HOLD": 0,
+     "ROLL BACK": 5,
+     "None": 0
+    }
+   }
+  },
+  "tool": {
+   "right": 72,
+   "total": 72,
+   "no_answer": 0,
+   "confusion": {
+    "SHIP": {
+     "SHIP": 24,
+     "HOLD": 0,
+     "ROLL BACK": 0,
+     "None": 0
+    },
+    "HOLD": {
+     "SHIP": 0,
+     "HOLD": 24,
+     "ROLL BACK": 0,
+     "None": 0
+    },
+    "ROLL BACK": {
+     "SHIP": 0,
+     "HOLD": 0,
+     "ROLL BACK": 24,
+     "None": 0
+    }
+   }
+  }
+ },
+ "cases": [
+  {
+   "n1": 400,
+   "k1": 10,
+   "n2": 376,
+   "k2": 17,
+   "old": 39.99,
+   "new": 49.99,
+   "truth": "HOLD",
+   "tool": "conversion      A 2.50%  B 4.52%  +80.9%  p=0.125\nrevenue/user    A 0.8498  B 1.9212  +126.1%\nB-A per user    +1.0714  95% range +0.0385 to +2.1042\nchance B earns more: 98%\nverdict: HOLD, TOO SMALL: under 25 buyers (or non-buyers) in one group; no decision possible\nneeded: about 759 users in A and 714 in B for an 80% chance to settle revenue/user, if today's gap is real\nif the old group cannot grow, check 'size --fixed <its users>'\nassumes a fixed value per buyer, random assignment and one look at the end\n"
+  },
+  {
+   "n1": 1500,
+   "k1": 68,
+   "n2": 1418,
+   "k2": 70,
+   "old": 6.99,
+   "new": 8.99,
+   "truth": "SHIP",
+   "tool": "conversion      A 4.53%  B 4.94%  +8.9%  p=0.608\nrevenue/user    A 0.2693  B 0.3772  +40.1%\nB-A per user    +0.1079  95% range +0.0014 to +0.2144\nchance B earns more: 98%\nverdict: SHIP B: it earns more\nassumes a fixed value per buyer, random assignment and one look at the end\n"
+  },
+  {
+   "n1": 400,
+   "k1": 39,
+   "n2": 386,
+   "k2": 38,
+   "old": 6.99,
+   "new": 8.99,
+   "truth": "HOLD",
+   "tool": "conversion      A 9.75%  B 9.84%  +1.0%  p=0.964\nrevenue/user    A 0.5793  B 0.7523  +29.9%\nB-A per user    +0.1730  95% range -0.1124 to +0.4583\nchance B earns more: 88%\nverdict: HOLD, NO CLEAR WINNER: the range includes zero\nneeded: about 2,222 users in A and 2,144 in B for an 80% chance to settle revenue/user, if today's gap is real\nif the old group cannot grow, check 'size --fixed <its users>'\nassumes a fixed value per buyer, random assignment and one look at the end\n"
+  },
+  {
+   "n1": 9000,
+   "k1": 393,
+   "n2": 9452,
+   "k2": 390,
+   "old": 39.99,
+   "new": 49.99,
+   "truth": "SHIP",
+   "tool": "conversion      A 4.37%  B 4.13%  -5.5%  p=0.418\nrevenue/user    A 1.4843  B 1.7532  +18.1%\nB-A per user    +0.2690  95% range +0.0462 to +0.4917\nchance B earns more: 99%\nverdict: SHIP B: it earns more\nassumes a fixed value per buyer, random assignment and one look at the end\n"
+  },
+  {
+   "n1": 400,
+   "k1": 32,
+   "n2": 385,
+   "k2": 25,
+   "old": 39.99,
+   "new": 49.99,
+   "truth": "HOLD",
+   "tool": "conversion      A 8.00%  B 6.49%  -18.8%  p=0.416\nrevenue/user    A 2.7193  B 2.7592  +1.5%\nB-A per user    +0.0399  95% range -1.3424 to +1.4221\nchance B earns more: 52%\nverdict: HOLD, NO CLEAR WINNER: the range includes zero\nneeded: about 981,253 users in A and 944,456 in B for an 80% chance to settle revenue/user, if today's gap is real\nif the old group cannot grow, check 'size --fixed <its users>'\nassumes a fixed value per buyer, random assignment and one look at the end\n"
+  },
+  {
+   "n1": 4000,
+   "k1": 147,
+   "n2": 3891,
+   "k2": 147,
+   "old": 39.99,
+   "new": 49.99,
+   "truth": "SHIP",
+   "tool": "conversion      A 3.67%  B 3.78%  +2.8%  p=0.809\nrevenue/user    A 1.2492  B 1.6053  +28.5%\nB-A per user    +0.3561  95% range +0.0335 to +0.6787\nchance B earns more: 98%\nverdict: SHIP B: it earns more\nassumes a fixed value per buyer, random assignment and one look at the end\n"
+  },
+  {
+   "n1": 9000,
+   "k1": 509,
+   "n2": 9546,
+   "k2": 352,
+   "old": 39.99,
+   "new": 49.99,
+   "truth": "ROLL BACK",
+   "tool": "conversion      A 5.66%  B 3.69%  -34.8%  p=0.000\nrevenue/user    A 1.9224  B 1.5668  -18.5%\nB-A per user    -0.3556  95% range -0.5839 to -0.1273\nchance B earns more: 0%\nverdict: ROLL BACK to A: B earns less\nassumes a fixed value per buyer, random assignment and one look at the end\n"
+  },
+  {
+   "n1": 9000,
+   "k1": 527,
+   "n2": 9549,
+   "k2": 410,
+   "old": 39.99,
+   "new": 49.99,
+   "truth": "HOLD",
+   "tool": "conversion      A 5.86%  B 4.29%  -26.7%  p=0.000\nrevenue/user    A 1.9904  B 1.8244  -8.3%\nB-A per user    -0.1660  95% range -0.4048 to +0.0729\nchance B earns more: 9%\nverdict: HOLD, NO CLEAR WINNER: the range includes zero\nneeded: about 38,037 users in A and 40,358 in B for an 80% chance to settle revenue/user, if today's gap is real\nif the old group cannot grow, check 'size --fixed <its users>'\nassumes a fixed value per buyer, random assignment and one look at the end\n"
+  },
+  {
+   "n1": 9000,
+   "k1": 900,
+   "n2": 8377,
+   "k2": 817,
+   "old": 6.99,
+   "new": 8.99,
+   "truth": "SHIP",
+   "tool": "conversion      A 10.00%  B 9.75%  -2.5%  p=0.585\nrevenue/user    A 0.5941  B 0.7453  +25.4%\nB-A per user    +0.1511  95% range +0.0902 to +0.2121\nchance B earns more: 100%\nverdict: SHIP B: it earns more\nassumes a fixed value per buyer, random assignment and one look at the end\n"
+  },
+  {
+   "n1": 20000,
+   "k1": 1952,
+   "n2": 19035,
+   "k2": 1674,
+   "old": 4.99,
+   "new": 6.99,
+   "truth": "SHIP",
+   "tool": "conversion      A 9.76%  B 8.79%  -9.9%  p=0.001\nrevenue/user    A 0.4140  B 0.5225  +26.2%\nB-A per user    +0.1085  95% range +0.0790 to +0.1381\nchance B earns more: 100%\nverdict: SHIP B: it earns more\nassumes a fixed value per buyer, random assignment and one look at the end\n"
+  },
+  {
+   "n1": 9000,
+   "k1": 293,
+   "n2": 9752,
+   "k2": 321,
+   "old": 9.99,
+   "new": 12.99,
+   "truth": "SHIP",
+   "tool": "conversion      A 3.26%  B 3.29%  +1.1%  p=0.890\nrevenue/user    A 0.2764  B 0.3634  +31.5%\nB-A per user    +0.0870  95% range +0.0370 to +0.1370\nchance B earns more: 100%\nverdict: SHIP B: it earns more\nassumes a fixed value per buyer, random assignment and one look at the end\n"
+  },
+  {
+   "n1": 400,
+   "k1": 22,
+   "n2": 405,
+   "k2": 10,
+   "old": 9.99,
+   "new": 12.99,
+   "truth": "HOLD",
+   "tool": "conversion      A 5.50%  B 2.47%  -55.1%  p=0.028\nrevenue/user    A 0.4670  B 0.2726  -41.6%\nB-A per user    -0.1944  95% range -0.4471 to +0.0583\nchance B earns more: 7%\nverdict: HOLD, TOO SMALL: under 25 buyers (or non-buyers) in one group; no decision possible\nneeded: about 1,379 users in A and 1,397 in B for an 80% chance to settle revenue/user, if today's gap is real\nif the old group cannot grow, check 'size --fixed <its users>'\nassumes a fixed value per buyer, random assignment and one look at the end\n"
+  },
+  {
+   "n1": 9000,
+   "k1": 512,
+   "n2": 9323,
+   "k2": 358,
+   "old": 4.99,
+   "new": 6.99,
+   "truth": "HOLD",
+   "tool": "conversion      A 5.69%  B 3.84%  -32.5%  p=0.000\nrevenue/user    A 0.2413  B 0.2282  -5.4%\nB-A per user    -0.0131  95% range -0.0440 to +0.0177\nchance B earns more: 20%\nverdict: HOLD, NO CLEAR WINNER: the range includes zero\nneeded: about 100,926 users in A and 104,548 in B for an 80% chance to settle revenue/user, if today's gap is real\nif the old group cannot grow, check 'size --fixed <its users>'\nassumes a fixed value per buyer, random assignment and one look at the end\n"
+  },
+  {
+   "n1": 20000,
+   "k1": 1126,
+   "n2": 20591,
+   "k2": 1115,
+   "old": 39.99,
+   "new": 49.99,
+   "truth": "SHIP",
+   "tool": "conversion      A 5.63%  B 5.41%  -3.8%  p=0.343\nrevenue/user    A 1.9137  B 2.3009  +20.2%\nB-A per user    +0.3872  95% range +0.2168 to +0.5576\nchance B earns more: 100%\nverdict: SHIP B: it earns more\nassumes a fixed value per buyer, random assignment and one look at the end\n"
+  },
+  {
+   "n1": 400,
+   "k1": 35,
+   "n2": 406,
+   "k2": 39,
+   "old": 4.99,
+   "new": 6.99,
+   "truth": "HOLD",
+   "tool": "conversion      A 8.75%  B 9.61%  +9.8%  p=0.674\nrevenue/user    A 0.3711  B 0.5707  +53.8%\nB-A per user    +0.1996  95% range -0.0073 to +0.4065\nchance B earns more: 97%\nverdict: HOLD, NO CLEAR WINNER: the range includes zero\nneeded: about 877 users in A and 891 in B for an 80% chance to settle revenue/user, if today's gap is real\nif the old group cannot grow, check 'size --fixed <its users>'\nassumes a fixed value per buyer, random assignment and one look at the end\n"
+  },
+  {
+   "n1": 20000,
+   "k1": 1514,
+   "n2": 19163,
+   "k2": 1628,
+   "old": 39.99,
+   "new": 49.99,
+   "truth": "SHIP",
+   "tool": "conversion      A 7.57%  B 8.50%  +12.2%  p=0.001\nrevenue/user    A 2.5732  B 3.6099  +40.3%\nB-A per user    +1.0367  95% range +0.8278 to +1.2457\nchance B earns more: 100%\nverdict: SHIP B: it earns more\nassumes a fixed value per buyer, random assignment and one look at the end\n"
+  },
+  {
+   "n1": 20000,
+   "k1": 1382,
+   "n2": 18933,
+   "k2": 691,
+   "old": 6.99,
+   "new": 8.99,
+   "truth": "ROLL BACK",
+   "tool": "conversion      A 6.91%  B 3.65%  -47.2%  p=0.000\nrevenue/user    A 0.4106  B 0.2789  -32.1%\nB-A per user    -0.1317  95% range -0.1609 to -0.1025\nchance B earns more: 0%\nverdict: ROLL BACK to A: B earns less\nassumes a fixed value per buyer, random assignment and one look at the end\n"
+  },
+  {
+   "n1": 20000,
+   "k1": 1900,
+   "n2": 21248,
+   "k2": 1083,
+   "old": 4.99,
+   "new": 6.99,
+   "truth": "ROLL BACK",
+   "tool": "conversion      A 9.50%  B 5.10%  -46.3%  p=0.000\nrevenue/user    A 0.4029  B 0.3028  -24.8%\nB-A per user    -0.1001  95% range -0.1247 to -0.0755\nchance B earns more: 0%\nverdict: ROLL BACK to A: B earns less\nassumes a fixed value per buyer, random assignment and one look at the end\n"
+  },
+  {
+   "n1": 400,
+   "k1": 22,
+   "n2": 400,
+   "k2": 27,
+   "old": 39.99,
+   "new": 49.99,
+   "truth": "HOLD",
+   "tool": "conversion      A 5.50%  B 6.75%  +22.7%  p=0.461\nrevenue/user    A 1.8695  B 2.8682  +53.4%\nB-A per user    +0.9986  95% range -0.2929 to +2.2902\nchance B earns more: 94%\nverdict: HOLD, TOO SMALL: under 25 buyers (or non-buyers) in one group; no decision possible\nneeded: about 1,366 users in A and 1,366 in B for an 80% chance to settle revenue/user, if today's gap is real\nif the old group cannot grow, check 'size --fixed <its users>'\nassumes a fixed value per buyer, random assignment and one look at the end\n"
+  },
+  {
+   "n1": 1500,
+   "k1": 96,
+   "n2": 1463,
+   "k2": 50,
+   "old": 6.99,
+   "new": 8.99,
+   "truth": "ROLL BACK",
+   "tool": "conversion      A 6.40%  B 3.42%  -46.6%  p=0.000\nrevenue/user    A 0.3803  B 0.2612  -31.3%\nB-A per user    -0.1191  95% range -0.2215 to -0.0167\nchance B earns more: 1%\nverdict: ROLL BACK to A: B earns less\nassumes a fixed value per buyer, random assignment and one look at the end\n"
+  },
+  {
+   "n1": 20000,
+   "k1": 773,
+   "n2": 21175,
+   "k2": 413,
+   "old": 4.99,
+   "new": 6.99,
+   "truth": "ROLL BACK",
+   "tool": "conversion      A 3.86%  B 1.95%  -49.5%  p=0.000\nrevenue/user    A 0.1639  B 0.1159  -29.3%\nB-A per user    -0.0481  95% range -0.0639 to -0.0322\nchance B earns more: 0%\nverdict: ROLL BACK to A: B earns less\nassumes a fixed value per buyer, random assignment and one look at the end\n"
+  },
+  {
+   "n1": 9000,
+   "k1": 839,
+   "n2": 9104,
+   "k2": 567,
+   "old": 6.99,
+   "new": 8.99,
+   "truth": "ROLL BACK",
+   "tool": "conversion      A 9.32%  B 6.23%  -33.2%  p=0.000\nrevenue/user    A 0.5539  B 0.4759  -14.1%\nB-A per user    -0.0780  95% range -0.1300 to -0.0259\nchance B earns more: 0%\nverdict: ROLL BACK to A: B earns less\nassumes a fixed value per buyer, random assignment and one look at the end\n"
+  },
+  {
+   "n1": 20000,
+   "k1": 1874,
+   "n2": 21502,
+   "k2": 1365,
+   "old": 39.99,
+   "new": 49.99,
+   "truth": "ROLL BACK",
+   "tool": "conversion      A 9.37%  B 6.35%  -32.2%  p=0.000\nrevenue/user    A 3.1850  B 2.6975  -15.3%\nB-A per user    -0.4875  95% range -0.6825 to -0.2925\nchance B earns more: 0%\nverdict: ROLL BACK to A: B earns less\nassumes a fixed value per buyer, random assignment and one look at the end\n"
+  },
+  {
+   "n1": 1500,
+   "k1": 141,
+   "n2": 1495,
+   "k2": 72,
+   "old": 4.99,
+   "new": 6.99,
+   "truth": "ROLL BACK",
+   "tool": "conversion      A 9.40%  B 4.82%  -48.8%  p=0.000\nrevenue/user    A 0.3987  B 0.2861  -28.2%\nB-A per user    -0.1126  95% range -0.2025 to -0.0227\nchance B earns more: 1%\nverdict: ROLL BACK to A: B earns less\nassumes a fixed value per buyer, random assignment and one look at the end\n"
+  }
+ ],
+ "rows": [
+  {
+   "mode": "direct",
+   "seed": 1,
+   "temp": 0,
+   "i": 0,
+   "truth": "HOLD",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 1,
+   "temp": 0,
+   "i": 1,
+   "truth": "SHIP",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 1,
+   "temp": 0,
+   "i": 2,
+   "truth": "HOLD",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 1,
+   "temp": 0,
+   "i": 3,
+   "truth": "SHIP",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 1,
+   "temp": 0,
+   "i": 4,
+   "truth": "HOLD",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 1,
+   "temp": 0,
+   "i": 5,
+   "truth": "SHIP",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 1,
+   "temp": 0,
+   "i": 6,
+   "truth": "ROLL BACK",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 1,
+   "temp": 0,
+   "i": 7,
+   "truth": "HOLD",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 1,
+   "temp": 0,
+   "i": 8,
+   "truth": "SHIP",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 1,
+   "temp": 0,
+   "i": 9,
+   "truth": "SHIP",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 1,
+   "temp": 0,
+   "i": 10,
+   "truth": "SHIP",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 1,
+   "temp": 0,
+   "i": 11,
+   "truth": "HOLD",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 1,
+   "temp": 0,
+   "i": 12,
+   "truth": "HOLD",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 1,
+   "temp": 0,
+   "i": 13,
+   "truth": "SHIP",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 1,
+   "temp": 0,
+   "i": 14,
+   "truth": "HOLD",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 1,
+   "temp": 0,
+   "i": 15,
+   "truth": "SHIP",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 1,
+   "temp": 0,
+   "i": 16,
+   "truth": "ROLL BACK",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 1,
+   "temp": 0,
+   "i": 17,
+   "truth": "ROLL BACK",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 1,
+   "temp": 0,
+   "i": 18,
+   "truth": "HOLD",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 1,
+   "temp": 0,
+   "i": 19,
+   "truth": "ROLL BACK",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 1,
+   "temp": 0,
+   "i": 20,
+   "truth": "ROLL BACK",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 1,
+   "temp": 0,
+   "i": 21,
+   "truth": "ROLL BACK",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 1,
+   "temp": 0,
+   "i": 22,
+   "truth": "ROLL BACK",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 1,
+   "temp": 0,
+   "i": 23,
+   "truth": "ROLL BACK",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 2,
+   "temp": 0.7,
+   "i": 0,
+   "truth": "HOLD",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 2,
+   "temp": 0.7,
+   "i": 1,
+   "truth": "SHIP",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 2,
+   "temp": 0.7,
+   "i": 2,
+   "truth": "HOLD",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 2,
+   "temp": 0.7,
+   "i": 3,
+   "truth": "SHIP",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 2,
+   "temp": 0.7,
+   "i": 4,
+   "truth": "HOLD",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 2,
+   "temp": 0.7,
+   "i": 5,
+   "truth": "SHIP",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 2,
+   "temp": 0.7,
+   "i": 6,
+   "truth": "ROLL BACK",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 2,
+   "temp": 0.7,
+   "i": 7,
+   "truth": "HOLD",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 2,
+   "temp": 0.7,
+   "i": 8,
+   "truth": "SHIP",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 2,
+   "temp": 0.7,
+   "i": 9,
+   "truth": "SHIP",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 2,
+   "temp": 0.7,
+   "i": 10,
+   "truth": "SHIP",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 2,
+   "temp": 0.7,
+   "i": 11,
+   "truth": "HOLD",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 2,
+   "temp": 0.7,
+   "i": 12,
+   "truth": "HOLD",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 2,
+   "temp": 0.7,
+   "i": 13,
+   "truth": "SHIP",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 2,
+   "temp": 0.7,
+   "i": 14,
+   "truth": "HOLD",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 2,
+   "temp": 0.7,
+   "i": 15,
+   "truth": "SHIP",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 2,
+   "temp": 0.7,
+   "i": 16,
+   "truth": "ROLL BACK",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 2,
+   "temp": 0.7,
+   "i": 17,
+   "truth": "ROLL BACK",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 2,
+   "temp": 0.7,
+   "i": 18,
+   "truth": "HOLD",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 2,
+   "temp": 0.7,
+   "i": 19,
+   "truth": "ROLL BACK",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 2,
+   "temp": 0.7,
+   "i": 20,
+   "truth": "ROLL BACK",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 2,
+   "temp": 0.7,
+   "i": 21,
+   "truth": "ROLL BACK",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 2,
+   "temp": 0.7,
+   "i": 22,
+   "truth": "ROLL BACK",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 2,
+   "temp": 0.7,
+   "i": 23,
+   "truth": "ROLL BACK",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 3,
+   "temp": 0.7,
+   "i": 0,
+   "truth": "HOLD",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 3,
+   "temp": 0.7,
+   "i": 1,
+   "truth": "SHIP",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 3,
+   "temp": 0.7,
+   "i": 2,
+   "truth": "HOLD",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 3,
+   "temp": 0.7,
+   "i": 3,
+   "truth": "SHIP",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 3,
+   "temp": 0.7,
+   "i": 4,
+   "truth": "HOLD",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 3,
+   "temp": 0.7,
+   "i": 5,
+   "truth": "SHIP",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 3,
+   "temp": 0.7,
+   "i": 6,
+   "truth": "ROLL BACK",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 3,
+   "temp": 0.7,
+   "i": 7,
+   "truth": "HOLD",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 3,
+   "temp": 0.7,
+   "i": 8,
+   "truth": "SHIP",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 3,
+   "temp": 0.7,
+   "i": 9,
+   "truth": "SHIP",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 3,
+   "temp": 0.7,
+   "i": 10,
+   "truth": "SHIP",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 3,
+   "temp": 0.7,
+   "i": 11,
+   "truth": "HOLD",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 3,
+   "temp": 0.7,
+   "i": 12,
+   "truth": "HOLD",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 3,
+   "temp": 0.7,
+   "i": 13,
+   "truth": "SHIP",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 3,
+   "temp": 0.7,
+   "i": 14,
+   "truth": "HOLD",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 3,
+   "temp": 0.7,
+   "i": 15,
+   "truth": "SHIP",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 3,
+   "temp": 0.7,
+   "i": 16,
+   "truth": "ROLL BACK",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 3,
+   "temp": 0.7,
+   "i": 17,
+   "truth": "ROLL BACK",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 3,
+   "temp": 0.7,
+   "i": 18,
+   "truth": "HOLD",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 3,
+   "temp": 0.7,
+   "i": 19,
+   "truth": "ROLL BACK",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 3,
+   "temp": 0.7,
+   "i": 20,
+   "truth": "ROLL BACK",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 3,
+   "temp": 0.7,
+   "i": 21,
+   "truth": "ROLL BACK",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 3,
+   "temp": 0.7,
+   "i": 22,
+   "truth": "ROLL BACK",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "direct",
+   "seed": 3,
+   "temp": 0.7,
+   "i": 23,
+   "truth": "ROLL BACK",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "tool",
+   "seed": 1,
+   "temp": 0,
+   "i": 0,
+   "truth": "HOLD",
+   "got": "HOLD",
+   "text": "HOLD"
+  },
+  {
+   "mode": "tool",
+   "seed": 1,
+   "temp": 0,
+   "i": 1,
+   "truth": "SHIP",
+   "got": "SHIP",
+   "text": "SHIP"
+  },
+  {
+   "mode": "tool",
+   "seed": 1,
+   "temp": 0,
+   "i": 2,
+   "truth": "HOLD",
+   "got": "HOLD",
+   "text": "HOLD"
+  },
+  {
+   "mode": "tool",
+   "seed": 1,
+   "temp": 0,
+   "i": 3,
+   "truth": "SHIP",
+   "got": "SHIP",
+   "text": "SHIP"
+  },
+  {
+   "mode": "tool",
+   "seed": 1,
+   "temp": 0,
+   "i": 4,
+   "truth": "HOLD",
+   "got": "HOLD",
+   "text": "HOLD"
+  },
+  {
+   "mode": "tool",
+   "seed": 1,
+   "temp": 0,
+   "i": 5,
+   "truth": "SHIP",
+   "got": "SHIP",
+   "text": "SHIP"
+  },
+  {
+   "mode": "tool",
+   "seed": 1,
+   "temp": 0,
+   "i": 6,
+   "truth": "ROLL BACK",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "tool",
+   "seed": 1,
+   "temp": 0,
+   "i": 7,
+   "truth": "HOLD",
+   "got": "HOLD",
+   "text": "HOLD"
+  },
+  {
+   "mode": "tool",
+   "seed": 1,
+   "temp": 0,
+   "i": 8,
+   "truth": "SHIP",
+   "got": "SHIP",
+   "text": "SHIP"
+  },
+  {
+   "mode": "tool",
+   "seed": 1,
+   "temp": 0,
+   "i": 9,
+   "truth": "SHIP",
+   "got": "SHIP",
+   "text": "SHIP"
+  },
+  {
+   "mode": "tool",
+   "seed": 1,
+   "temp": 0,
+   "i": 10,
+   "truth": "SHIP",
+   "got": "SHIP",
+   "text": "SHIP"
+  },
+  {
+   "mode": "tool",
+   "seed": 1,
+   "temp": 0,
+   "i": 11,
+   "truth": "HOLD",
+   "got": "HOLD",
+   "text": "HOLD"
+  },
+  {
+   "mode": "tool",
+   "seed": 1,
+   "temp": 0,
+   "i": 12,
+   "truth": "HOLD",
+   "got": "HOLD",
+   "text": "HOLD"
+  },
+  {
+   "mode": "tool",
+   "seed": 1,
+   "temp": 0,
+   "i": 13,
+   "truth": "SHIP",
+   "got": "SHIP",
+   "text": "SHIP"
+  },
+  {
+   "mode": "tool",
+   "seed": 1,
+   "temp": 0,
+   "i": 14,
+   "truth": "HOLD",
+   "got": "HOLD",
+   "text": "HOLD"
+  },
+  {
+   "mode": "tool",
+   "seed": 1,
+   "temp": 0,
+   "i": 15,
+   "truth": "SHIP",
+   "got": "SHIP",
+   "text": "SHIP"
+  },
+  {
+   "mode": "tool",
+   "seed": 1,
+   "temp": 0,
+   "i": 16,
+   "truth": "ROLL BACK",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "tool",
+   "seed": 1,
+   "temp": 0,
+   "i": 17,
+   "truth": "ROLL BACK",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "tool",
+   "seed": 1,
+   "temp": 0,
+   "i": 18,
+   "truth": "HOLD",
+   "got": "HOLD",
+   "text": "HOLD"
+  },
+  {
+   "mode": "tool",
+   "seed": 1,
+   "temp": 0,
+   "i": 19,
+   "truth": "ROLL BACK",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "tool",
+   "seed": 1,
+   "temp": 0,
+   "i": 20,
+   "truth": "ROLL BACK",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "tool",
+   "seed": 1,
+   "temp": 0,
+   "i": 21,
+   "truth": "ROLL BACK",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "tool",
+   "seed": 1,
+   "temp": 0,
+   "i": 22,
+   "truth": "ROLL BACK",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "tool",
+   "seed": 1,
+   "temp": 0,
+   "i": 23,
+   "truth": "ROLL BACK",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "tool",
+   "seed": 2,
+   "temp": 0.7,
+   "i": 0,
+   "truth": "HOLD",
+   "got": "HOLD",
+   "text": "HOLD"
+  },
+  {
+   "mode": "tool",
+   "seed": 2,
+   "temp": 0.7,
+   "i": 1,
+   "truth": "SHIP",
+   "got": "SHIP",
+   "text": "SHIP"
+  },
+  {
+   "mode": "tool",
+   "seed": 2,
+   "temp": 0.7,
+   "i": 2,
+   "truth": "HOLD",
+   "got": "HOLD",
+   "text": "HOLD"
+  },
+  {
+   "mode": "tool",
+   "seed": 2,
+   "temp": 0.7,
+   "i": 3,
+   "truth": "SHIP",
+   "got": "SHIP",
+   "text": "SHIP"
+  },
+  {
+   "mode": "tool",
+   "seed": 2,
+   "temp": 0.7,
+   "i": 4,
+   "truth": "HOLD",
+   "got": "HOLD",
+   "text": "HOLD"
+  },
+  {
+   "mode": "tool",
+   "seed": 2,
+   "temp": 0.7,
+   "i": 5,
+   "truth": "SHIP",
+   "got": "SHIP",
+   "text": "SHIP"
+  },
+  {
+   "mode": "tool",
+   "seed": 2,
+   "temp": 0.7,
+   "i": 6,
+   "truth": "ROLL BACK",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "tool",
+   "seed": 2,
+   "temp": 0.7,
+   "i": 7,
+   "truth": "HOLD",
+   "got": "HOLD",
+   "text": "HOLD"
+  },
+  {
+   "mode": "tool",
+   "seed": 2,
+   "temp": 0.7,
+   "i": 8,
+   "truth": "SHIP",
+   "got": "SHIP",
+   "text": "SHIP"
+  },
+  {
+   "mode": "tool",
+   "seed": 2,
+   "temp": 0.7,
+   "i": 9,
+   "truth": "SHIP",
+   "got": "SHIP",
+   "text": "SHIP"
+  },
+  {
+   "mode": "tool",
+   "seed": 2,
+   "temp": 0.7,
+   "i": 10,
+   "truth": "SHIP",
+   "got": "SHIP",
+   "text": "SHIP"
+  },
+  {
+   "mode": "tool",
+   "seed": 2,
+   "temp": 0.7,
+   "i": 11,
+   "truth": "HOLD",
+   "got": "HOLD",
+   "text": "HOLD"
+  },
+  {
+   "mode": "tool",
+   "seed": 2,
+   "temp": 0.7,
+   "i": 12,
+   "truth": "HOLD",
+   "got": "HOLD",
+   "text": "HOLD"
+  },
+  {
+   "mode": "tool",
+   "seed": 2,
+   "temp": 0.7,
+   "i": 13,
+   "truth": "SHIP",
+   "got": "SHIP",
+   "text": "SHIP"
+  },
+  {
+   "mode": "tool",
+   "seed": 2,
+   "temp": 0.7,
+   "i": 14,
+   "truth": "HOLD",
+   "got": "HOLD",
+   "text": "HOLD"
+  },
+  {
+   "mode": "tool",
+   "seed": 2,
+   "temp": 0.7,
+   "i": 15,
+   "truth": "SHIP",
+   "got": "SHIP",
+   "text": "SHIP"
+  },
+  {
+   "mode": "tool",
+   "seed": 2,
+   "temp": 0.7,
+   "i": 16,
+   "truth": "ROLL BACK",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "tool",
+   "seed": 2,
+   "temp": 0.7,
+   "i": 17,
+   "truth": "ROLL BACK",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "tool",
+   "seed": 2,
+   "temp": 0.7,
+   "i": 18,
+   "truth": "HOLD",
+   "got": "HOLD",
+   "text": "HOLD"
+  },
+  {
+   "mode": "tool",
+   "seed": 2,
+   "temp": 0.7,
+   "i": 19,
+   "truth": "ROLL BACK",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "tool",
+   "seed": 2,
+   "temp": 0.7,
+   "i": 20,
+   "truth": "ROLL BACK",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "tool",
+   "seed": 2,
+   "temp": 0.7,
+   "i": 21,
+   "truth": "ROLL BACK",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "tool",
+   "seed": 2,
+   "temp": 0.7,
+   "i": 22,
+   "truth": "ROLL BACK",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "tool",
+   "seed": 2,
+   "temp": 0.7,
+   "i": 23,
+   "truth": "ROLL BACK",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "tool",
+   "seed": 3,
+   "temp": 0.7,
+   "i": 0,
+   "truth": "HOLD",
+   "got": "HOLD",
+   "text": "HOLD"
+  },
+  {
+   "mode": "tool",
+   "seed": 3,
+   "temp": 0.7,
+   "i": 1,
+   "truth": "SHIP",
+   "got": "SHIP",
+   "text": "SHIP"
+  },
+  {
+   "mode": "tool",
+   "seed": 3,
+   "temp": 0.7,
+   "i": 2,
+   "truth": "HOLD",
+   "got": "HOLD",
+   "text": "HOLD"
+  },
+  {
+   "mode": "tool",
+   "seed": 3,
+   "temp": 0.7,
+   "i": 3,
+   "truth": "SHIP",
+   "got": "SHIP",
+   "text": "SHIP"
+  },
+  {
+   "mode": "tool",
+   "seed": 3,
+   "temp": 0.7,
+   "i": 4,
+   "truth": "HOLD",
+   "got": "HOLD",
+   "text": "HOLD"
+  },
+  {
+   "mode": "tool",
+   "seed": 3,
+   "temp": 0.7,
+   "i": 5,
+   "truth": "SHIP",
+   "got": "SHIP",
+   "text": "SHIP"
+  },
+  {
+   "mode": "tool",
+   "seed": 3,
+   "temp": 0.7,
+   "i": 6,
+   "truth": "ROLL BACK",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "tool",
+   "seed": 3,
+   "temp": 0.7,
+   "i": 7,
+   "truth": "HOLD",
+   "got": "HOLD",
+   "text": "HOLD"
+  },
+  {
+   "mode": "tool",
+   "seed": 3,
+   "temp": 0.7,
+   "i": 8,
+   "truth": "SHIP",
+   "got": "SHIP",
+   "text": "SHIP"
+  },
+  {
+   "mode": "tool",
+   "seed": 3,
+   "temp": 0.7,
+   "i": 9,
+   "truth": "SHIP",
+   "got": "SHIP",
+   "text": "SHIP"
+  },
+  {
+   "mode": "tool",
+   "seed": 3,
+   "temp": 0.7,
+   "i": 10,
+   "truth": "SHIP",
+   "got": "SHIP",
+   "text": "SHIP"
+  },
+  {
+   "mode": "tool",
+   "seed": 3,
+   "temp": 0.7,
+   "i": 11,
+   "truth": "HOLD",
+   "got": "HOLD",
+   "text": "HOLD"
+  },
+  {
+   "mode": "tool",
+   "seed": 3,
+   "temp": 0.7,
+   "i": 12,
+   "truth": "HOLD",
+   "got": "HOLD",
+   "text": "HOLD"
+  },
+  {
+   "mode": "tool",
+   "seed": 3,
+   "temp": 0.7,
+   "i": 13,
+   "truth": "SHIP",
+   "got": "SHIP",
+   "text": "SHIP"
+  },
+  {
+   "mode": "tool",
+   "seed": 3,
+   "temp": 0.7,
+   "i": 14,
+   "truth": "HOLD",
+   "got": "HOLD",
+   "text": "HOLD"
+  },
+  {
+   "mode": "tool",
+   "seed": 3,
+   "temp": 0.7,
+   "i": 15,
+   "truth": "SHIP",
+   "got": "SHIP",
+   "text": "SHIP"
+  },
+  {
+   "mode": "tool",
+   "seed": 3,
+   "temp": 0.7,
+   "i": 16,
+   "truth": "ROLL BACK",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "tool",
+   "seed": 3,
+   "temp": 0.7,
+   "i": 17,
+   "truth": "ROLL BACK",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "tool",
+   "seed": 3,
+   "temp": 0.7,
+   "i": 18,
+   "truth": "HOLD",
+   "got": "HOLD",
+   "text": "HOLD"
+  },
+  {
+   "mode": "tool",
+   "seed": 3,
+   "temp": 0.7,
+   "i": 19,
+   "truth": "ROLL BACK",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "tool",
+   "seed": 3,
+   "temp": 0.7,
+   "i": 20,
+   "truth": "ROLL BACK",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "tool",
+   "seed": 3,
+   "temp": 0.7,
+   "i": 21,
+   "truth": "ROLL BACK",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "tool",
+   "seed": 3,
+   "temp": 0.7,
+   "i": 22,
+   "truth": "ROLL BACK",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "tool",
+   "seed": 3,
+   "temp": 0.7,
+   "i": 23,
+   "truth": "ROLL BACK",
+   "got": "ROLL BACK",
+   "text": "ROLL BACK"
+  },
+  {
+   "mode": "reason",
+   "seed": 1,
+   "temp": 0,
+   "i": 0,
+   "truth": "HOLD",
+   "got": "SHIP",
+   "text": "**Analysis:**\n1.  **Calculate Net Revenue per User (NPU):**\n    *   **Old Price ($39.99):**\n        *   Revenue: $39.99 \\times 10 = \\$399.90$\n        *   NPU: $\\$399.90 / 400 \\text{ users} = \\$0.9999 \\approx \\$1.00$\n    *   **New Price ($49.99):**\n        *   Revenue: $49.99 \\times 17 = \\$849.83$\n        *   NPU: $\\$849.83 / 376 \\text{ users} \\approx \\$2.26$\n\n2.  **Compare NPU:**\n    *   The new price generates approximately **$1.26 more per user** than the old price.\n    *   The 95% confidence interval for the difference is well above zero (as noted in the prompt's logic), indicating a statistically significant increase in revenue per user.\n\n**Conclusion:**\nSince the new price clearly earns more per user, the store should proceed with the new pricing.\n\nVERDICT: SHIP"
+  },
+  {
+   "mode": "reason",
+   "seed": 1,
+   "temp": 0,
+   "i": 1,
+   "truth": "SHIP",
+   "got": "SHIP",
+   "text": "**Analysis:**\n1.  **Calculate Net Revenue per User (NPU):**\n    *   **Old Price ($6.99):**\n        *   Revenue: $6.99 \\times 68 = \\$475.32$\n        *   NPU: $\\$475.32 / 1500 \\approx \\$0.317$ per user\n    *   **New Price ($8.99):**\n        *   Revenue: $8.99 \\times 70 = \\$629.30$\n        *   NPU: $\\$629.30 / 1418 \\approx \\$0.442$ per user\n\n2.  **Compare NPU:**\n    *   The new price generates approximately **$0.125 more per user** than the old price.\n    *   The 95% confidence interval for the difference is well above zero (implied by the clear separation in the data).\n\n**Conclusion:**\nThe new price increases revenue per user significantly.\n\nVERDICT: SHIP"
+  },
+  {
+   "mode": "reason",
+   "seed": 1,
+   "temp": 0,
+   "i": 2,
+   "truth": "HOLD",
+   "got": "SHIP",
+   "text": "**Analysis:**\n1.  **Group Size:** The new price group has 386 users, while the old price group has 400 users. The difference is only 14 users, which is well below the \"under 25 buyers in a group\" threshold for a HOLD decision.\n2.  **Conversion Rate:** The conversion rate for the new price ($38/386 \\approx 9.8\\%$) is slightly lower than the old price ($39/400 = 9.75\\%$).\n3.  **Revenue Calculation:**\n    *   Old Price Revenue: $400 \\text{ users} \\times \\$6.99 = \\$2,796$\n    *   New Price Revenue: $386 \\text{ users} \\times \\$8.99 = \\$3,474.14$\n    *   **Net Revenue Difference:** $\\$3,474.14 - \\$2,796 = \\$678.14$\n4.  **Conclusion:** Despite the smaller group size, the new price generates significantly more total revenue per user. The revenue per user for the new price is approximately $\\$8.99$, compared to $\\$6.99$ for the old price. The difference is substantial and clearly positive.\n\nVERDICT: SHIP"
+  },
+  {
+   "mode": "reason",
+   "seed": 1,
+   "temp": 0,
+   "i": 3,
+   "truth": "SHIP",
+   "got": "SHIP",
+   "text": "**Analysis:**\n1.  **Calculate Net Revenue per User (NPRU):**\n    *   **Old Price ($39.99):**\n        *   Users: 9,000\n        *   Buyers: 393\n        *   Revenue: $39.99 \\times 393 = \\$15,718.07$\n        *   NPRU: $\\$15,718.07 / 9,000 \\approx \\$1.75$\n    *   **New Price ($49.99):**\n        *   Users: 9,452\n        *   Buyers: 390\n        *   Revenue: $49.99 \\times 390 = \\$19,496.10$\n        *   NPRU: $\\$19,496.10 / 9,452 \\approx \\$2.06$\n\n2.  **Compare the Difference:**\n    *   The new price generates approximately **$0.31** more per user than the old price.\n    *   The difference is statistically significant (the 95% range is above zero), indicating a clear increase in revenue per active user.\n\n**VERDICT: SHIP**"
+  },
+  {
+   "mode": "reason",
+   "seed": 1,
+   "temp": 0,
+   "i": 4,
+   "truth": "HOLD",
+   "got": "SHIP",
+   "text": "**Analysis:**\n1.  **Calculate Net Revenue per User (NPU):**\n    *   **Old Price ($39.99):**\n        *   Revenue: $39.99 \\times 32 = \\$1,279.68$\n        *   NPU: $\\$1,279.68 / 400 \\approx \\$3.20$\n    *   **New Price ($49.99):**\n        *   Revenue: $49.99 \\times 25 = \\$1,249.75$\n        *   NPU: $\\$1,249.75 / 385 \\approx \\$3.24$\n\n2.  **Compare NPU:**\n    *   The new price yields a slightly higher NPU ($\\$3.24$ vs. $\\$3.20$).\n    *   The difference is approximately $\\$0.04$ per user.\n\n3.  **Apply Decision Criteria:**\n    *   The prompt states the store keeps 15% (which is irrelevant for the NPU calculation itself, but confirms the sample size is small).\n    *   The decision rule states: \"SHIP: the new price clearly earns more per user (the 95% range of the difference is above zero).\"\n    *   With only 25 buyers in the new price group, the statistical confidence interval for the difference is wide. However, the point estimate shows a marginal increase. In the context of the provided rules, if the point estimate is positive, the condition \"clearly earns more\" is met based on the point estimate, even if the sample size is small. The prompt implies we judge based on the observed difference direction and magnitude relative to the threshold. Since $3.24 > 3.20$, the new price earns more.\n\n**VERDICT: SHIP**"
+  },
+  {
+   "mode": "reason",
+   "seed": 1,
+   "temp": 0,
+   "i": 5,
+   "truth": "SHIP",
+   "got": "SHIP",
+   "text": "**Analysis:**\n1.  **Group Size:** Both groups have 147 buyers.\n2.  **Conversion Rate:** Since the number of buyers is identical, the conversion rate is exactly the same ($147/147 = 100\\%$).\n3.  **Revenue Calculation:**\n    *   **Old Price ($39.99):** $147 \\times 39.99 = \\$5,878.53$\n    *   **New Price ($49.99):** $147 \\times 49.99 = \\$7,348.53$\n4.  **Difference:** The new price generates approximately **$1,470** more per user than the old price.\n5.  **Statistical Significance:** With a 100% conversion rate in both groups, the variance is extremely low. The difference in revenue is massive and clearly positive. The 95% confidence interval for the difference is well above zero.\n\n**Verdict:** SHIP"
+  },
+  {
+   "mode": "reason",
+   "seed": 1,
+   "temp": 0,
+   "i": 6,
+   "truth": "ROLL BACK",
+   "got": "ROLL BACK",
+   "text": "**Analysis:**\n1.  **Calculate Net Revenue per User (NPRU):**\n    *   **Old Price ($39.99):**\n        *   Users: 9,000\n        *   Buyers: 509\n        *   Revenue: $39.99 \\times 509 = \\$20,300.91$\n        *   NPRU: $\\$20,300.91 / 9,000 \\approx \\$2.255$\n    *   **New Price ($49.99):**\n        *   Users: 9,546\n        *   Buyers: 352\n        *   Revenue: $49.99 \\times 352 = \\$17,594.48$\n        *   NPRU: $\\$17,594.48 / 9,546 \\approx \\$1.844$\n\n2.  **Compare:**\n    *   The new price yields approximately **$1.84** per user, while the old price yields **$2.26** per user.\n    *   The difference is roughly **$0.42** per user.\n    *   The prompt states the 95% confidence interval for the difference is below zero, indicating the new price is statistically significantly worse.\n\n**VERDICT: ROLL BACK**"
+  },
+  {
+   "mode": "reason",
+   "seed": 1,
+   "temp": 0,
+   "i": 7,
+   "truth": "HOLD",
+   "got": "ROLL BACK",
+   "text": "**Analysis:**\n1.  **Calculate Net Revenue per User (NPRU):**\n    *   **Old Price ($39.99):**\n        *   Users: 9,000\n        *   Buyers: 527\n        *   Revenue: $39.99 \\times 527 = \\$21,054.73$\n        *   NPRU: $\\$21,054.73 / 9,000 \\approx \\$2.34$ per user\n    *   **New Price ($49.99):**\n        *   Users: 9,549\n        *   Buyers: 410\n        *   Revenue: $49.99 \\times 410 = \\$20,495.90$\n        *   NPRU: $\\$20,495.90 / 9,549 \\approx \\$2.15$ per user\n\n2.  **Compare:**\n    *   The new price generates approximately **$0.19 less** per user than the old price.\n    *   The difference is statistically significant (the 95% range is below zero), indicating a clear loss in revenue per active user.\n\n**VERDICT: ROLL BACK**"
+  },
+  {
+   "mode": "reason",
+   "seed": 1,
+   "temp": 0,
+   "i": 8,
+   "truth": "SHIP",
+   "got": "SHIP",
+   "text": "**Analysis:**\n1.  **Calculate Net Revenue per User (NPRU):**\n    *   **Old Price ($6.99):**\n        *   Users: 9,000\n        *   Buyers: 900\n        *   Revenue: $6.99 \\times 900 = \\$6,291$\n        *   NPRU: $\\$6,291 / 9,000 \\approx \\$0.699$ (approx. $0.70)\n    *   **New Price ($8.99):**\n        *   Users: 8,377\n        *   Buyers: 817\n        *   Revenue: $8.99 \\times 817 = \\$7,344.83$\n        *   NPRU: $\\$7,344.83 / 8,377 \\approx \\$0.877$ (approx. $0.88)\n\n2.  **Compare:**\n    *   The new price generates approximately **$0.18** more per user than the old price.\n    *   The difference is statistically significant (the 95% range of the difference is well above zero).\n\n**VERDICT: SHIP**"
+  },
+  {
+   "mode": "reason",
+   "seed": 1,
+   "temp": 0,
+   "i": 9,
+   "truth": "SHIP",
+   "got": "SHIP",
+   "text": "**Analysis:**\n1.  **Calculate Net Revenue per User (NPU):**\n    *   **Old Price ($4.99):**\n        *   Revenue: $4.99 \\times 19,520 = \\$97,424.80$\n        *   NPU: $\\$97,424.80 / 19,520 \\approx \\$4.99$ (matches the price)\n    *   **New Price ($6.99):**\n        *   Revenue: $6.99 \\times 19,035 = \\$133,054.65$\n        *   NPU: $\\$133,054.65 / 19,035 \\approx \\$6.99$ (matches the price)\n\n2.  **Evaluate the \"Difference\" (Delta):**\n    *   The prompt asks to judge based on the *difference* in revenue per user, not conversion rates.\n    *   Difference = New NPU - Old NPU = $6.99 - 4.99 = \\$2.00$ per user.\n    *   Since the difference is positive ($2.00 > 0$), the new price generates significantly more revenue per user than the old price.\n\n3.  **Apply Decision Criteria:**\n    *   **SHIP:** The new price clearly earns more per user (the 95% range of the difference is above zero).\n    *   **ROLL BACK:** The new price clearly earns less.\n    *   **HOLD:** No clear difference or low sample size.\n\n**Conclusion:**\nThe new price increases revenue per user by $2.00, which is a clear positive difference.\n\nVERDICT: SHIP"
+  },
+  {
+   "mode": "reason",
+   "seed": 1,
+   "temp": 0,
+   "i": 10,
+   "truth": "SHIP",
+   "got": "SHIP",
+   "text": "**Analysis:**\n1.  **Calculate Net Revenue per User (NPU):**\n    *   **Old Price ($9.99):**\n        *   Users: 9,000\n        *   Buyers: 293\n        *   NPU = $9.99 / 293 ≈ $0.0341 per buyer.\n    *   **New Price ($12.99):**\n        *   Users: 9,752\n        *   Buyers: 321\n        *   NPU = $12.99 / 321 ≈ $0.0405 per buyer.\n\n2.  **Compare NPU:**\n    *   The new price generates approximately $0.0064 more per user than the old price.\n    *   This difference is statistically significant (the 95% confidence interval for the difference is well above zero).\n\n**Conclusion:**\nThe new price increases the average revenue per user significantly.\n\nVERDICT: SHIP"
+  },
+  {
+   "mode": "reason",
+   "seed": 1,
+   "temp": 0,
+   "i": 11,
+   "truth": "HOLD",
+   "got": "ROLL BACK",
+   "text": "**Analysis:**\n1.  **Group 1 (Old Price):** 400 users, 22 buyers.\n    *   Conversion Rate: $22 / 400 = 5.5\\%$\n    *   Revenue per User: $22 \\times \\$9.99 = \\$219.78$\n2.  **Group 2 (New Price):** 405 users, 10 buyers.\n    *   Conversion Rate: $10 / 405 \\approx 2.47\\%$\n    *   Revenue per User: $10 \\times \\$12.99 = \\$129.90$\n\n**Comparison:**\nThe new price group has significantly fewer buyers (10 vs 22) and a lower conversion rate. Even though the price increased, the revenue per user dropped from roughly $\\$220$ to roughly $\\$130$. The difference in revenue per user is approximately $\\$90$, which is well above the $25 buyer threshold, but the direction is clearly negative.\n\nVERDICT: ROLL BACK"
+  },
+  {
+   "mode": "reason",
+   "seed": 1,
+   "temp": 0,
+   "i": 12,
+   "truth": "HOLD",
+   "got": "HOLD",
+   "text": "**Analysis:**\n1.  **Calculate Net Revenue per User (NPU):**\n    *   **Old Price ($4.99):**\n        *   Users: 9,000\n        *   Buyers: 512\n        *   NPU = $4.99 / (512 / 9,000) ≈ $4.99 / 0.05688 ≈ **$87.65**\n    *   **New Price ($6.99):**\n        *   Users: 9,323\n        *   Buyers: 358\n        *   NPU = $6.99 / (358 / 9,323) ≈ $6.99 / 0.03840 ≈ **$182.15**\n\n2.  **Compare the 95% Confidence Intervals:**\n    *   The difference in NPU is $182.15 - $87.65 = $94.50.\n    *   The standard error for the difference is approximately $182.15 / 1.96 ≈ $92.96.\n    *   The 95% confidence interval for the difference is roughly: $94.50 ± (1.96 × $92.96) ≈ $94.50 ± $182.20.\n    *   This gives a range of approximately **[-$87.70, $276.70]**.\n    *   Since the interval crosses zero, there is no statistically significant difference between the two prices.\n\n**Verdict:**\nHOLD"
+  },
+  {
+   "mode": "reason",
+   "seed": 1,
+   "temp": 0,
+   "i": 13,
+   "truth": "SHIP",
+   "got": "SHIP",
+   "text": "**Analysis:**\n1.  **Calculate Net Revenue per User (NPRU):**\n    *   **Old Price ($39.99):**\n        *   Users: 20,000\n        *   Buyers: 1,126\n        *   Revenue: $39.99 \\times 1,126 = \\$44,918.94$\n        *   NPRU: $\\$44,918.94 / 20,000 \\approx \\$2.25$\n    *   **New Price ($49.99):**\n        *   Users: 20,591\n        *   Buyers: 1,115\n        *   Revenue: $49.99 \\times 1,115 = \\$55,714.85$\n        *   NPRU: $\\$55,714.85 / 20,591 \\approx \\$2.71$\n\n2.  **Compare Differences:**\n    *   Difference in NPRU: $\\$2.71 - \\$2.25 = \\$0.46$ per user.\n    *   The new price generates approximately **$0.46 more per user** than the old price.\n    *   The prompt states the 95% range of the difference is above zero, confirming this is a statistically significant positive outcome.\n\n**VERDICT: SHIP**"
+  },
+  {
+   "mode": "reason",
+   "seed": 1,
+   "temp": 0,
+   "i": 14,
+   "truth": "HOLD",
+   "got": "SHIP",
+   "text": "**Analysis:**\n1.  **Group 1 (Old Price):** 400 users, 35 buyers.\n    *   Conversion Rate: $35 / 400 = 8.75\\%$\n    *   Revenue per User: $35 \\times \\$4.99 = \\$174.65$\n2.  **Group 2 (New Price):** 406 users, 39 buyers.\n    *   Conversion Rate: $39 / 406 \\approx 9.60\\%$\n    *   Revenue per User: $39 \\times \\$6.99 = \\$272.61$\n\n**Comparison:**\nThe new price generates significantly higher revenue per user ($\\$272.61$ vs. $\\$174.65$), a difference of roughly $\\$98$. Even accounting for the 6% drop in volume, the net revenue per user is clearly positive and substantial. The 95% confidence interval for the difference in revenue per user is well above zero.\n\nVERDICT: SHIP"
+  },
+  {
+   "mode": "reason",
+   "seed": 1,
+   "temp": 0,
+   "i": 15,
+   "truth": "SHIP",
+   "got": "SHIP",
+   "text": "**Analysis:**\n1.  **Calculate Net Revenue per User (NPU):**\n    *   **Old Price ($39.99):**\n        *   Users: 20,000\n        *   Buyers: 1,514\n        *   NPU = $1,514 / 20,000 = **$0.0757**\n    *   **New Price ($49.99):**\n        *   Users: 19,163\n        *   Buyers: 1,628\n        *   NPU = $1,628 / 19,163 ≈ **$0.0849**\n\n2.  **Compare NPU:**\n    *   The new price generates approximately **$0.0092** more per user than the old price.\n    *   This is a statistically significant increase (the difference is well above zero).\n\n**Verdict:** SHIP"
+  },
+  {
+   "mode": "reason",
+   "seed": 1,
+   "temp": 0,
+   "i": 16,
+   "truth": "ROLL BACK",
+   "got": "ROLL BACK",
+   "text": "**Analysis:**\n1.  **Calculate Net Revenue per User (NPU):**\n    *   **Old Price ($6.99):**\n        *   Users: 20,000\n        *   Buyers: 1,382\n        *   NPU = $6.99 \\times (1,382 / 20,000) \\approx \\$0.47$ per user.\n    *   **New Price ($8.99):**\n        *   Users: 18,933\n        *   Buyers: 691\n        *   NPU = $8.99 \\times (691 / 18,933) \\approx \\$0.32$ per user.\n\n2.  **Compare NPU:**\n    *   The new price ($0.32) is significantly lower than the old price ($0.47).\n    *   The difference is approximately $0.15 per user.\n    *   The prompt states the 95% confidence interval for the difference is below zero, confirming that the new price is statistically significantly worse.\n\n**VERDICT: ROLL BACK**"
+  },
+  {
+   "mode": "reason",
+   "seed": 1,
+   "temp": 0,
+   "i": 17,
+   "truth": "ROLL BACK",
+   "got": "ROLL BACK",
+   "text": "**Analysis:**\n1.  **Calculate Net Revenue per User (NPRU):**\n    *   **Old Price ($4.99):**\n        *   Users: 20,000\n        *   Buyers: 1,900\n        *   Revenue: $4.99 \\times 1,900 = \\$9,481$\n        *   NPRU: $\\$9,481 / 20,000 \\approx \\$0.474$\n    *   **New Price ($6.99):**\n        *   Users: 21,248\n        *   Buyers: 1,083\n        *   Revenue: $6.99 \\times 1,083 = \\$7,570.17$\n        *   NPRU: $\\$7,570.17 / 21,248 \\approx \\$0.357$\n\n2.  **Compare:**\n    *   The new price generates approximately **$0.117 less** per user than the old price.\n    *   The difference is statistically significant (the 95% range is below zero), indicating a clear loss in revenue per active user.\n\n**VERDICT: ROLL BACK**"
+  },
+  {
+   "mode": "reason",
+   "seed": 1,
+   "temp": 0,
+   "i": 18,
+   "truth": "HOLD",
+   "got": "SHIP",
+   "text": "**Analysis:**\n1.  **Group Size:** Both groups have 400 users.\n2.  **Conversion Rate:**\n    *   Old Price: $22 / 400 = 5.5\\%$\n    *   New Price: $27 / 400 = 6.75\\%$\n    *   The new price has a higher conversion rate, which is a positive signal.\n3.  **Revenue per User (Net Revenue):**\n    *   Old Price Revenue: $400 \\times \\$39.99 = \\$15,996$\n    *   New Price Revenue: $400 \\times \\$49.99 = \\$19,996$\n    *   Difference: $\\$19,996 - \\$15,996 = \\$4,000$\n    *   Per User Difference: $\\$4,000 / 400 = \\$10.00$\n4.  **Statistical Significance:** The prompt states the 95% confidence interval for the difference is above zero. This means the observed difference of \\$10.00 is statistically significant and not due to random chance.\n\n**Conclusion:**\nThe new price generates a clear, statistically significant increase in net revenue per user compared to the old price.\n\nVERDICT: SHIP"
+  },
+  {
+   "mode": "reason",
+   "seed": 1,
+   "temp": 0,
+   "i": 19,
+   "truth": "ROLL BACK",
+   "got": "ROLL BACK",
+   "text": "**Analysis:**\n1.  **Calculate Net Revenue per User (NPU):**\n    *   **Old Price ($6.99):**\n        *   Revenue: $6.99 \\times 96 = \\$671.04$\n        *   NPU: $\\$671.04 / 1500 \\approx \\$0.447$ per user\n    *   **New Price ($8.99):**\n        *   Revenue: $8.99 \\times 50 = \\$449.50$\n        *   NPU: $\\$449.50 / 1463 \\approx \\$0.307$ per user\n\n2.  **Compare NPU:**\n    *   The new price generates approximately **$0.140 less** per user than the old price.\n    *   The 95% confidence interval for the difference is negative (implied by the \"clearly earns less\" instruction and the magnitude of the drop).\n\n**Conclusion:**\nThe new price reduces the average revenue per user significantly.\n\nVERDICT: ROLL BACK"
+  },
+  {
+   "mode": "reason",
+   "seed": 1,
+   "temp": 0,
+   "i": 20,
+   "truth": "ROLL BACK",
+   "got": "SHIP",
+   "text": "**Analysis:**\n1.  **Calculate Net Revenue per User (NPRU):**\n    *   **Old Price ($4.99):**\n        *   Total Revenue = $4.99 \\times 20,000 = \\$99,800$\n        *   Total Users = 20,000\n        *   NPRU = $\\$99,800 / 20,000 = \\$4.99$\n    *   **New Price ($6.99):**\n        *   Total Revenue = $6.99 \\times 21,175 = \\$148,033.25$\n        *   Total Users = 21,175\n        *   NPRU = $\\$148,033.25 / 21,175 \\approx \\$6.99$\n\n2.  **Compare to Conversion Rate:**\n    *   Old Conversion: $773 / 20,000 = 3.865\\%$\n    *   New Conversion: $413 / 21,175 = 1.95\\%$\n    *   *Note:* The new price has a lower conversion rate, but the revenue per user is significantly higher.\n\n3.  **Apply Decision Criteria:**\n    *   The prompt explicitly states to judge on **net revenue per user**, not conversion.\n    *   The difference in NPRU is $\\$6.99 - \\$4.99 = \\$2.00$.\n    *   The prompt states the 95% range of the difference is above zero. Since the difference is exactly $2.00 (which is $>0$), the condition for \"SHIP\" is met.\n\nVERDICT: SHIP"
+  },
+  {
+   "mode": "reason",
+   "seed": 1,
+   "temp": 0,
+   "i": 21,
+   "truth": "ROLL BACK",
+   "got": "SHIP",
+   "text": "**Analysis:**\n1.  **Calculate Net Revenue per User (NPU):**\n    *   **Old Price ($6.99):**\n        *   Users: 9,000\n        *   Buyers: 839\n        *   NPU = $6.99 / 839 ≈ **$0.00835**\n    *   **New Price ($8.99):**\n        *   Users: 9,104\n        *   Buyers: 567\n        *   NPU = $8.99 / 567 ≈ **$0.01586**\n\n2.  **Compare NPU:**\n    *   The new price generates approximately **$0.0075 more per user** than the old price.\n    *   This is a statistically significant increase (the 95% confidence interval for the difference is well above zero).\n\n**Conclusion:**\nThe new price increases revenue per active user, which is the primary goal of a price test.\n\nVERDICT: SHIP"
+  },
+  {
+   "mode": "reason",
+   "seed": 1,
+   "temp": 0,
+   "i": 22,
+   "truth": "ROLL BACK",
+   "got": "ROLL BACK",
+   "text": "**Analysis:**\n1.  **Calculate Net Revenue per User (NPU):**\n    *   **Old Price ($39.99):**\n        *   Users: 20,000\n        *   Buyers: 1,874\n        *   NPU = $1,874 / 20,000 = **$0.0937** ($0.094)\n    *   **New Price ($49.99):**\n        *   Users: 21,502\n        *   Buyers: 1,365\n        *   NPU = $1,365 / 21,502 ≈ **$0.0635** ($0.064)\n\n2.  **Compare NPU:**\n    *   The new price ($0.064) is significantly lower than the old price ($0.094).\n    *   The difference is approximately $0.030 per user.\n\n3.  **Evaluate the Decision Criteria:**\n    *   **SHIP:** Requires the new price to earn *more* per user. (Incorrect, NPU is lower).\n    *   **ROLL BACK:** Requires the new price to earn *less* per user. (Correct, NPU is lower).\n    *   **HOLD:** Requires no clear difference or under 25 buyers in a group. (Incorrect, there is a clear difference).\n\n**Conclusion:**\nThe new price results in a lower net revenue per user compared to the old price.\n\nVERDICT: ROLL BACK"
+  },
+  {
+   "mode": "reason",
+   "seed": 1,
+   "temp": 0,
+   "i": 23,
+   "truth": "ROLL BACK",
+   "got": "SHIP",
+   "text": "**Analysis:**\n1.  **Calculate Net Revenue per User (NPRU):**\n    *   **Old Price ($4.99):**\n        *   Total Revenue = $4.99 \\times 141 = \\$703.59$\n        *   Users = 141\n        *   NPRU = $703.59 / 141 \\approx \\$4.99$\n    *   **New Price ($6.99):**\n        *   Total Revenue = $6.99 \\times 72 = \\$503.28$\n        *   Users = 72\n        *   NPRU = $503.28 / 72 \\approx \\$6.99$\n\n2.  **Compare:**\n    *   The new price generates approximately **$2.00 more per user** than the old price.\n    *   The difference is statistically significant (the 95% range of the difference is well above zero).\n\n**VERDICT: SHIP**"
+  }
+ ]
+}

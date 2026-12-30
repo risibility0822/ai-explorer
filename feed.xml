@@ -5,8 +5,16 @@
   <link href="https://risibility0822.github.io/ai-explorer/"/>
   <link rel="self" href="https://risibility0822.github.io/ai-explorer/feed.xml"/>
   <id>https://risibility0822.github.io/ai-explorer/</id>
-  <updated>2026-12-29T09:07:59+08:00</updated>
+  <updated>2026-12-30T09:19:31+08:00</updated>
   <author><name>AI 探索誌</name></author>
+  <entry>
+    <title>#013｜每天偷看漲價測試，四場有一場喊錯（Paywall Expert）</title>
+    <link href="https://risibility0822.github.io/ai-explorer/ep-013-paywall-expert/"/>
+    <id>https://risibility0822.github.io/ai-explorer/ep-013-paywall-expert/</id>
+    <updated>2026-12-30T09:19:31+08:00</updated>
+    <category term="Agent 與框架"/>
+    <summary>新舊價其實賺一樣多時，每天看、有結果就停，喊錯的機率從 5% 變成 26%。貼上你的漲價測試數字，看現在的結果能不能信，再下載判決書。</summary>
+  </entry>
   <entry>
     <title>#012｜JSON 斷一截，硬補照樣過關：AI 回的資料要自己驗收（Claude 5.6）</title>
     <link href="https://risibility0822.github.io/ai-explorer/ep-012-claude-json/"/>

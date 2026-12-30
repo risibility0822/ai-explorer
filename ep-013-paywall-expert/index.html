@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 探索誌 #013｜每天偷看漲價測試，四場有一場喊錯（Paywall Expert）</title>
+<meta name="description" content="新舊價其實賺一樣多時，每天看、有結果就停，喊錯的機率從 5% 變成 26%。貼上你的漲價測試數字，看現在的結果能不能信，再下載判決書。">
+<meta property="og:title" content="AI 探索誌 #013｜每天偷看漲價測試，四場有一場喊錯（Paywall Expert）">
+<meta property="og:description" content="新舊價其實賺一樣多時，每天看、有結果就停，喊錯的機率從 5% 變成 26%。貼上你的漲價測試數字，看現在的結果能不能信，再下載判決書。">
+<meta property="og:image" content="https://risibility0822.github.io/ai-explorer/ep-013-paywall-expert/og.jpg">
+<meta property="og:url" content="https://risibility0822.github.io/ai-explorer/ep-013-paywall-expert/">
+<meta property="og:type" content="article">
+<link rel="alternate" type="application/atom+xml" title="AI 探索誌" href="../feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Noto+Sans+TC:wght@400;600;700;800&family=Noto+Serif+TC:wght@700;800&family=Archivo:wght@900&family=Bodoni+Moda:ital,wght@0,400;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/series.css">
+<style>
+/* palette:start — 由 ai.py palette 產生，不要手改 */
+/* SlideHelper 配色第 60 組：色1 #105b63、色2 #bd4932、色3 #db9e36、色4 #ffd34e、色5 #fffad5。重點色＝第 1 色、舞台＝第 5 色；文字與重點色只調明度過對比，底色用同色相的淡色。資料 https://slidehelper.com（主人精選 24 組） */
+:root{
+  --accent:light-dark(#105b63,#4c8f97);
+  --accent-ink:light-dark(#105b63,#5fa2aa);
+  --accent-soft:light-dark(#daf0f3,#173033);
+  --stage:light-dark(#efeee1,#2c2a1d);
+  --pal-1:light-dark(#105b63,#387c84);
+  --pal-1-ink:light-dark(#105b63,#5c9fa7);
+  --pal-1-soft:light-dark(#daf0f3,#173033);
+  --pal-1-mark:light-dark(#bdeff6,#09575f);
+  --pal-2:light-dark(#bd4932,#c14d35);
+  --pal-2-ink:light-dark(#b7432d,#e97158);
+  --pal-2-soft:light-dark(#ffe4de,#3f231d);
+  --pal-2-mark:light-dark(#ffdbd3,#76382b);
+  --pal-3:light-dark(#b77d00,#db9e36);
+  --pal-3-ink:light-dark(#8e6000,#db9e36);
+  --pal-3-soft:light-dark(#f9e9d2,#38280f);
+  --pal-3-mark:light-dark(#ffdfb2,#684500);
+  --pal-4:light-dark(#a78400,#ffd34e);
+  --pal-4-ink:light-dark(#826600,#ffd34e);
+  --pal-4-soft:light-dark(#f4ebd1,#342a0e);
+  --pal-4-mark:light-dark(#ffe293,#5f4a00);
+  --pal-5:light-dark(#8e8a68,#fffad5);
+  --pal-5-ink:light-dark(#6f6a4a,#fffad5);
+  --pal-5-soft:light-dark(#edecdf,#2e2c1f);
+  --pal-5-mark:light-dark(#fdfade,#534e2e);
+}
+/* palette:end */
+/* 設計計畫
+   SUBJECT: 價格標籤與判決：兩張價牌（填價格的地方）和兩個判決章。
+   COLOR:   SlideHelper 第 60 組：像印泥和舊收據：墨綠＝換新價、磚紅＝退回舊價與喊錯、黃＝再等等；價牌用淡黃；其餘一律灰。
+   TYPE:    照系列；判決章用標題宋體，數字用系列數字體。
+   LAYOUT:  product，從草稿 A 改：判決在左、輸入在右。唯一大膽的地方是兩個並排的判決章，拉動日期時只看今天的那個會改判。
+   CHECKED: 沒有側邊色條、漸層、全大寫小標、「·」串接、淡入動畫；判決用文字和三角形方向分，不只靠顏色。 */
+.dek{margin-bottom:16px}
+#demo{padding-top:12px}#demo [hidden]{display:none!important}
+.demo-stage{background:var(--stage);border-radius:18px;padding:18px 14px 20px;margin-top:8px}
+#demo h2{margin:0 0 4px}.demo-pitch{margin:0 0 12px;max-width:none}
+.demo-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#demo button,.demo-file{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+#demo button:hover,.demo-file:hover{border-color:var(--ink)}
+#demo button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:700}
+#demo button.demo-main{background:var(--accent-ink);border-color:var(--accent-ink);color:var(--bg);font-weight:700}
+.demo-file{position:relative}.demo-file input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}.demo-file:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.demo-about{font-size:15px;line-height:1.6;margin:10px 0 0;max-width:none;min-height:3.2em}
+.demo-grid{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);margin-top:10px}
+.demo-pane{background:var(--bg);border-radius:14px;padding:16px 16px 18px;min-width:0}
+.demo-day{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;align-items:center;font-size:15px;margin:0 0 12px}
+.demo-day output{color:var(--mute);text-align:right;font-variant-numeric:tabular-nums}
+.demo-day input{grid-column:1/-1;width:100%;accent-color:var(--ink);cursor:pointer;margin:0}
+.demo-stamps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0 16px}
+.demo-stamps div{text-align:center}.demo-stamps span{display:block;font-size:15px;margin-bottom:12px}
+.demo-stamps .demo-stamp{display:inline-block;margin:0;font-family:var(--head);font-weight:800;font-size:clamp(23px,6.6vw,36px);line-height:1.15;padding:12px 12px;border:4px double currentColor;border-radius:8px;transform:rotate(-4deg);white-space:nowrap;color:var(--pal-3-ink)}
+.demo-stamps #pwRaw{transform:rotate(3deg)}
+.demo-stamps .demo-stamp[data-v=SHIP]{color:var(--accent-ink)}.demo-stamps .demo-stamp[data-v=BACK]{color:var(--pal-2-ink)}
+.demo-why{margin:0;font-size:16px;line-height:1.6;min-height:3.2em;max-width:none}.demo-why.nx{margin:4px 0 12px;color:var(--mute);font-size:15px}
+.demo-facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:14px 0 0;font-size:15px;line-height:1.55}
+.demo-facts dt{color:var(--mute)}.demo-facts dd{margin:0;font-family:var(--disp);font-variant-numeric:tabular-nums}
+.demo-sub{font-size:15px;font-weight:700;margin:18px 0 6px}
+.demo-chart{min-height:190px}.demo-chart svg{display:block;max-width:100%}
+.demo-chart .ax{font-size:13px;fill:var(--mute);font-family:var(--font)}.demo-chart .band{fill:var(--line)}.demo-chart .gap{fill:none;stroke:var(--mute);stroke-width:2}
+.demo-chart .zero{stroke:var(--ink);stroke-width:1}.demo-chart .today{stroke:var(--mute);stroke-width:1;stroke-dasharray:3 3}
+.demo-chart .pt{fill:var(--mute)}.demo-chart .pt.SHIP{fill:var(--accent-ink)}.demo-chart .pt.BACK{fill:var(--pal-2-ink)}.demo-chart .later{opacity:.28}
+.demo-key{font-size:14px;color:var(--mute);margin:4px 0 0;max-width:none}
+.demo-hundred{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:3px;max-width:420px}
+.demo-hundred i{aspect-ratio:1;border-radius:50%;border:1.5px solid var(--line);background:var(--tint)}.demo-hundred i.x{background:var(--pal-2-ink);border-color:var(--pal-2-ink);border-radius:2px}
+.demo-risk{font-size:15px;line-height:1.6;margin:8px 0 0;max-width:none}
+.demo-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+.demo-fields label,.demo-data{display:block;font-size:15px}.demo-fields input,.demo-fields select{width:100%;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:6px 10px;margin-top:2px}
+.demo-fields .wide{grid-column:1/-1}
+.demo-fields .demo-tag{background:var(--pal-4-soft);padding:10px 12px 12px 30px;clip-path:polygon(16px 0,100% 0,100% 100%,16px 100%,0 72%,0 28%);position:relative;font-weight:700}.demo-tag::before{content:"";position:absolute;left:11px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--bg);border:1px solid var(--mute)}
+.demo-tag input{font-family:var(--disp);font-weight:800;font-size:20px}
+#pwData{width:100%;height:180px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:10px 12px;font:15px/1.6 var(--mono);resize:vertical;margin-top:4px}
+.demo-check{display:flex;gap:8px;align-items:center;min-height:44px;font-size:15px;cursor:pointer}.demo-check input{width:20px;height:20px;min-height:0;accent-color:var(--accent)}
+#pwSay{font-size:15px;margin:8px 0;max-width:none}#pwGo{display:none}@media(max-width:900px){.mine #pwGo:not([hidden]){display:block;margin:0 0 12px}}#pwSay[data-kind=err]{color:var(--risk);font-weight:700}
+.demo-hint{font-size:15px;color:var(--pal-3-ink);margin:0}
+.demo-empty p{margin:0;font-size:17px;max-width:none}
+.demo-foot{font-size:14px;color:var(--mute);margin:14px 0 0;max-width:none}#pwDone{font-size:15px;margin:8px 0 0;min-height:1.6em}
+@media(max-width:899px){.demo-grid.mine .demo-in{order:-1}}
+@media(min-width:900px){.demo-stage{padding:22px}.demo-grid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}.demo-about{min-height:1.6em}}
+.two{display:grid;gap:36px 48px}@media(min-width:860px){.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bars.wide{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 3.4em;font-size:15px;gap:10px}.bars.wide .t i{background:var(--mute)}.bars.wide .t i.bad{background:var(--pal-2-ink)}.bars.wide .t i.good{background:var(--accent-ink)}.bars .v{font-family:var(--disp)}
+.barhead{font-size:15px;font-weight:700;margin:0 0 8px}.bars+.barhead{margin-top:18px}
+.run svg{display:block;width:100%;height:auto}.run text{font-family:var(--font);font-size:14px;fill:var(--mute)}.run .k{fill:var(--ink);font-weight:700}.run .ln{fill:none;stroke:var(--mute);stroke-width:2.5}.run .z{stroke:var(--ink);stroke-width:1}.run .hit{fill:var(--pal-2-ink)}
+.caution ul{padding-left:1.2em;margin:0}.caution li{margin:8px 0;max-width:62ch}
+#why p{max-width:62ch}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="wrap mast-wrap" data-section="header" style="padding-top:clamp(24px,4vw,48px)">
+  <p class="spine">AI 探索誌｜每集打開一個黑盒子</p>
+  <div class="mast"><p class="logo"><a href="../" aria-label="AI 探索誌首頁"><small>AI 探索誌</small>AI <br>EXPLORER</a></p><p class="no">013</p><p class="meta">2026-12-30　<br>Agent 與框架　<br><a class="home" href="../">回首頁</a></p></div>
+  <div class="cover">
+    <div><h1><span class="nw">每天偷看漲價測試，</span><wbr><span class="nw">四場有一場</span><wbr><span class="nw">喊錯</span></h1>
+    <p class="dek">漲價測試：把新用戶隨機分兩組，一組看舊價、一組看新價，比誰賺得多。兩價其實一樣好時，每天偷看，約四場錯一場。</p></div>
+    <!-- subject:start -->
+      <aside class="subject" aria-label="本集主角">
+        <p class="nm"><span class="lab">本集主角</span>Paywall Expert</p><a class="open" href="https://github.com/adaptyteam/paywall-expert">看原始碼</a>
+        <p class="what">教 AI 助手判斷 app 該不該漲價</p>
+        <p class="facts"><span><b>★ 約 1,300</b> GitHub 星</span><span>MIT：程式與基準資料都是 MIT，可商用</span></p>
+        <p class="src">adaptyteam/paywall-expert（星數 2026-12-30 查）</p>
+        <p class="also">搭配：<a href="https://huggingface.co/Qwen/Qwen3.5-2B">Qwen3.5-2B</a>（試心算的小模型）、<a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a>（在沙盒裡跑小模型）</p>
+        <p class="why"><b>為什麼是現在</b>開發者圈正在流行替 AI 助手裝技能，這個專管 app 定價（GitHub，2026-12-30）</p>
+      </aside>
+      <!-- subject:end -->
+    
+  </div>
+</header>
+
+<section class="wrap" data-section="demo" id="demo" aria-label="原型：漲價判決台"><div class="demo-stage">
+  <h2>漲價判決台</h2>
+  <p class="demo-pitch">給賣訂閱 app 的人：貼上漲價測試的數字，看該換價、退回，還是再等。</p>
+  <div class="demo-row" role="group" aria-label="用哪份資料"><button type="button" id="pwMine">清空，貼我的</button><button type="button" data-sample="readme" aria-pressed="false">專案的例子</button><button type="button" data-sample="fake" aria-pressed="true">假贏家</button><button type="button" data-sample="real" aria-pressed="false">真的多賺</button></div>
+  <p class="demo-about" id="pwAbout"></p>
+  <div class="demo-grid" id="pwPanes">
+    <div class="demo-pane"><div class="demo-empty" id="pwEmpty" hidden><p></p></div><div id="pwOut">
+      <div class="demo-day" id="pwDayRow"><label for="pwDay">站在第幾天</label><output id="pwDayN" for="pwDay"></output><input type="range" id="pwDay" min="1" max="28" value="1"></div>
+      <div class="demo-stamps" role="status"><div><span>只看今天</span><p class="demo-stamp" id="pwRaw"></p></div><div><span id="pwLab">算進你每天都看</span><p class="demo-stamp" id="pwStamp"></p></div></div>
+      <p class="demo-why" id="pwWhy"></p><p class="demo-why nx" id="pwNext"></p>
+      <div class="demo-row"><button type="button" class="demo-main" id="pwSave">下載判決書</button><button type="button" id="pwCopy">複製判決書</button><button type="button" id="pwLink">複製分享連結</button></div><p id="pwDone" role="status"></p>
+      <dl class="demo-facts"><dt>購買比例</dt><dd id="pwConv"></dd><dt>每人淨收（扣抽成）</dt><dd id="pwRev"></dd><dt>新價比舊價</dt><dd id="pwGap"></dd></dl>
+      <div id="pwChartBox"><p class="demo-sub">到每一天為止，新價多賺多少</p><div class="demo-chart" id="pwChart"></div><p class="demo-key">色帶是可能的範圍，整條都在「一樣」上方才算多賺。▲ 只看當天會喊換新價，▼ 會喊退回。</p></div>
+      <p class="demo-sub">你這種看法，多容易喊錯</p><div class="demo-hundred" id="pwGrid" role="img"></div><p class="demo-risk" id="pwRisk"></p>
+    </div></div>
+    <div class="demo-pane demo-in">
+      <div class="demo-fields"><label class="demo-tag">舊價（美元）<input id="pwOld" type="number" inputmode="decimal" min="0" step="any"></label><label class="demo-tag">新價（美元）<input id="pwNew" type="number" inputmode="decimal" min="0" step="any"></label></div>
+      <label class="demo-data" style="margin-top:14px">每行一天：舊價人數、舊價購買、新價人數、新價購買<textarea id="pwData" spellcheck="false" placeholder="300, 24, 298, 19&#10;312, 25, 305, 20"></textarea></label>
+      <p id="pwSay" role="status"></p><button type="button" id="pwGo" hidden></button>
+      <p class="demo-hint" id="pwHint" hidden>每天都比前一天多，像是累計數字。是的話請勾下面那格。</p>
+      <div class="demo-row"><label class="demo-file">上傳 CSV<input type="file" id="pwFile" accept=".csv,.tsv,.txt,text/csv,text/plain" aria-label="上傳 CSV 檔"></label><label class="demo-check"><input type="checkbox" id="pwCum">數字是累計的</label></div>
+      <div class="demo-fields" style="margin-top:10px"><label class="wide">多久看一次<select id="pwLook"><option value="day">每天看，有結果就停</option><option value="week">每週看一次，有結果就停</option><option value="once">只在最後看一次</option></select></label><label>打算測幾天<input id="pwPlan" type="number" inputmode="numeric" min="1" max="180"></label><label>商店抽成（%）<input id="pwFee" type="number" inputmode="decimal" min="0" max="99" step="any"></label></div>
+      <p class="demo-foot">前面可以多一欄日期。只有總數就貼一行。</p>
+    </div>
+  </div>
+  <p class="demo-foot">原型未做：續訂、退款、試用期、稅、「先舊價、後新價」的前後對照、存檔。兩組要在同一段時間隨機分。資料只留在你的瀏覽器。</p>
+</div></section>
+
+<section class="wrap" data-section="why" id="why">
+  <h2>AI 判決前，<wbr>先按計算機</h2>
+  <p><dfn>Paywall Expert</dfn> 是一份 <dfn>skill</dfn><span class="gloss">（教 AI 助手做某件事的說明書，附小程式）</span>。你問 Claude Code<span class="gloss">（在終端機裡寫程式的 AI 助手）</span>「這次漲價贏了嗎」，它規定 AI 不准心算，一定要跑附的計算機，再回答換、等或退。看的是每位使用者帶來多少淨收入，不是多少人買。</p>
+  <p>上面「只看今天」的章，就是這台計算機蓋的。它自己也寫了一條但書：只能在最後看一次。可是<a href="https://stats.stackexchange.com/questions/244646/why-is-it-wrong-to-stop-an-a-b-test-before-optimal-sample-size-is-reached">真的有公司</a>定期查，查到有結果為止。所以我們加了第二個章：看得越勤，差距要越大才算數。</p>
+</section>
+
+<section class="wrap" data-section="findings" id="findings">
+  <h2>看越多次，<wbr>碰巧越像真的</h2>
+  <div class="two">
+  <div><h3>每天看，喊錯變成五倍</h3>
+  <figure><div class="bars wide"><span>最後看一次</span><span class="t"><i style="width:5.2%"></i></span><span class="v">5.2%</span><span>每週看</span><span class="t"><i class="bad" style="width:12.9%"></i></span><span class="v">12.9%</span><span>每天看</span><span class="t"><i class="bad" style="width:25.7%"></i></span><span class="v">25.7%</span></div>
+    <figcaption>用它的計算機判 2 萬場模擬測試：$6.99 對 $8.99，兩價賺一樣多，每組每天 300 人，共 28 天。喊換或喊退都算錯。</figcaption></figure></div>
+  <div><h3>第 14 天的大贏家，到月底不見了</h3>
+  <figure class="run"><svg viewBox="0 0 340 140" role="img" aria-label="假贏家每天的累計差距"><line class="z" x1="16" x2="324" y1="85" y2="85"/><path class="ln" d="M27.4 128.0L38.8 67.6L50.2 66.6L61.6 44.8L73.0 60.3L84.4 55.9L95.9 64.9L107.3 67.9L118.7 67.9L130.1 68.3L141.5 63.1L152.9 55.1L164.3 45.9L175.7 55.8L187.1 56.8L198.5 67.4L209.9 71.0L221.3 71.6L232.7 69.8L244.1 66.0L255.6 72.1L267.0 76.3L278.4 80.7L289.8 79.0L301.2 75.9L312.6 79.4L324.0 80.4"/><circle class="hit" cx="164.3" cy="45.9" r="7"/><circle cx="324.0" cy="80.4" r="5" fill="var(--mute)"/><text class="k" x="164.3" y="31.9" text-anchor="middle">第 14 天 +18%</text><text class="k" x="330" y="110" text-anchor="end">第 28 天 +2%</text><text x="56" y="110">橫線＝賺一樣多</text></svg>
+    <figcaption>就是上面的「假贏家」範例，挑一場特別清楚的，人數夠算的第 2 天起畫。2 萬場裡，每天看而錯喊「換新價」的，當下看起來多賺的中間值是 29%，真相是 0。</figcaption></figure></div>
+  <div><h3>第二個章擋得住喊錯，但多漏幾場</h3>
+  <figure><p class="barhead">每天看會喊錯幾場，越少越好</p><div class="bars wide"><span>第一個章</span><span class="t"><i class="bad" style="width:25.4%"></i></span><span class="v">25%</span><span>第二個章</span><span class="t"><i class="bad" style="width:4.6%"></i></span><span class="v">5%</span></div><p class="barhead">真的多賺 20%，抓到幾場，越多越好</p><div class="bars wide"><span>月底看一次</span><span class="t"><i style="width:92.3%"></i></span><span class="v">92%</span><span>第二個章每天看</span><span class="t"><i style="width:82.3%"></i></span><span class="v">82%</span></div>
+    <figcaption>好處是平均第 16 天就能停，不必等滿 28 天。第二個章是我們加的，另外模擬了 2 萬場。</figcaption></figure></div>
+  <div><h3>小模型自己猜只對三分之一，照計算機才全對</h3>
+  <figure><div class="bars wide"><span>直接猜</span><span class="t"><i style="width:33%"></i></span><span class="v">33%</span><span>准它先算一段</span><span class="t"><i style="width:58%"></i></span><span class="v">58%</span><span>給它計算機的結果</span><span class="t"><i style="width:100%"></i></span><span class="v">100%</span></div>
+    <figcaption>Qwen3.5-2B 是能在自己電腦上跑的小型 AI。給它 24 題，跟計算機的判決一樣才算對。直接猜時每題都喊退回；先算一段時，該等的 8 題只有 1 題說要等。有計算機時等於照抄，不算會判。不是 Claude 的成績。</figcaption></figure></div>
+  </div>
+</section>
+
+<section class="wrap caution" data-section="caution" id="caution">
+  <h2>要注意</h2>
+  <ul>
+    <li><b>我們沒測 Claude。</b>只測了計算機和一個小模型，skill 看截圖、寫文案的部分也沒測。</li>
+    <li><b>只算第一次付款。</b>漲價後續訂變差、退款變多，這裡看不到。</li>
+    <li><b>模擬比現實乾淨。</b>沒有週末、廣告或節慶的起伏，真實世界只會更亂。</li>
+    <li><b>人太少，怎麼算都沒用。</b>先測差距大的價格，比較快有答案。</li>
+  </ul>
+</section>
+
+<section class="wrap" data-section="gaps" id="gaps">
+  <h2>離真正的產品還差什麼</h2>
+  <div class="idea"><h3>接上後台，每天自動讀數字<span class="effort">一個月</span></h3><p>現在要自己貼。接上訂閱後台後，還沒結論就不吵你，有結論才通知。</p></div>
+  <div class="idea"><h3>測價前的流量試算<span class="effort">一個週末</span></h3><p>填流量和想測的價格，先告訴你幾天才有答案，不夠就建議差更多的價格。</p></div>
+  <div class="idea"><h3>等續訂再判一次<span class="effort">一個月</span></h3><p>同一批人在第一次續訂後重算，抓出「開頭賺、後來賠」的漲價。</p></div>
+</section>
+
+<section class="wrap deep" id="deep" aria-label="深入">
+  <h2>想深入再展開</h2>
+  <details data-section="run" id="run"><summary><b>實測紀錄</b><span>Paywall Expert 判了 224 萬次，移植版一字不差</span></summary><div class="body">
+    <p>2026-12-30 在 Colima 沙盒（4 核、5 GB、無 GPU 的隔離容器）裡執行。腳本與原始輸出在 <a href="https://github.com/risibility0822/ai-explorer/tree/main/ep-013-paywall-expert/lab">lab/ 資料夾</a>。</p>
+    <p><b>移植比對</b>（<a href="https://github.com/risibility0822/ai-explorer/blob/main/ep-013-paywall-expert/lab/parity.py">parity.py</a>）：頁面的計算是把原版 <code>pw.py compare</code> 搬成 JavaScript。隨機加邊界共 20,000 組數字，整段輸出文字全部相同。</p>
+    <p><b>喊錯的機率</b>（<a href="https://github.com/risibility0822/ai-explorer/blob/main/ep-013-paywall-expert/lab/simulate.py">simulate.py</a>）：直接呼叫原版 <code>pw.py</code>，5 個種子各 4,000 場。舊價 8% 的人買，每組每天 300 人，28 天。「每天看」指第一次出現換或退就停。</p>
+    <table class="stack"><thead><tr><th>真實差距</th><th>看法</th><th>喊換新價</th><th>喊退回</th><th>平均停在</th></tr></thead><tbody><tr><td>0%</td><td>最後一次</td><td>2.5%</td><td>2.6%</td><td>28 天</td></tr><tr><td>0%</td><td>每週</td><td>6.3%</td><td>6.6%</td><td>26 天</td></tr><tr><td>0%</td><td>每天</td><td>12.5%</td><td>13.2%</td><td>23 天</td></tr><tr><td>多賺 10%</td><td>最後一次</td><td>40.6%</td><td>0.02%</td><td>28 天</td></tr><tr><td>多賺 10%</td><td>每天</td><td>57.9%</td><td>2.0%</td><td>18 天</td></tr><tr><td>少賺 10%</td><td>最後一次</td><td>0.01%</td><td>45.6%</td><td>28 天</td></tr><tr><td>少賺 10%</td><td>每天</td><td>1.4%</td><td>62.7%</td><td>17 天</td></tr><tr><td>多賺 20%</td><td>最後一次</td><td>92.0%</td><td>0%</td><td>28 天</td></tr><tr><td>多賺 20%</td><td>每天</td><td>95.3%</td><td>0.4%</td><td>10 天</td></tr></tbody></table>
+    <p>最後看一次的 5% 是設計好的：它用 95% 的範圍判斷，本來就容許這麼多碰巧。</p>
+    <p><b>照原版說的「還需要幾人」加收，再判一次</b>：喊錯只從 5.2% 升到 6.6%。這個建議是安全的，出事的是每天看。原本就要超過 5 倍人數的場次（兩價相同時占 79%）當作放棄。</p>
+    <p><b>第二個章的加嚴線</b>（<a href="https://github.com/risibility0822/ai-explorer/blob/main/ep-013-paywall-expert/lab/strict.js">strict.js</a>）：先模擬 4,000 場「兩價一樣好」的測試，記下每場看過的最大差距（以誤差為單位），取第 95 百分位當門檻。28 天每天看，門檻約 2.7，原版是 1.96。換一組種子驗證，喊錯 4.6%；14 天、56 天和每天 1,000 人的設定落在 4.6% 到 5.3%。多賺 10% 時，加嚴只抓到 27%，只看一次是 41%。頁面的模擬跟原版算的喊錯的機率相差不到 1 個百分點。</p>
+    <p><b>小模型心算</b>（<a href="https://github.com/risibility0822/ai-explorer/blob/main/ep-013-paywall-expert/lab/llm_judge.py">llm_judge.py</a>）：llama.cpp b13810 跑 Qwen3.5-2B Q4_K_M，關掉思考模式。24 題由固定種子隨機產生，換、等、退各 8 題，標準答案是原版計算機的判決。直接猜 24／72、附計算機輸出 72／72（溫度 0 一輪、0.7 兩輪）；先寫一段計算再答 14／24（溫度 0 一輪，最多 700 個 token）。亂猜大約對三分之一。直接猜的 72 次全答「退回」，跟它剛好是最後一個選項可能有關。先算的那輪，有的回答寫「95% 範圍明顯高於零」，其實沒有算過範圍。計分修正過：原本的程式只認大寫的 VERDICT，漏掉 3 題寫成 Verdict 的答案，審查時抓到，已用同一批原始回答重算（11 題改成 14 題）。提示詞是我們寫的簡化規則，不是原版 skill 全文。</p>
+    <p><b>原版範例重跑</b>：說明裡的 $6.99／$8.99 例子，我們跑出 8.0% 到 7.1%、+13.7%、HOLD，跟它寫的一樣；要收到 11,706 和 11,999 人，它寫成約 12,000。</p></div></details>
+  <details data-section="start" id="start"><summary><b>五分鐘上手</b><span>不用 AI 也能跑它的計算機</span></summary><div class="body">
+    <p>計算機只要 Python 3.8 以上，不用裝套件。下面三行在沙盒裡跑過（Python 3.12.3）。</p>
+    <div class="codehead"><span>人數、購買數、每位買家淨收</span><button type="button" class="copybtn" data-copy="c1">複製</button></div><pre id="c1">git clone https://github.com/adaptyteam/paywall-expert
+cd paywall-expert
+python3 scripts/pw.py compare --a 4000,320,5.9415 --b 4100,290,7.6415</pre>
+    <p>想讓 Claude Code 用，照<a href="https://github.com/adaptyteam/paywall-expert#install">官方說明</a>安裝後輸入 <code>/paywall-expert test</code>。用外掛方式裝的話，指令要寫成 <code>/paywall-expert:paywall-expert</code>。這一步我們沒有實測。</p></div></details>
+  <details data-section="limits" id="limits"><summary><b>授權、限制與替代品</b><span>程式與基準資料都是 MIT</span></summary><div class="body">
+    <p>程式是 MIT（Copyright 2026 ABurakk），可商用；附的市場基準資料來自 Adapty 的 State of Paywalls 2026，也是 MIT。它放在 Adapty 的 GitHub 組織底下，說明卻寫「獨立、未經 Adapty 背書」，看建議時記得這層關係。基準只涵蓋 App Store，而且只有地區、沒有單一國家的轉換率。</p>
+    <p>專案 2026-12-24 建立，到 12-30 有 1,270 顆星，但只有 2 個 commit、1 位作者，3 個 issue／PR 裡沒有實際使用的回饋。星數不等於很多人用過。</p>
+    <table class="stack"><thead><tr><th>做法</th><th>適合</th><th>邊跑邊看</th><th>費用（2026-12-30）</th></tr></thead><tbody><tr><td><a href="https://github.com/adaptyteam/paywall-expert">Paywall Expert</a></td><td>想用問的，要一個明確結論</td><td>自己寫明只能最後看一次</td><td>免費，MIT；AI 助手另計</td></tr><tr><td><a href="https://www.evanmiller.org/ab-testing/sequential.html">Evan Miller 計算機</a></td><td>只比購買人數</td><td>可以，但不看價格</td><td>網頁免費用</td></tr><tr><td><a href="https://www.revenuecat.com/pricing/">RevenueCat</a></td><td>要它幫你分組、收款</td><td>給「贏的機率」；文件說很多人用 95%</td><td>月營收 $2,500 以下免費，之後 1%</td></tr><tr><td><a href="https://superwall.com/pricing">Superwall</a></td><td>付費牆設計和測試</td><td>官方指南說別偷看，不然用逐次檢定</td><td>經它的營收每月 $10k 以下免費，之後 1%</td></tr><tr><td><a href="https://adapty.io/pricing/">Adapty</a></td><td>付費牆、測試、分析</td><td>官方文章建議先定人數和日期</td><td>月營收 $5K 以下免費，之後 1%</td></tr></tbody></table>
+    <p>「贏的機率 95%」比聽起來寬鬆：專案範例那組數字，它算出新價贏的機率約 95%，判決仍是「再等等」。</p>
+    <p>它的判決其實有四種，還有一種是 FIX FIRST：畫面或數據壞了，先修再說。原型只做換、等、退。</p>
+    <p>原型的加嚴線只管「看太多次」。它假設每天人數差不多、買的機率不變；同時測好幾個價格也沒有處理。天數是你先說好的，中途延長就不算數。</p></div></details>
+  <details data-section="more" id="more"><summary><b>延伸探索與跨集組合</b><span>調查紀錄、可以串起來的舊集數</span></summary><div class="body">
+    <p><b>原型怎麼決定的</b>：讀了 10 個來源，比了三個構想（漲價判決台、測試前的人數規劃表、付費牆截圖健檢）。選它，是因為「一直看、有結果就停」有人親口承認，我們找到的免費網頁計算機只比購買人數；RevenueCat 會看營收，但要先接上它的平台。完整紀錄在 <a href="https://github.com/risibility0822/ai-explorer/blob/main/ep-013-paywall-expert/lab/research/prototype.md">prototype.md</a>。</p>
+    <p><b>跟第 005 集串</b>：<a href="../ep-005-game-anything/">AI 店長</a>的勝率也有碰巧的成分，局數少時差幾分不算數，道理一樣。</p>
+    <p><b>跟第 012 集串</b>：讓 AI 從後台信件抓每天的數字，先用 <a href="../ep-012-claude-json/">JSON 收件檢查台</a>驗收，再貼進來。</p></div></details>
+  <details data-section="sources" id="sources"><summary><b>來源</b><span>18 筆，沒寫日期的都在 2026-12-30 讀取</span></summary><div class="body"><ol class="src"><li><a href="https://github.com/adaptyteam/paywall-expert">paywall-expert 原始碼、說明與 LICENSE（commit 403a53c）</a></li><li><a href="https://api.github.com/repos/adaptyteam/paywall-expert">GitHub API：建立日與星數（2026-12-30）</a></li><li><a href="https://www.evanmiller.org/how-not-to-run-an-ab-test.html">Evan Miller：How Not To Run an A/B Test（2010-04-18）</a></li><li><a href="https://superwall.com/blog/how-to-ab-test-a-paywall">Superwall：付費牆測試指南（2026-05-29）</a></li><li><a href="https://adapty.io/blog/markdown/paywall-ab-testing-mistakes.md">Adapty：付費牆測試的常見錯誤（2026-10-05 更新）</a></li><li><a href="https://www.revenuecat.com/docs/tools/experiments-v1/experiments-results-v1">RevenueCat 文件：怎麼看測試結果</a></li><li><a href="https://stats.stackexchange.com/questions/244646/why-is-it-wrong-to-stop-an-a-b-test-before-optimal-sample-size-is-reached">Cross Validated：為什麼不能提早停（2016-11-07）</a></li><li><a href="https://stats.stackexchange.com/questions/343969/determining-sample-size-before-starting-an-experiment-or-run-the-experiment-inde">Cross Validated：先決定人數，還是一直跑（2018-05-02）</a></li><li><a href="https://news.ycombinator.com/item?id=23862346">Hacker News 留言：小店流量夠不夠（2020-07-16）</a></li><li><a href="https://www.evanmiller.org/ab-testing/sequential.html">Evan Miller：可以邊跑邊看的計算機</a></li><li><a href="https://www.evanmiller.org/ab-testing/chi-squared.html">Evan Miller：轉換率比較計算機</a></li><li><a href="https://appsops.store/blog/ab-test-ios-app-prices-safely">AppsOps：iOS 價格測試的做法</a></li><li><a href="https://www.revenuecat.com/pricing/">RevenueCat 價目</a></li><li><a href="https://superwall.com/pricing">Superwall 價目</a></li><li><a href="https://adapty.io/pricing/">Adapty 價目</a></li><li><a href="https://huggingface.co/unsloth/Qwen3.5-2B-GGUF">Qwen3.5-2B 量化版</a></li><li><a href="https://github.com/ggml-org/llama.cpp">llama.cpp（MIT）</a></li><li><a href="https://slidehelper.com">配色：參考 SlideHelper 配色第 60 組</a></li></ol></div></details>
+</section>
+
+<footer class="wrap">
+  <p class="folio"><span><i>013</i>AI 探索誌｜Paywall Expert</span><span>每集打開一個黑盒子</span></p>
+  <p>本集由 Claude 自動選題、研究、實作，製作於 2026-12-30。</p>
+  <p><a href="https://github.com/risibility0822/ai-explorer/edit/main/feedback.md">幫這集評分或許願（feedback.md）</a>　<a href="../">回到AI 探索誌首頁</a></p>
+</footer>
+<script src="engine.js"></script>
+<script src="examples.js"></script>
+<script src="app.js"></script>
+<script>{document.querySelectorAll('.copybtn').forEach((b)=>{b.onclick=async()=>{try{await navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent);b.textContent='已複製'}catch{b.textContent='請手動選取'}}})}</script>
+</body>
+</html>

@@ -23,4 +23,5 @@
 | [010](ep-010-newmean-pii/) | 2026-12-25 | 貼給 AI 前先塗黑名字：全名沒漏，綽號四句漏一句（newmean-pii） | 評測與安全 |
 | [011](ep-011-webxtract/) | 2026-12-28 | 整頁餵給 AI，98% 是殼：99 KB 小模型剝出正文（webxtract） | 模型 |
 | [012](ep-012-claude-json/) | 2026-12-29 | JSON 斷一截，硬補照樣過關：AI 回的資料要自己驗收（Claude 5.6） | AI 產品 |
+| [013](ep-013-paywall-expert/) | 2026-12-30 | 每天偷看漲價測試，四場有一場喊錯（Paywall Expert） | Agent 與框架 |
 <!-- EPISODES:END -->

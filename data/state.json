@@ -1,22 +1,22 @@
 {
- "episodeCount": 12,
+ "episodeCount": 13,
  "domainCounts": {
   "模型": 3,
   "寫程式的 AI": 1,
   "語音・影像・影片": 2,
   "評測與安全": 2,
-  "Agent 與框架": 1,
+  "Agent 與框架": 2,
   "推論與基礎設施": 1,
   "AI 新聞與政策": 1,
   "AI 產品": 1
  },
  "recentDomains": [
-  "模型",
   "AI 新聞與政策",
   "語音・影像・影片",
   "評測與安全",
   "模型",
-  "AI 產品"
+  "AI 產品",
+  "Agent 與框架"
  ],
  "covered": [
   "https://github.com/run-llama/liteparse",
@@ -30,7 +30,8 @@
   "https://github.com/marcoarment/flame",
   "https://github.com/newmean-ai/pii",
   "https://github.com/taehnkim/webxtract",
-  "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
+  "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+  "https://github.com/adaptyteam/paywall-expert"
  ],
  "pool": [
   {
@@ -142,21 +143,27 @@
    "why": "打字時會替 AI 陳腔濫調畫底線的字型；repo 沒有總授權，要先確認能不能用"
   },
   {
-   "name": "adaptyteam/paywall-expert",
-   "url": "https://github.com/adaptyteam/paywall-expert",
-   "domain": "AI 產品",
-   "why": "2026-12-24 建立（MIT，1.3k 星）：訂閱 app 定價測試的判決工具，計算是純 Python，可放進瀏覽器；可以用模擬資料量它誤判幾次"
-  },
-  {
    "name": "xzx34/PaperDraw",
    "url": "https://github.com/xzx34/PaperDraw",
    "domain": "Agent 與框架",
    "why": "2026-12-16 建立（Apache-2.0，1.3k 星）：讓 AI agent 畫論文圖表；要找不用金鑰的角度"
+  },
+  {
+   "name": "facebookresearch/stem-fission",
+   "url": "https://github.com/facebookresearch/stem-fission",
+   "domain": "語音・影像・影片",
+   "why": "2026-12-24 的音樂分軌模型（HF 標 MIT，HN 152 分）；先確認 CPU 速度與能否轉 ONNX"
+  },
+  {
+   "name": "Root0ne/gguf-radar",
+   "url": "https://github.com/Root0ne/gguf-radar",
+   "domain": "評測與安全",
+   "why": "2026-11-27 建立（MIT，1k 星）：不執行就檢查模型檔有沒有藏惡意內容；等領域冷卻期過"
   }
  ],
  "wishes": [],
  "feedback": {},
- "lastRunAt": "2026-12-29T09:12:30+08:00",
- "nextHint": "下一集想看訂閱 app 的定價測試：讓 AI 判斷該不該漲價，用模擬資料量它誤判幾次。",
+ "lastRunAt": "2026-12-30T09:19:31+08:00",
+ "nextHint": "下一集想看音樂分軌：Meta 新開源的 Stem Fission，能不能在一般電腦上把人聲和鼓拆開。",
  "starNotes": []
 }

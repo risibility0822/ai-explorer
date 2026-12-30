@@ -1,0 +1,319 @@
+{
+ "no": 13,
+ "id": "ep-013",
+ "slug": "ep-013-paywall-expert",
+ "date": "2026-12-30",
+ "title": "每天偷看漲價測試，四場有一場喊錯（Paywall Expert）",
+ "oneliner": "新舊價其實賺一樣多時，每天看、有結果就停，喊錯的機率從 5% 變成 26%。貼上你的漲價測試數字，看現在的結果能不能信，再下載判決書。",
+ "domain": "Agent 與框架",
+ "format": "單品",
+ "tier": "新星",
+ "lens": "厲害",
+ "resources": [
+  {
+   "name": "adaptyteam/paywall-expert",
+   "url": "https://github.com/adaptyteam/paywall-expert",
+   "license": "MIT",
+   "stars": "1.3k（2026-12-30）",
+   "lang": "Python",
+   "role": "main",
+   "title": "Paywall Expert",
+   "what": "教 AI 助手判斷 app 該不該漲價",
+   "commercial": "程式與基準資料都是 MIT，可商用"
+  },
+  {
+   "name": "Qwen/Qwen3.5-2B",
+   "url": "https://huggingface.co/Qwen/Qwen3.5-2B",
+   "license": "Apache-2.0",
+   "stars": "—",
+   "lang": "模型",
+   "role": "support",
+   "title": "Qwen3.5-2B",
+   "what": "試心算的小模型"
+  },
+  {
+   "name": "ggml-org/llama.cpp",
+   "url": "https://github.com/ggml-org/llama.cpp",
+   "license": "MIT",
+   "stars": "141k（2026-12-29）",
+   "lang": "C++",
+   "role": "support",
+   "title": "llama.cpp",
+   "what": "在沙盒裡跑小模型"
+  }
+ ],
+ "demo": "原型「漲價判決台」：貼上每天的人數和購買數，拉動日期看判決怎麼變，看出這種看法多容易喊錯，再下載判決書或複製分享連結。",
+ "highlights": [
+  "兩價賺一樣多時，最後看一次喊錯 5.2%，每天看、有結果就停是 25.7%（原版計算機判 2 萬場模擬）",
+  "加嚴線把每天看的喊錯壓回約 5%，代價是真的多賺 20% 時，抓到的比例從 92% 降到 82%",
+  "小模型直接猜，24 題問三輪都只喊「退回」，對三分之一；附上計算機的輸出後 72 次全對（Qwen3.5-2B，不是 Claude）"
+ ],
+ "tags": [
+  "定價",
+  "A/B 測試",
+  "訂閱 app",
+  "Claude Code",
+  "agent skill"
+ ],
+ "ideas": [
+  {
+   "title": "接上後台，每天自動讀數字",
+   "pitch": "接上訂閱後台後，沒過線就不吵你，過線才通知。",
+   "effort": "一個月",
+   "value": "收月費，賣給有在測價格的小型 app 團隊"
+  },
+  {
+   "title": "測價前的流量試算",
+   "pitch": "填流量和想測的價格，先告訴你幾天才有答案，不夠就建議差更多的價格。",
+   "effort": "一個週末",
+   "value": "免費工具，替付費版引流"
+  },
+  {
+   "title": "等續訂再判一次",
+   "pitch": "同一批人在第一次續訂後重算，抓出「開頭賺、後來賠」的漲價。",
+   "effort": "一個月",
+   "value": "跟自動讀數字綁成進階方案"
+  }
+ ],
+ "sources": [
+  "https://github.com/adaptyteam/paywall-expert",
+  "https://api.github.com/repos/adaptyteam/paywall-expert",
+  "https://www.evanmiller.org/how-not-to-run-an-ab-test.html",
+  "https://superwall.com/blog/how-to-ab-test-a-paywall",
+  "https://adapty.io/blog/markdown/paywall-ab-testing-mistakes.md",
+  "https://www.revenuecat.com/docs/tools/experiments-v1/experiments-results-v1",
+  "https://stats.stackexchange.com/questions/244646/why-is-it-wrong-to-stop-an-a-b-test-before-optimal-sample-size-is-reached",
+  "https://stats.stackexchange.com/questions/343969/determining-sample-size-before-starting-an-experiment-or-run-the-experiment-inde",
+  "https://news.ycombinator.com/item?id=23862346",
+  "https://www.evanmiller.org/ab-testing/sequential.html",
+  "https://www.evanmiller.org/ab-testing/chi-squared.html",
+  "https://appsops.store/blog/ab-test-ios-app-prices-safely",
+  "https://www.revenuecat.com/pricing/",
+  "https://superwall.com/pricing",
+  "https://adapty.io/pricing/",
+  "https://huggingface.co/unsloth/Qwen3.5-2B-GGUF",
+  "https://github.com/ggml-org/llama.cpp",
+  "https://slidehelper.com"
+ ],
+ "poolAdd": [
+  {
+   "name": "facebookresearch/stem-fission",
+   "url": "https://github.com/facebookresearch/stem-fission",
+   "domain": "語音・影像・影片",
+   "why": "2026-12-24 的音樂分軌模型（HF 標 MIT，HN 152 分）；先確認 CPU 速度與能否轉 ONNX"
+  },
+  {
+   "name": "TelegramMessenger/TinyASR",
+   "url": "https://huggingface.co/TelegramMessenger/TinyASR",
+   "domain": "語音・影像・影片",
+   "why": "2026-12-17 的語音辨識模型（HF 標 Apache-2.0，熱門第一）；確認大小後可做瀏覽器字幕"
+  },
+  {
+   "name": "Root0ne/gguf-radar",
+   "url": "https://github.com/Root0ne/gguf-radar",
+   "domain": "評測與安全",
+   "why": "2026-11-27 建立（MIT，1k 星）：不執行就檢查模型檔有沒有藏惡意內容；等領域冷卻期過"
+  }
+ ],
+ "wish": null,
+ "nextHint": "下一集想看音樂分軌：Meta 新開源的 Stem Fission，能不能在一般電腦上把人聲和鼓拆開。",
+ "palette": {
+  "source": "slidehelper",
+  "combo": 60,
+  "accent": 1,
+  "stage": 5,
+  "colors": [
+   "#105b63",
+   "#bd4932",
+   "#db9e36",
+   "#ffd34e",
+   "#fffad5"
+  ],
+  "names": [
+   "色1",
+   "色2",
+   "色3",
+   "色4",
+   "色5"
+  ],
+  "why": "舊收據和印泥：墨綠章＝換新價，磚紅章＝退回與喊錯，黃＝再等等；淡黃是收據紙",
+  "url": "https://slidehelper.com"
+ },
+ "layout": {
+  "kind": "product",
+  "why": "讀者手上就有測試數字，貼上、看判決、帶走判決書一次走完"
+ },
+ "novelty": {
+  "kind": "new-project",
+  "date": "2026-12-24",
+  "evidence": "https://api.github.com/repos/adaptyteam/paywall-expert",
+  "why": "聖誕節前一天才公開的 skill，規定 AI 判漲價不准心算"
+ },
+ "trend": {
+  "kind": "dev",
+  "topic": "給 AI 助手裝的專業技能（agent skill）",
+  "source": "GitHub",
+  "url": "https://github.com/adaptyteam/paywall-expert",
+  "date": "2026-12-30",
+  "traffic": "6 天 1.3k 星",
+  "why": "開發者圈正在流行替 AI 助手裝技能，這個專管 app 定價"
+ },
+ "prototype": {
+  "name": "漲價判決台",
+  "pitch": "給賣訂閱 app 的人：貼上漲價測試的數字，看該換價、退回，還是再等",
+  "who": "自己測價格、流量不大的訂閱 app 開發者",
+  "job": "測試跑到一半，決定現在能不能喊停、要不要換成新價",
+  "flow": [
+   "輸入：貼上每天兩組的人數和購買數，或上傳 CSV",
+   "結果：判決、每天的變化、這種看法多容易喊錯",
+   "帶走：下載或複製判決書，或複製分享連結"
+  ],
+  "output": [
+   "download",
+   "copy",
+   "share-link"
+  ],
+  "notDone": [
+   "續訂與退款",
+   "試用期",
+   "稅",
+   "前後對照",
+   "存檔"
+  ],
+  "gaps": [
+   "要自己貼數字，還沒接後台",
+   "只看第一次付款，沒算續訂和退款"
+  ],
+  "why": "有人承認公司一直看、顯著就停；有人看著把握從 99.2% 掉到 92%。我們找到的免費網頁計算機（Evan Miller）只比購買人數；RevenueCat 會看營收，但要先接上它的平台。",
+  "evidence": [
+   {
+    "id": "E1",
+    "type": "forum",
+    "url": "https://stats.stackexchange.com/questions/244646/why-is-it-wrong-to-stop-an-a-b-test-before-optimal-sample-size-is-reached",
+    "date": "2016-11-07",
+    "title": "Cross Validated：為什麼不能提早停",
+    "signal": "公司固定每隔一陣子查結果、顯著就停，做簡報的人想搞懂錯在哪、怎麼說服同事"
+   },
+   {
+    "id": "E2",
+    "type": "forum",
+    "url": "https://stats.stackexchange.com/questions/343969/determining-sample-size-before-starting-an-experiment-or-run-the-experiment-inde",
+    "date": "2018-05-02",
+    "title": "Cross Validated：先決定人數，還是一直跑",
+    "signal": "第 7 天 99.2% 把握，繼續跑掉到 92%，不知道哪一刻才算有結論"
+   },
+   {
+    "id": "E3",
+    "type": "forum",
+    "url": "https://news.ycombinator.com/item?id=23862346",
+    "date": "2020-07-16",
+    "title": "HN 留言：小店做價格測試",
+    "signal": "擔心多數小店流量不夠，測出來只是隨機結果"
+   },
+   {
+    "id": "E4",
+    "type": "competitor",
+    "url": "https://superwall.com/blog/how-to-ab-test-a-paywall",
+    "date": "2026-05-29",
+    "title": "Superwall 的付費牆測試指南",
+    "signal": "說偷看會讓誤判升到約 25–30%；叫人事先定日期，或改用逐次檢定"
+   },
+   {
+    "id": "E5",
+    "type": "competitor",
+    "url": "https://www.revenuecat.com/docs/tools/experiments-v1/experiments-results-v1",
+    "date": "2026-12-30",
+    "title": "RevenueCat 文件：看結果",
+    "signal": "給「贏的機率」，說很多開發者用 95% 當贏；測試要先接上它的平台"
+   },
+   {
+    "id": "E6",
+    "type": "competitor",
+    "url": "https://www.evanmiller.org/ab-testing/sequential.html",
+    "date": "2026-12-30",
+    "title": "Evan Miller 逐次檢定計算機",
+    "signal": "能邊跑邊看，但只比購買人數，不看價格不同時誰賺得多"
+   },
+   {
+    "id": "E7",
+    "type": "article",
+    "url": "https://www.evanmiller.org/how-not-to-run-an-ab-test.html",
+    "date": "2010-04-18",
+    "title": "How Not To Run an A/B Test",
+    "signal": "每筆資料都檢查一次，5% 的誤判會變 26.1%；建議先定人數"
+   },
+   {
+    "id": "E8",
+    "type": "article",
+    "url": "https://adapty.io/blog/markdown/paywall-ab-testing-mistakes.md",
+    "date": "2026-10-05",
+    "title": "Adapty：付費牆測試常見錯誤",
+    "signal": "第三天看到領先就停是常見錯誤；價格測試要看每位使用者淨收入"
+   },
+   {
+    "id": "E9",
+    "type": "article",
+    "url": "https://appsops.store/blog/ab-test-ios-app-prices-safely",
+    "date": "2026-12-30",
+    "title": "AppsOps：iOS 價格測試",
+    "signal": "說太早宣布贏是 iOS 價格測試最常見的錯；要先寫下日期和門檻"
+   },
+   {
+    "id": "E10",
+    "type": "issue",
+    "url": "https://github.com/adaptyteam/paywall-expert/issues/1",
+    "date": "2026-12-25",
+    "title": "專案的第一個 issue",
+    "signal": "留言稱讚把營收算式附在判決裡勝過憑感覺；同時在推銷自家商店，證據力弱"
+   }
+  ],
+  "candidates": [
+   {
+    "name": "漲價判決台",
+    "pitch": "測到一半的人：現在能不能喊停、換不換價",
+    "evidence": [
+     "E1",
+     "E2",
+     "E4",
+     "E6",
+     "E8"
+    ],
+    "score": {
+     "need": 5,
+     "feasible": 5,
+     "wow": 4
+    },
+    "picked": true
+   },
+   {
+    "name": "測試前的人數規劃表",
+    "pitch": "還沒開始測的人：先知道流量夠不夠、要測幾天",
+    "evidence": [
+     "E3",
+     "E7",
+     "E9"
+    ],
+    "score": {
+     "need": 4,
+     "feasible": 5,
+     "wow": 2
+    },
+    "picked": false
+   },
+   {
+    "name": "付費牆截圖健檢",
+    "pitch": "貼上付費牆截圖，找出問題並改寫文案",
+    "evidence": [
+     "E8",
+     "E10"
+    ],
+    "score": {
+     "need": 3,
+     "feasible": 2,
+     "wow": 4
+    },
+    "picked": false
+   }
+  ]
+ }
+}

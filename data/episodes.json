@@ -844,5 +844,85 @@
   "lab": "ep-012-claude-json/lab",
   "thumb": "ep-012-claude-json/og.jpg",
   "createdAt": "2026-12-29T09:07:59+08:00"
+ },
+ {
+  "no": 13,
+  "id": "ep-013",
+  "date": "2026-12-30",
+  "title": "每天偷看漲價測試，四場有一場喊錯（Paywall Expert）",
+  "oneliner": "新舊價其實賺一樣多時，每天看、有結果就停，喊錯的機率從 5% 變成 26%。貼上你的漲價測試數字，看現在的結果能不能信，再下載判決書。",
+  "domain": "Agent 與框架",
+  "format": "單品",
+  "tier": "新星",
+  "lens": "厲害",
+  "resources": [
+   {
+    "name": "adaptyteam/paywall-expert",
+    "url": "https://github.com/adaptyteam/paywall-expert",
+    "license": "MIT",
+    "stars": "1.3k（2026-12-30）",
+    "lang": "Python",
+    "role": "main",
+    "title": "Paywall Expert",
+    "what": "教 AI 助手判斷 app 該不該漲價",
+    "commercial": "程式與基準資料都是 MIT，可商用"
+   },
+   {
+    "name": "Qwen/Qwen3.5-2B",
+    "url": "https://huggingface.co/Qwen/Qwen3.5-2B",
+    "license": "Apache-2.0",
+    "stars": "—",
+    "lang": "模型",
+    "role": "support",
+    "title": "Qwen3.5-2B",
+    "what": "試心算的小模型"
+   },
+   {
+    "name": "ggml-org/llama.cpp",
+    "url": "https://github.com/ggml-org/llama.cpp",
+    "license": "MIT",
+    "stars": "141k（2026-12-29）",
+    "lang": "C++",
+    "role": "support",
+    "title": "llama.cpp",
+    "what": "在沙盒裡跑小模型"
+   }
+  ],
+  "demo": "原型「漲價判決台」：貼上每天的人數和購買數，拉動日期看判決怎麼變，看出這種看法多容易喊錯，再下載判決書或複製分享連結。",
+  "highlights": [
+   "兩價賺一樣多時，最後看一次喊錯 5.2%，每天看、有結果就停是 25.7%（原版計算機判 2 萬場模擬）",
+   "加嚴線把每天看的喊錯壓回約 5%，代價是真的多賺 20% 時，抓到的比例從 92% 降到 82%",
+   "小模型直接猜，24 題問三輪都只喊「退回」，對三分之一；附上計算機的輸出後 72 次全對（Qwen3.5-2B，不是 Claude）"
+  ],
+  "tags": [
+   "定價",
+   "A/B 測試",
+   "訂閱 app",
+   "Claude Code",
+   "agent skill"
+  ],
+  "trend": {
+   "kind": "dev",
+   "topic": "給 AI 助手裝的專業技能（agent skill）",
+   "source": "GitHub",
+   "url": "https://github.com/adaptyteam/paywall-expert",
+   "date": "2026-12-30",
+   "traffic": "6 天 1.3k 星",
+   "why": "開發者圈正在流行替 AI 助手裝技能，這個專管 app 定價"
+  },
+  "novelty": {
+   "kind": "new-project",
+   "date": "2026-12-24",
+   "evidence": "https://api.github.com/repos/adaptyteam/paywall-expert",
+   "why": "聖誕節前一天才公開的 skill，規定 AI 判漲價不准心算"
+  },
+  "prototype": {
+   "name": "漲價判決台",
+   "pitch": "給賣訂閱 app 的人：貼上漲價測試的數字，看該換價、退回，還是再等"
+  },
+  "path": "ep-013-paywall-expert/",
+  "lab": "ep-013-paywall-expert/lab",
+  "thumb": "ep-013-paywall-expert/og.jpg",
+  "createdAt": "2026-12-30T09:19:31+08:00"
  }
 ]

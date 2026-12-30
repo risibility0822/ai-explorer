@@ -1,0 +1,11 @@
+{
+ "cases": 20000,
+ "identical": 20000,
+ "verdicts": {
+  "SHIP B": 8604,
+  "HOLD, NO CLEAR WINNER": 3217,
+  "ROLL BACK to A": 3633,
+  "HOLD, TOO SMALL": 4546
+ },
+ "first_diffs": []
+}

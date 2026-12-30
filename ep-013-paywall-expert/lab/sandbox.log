@@ -1,0 +1,20 @@
+[2026-12-30 08:36] exit 0（0 秒，ai-explorer-box:2，網路開）$ cd lab && time python3 simulate.py ../src/paywall-expert/scripts out/t.json 1 100 && cat out/t.json; cd ../src/paywall-expert; python3 scripts/pw.py compare --a 4000,320,5.9415 --b 4100,290,7.6415; python3 scripts/pw.py price --old 6.99 --new 8.99 --cr 8; python3 scripts/pw.py size --base 8 --lift -11.6 --net-a 5.94 --net-b 7.64
+[2026-12-30 08:36] exit 2（12 秒，ai-explorer-box:2，網路開）$ bash lab/llm_setup.sh
+[2026-12-30 08:37] exit 0（9 秒，ai-explorer-box:2，網路開）$ time bash lab/run_sim.sh; python3 - <<P
+import json
+for s in (11,12,13,14,15):
+    r=json.load(open(f"/work/lab/out/sim_{s}.json"))["result"]
+    for g,x in r.items(): print(s,g,{k:(v["SHIP"],v["ROLL BACK"],round(v["days"]/4000,1)) for k,v in x["looks"].items()},x["follow_needed"],x["median_reported_gap_when_ship"])
+P
+[2026-12-30 08:39] exit 0（4 秒，ai-explorer-box:2，網路開）$ cd lab; (time python3 parity.py) > /tmp/p 2>&1 & cd /work/lab; (time node strict.js) > /tmp/s 2>&1; wait; cat /tmp/p /tmp/s
+[2026-12-30 08:41] exit 0（0 秒，ai-explorer-box:2，網路開）$ cd lab && node make_examples.js && node --check /work/engine.js
+[2026-12-30 08:49] exit 0（1 秒，ai-explorer-box:2，網路開）$ cd /tmp && git clone -q https://github.com/adaptyteam/paywall-expert && cd paywall-expert && python3 scripts/pw.py compare --a 4000,320,5.94 --b 4100,290,7.64
+[2026-12-30 08:56] exit 0（1119 秒，ai-explorer-box:2，網路開）$ bash lab/llm_setup.sh && cd lab && timeout 1500 python3 llm_judge.py
+[2026-12-30 08:56] exit 0（0 秒，ai-explorer-box:2，網路開）$ ls -la /work; rm -rf /work/qwen2b.gguf /work/llama; du -sh /work
+[2026-12-30 08:59] exit 0（14 秒，ai-explorer-box:2，網路開）$ cd /work && mkdir -p rv/out && cp lab/*.py lab/*.js lab/*.sh rv/ && sed -i "s#/work/lab#/work/rv#" rv/run_sim.sh && cd rv && bash run_sim.sh; python3 parity.py; node strict.js; node make_examples.js; for s in 11 12 13 14 15; do cmp out/sim_$s.json ../lab/out/sim_$s.json && echo same$s; done; cmp out/strict.json ../lab/out/strict.json && echo strictsame; sha256sum out/examples.js; python3 --version; cd ../src/paywall-expert; python3 scripts/pw.py compare --a 4000,320,5.94 --b 4100,290,7.64; pytho
+[2026-12-30 09:00] exit 0（1 秒，ai-explorer-box:2，網路開）$ node /work/rv_ext.js
+[2026-12-30 09:03] exit 0（0 秒，ai-explorer-box:2，網路開）$ node -e "
+require(\"/work/engine.js\");
+for(let k1=600;k1<760;k1++)for(let k2=450;k2<680;k2++){const c=Paywall.compare(8400,k1,6.99*.85,8400,k2,8.99*.85);if(c.verdict===\"SHIP\"&&c.z<1.98){const s=Paywall.simulate({p:c.p1,oldPrice:6.99,newPrice:8.99,days:Array.from({length:28},()=>[300,300]),looks:[27]});if(s&&c.z<=s.strict){console.log(k1,k2,c.z.toFixed(4),s.strict.toFixed(4));process.exit()}}}"
+[2026-12-30 09:04] exit 0（0 秒，ai-explorer-box:2，網路開）$ cd lab && python3 llm_judge.py rescore | tr -d "\n " && node make_examples.js
+[2026-12-30 09:07] exit 0（0 秒，ai-explorer-box:2，網路開）$ sha256sum /work/lab/out/examples.js; cd /tmp; cp -r /work/lab l2; sed "s#^const line#globalThis.x=0;const line#" l2/make_examples.js >/dev/null; mkdir -p l2/out; cd l2 && node make_examples.js && sha256sum out/examples.js; cd /work/src/paywall-expert; python3 scripts/pw.py compare --a 4000,320,5.9415 --b 4100,290,7.6415
