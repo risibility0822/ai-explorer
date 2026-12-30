@@ -50,7 +50,11 @@ def check(page):
         assert abs(page.locator("#pwData").bounding_box()["y"] - top) < 40, "打字時輸入框不能跳走"
         assert page.get_attribute("#pwSay", "data-kind") == "ok" or not page.is_visible("#pwOut"), "打到一半不該報錯"
     assert page.is_visible("#pwOut")
+    page.click("#pwGo"); page.wait_for_timeout(200)
+    assert 0 < page.locator("#pwStamp").bounding_box()["y"] < 844, "看判決要捲到判決章"
     page.set_viewport_size(size)
+    if size["width"] > 900:
+        assert page.is_hidden("#pwGo"), "桌機判決就在旁邊，不需要這顆按鈕"
     log.append("手機逐字輸入：輸入框不跳、打到一半不清掉結果")
     page.fill("#pwData", "date,a,b,c,d\n" + "\n".join(f"2026-12-{i:02d},500,60,500,15" for i in range(1, 21)))
     _stamp(page, "退回舊價")
