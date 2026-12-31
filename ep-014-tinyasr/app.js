@@ -30,9 +30,9 @@ function build(words, doubts) {
 }
 
 // ── 播放 ──
-let stopAt = 0;
+let stopAt = 0, ready = Promise.resolve(); // ready：範例的聲音抓好了沒
 const au = $("cpAudio");
-function play(a, b) { au.currentTime = Math.max(0, a); stopAt = b; au.play().catch(() => {}); }
+async function play(a, b) { const my = job; await ready; if (my !== job) return; au.currentTime = Math.max(0, a); stopAt = b; au.play().catch(() => {}); }
 au.addEventListener("timeupdate", () => {
   if (stopAt && au.currentTime >= stopAt) { au.pause(); stopAt = 0; }
   if (S) S.cues.forEach(c => c.row && c.row.classList.toggle("now", !au.paused && au.currentTime >= c.start && au.currentTime < c.end));
@@ -121,7 +121,11 @@ function paint() {
   rows.slice(S.cues.length).forEach(r => r.row.remove());
   $("cpList").scrollTop = 0; count();
 }
-function setAudio(pcm, url) { if (S && S.url) URL.revokeObjectURL(S.url); const u = url || URL.createObjectURL(wavBlob(pcm)); au.src = u; stopAt = 0; return url ? null : u; }
+function clearAudio() { if (S && S.url) URL.revokeObjectURL(S.url); au.pause(); au.removeAttribute("src"); au.load(); stopAt = 0; ready = Promise.resolve(); }
+function setAudio(pcm) { clearAudio(); return au.src = URL.createObjectURL(wavBlob(pcm)); }
+// 範例的聲音只抓一次；換來換去不會抓到一半被取消
+const sampleBlob = s => s.blob ||= fetch(s.wav).then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.blob(); }).catch(e => { s.blob = null; throw e; });
+function sampleAudio(s) { clearAudio(); const my = job; ready = sampleBlob(s).then(b => { s.src ||= URL.createObjectURL(b); if (my === job) au.src = s.src; }).catch(() => { if (my === job) say("範例的聲音沒載入。再按一次範例試試。", "err"); }); }
 const bar = (p, t) => { $("cpBar").hidden = p == null; if (p != null) { $("cpBarFill").value = p; $("cpBarText").textContent = t; } };
 const pressed = k => document.querySelectorAll("#demo [data-sample]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.sample === k)));
 
@@ -133,8 +137,8 @@ const ABOUT = {
 // 「字幕用字」和重跑：辨識中先鎖住
 function idle(label) { $("cpLang").disabled = false; $("cpRerun").hidden = !label; if (label) $("cpRerun").textContent = label; }
 async function showSample(k) {
-  job++; pick++; stopRec(); done(""); bar(null); const s = samples[k]; setAudio(null, s.wav);
-  S = { name: s.name, wav: s.wav, words: s.words, checked: true, cues: build(s.words, s.doubts) };
+  job++; pick++; stopRec(); done(""); bar(null); const s = samples[k]; sampleAudio(s);
+  S = { name: s.name, sample: s, words: s.words, checked: true, cues: build(s.words, s.doubts) };
   pressed(k); say(ABOUT[k]); paint(); idle("重跑範例");
 }
 
@@ -209,7 +213,7 @@ $("cpSrt").onclick = () => {
 };
 $("cpCopy").onclick = async () => { try { await navigator.clipboard.writeText(finalCues().map(c => c.text).join("\n")); done("已複製文字稿。"); } catch { done("瀏覽器不讓網頁複製，請改用下載。"); } };
 $("cpNext").onclick = () => { for (const c of S.cues) { const i = c.segs.findIndex(s => s.doubt && !s.done && !(c.openSeg === c.segs.indexOf(s))); if (i >= 0) { togglePanel(c, i, true); return; } } };
-async function rerun() { const { wav, name, pcm } = S; run(pcm || await decode(await (await fetch(wav)).blob()), name); }
+async function rerun() { const { sample, name, pcm } = S, my = job; try { const x = pcm || await decode(await sampleBlob(sample)); if (my === job) run(x, name); } catch { say("範例的聲音沒載入，請確認網路後再按一次。", "err"); } }
 $("cpRerun").onclick = rerun;
 $("cpLang").onchange = () => {
   const t = $("cpLang").selectedOptions[0].textContent;
