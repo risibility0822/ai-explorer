@@ -924,5 +924,75 @@
   "lab": "ep-013-paywall-expert/lab",
   "thumb": "ep-013-paywall-expert/og.jpg",
   "createdAt": "2026-12-30T09:19:31+08:00"
+ },
+ {
+  "no": 14,
+  "id": "ep-014",
+  "date": "2026-12-31",
+  "title": "先看 5% 的字，抓到四成 AI 字幕錯字（TinyASR）",
+  "oneliner": "Telegram 開源的 37 MB 語音模型，在瀏覽器裡就能把中文錄音變字幕。讓它用三種語速各聽一次，聽法不同的字先標黃；140 句實測，標黃的一半真的錯。",
+  "domain": "語音・影像・影片",
+  "format": "單品",
+  "tier": "新星",
+  "lens": "好玩",
+  "resources": [
+   {
+    "name": "dkaraush/tinyasr",
+    "url": "https://github.com/dkaraush/tinyasr",
+    "license": "Apache-2.0",
+    "stars": "11.9k（2026-12-31）",
+    "lang": "Rust",
+    "role": "main",
+    "title": "TinyASR",
+    "what": "Telegram 的小型語音辨識，37 MB 聽懂中文",
+    "commercial": "可免費商用（12/29 才改授權）"
+   },
+   {
+    "name": "google/fleurs",
+    "url": "https://huggingface.co/datasets/google/fleurs",
+    "license": "CC-BY-4.0",
+    "stars": "—",
+    "lang": "資料集",
+    "role": "support",
+    "title": "FLEURS",
+    "what": "拿來考它的朗讀錄音"
+   }
+  ],
+  "demo": "原型「三聽字幕機」：選錄音、影片或直接錄一段，AI 用三種語速各聽一次，聽法不同的字標黃；點黃字重聽、選對的字，再下載 SRT。",
+  "highlights": [
+   "換語速聽，結果不同的字有 49.5% 真的錯，其他字只有 3.8%（FLEURS 中文 140 句、5,401 字）",
+   "只看 5.2% 的字就找到 42% 的錯字；三次都聽錯成同一個字的抓不到",
+   "加速到 1.5 倍，錯誤率只從 10.4% 升到 11.7%；背景疊 4 個人講話就跳到 44.6%"
+  ],
+  "tags": [
+   "語音辨識",
+   "字幕",
+   "瀏覽器 AI",
+   "Telegram",
+   "校對"
+  ],
+  "trend": {
+   "kind": "dev",
+   "topic": "TinyASR 語音辨識",
+   "source": "Hugging Face",
+   "url": "https://huggingface.co/TelegramMessenger/TinyASR",
+   "date": "2026-12-31",
+   "traffic": "熱門模型第 1 名",
+   "why": "Hugging Face 熱門模型第一名，37 MB 就能聽懂中文"
+  },
+  "novelty": {
+   "kind": "new-model",
+   "date": "2026-12-17",
+   "evidence": "https://huggingface.co/api/models/TelegramMessenger/TinyASR",
+   "why": "12 月 17 日上 Hugging Face，12 月 29 日改成能放進付費軟體的授權"
+  },
+  "prototype": {
+   "name": "三聽字幕機",
+   "pitch": "給自己剪片的人：錄音變字幕，先核對標黃的字，再下載字幕檔（SRT）"
+  },
+  "path": "ep-014-tinyasr/",
+  "lab": "ep-014-tinyasr/lab",
+  "thumb": "ep-014-tinyasr/og.jpg",
+  "createdAt": "2026-12-31T09:47:07+08:00"
  }
 ]

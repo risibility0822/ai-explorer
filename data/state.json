@@ -1,9 +1,9 @@
 {
- "episodeCount": 13,
+ "episodeCount": 14,
  "domainCounts": {
   "模型": 3,
   "寫程式的 AI": 1,
-  "語音・影像・影片": 2,
+  "語音・影像・影片": 3,
   "評測與安全": 2,
   "Agent 與框架": 2,
   "推論與基礎設施": 1,
@@ -11,12 +11,12 @@
   "AI 產品": 1
  },
  "recentDomains": [
-  "AI 新聞與政策",
   "語音・影像・影片",
   "評測與安全",
   "模型",
   "AI 產品",
-  "Agent 與框架"
+  "Agent 與框架",
+  "語音・影像・影片"
  ],
  "covered": [
   "https://github.com/run-llama/liteparse",
@@ -31,7 +31,8 @@
   "https://github.com/newmean-ai/pii",
   "https://github.com/taehnkim/webxtract",
   "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
-  "https://github.com/adaptyteam/paywall-expert"
+  "https://github.com/adaptyteam/paywall-expert",
+  "https://github.com/dkaraush/tinyasr"
  ],
  "pool": [
   {
@@ -159,11 +160,29 @@
    "url": "https://github.com/Root0ne/gguf-radar",
    "domain": "評測與安全",
    "why": "2026-11-27 建立（MIT，1k 星）：不執行就檢查模型檔有沒有藏惡意內容；等領域冷卻期過"
+  },
+  {
+   "name": "colombo-77/trapman",
+   "url": "https://github.com/colombo-77/trapman",
+   "domain": "評測與安全",
+   "why": "2026-12-28 的 AI 攻擊代理迷宮（Apache-2.0，HN 190 分，零依賴 Node）；可做「AI 走迷宮」的互動地圖"
+  },
+  {
+   "name": "kantiai/kanti-tts",
+   "url": "https://github.com/kantiai/kanti-tts",
+   "domain": "語音・影像・影片",
+   "why": "254 KB 的英文語音合成（Apache-2.0，HN 245 分），能在微控制器上跑；等語音領域冷卻期過"
+  },
+  {
+   "name": "simeronAI/marlin",
+   "url": "https://github.com/simeronAI/marlin",
+   "domain": "模型",
+   "why": "2026-12-24 的 4B 模型（2.6 GB 量化版，HN 595 分）；可在沙盒 CPU 重測它贏大模型的說法"
   }
  ],
  "wishes": [],
  "feedback": {},
- "lastRunAt": "2026-12-30T09:22:47+08:00",
- "nextHint": "下一集想看音樂分軌：Meta 新開源的 Stem Fission，能不能在一般電腦上把人聲和鼓拆開。",
+ "lastRunAt": "2026-12-31T09:47:07+08:00",
+ "nextHint": "下一集想看 Trapman：專門困住 AI 駭客的無盡迷宮，看一個 AI 在裡面會繞多久。",
  "starNotes": []
 }

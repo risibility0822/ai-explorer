@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 探索誌 #014｜先看 5% 的字，抓到四成 AI 字幕錯字（TinyASR）</title>
+<meta name="description" content="Telegram 開源的 37 MB 語音模型，在瀏覽器裡就能把中文錄音變字幕。讓它用三種語速各聽一次，聽法不同的字先標黃；140 句實測，標黃的一半真的錯。">
+<meta property="og:title" content="AI 探索誌 #014｜先看 5% 的字，抓到四成 AI 字幕錯字（TinyASR）">
+<meta property="og:description" content="Telegram 開源的 37 MB 語音模型，在瀏覽器裡就能把中文錄音變字幕。讓它用三種語速各聽一次，聽法不同的字先標黃；140 句實測，標黃的一半真的錯。">
+<meta property="og:image" content="https://risibility0822.github.io/ai-explorer/ep-014-tinyasr/og.jpg">
+<meta property="og:url" content="https://risibility0822.github.io/ai-explorer/ep-014-tinyasr/">
+<meta property="og:type" content="article">
+<link rel="alternate" type="application/atom+xml" title="AI 探索誌" href="../feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Noto+Sans+TC:wght@400;600;700;800&family=Noto+Serif+TC:wght@700;800&family=Archivo:wght@900&family=Bodoni+Moda:ital,wght@0,400;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/series.css">
+<style>
+/* palette:start — 由 ai.py palette 產生，不要手改 */
+/* SlideHelper 配色第 37 組：色1 #1b998b、色2 #2d3047、色3 #fffd82、色4 #ff9b71、色5 #e84855。重點色＝第 2 色、舞台＝第 2 色；文字與重點色只調明度過對比，底色用同色相的淡色。資料 https://slidehelper.com（主人精選 24 組） */
+:root{
+  --accent:light-dark(#2d3047,#7f849f);
+  --accent-ink:light-dark(#2d3047,#9096b1);
+  --accent-soft:light-dark(#e9eaf5,#292b35);
+  --stage:light-dark(#ebecf7,#272933);
+  --pal-1:light-dark(#1a988b,#1b998b);
+  --pal-1-ink:light-dark(#00766b,#2da496);
+  --pal-1-soft:light-dark(#d3f3ed,#0a332d);
+  --pal-1-mark:light-dark(#a9f6ea,#005951);
+  --pal-2:light-dark(#2d3047,#6c718b);
+  --pal-2-ink:light-dark(#2d3047,#8e92ae);
+  --pal-2-soft:light-dark(#e9eaf5,#292b35);
+  --pal-2-mark:light-dark(#dfe3fa,#2d3047);
+  --pal-3:light-dark(#908c00,#fffd82);
+  --pal-3-ink:light-dark(#6e6c00,#fffd82);
+  --pal-3-soft:light-dark(#ededd3,#2d2d11);
+  --pal-3-mark:light-dark(#fcfca4,#525001);
+  --pal-4:light-dark(#ce6e45,#ff9b71);
+  --pal-4-ink:light-dark(#a94e23,#ff9b71);
+  --pal-4-soft:light-dark(#ffe5da,#3e2419);
+  --pal-4-mark:light-dark(#ffdcce,#753b21);
+  --pal-5:light-dark(#e84855,#e84855);
+  --pal-5-ink:light-dark(#c8263c,#fc5c66);
+  --pal-5-soft:light-dark(#ffe4e3,#3f2222);
+  --pal-5-mark:light-dark(#ffdad9,#763638);
+}
+/* palette:end */
+
+/* SUBJECT: 剪輯軟體的字幕軌、時間碼、校對用的螢光筆。
+   COLOR:   SlideHelper 37：淡紫舞台、深藍主按鈕；黃＝螢光筆，只給「被標黃」；紅只給「聽錯」。
+   TYPE:    照系列；時間碼用系列數字體。
+   LAYOUT:  product，從草稿 A 改：原型佔第一屏，核對、下載緊貼字幕。唯一大膽的地方是字幕裡的螢光筆，其他都安靜。
+   CHECKED: 沒有側邊色條、漸層、全大寫小標、「·」串接、淡入動畫；黃字另有底線，不只靠顏色。 */
+.dek{margin-bottom:16px;text-wrap:balance}
+#demo{padding-top:12px}#demo [hidden]{display:none!important}
+.demo-stage{background:var(--stage);border-radius:18px;padding:12px 12px 18px;margin-top:0}
+.demo-stage.over{outline:3px dashed var(--accent);outline-offset:-8px}
+#demo h2{margin:0 0 4px}.demo-pitch{margin:0 0 8px;max-width:none}.demo-pitch .gloss{font-size:15px}
+.demo-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#demo button,.demo-file,.demo-lang select{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+#demo button:hover:not(:disabled),.demo-file:hover{border-color:var(--ink)}#demo button:disabled{opacity:.45;cursor:default}
+#demo button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:700}
+#demo .demo-main{background:var(--accent-ink);border-color:var(--accent-ink);color:var(--bg);font-weight:700}
+.demo-file{position:relative}.demo-file input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}.demo-file:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.demo-lang{font-size:15px}.demo-lang select{margin-left:6px}
+#cpSay{font-size:15px;line-height:1.6;margin:6px 0;max-width:none;min-height:1.6em}#cpSay[data-kind=err]{color:var(--risk);font-weight:700}
+#cpBar{margin:0 0 12px;font-size:15px}#cpBar progress{display:block;width:100%;height:10px;accent-color:var(--accent);margin-top:4px}
+.demo-pane{background:var(--bg);border-radius:14px;padding:12px 12px 16px;min-width:0}
+#cpAudio{display:block;width:100%;height:44px;margin:12px 0 0}.demo-top{flex-wrap:nowrap}.demo-top button{flex:none}
+.demo-count{font-size:16px;line-height:1.4;font-weight:700;margin:0;flex:1 1 0;min-width:0;max-width:none}
+.demo-list{list-style:none;margin:6px 0 0;padding:0}.demo-list.long{padding-right:8px;max-height:min(70vh,560px);overflow-y:auto;border-bottom:1px solid var(--line)}#demo #cpRerun{background:transparent;border-color:transparent;text-decoration:underline;text-underline-offset:4px;padding:8px 6px}
+.demo-cue{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 8px;align-items:center;border-top:1px solid var(--line);padding:2px 0}
+.demo-cue.now{background:var(--accent-soft)}
+#demo .demo-time,#demo .demo-edit{border-color:transparent;background:transparent;padding:8px 8px;min-width:44px;justify-content:center}
+#demo .demo-time{font-family:var(--disp);font-variant-numeric:tabular-nums;color:var(--mute)}#demo .demo-edit{color:var(--mute)}
+.demo-line{margin:0;font-size:18px;line-height:2;max-width:none;overflow-wrap:anywhere}
+#demo .demo-mark{display:inline;min-height:0;padding:6px 8px;margin:0 2px;border:0;border-radius:3px;border-bottom:2px solid var(--pal-3);background:var(--pal-3-mark);font-size:inherit;line-height:1.3}
+#demo .demo-mark.done{background:transparent;border-bottom:2px dotted var(--mute)}#demo .demo-mark[aria-expanded=true]{outline:2px solid var(--ink)}
+.demo-panel{grid-column:1/-1;background:var(--tint);border-radius:10px;padding:10px;margin:2px 0 8px}
+#demo .demo-pick{font-size:17px}.demo-pick small{font-size:13px;color:var(--mute);margin-right:8px;font-weight:400}
+.demo-own{display:flex;gap:8px;margin-top:8px;min-width:0}.demo-line+.demo-own{margin:6px 0;grid-column:2/-1}
+.demo-own input{flex:1 1 8em;min-width:0;min-height:44px;border:1px solid var(--mute);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:17px;padding:6px 10px}
+.demo-foot{font-size:14px;color:var(--mute);margin:12px 0 0;max-width:none}#cpDone{font-size:15px;margin:8px 0 0;max-width:none}#cpDone:empty{display:none}
+@media(max-width:899px){#demo .demo-in>*{padding:8px;font-size:14px}.demo-in{gap:6px}.demo-pane{padding-top:8px}#demo{padding-top:0}}
+@media(min-width:900px){.demo-stage{padding:22px}.demo-pane{padding:16px 20px 20px}}
+.two{display:grid;gap:36px 48px}.two>div{min-width:0}@media(min-width:860px){.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bars.wide{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 3.4em;font-size:15px;gap:10px}.bars.wide .t i{background:var(--mute)}.bars.wide .t i.bad{background:var(--pal-5)}.bars.wide .t i.mk{background:var(--pal-3-mark);border:1.5px solid var(--pal-3)}.bars .v{font-family:var(--disp)}
+.two h3{margin-bottom:12px}#why figure{margin-top:16px}.trio{max-width:24em;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 14px;margin:0;font-size:18px;line-height:1.5}.trio dt{color:var(--mute);font-size:15px;padding:10px 0;border-top:1px solid var(--line)}.trio dd{margin:0;padding:8px 0;border-top:1px solid var(--line)}
+.trio mark{background:var(--pal-3-mark);color:inherit;border-bottom:2px solid var(--pal-3);padding:2px 3px}
+.hundred{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:4px;max-width:440px}.hundred i{aspect-ratio:1;border:1.5px solid var(--mute);border-radius:50%}.hundred i.hit{background:var(--pal-3-mark);border-color:var(--pal-3);border-radius:2px}
+.caution ul{padding-left:1.2em;margin:0}.caution li{margin:8px 0;max-width:62ch}#why p{max-width:62ch}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="wrap mast-wrap" data-section="header" style="padding-top:clamp(24px,4vw,48px)">
+  <p class="spine">AI 探索誌｜每集打開一個黑盒子</p>
+  <div class="mast"><p class="logo"><a href="../" aria-label="AI 探索誌首頁"><small>AI 探索誌</small>AI <br>EXPLORER</a></p><p class="no">014</p><p class="meta">2026-12-31　<br>語音・影像・影片　<br><a class="home" href="../">回首頁</a></p></div>
+  <div class="cover">
+    <div><h1><span class="nw">先看 5% 的字，</span><wbr><span class="nw">抓到四成</span><wbr><span class="nw"> AI 字幕錯字</span></h1>
+    <p class="dek">AI 把錄音變字幕很快，難的是找出它聽錯哪裡。讓它用三種語速各聽一次，聽法不同的字，一半真的錯。</p></div>
+    <!-- subject:start -->
+      <aside class="subject" aria-label="本集主角">
+        <p class="nm"><span class="lab">本集主角</span>TinyASR</p><a class="open" href="https://github.com/dkaraush/tinyasr">看原始碼</a>
+        <p class="what">Telegram 的小型語音辨識，37 MB 聽懂中文</p>
+        <p class="facts"><span><b>★ 1.2 萬</b> GitHub 星</span><span>Apache-2.0：可免費商用（12/29 才改授權）</span></p>
+        <p class="src">dkaraush/tinyasr（星數 2026-12-31 查）</p>
+        <p class="also">搭配：<a href="https://huggingface.co/datasets/google/fleurs">FLEURS</a>（拿來考它的朗讀錄音）</p>
+        <p class="why"><b>為什麼是現在</b>Hugging Face 熱門模型第一名，37 MB 就能聽懂中文（Hugging Face，2026-12-31）</p>
+      </aside>
+      <!-- subject:end -->
+    
+  </div>
+</header>
+
+<section class="wrap" data-section="demo" id="demo" aria-label="原型：三聽字幕機"><div class="demo-stage" id="cpDrop">
+  <h2>三聽字幕機</h2>
+  <p class="demo-pitch">給自己剪片的人：先核對標黃的字，再下載字幕檔<span class="gloss">（SRT，剪輯軟體都讀得懂）</span>。</p>
+  <div class="demo-row demo-in"><label class="demo-file demo-main">選檔案<input type="file" id="cpFile" accept="audio/*,video/mp4,video/webm,video/quicktime,.m4a,.mp3,.wav,.mp4,.mov" aria-label="選錄音或影片檔"></label><button type="button" id="cpRec">錄一段</button><button type="button" data-sample="clear" aria-pressed="true">安靜範例</button><button type="button" data-sample="noisy" aria-pressed="false">吵的範例</button></div>
+  <p id="cpSay" role="status"></p>
+  <div id="cpBar" hidden><label><span id="cpBarText"></span><progress id="cpBarFill" max="1" value="0"></progress></label></div>
+  <div class="demo-pane">
+    <div class="demo-row demo-top"><p class="demo-count" id="cpCount" role="status"></p><button type="button" id="cpNext">下一個黃字</button></div>
+    <ol class="demo-list" id="cpList" tabindex="0" aria-label="字幕"></ol>
+    <audio id="cpAudio" controls preload="auto" aria-label="播放錄音"></audio>
+    <div class="demo-row" style="margin-top:12px"><label class="demo-lang">字幕用字<select id="cpLang"><option value="zh-Hant">繁體</option><option value="zh-Hans">簡體</option></select></label><button type="button" id="cpRerun">重跑範例</button></div>
+    <p id="cpDone" role="status"></p>
+    <div id="cpOut" style="margin-top:12px"><div class="demo-row"><button type="button" class="demo-main" id="cpSrt">下載字幕 SRT</button><button type="button" id="cpCopy">複製文字稿</button></div></div>
+  </div>
+  <p class="demo-foot">第一次用自己的錄音，要先下載 37 MB 的聽寫檔案（模型）。聲音不會上傳。原型未做：中文以外的語言、分辨誰在說話、把字幕燒進影片、存檔，一次最多 20 分鐘。範例錄音來自 Google FLEURS（CC BY 4.0），有剪接，「吵的範例」另外混音。</p>
+</div></section>
+
+<section class="wrap" data-section="why" id="why">
+  <h2>上字幕最花時間的，<wbr>是找錯字</h2>
+  <p><dfn>TinyASR</dfn> 是 Telegram 公開的<dfn>語音辨識</dfn><span class="gloss">（把聲音變成文字的 AI）</span>，懂 75 種語言。中文版只有 37 MB，大約十張手機照片，所以能整個放進網頁，在你的裝置上聽。</p>
+  <p>可是聽錯的字看起來一樣通順，得從頭重聽。另一套字幕軟體 Buzz 的使用者就<a href="https://github.com/chidiwilliams/buzz/issues/1570">提議</a>：把可疑的段落標出來，讓人自己看，不要讓程式亂猜。我們的做法是多聽兩次：原速、放慢到 0.8 倍、加快到 1.5 倍，比一比哪裡不一樣。</p>
+  <figure><dl class="trio"><dt>念稿的人</dt><dd>粗魯和傲慢</dd><dt>原速聽</dt><dd><mark>出爐</mark>和傲慢</dd><dt>放慢聽</dt><dd><mark>出爐</mark>和傲慢</dd><dt>加快聽</dt><dd><mark>粗魯</mark>和傲慢</dd></dl>
+  <figcaption>上面範例的最後一行。三次聽法不同，就標黃；這裡加快才聽對。這是挑過的，換語速不一定會變對，但你會知道該回頭聽這裡。</figcaption></figure>
+</section>
+
+<section class="wrap" data-section="findings" id="findings">
+  <h2>黃字值得先看，<wbr>但不能只看黃字</h2>
+  <div class="two">
+  <div><h3>標黃的字，錯的機會是其他字的 13 倍</h3>
+  <figure><div class="bars wide"><span>標黃的字</span><span class="t"><i class="bad" style="width:49.5%"></i></span><span class="v">49%</span><span>沒標的字</span><span class="t"><i class="bad" style="width:3.8%"></i></span><span class="v">3.8%</span></div>
+  <figcaption>每種字裡有幾成聽錯。140 句中文朗讀共 5,401 個字，標黃 283 個（5.2%），140 個真的錯。</figcaption></figure></div>
+  <div><h3>100 個錯字，還是有 58 個沒標到</h3>
+  <figure><div class="hundred" role="img" aria-label="100 個錯字裡，42 個被標黃，58 個沒有"><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <figcaption>方塊是標到的，圓圈是漏掉的。三次都聽錯成同一個字就抓不到，常見的是人名、地名和「他／它」，像範例裡的「馬哈哈德」其實是「馬什哈德」。整個漏掉的字也不會標。要正式發表仍得看完。</figcaption></figure></div>
+  <div><h3>講快一點沒關係，背景有人才要命</h3>
+  <figure><div class="bars wide"><span>正常語速</span><span class="t"><i class="bad" style="width:10.4%"></i></span><span class="v">10.4%</span><span>1.5 倍速</span><span class="t"><i class="bad" style="width:11.7%"></i></span><span class="v">11.7%</span><span>2 倍速</span><span class="t"><i class="bad" style="width:14.7%"></i></span><span class="v">14.7%</span><span>背景 4 人講話</span><span class="t"><i class="bad" style="width:44.6%"></i></span><span class="v">44.6%</span><span>背景 10 人講話</span><span class="t"><i class="bad" style="width:33.4%"></i></span><span class="v">33.4%</span></div>
+  <figcaption>每 100 個字錯幾個，含漏字和多字，60 句。快速版是用程式加速，不是真人講快。背景人聲的音量約主角的三分之一；錯的大多是把別人的話也寫進來。10 人這題照<a href="https://github.com/dkaraush/tinyasr/issues/135">別人的條件</a>重跑，我們錯 27.9%，對方只錯 9.8%，還沒查清楚為什麼。</figcaption></figure></div>
+  <div><h3>越吵，黃字越多，也越準</h3>
+  <figure><div class="bars wide"><span>標黃的字：安靜</span><span class="t"><i class="mk" style="width:5.2%"></i></span><span class="v">5%</span><span>標黃的字：吵</span><span class="t"><i class="mk" style="width:24.7%"></i></span><span class="v">25%</span><span>黃字真的錯：安靜</span><span class="t"><i class="bad" style="width:49.5%"></i></span><span class="v">49%</span><span>黃字真的錯：吵</span><span class="t"><i class="bad" style="width:78.5%"></i></span><span class="v">79%</span></div>
+  <figcaption>上兩條是全部的字裡標了幾成，下兩條是標黃的字裡錯了幾成。吵的是背景 4 人，60 句。整片都是黃字，就是在告訴你：這段重錄比較快。</figcaption></figure></div>
+  </div>
+</section>
+
+<section class="wrap caution" data-section="caution" id="caution">
+  <h2>要注意</h2>
+  <ul>
+    <li><b>授權 12 月 29 日才換。</b>從 GPL<span class="gloss">（用了它的程式，散布自己的軟體時也要公開原始碼）</span>改成 Apache-2.0<span class="gloss">（可以放進付費軟體）</span>。有人<a href="https://github.com/dkaraush/tinyasr/issues/143">在問</a>三位外部貢獻者同意了沒，還沒有回覆。要拿去賣，先等答案。</li>
+    <li><b>考題是朗讀。</b>真人聊天、台灣口音都沒測。官方也說只訓練說話，唱歌聽不懂。</li>
+    <li><b>英文專有名詞常聽錯。</b>用 Mac 內建語音念一句試，FastAPI 變成 FAQ、Azure 變成 AR。</li>
+    <li><b>繁體是 TinyASR 直接寫的</b>，會出現「信息」「屏幕」這類用詞。</li>
+  </ul>
+</section>
+
+<section class="wrap" data-section="gaps" id="gaps">
+  <h2>離真正的產品還差什麼</h2>
+  <div class="idea"><h3>先教它你的專有名詞<span class="effort">一個週末</span></h3><p>貼上來賓、產品的名字再聽。TinyASR 有這個功能，中文有沒有效還沒試；有效的話，剛好補上三次都聽錯的人名。</p></div>
+  <div class="idea"><h3>做成 Mac 剪片小幫手<span class="effort">一個月</span></h3><p>拖進影片，核對黃字，直接送回剪輯軟體。直接裝在電腦上會更快，也不限 20 分鐘。</p></div>
+  <div class="idea"><h3>訪談逐字稿先標可疑處<span class="effort">一個月</span></h3><p>引用別人的話之前，先核對黃字，每一句都連回錄音的那一秒。</p></div>
+</section>
+
+<section class="wrap deep" id="deep" aria-label="深入">
+  <h2>想深入再展開</h2>
+  <details data-section="run" id="run"><summary><b>實測紀錄</b><span>200 句比對、60 句壓力測試，都能重跑</span></summary><div class="body">
+    <p>2026-12-31 在 Colima 沙盒（4 核、5 GB、無 GPU 的隔離容器）裡用 Node 執行，載入官方現成的 <code>tinyasr-relaxed.wasm</code>（commit c2e03f2）和 <code>zh.tzf</code>，跟頁面用同一份 <a href="https://github.com/risibility0822/ai-explorer/blob/main/ep-014-tinyasr/engine.js">engine.js</a>。腳本與原始輸出在 <a href="https://github.com/risibility0822/ai-explorer/tree/main/ep-014-tinyasr/lab">lab/ 資料夾</a>。</p>
+    <p><b>考題</b>：Google FLEURS 中文測試集，每個句子取第一位念的人，不重複共 349 句。第 1–60 句選設定，第 61–200 句驗收。比對時去掉標點，用簡體，因為資料集只有簡體原稿。</p>
+    <p><b>選語速</b>（<a href="https://github.com/risibility0822/ai-explorer/blob/main/ep-014-tinyasr/lab/twice.js">twice.js</a>，60 句）：</p>
+    <table class="stack"><thead><tr><th>另外怎麼聽</th><th>要看幾成的字</th><th>標黃的真的錯</th><th>錯字標到幾成</th></tr></thead><tbody><tr><td>原速，換一種較慢的解法</td><td>1.4%</td><td>62.5%</td><td>19.6%</td></tr><tr><td>0.8 倍</td><td>2.5%</td><td>46.4%</td><td>25.5%</td></tr><tr><td>1.25 倍</td><td>2.8%</td><td>44.4%</td><td>27.5%</td></tr><tr><td>1.5 倍</td><td>3.3%</td><td>40.3%</td><td>28.4%</td></tr><tr><td>0.8＋1.25 倍</td><td>4.2%</td><td>40.9%</td><td>37.3%</td></tr><tr><td>1.25＋1.5 倍</td><td>4.6%</td><td>38.2%</td><td>38.2%</td></tr><tr><td>0.8＋1.5 倍</td><td>4.9%</td><td>39.8%</td><td>42.2%</td></tr><tr><td>0.8＋1.25＋1.5 倍</td><td>5.6%</td><td>35.8%</td><td>43.1%</td></tr></tbody></table>
+    <p>選「0.8＋1.5」：只多聽兩次的組合裡，標到的錯字最多。三種都加只多抓 1 個錯字，卻多標 15 個字。</p>
+    <p><b>驗收</b>（140 句）：5,401 字，聽錯 332（6.1%），標黃 283，其中 140 個錯，占全部錯字 42.2%。這裡只算「寫出來的字對不對」，漏字不算在內。念的人臨時改詞、「六」和「6」寫法不同，也被算成錯，所以真正的錯字會少一些。</p>
+    <p><b>壓力測試</b>（<a href="https://github.com/risibility0822/ai-explorer/blob/main/ep-014-tinyasr/lab/speed.js">speed.js</a>，錯字、漏字、多字全算）：</p>
+    <table class="stack"><thead><tr><th>錄音</th><th>錯誤率</th><th>漏字</th><th>整段空白</th></tr></thead><tbody><tr><td>原速</td><td>10.4%</td><td>6.1%</td><td>0</td></tr><tr><td>1.5 倍</td><td>11.7%</td><td>6.2%</td><td>0</td></tr><tr><td>2 倍</td><td>14.7%</td><td>6.4%</td><td>0</td></tr><tr><td>6 句去停頓黏成一段再 1.5 倍（8 段）</td><td>13.3%</td><td>7.1%</td><td>0</td></tr><tr><td>一開頭就是人聲（剪掉開頭 0.15 秒）</td><td>14.8%</td><td>7.6%</td><td>0</td></tr><tr><td>背景 4 人，小 15 分貝</td><td>35.4%</td><td>4.9%</td><td>0</td></tr><tr><td>背景 4 人，小 10 分貝</td><td>44.6%</td><td>5.3%</td><td>0</td></tr><tr><td>背景 4 人，小 5 分貝</td><td>60.8%</td><td>6.1%</td><td>0</td></tr><tr><td>背景 10 人，小 10 分貝</td><td>33.4%</td><td>7.2%</td><td>0</td></tr></tbody></table>
+    <p>原速 10.4%，官方寫 10.0%。漏字有一部分是原稿括號裡的英文名，念的人本來就沒念。GitHub 上有人回報<a href="https://github.com/dkaraush/tinyasr/issues/91">英文快速語音整段沒字</a>、<a href="https://github.com/dkaraush/tinyasr/issues/107">俄文開頭漏字</a>；我們用中文刻意做了類似的錄音，沒有出現整段空白。</p>
+    <p><b>表格和頁面都用 beam 1</b>（每一步只留最可能的字，最快）。#91 的整段沒字只發生在官方預設的 beam 4（同時留 4 條路再挑），beam 1 正常，所以我們也用 beam 4 重跑：</p>
+    <table class="stack"><thead><tr><th>錄音（beam 4）</th><th>錯誤率</th><th>整段空白</th></tr></thead><tbody><tr><td>原速</td><td>10.4%</td><td>0</td></tr><tr><td>1.5 倍</td><td>11.3%</td><td>0</td></tr><tr><td>6 句黏成一段再 1.5 倍</td><td>12.8%</td><td>0</td></tr><tr><td>一開頭就是人聲</td><td>13.6%</td><td>0</td></tr><tr><td>背景 4 人，小 10 分貝</td><td>40.3%</td><td>0</td></tr><tr><td>背景 10 人，小 10 分貝</td><td>27.9%</td><td>0</td></tr></tbody></table>
+    <p>中文一樣沒有整段空白。這不代表英文沒事，我們沒測英文。</p>
+    <p>背景 4 人時，錯字有 57.2% 被標黃，安靜時是 42.2%。</p>
+    <p><b>跟別人的噪音測試對不上</b>：<a href="https://github.com/dkaraush/tinyasr/issues/135">issue #135</a> 用 beam 4、背景 10 人、小 10 分貝，80 句中文只錯 9.8%；我們照這三個條件跑 60 句，錯 27.9%。人數和 beam 只解釋一部分，剩下可能是混音方式和句子不同，沒有查清楚。把我們的噪音數字當成「幾個聽得清楚的人聲」的情況就好。</p>
+    <p><b>拿自己的錄音試</b>（<a href="https://github.com/risibility0822/ai-explorer/blob/main/ep-014-tinyasr/lab/own_play.py">腳本</a>、<a href="https://github.com/risibility0822/ai-explorer/blob/main/ep-014-tinyasr/lab/out/own.txt">紀錄</a>）：用 Mac 內建的「美佳」念兩段台灣用語，電腦合成，不是真人。第一段 78 字錯 2 處，「太接近」聽成「泰接近」、「觀察七天」聽成「觀察長期」，兩處都標黃，換語速聽到的都是對的字。同一段改成輸出簡體，「订阅页」錯成「订阅液」，沒有標黃。第二段夾英文，標黃 5 處、4 處真的錯：FastAPI、部署、Azure、API 聽錯，React 沒錯；其中「部署」和「API」換語速就聽對了。5 分鐘的錄音聽三次，在 M2 Mac 的 Chromium 裡花 26 秒。</p>
+    <p><b>範例怎麼來的</b>（<a href="https://github.com/risibility0822/ai-explorer/blob/main/ep-014-tinyasr/lab/make_sample.js">make_sample.js</a>）：從驗收的 140 句挑 4 句和 3 句接起來，挑的是有錯字、看得出效果的，不代表平均。結果先在沙盒跑好存檔；按「重跑範例」會在你的裝置上真的重算，<a href="https://github.com/risibility0822/ai-explorer/blob/main/ep-014-tinyasr/lab/qa_check.py">互動測試</a>確認瀏覽器算出的字和黃字跟存檔一模一樣。順帶發現（<a href="https://github.com/risibility0822/ai-explorer/blob/main/ep-014-tinyasr/lab/out/passes.json">passes.json</a>）：把安靜範例的聲音改動最多十萬分之二，第一次的字完全沒變，黃字卻從 9 處變 8 處。同一段錄音換個檔案格式，黃字也可能不同。</p>
+    </div></details>
+  <details data-section="start" id="start"><summary><b>五分鐘上手</b><span>用 Node 跑同一顆引擎</span></summary><div class="body">
+    <p>不用編譯。抓下這個 repo（引擎和中文模型在 <code>vendor/tinyasr-0.1.0</code>），把 16 kHz 單聲道 WAV 交給它。下面的指令在沙盒裡跑過（Node，2026-12-31）。</p>
+    <div class="codehead"><span>錄音變 SRT</span><button type="button" class="copybtn" data-copy="c1">複製</button></div><pre id="c1">git clone --depth 1 https://github.com/risibility0822/ai-explorer
+cd ai-explorer/ep-014-tinyasr
+node lab/start.js sample-clear.wav &gt; out.srt</pre>
+    <p>要放進手機或桌面 app，用它的 Rust 函式庫或 C 介面，<a href="https://github.com/dkaraush/tinyasr">官方說明</a>有寫；這部分我們沒有實測。</p></div></details>
+  <details data-section="limits" id="limits"><summary><b>授權、限制與替代品</b><span>現在是 Apache-2.0，但剛換</span></summary><div class="body">
+    <p>程式和模型現在都寫 Apache-2.0。公開版的歷史裡，三位外部貢獻者的程式在換授權前就合併了，issue #143 問的就是這件事。另外 <a href="https://github.com/dkaraush/tinyasr/issues/106">crates.io 上的 0.1.0 版還標 GPL-3.0</a>，要用請從 GitHub 拿。很多媒體報導還寫 GPL，是換授權之前的資訊。判斷人聲的 Silero VAD 是 MIT。</p>
+    <p>專案 2026-11-09 建立，到 12-29 共 94 個 commit，幾乎都是同一位作者（dkaraush）。12-31 有 83 個還開著的 issue 和 PR，更新很快，介面可能會變。</p>
+    <table class="stack"><thead><tr><th>做法</th><th>在哪裡聽</th><th>會標可疑處嗎</th><th>費用（2026-12-31 查）</th></tr></thead><tbody>
+    <tr><td>三聽字幕機</td><td>瀏覽器裡</td><td>會，比三次</td><td>免費</td></tr>
+    <tr><td><a href="https://dkaraush.github.io/tinyasr/web/">TinyASR 官方示範</a></td><td>瀏覽器裡</td><td>不會，也不能下載 SRT</td><td>免費</td></tr>
+    <tr><td><a href="https://huggingface.co/spaces/tinyasr-online/tinyasr-video-to-srt">TinyASR Online</a></td><td>瀏覽器裡，同樣不上傳、能下載 SRT</td><td>說明沒提到；本集差在標出可疑字</td><td>免費</td></tr>
+    <tr><td><a href="https://github.com/Ryan-PG/Ry-SRT">RySRT</a></td><td>自己的電腦，能存 SRT</td><td>說明沒提到</td><td>免費</td></tr>
+    <tr><td><a href="https://github.com/chidiwilliams/buzz">Buzz</a></td><td>自己的電腦</td><td>外掛還在審，靠固定句子和重複字判斷</td><td>免費，MIT</td></tr>
+    <tr><td><a href="https://subanana.com/zh-TW/blog/five-ai-subtitle-app-comparison">Subanana</a></td><td>雲端</td><td>沒查到標字；聽錯太離譜的段落會自動換模型重聽，也有 AI 逐條建議</td><td>匯出 SRT 要付費，月繳 18 美元，年繳換算每月 9 美元</td></tr>
+    <tr><td><a href="https://www.capcut.com/help/capcut-pro-prompt-standard-user">CapCut</a></td><td>剪輯軟體裡</td><td>沒查到</td><td>自動字幕可能要 Pro，匯出時才提示</td></tr></tbody></table>
+    <p>有 Mac 的話，內建辨識也很強：<a href="https://github.com/dkaraush/tinyasr/issues/135">一位使用者的測試</a>裡，安靜環境的中文，Apple 錯 6.4%、TinyASR 錯 7.2%，差距在誤差內。</p>
+    <p>聽三次要多花大約兩倍時間。頁面只用一條執行緒，因為 GitHub Pages 開不了多執行緒需要的設定。</p></div></details>
+  <details data-section="more" id="more"><summary><b>延伸探索與跨集組合</b><span>調查紀錄、可以串起來的舊集數</span></summary><div class="body">
+    <p><b>原型怎麼決定的</b>：讀了 10 個來源，比了三個構想（三聽字幕機、漏字警報、旁白對稿機）。原本想做漏字警報，因為 GitHub 上好幾個人回報整段沒字；但中文怎麼試都沒出現，就換了。完整紀錄在 <a href="https://github.com/risibility0822/ai-explorer/blob/main/ep-014-tinyasr/lab/research/prototype.md">lab/research/prototype.md</a>。</p>
+    <p><b>跟第 003 集串</b>：<a href="../ep-003-tiny-voca/">tiny-voca</a> 把文字念成聲音，這集把聲音變回文字。先念再聽，就能自動檢查有沒有念錯。</p>
+    <p><b>跟第 010 集串</b>：訪談逐字稿要貼給 AI 之前，先用<a href="../ep-010-newmean-pii/">塗黑名字的工具</a>遮掉人名。</p></div></details>
+  <details data-section="sources" id="sources"><summary><b>來源</b><span>23 筆，沒寫日期的都在 2026-12-31 讀取</span></summary><div class="body"><ol class="src"><li><a href="https://github.com/dkaraush/tinyasr">tinyasr 原始碼、說明與 LICENSE（commit c2e03f2，2026-12-29）</a></li><li><a href="https://api.github.com/repos/dkaraush/tinyasr">GitHub API：建立日、星數</a></li><li><a href="https://huggingface.co/TelegramMessenger/TinyASR">Hugging Face 模型卡：語言、大小、官方測試成績、授權</a></li><li><a href="https://github.com/dkaraush/tinyasr/commit/ded454f">授權從 GPL-3.0 改成 Apache-2.0 的 commit（2026-12-29）</a></li><li><a href="https://huggingface.co/spaces/tinyasr-online/tinyasr-video-to-srt">TinyASR Online：同樣用 TinyASR 把影片變 SRT（2026-12-29 更新）</a></li><li><a href="https://github.com/Ryan-PG/Ry-SRT">RySRT：用 TinyASR 的桌面字幕工具（2026-12-06 建立）</a></li><li><a href="https://github.com/dkaraush/tinyasr/issues/90">issue #90：TinyASR Desktop，按住說話的聽寫 app</a></li><li><a href="https://github.com/dkaraush/tinyasr/issues/143">issue #143：問外部貢獻者有沒有同意改授權（2026-12-30）</a></li><li><a href="https://github.com/dkaraush/tinyasr/issues/106">issue #106：crates.io 上的 0.1.0 版還是 GPL-3.0（2026-12-30）</a></li><li><a href="https://github.com/dkaraush/tinyasr/issues/91">issue #91：英文快速連續語音整段沒字（2026-12-29）</a></li><li><a href="https://github.com/dkaraush/tinyasr/issues/107">issue #107：俄文錄音開頭、停頓後漏字（2026-12-30）</a></li><li><a href="https://github.com/dkaraush/tinyasr/issues/135">issue #135：跟 Apple 內建辨識的對照測試（2026-12-30）</a></li><li><a href="https://huggingface.co/TelegramMessenger/TinyASR/discussions/2">討論：中文錯字多，作者回覆只針對說話、不含唱歌（2026-12-26）</a></li><li><a href="https://huggingface.co/TelegramMessenger/TinyASR/discussions/13">討論：Take Map，用 TinyASR 對稿的瀏覽器工具（2026-12-30）</a></li><li><a href="https://github.com/chidiwilliams/buzz/issues/1570">Buzz issue #1570：希望標出可能聽錯的段落（2026-07-27）</a></li><li><a href="https://github.com/chidiwilliams/buzz/pull/1710">Buzz PR #1710：標出可疑段落的外掛（2026-11-17）</a></li><li><a href="https://github.com/SubtitleEdit/subtitleedit/issues/15290">Subtitle Edit issue #15290：清理聽錯的字（2026-09-25）</a></li><li><a href="https://news.ycombinator.com/item?id=46109511">HN：sub-tools 作者談人工聽打花好幾個小時（2025-12-01）</a></li><li><a href="https://subanana.com/zh-TW/blog/five-ai-subtitle-app-comparison">Subanana：五款字幕工具比較與價格（2026-08-30）</a></li><li><a href="https://www.capcut.com/help/capcut-pro-prompt-standard-user">CapCut 說明：自動字幕可能含 Pro 功能（2026-04-03）</a></li><li><a href="https://huggingface.co/datasets/google/fleurs">FLEURS 語音資料集（Google，CC BY 4.0）</a></li><li><a href="https://github.com/snakers4/silero-vad">Silero VAD：判斷哪裡有人聲（MIT）</a></li><li><a href="https://slidehelper.com">配色：SlideHelper 第 37 組</a></li></ol></div></details>
+</section>
+
+<footer class="wrap">
+  <p class="folio"><span><i>014</i>AI 探索誌｜TinyASR</span><span>每集打開一個黑盒子</span></p>
+  <p>本集由 Claude 自動選題、研究、實作，製作於 2026-12-31。</p>
+  <p><a href="https://github.com/risibility0822/ai-explorer/edit/main/feedback.md">幫這集評分或許願（feedback.md）</a>　<a href="../">回到AI 探索誌首頁</a></p>
+</footer>
+<script src="engine.js?v=1"></script>
+<script src="app.js?v=1"></script>
+<script>{document.querySelectorAll('.copybtn').forEach((b)=>{b.onclick=async()=>{try{await navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent);b.textContent='已複製'}catch{b.textContent='請手動選取'}}})}</script>
+</body>
+</html>

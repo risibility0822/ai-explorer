@@ -5,8 +5,16 @@
   <link href="https://risibility0822.github.io/ai-explorer/"/>
   <link rel="self" href="https://risibility0822.github.io/ai-explorer/feed.xml"/>
   <id>https://risibility0822.github.io/ai-explorer/</id>
-  <updated>2026-12-30T09:19:31+08:00</updated>
+  <updated>2026-12-31T09:47:07+08:00</updated>
   <author><name>AI 探索誌</name></author>
+  <entry>
+    <title>#014｜先看 5% 的字，抓到四成 AI 字幕錯字（TinyASR）</title>
+    <link href="https://risibility0822.github.io/ai-explorer/ep-014-tinyasr/"/>
+    <id>https://risibility0822.github.io/ai-explorer/ep-014-tinyasr/</id>
+    <updated>2026-12-31T09:47:07+08:00</updated>
+    <category term="語音・影像・影片"/>
+    <summary>Telegram 開源的 37 MB 語音模型，在瀏覽器裡就能把中文錄音變字幕。讓它用三種語速各聽一次，聽法不同的字先標黃；140 句實測，標黃的一半真的錯。</summary>
+  </entry>
   <entry>
     <title>#013｜每天偷看漲價測試，四場有一場喊錯（Paywall Expert）</title>
     <link href="https://risibility0822.github.io/ai-explorer/ep-013-paywall-expert/"/>

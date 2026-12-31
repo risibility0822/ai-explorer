@@ -1,0 +1,310 @@
+{
+ "no": 14,
+ "id": "ep-014",
+ "slug": "ep-014-tinyasr",
+ "date": "2026-12-31",
+ "title": "先看 5% 的字，抓到四成 AI 字幕錯字（TinyASR）",
+ "oneliner": "Telegram 開源的 37 MB 語音模型，在瀏覽器裡就能把中文錄音變字幕。讓它用三種語速各聽一次，聽法不同的字先標黃；140 句實測，標黃的一半真的錯。",
+ "domain": "語音・影像・影片",
+ "format": "單品",
+ "tier": "新星",
+ "lens": "好玩",
+ "resources": [
+  {
+   "name": "dkaraush/tinyasr",
+   "url": "https://github.com/dkaraush/tinyasr",
+   "license": "Apache-2.0",
+   "stars": "11.9k（2026-12-31）",
+   "lang": "Rust",
+   "role": "main",
+   "title": "TinyASR",
+   "what": "Telegram 的小型語音辨識，37 MB 聽懂中文",
+   "commercial": "可免費商用（12/29 才改授權）"
+  },
+  {
+   "name": "google/fleurs",
+   "url": "https://huggingface.co/datasets/google/fleurs",
+   "license": "CC-BY-4.0",
+   "stars": "—",
+   "lang": "資料集",
+   "role": "support",
+   "title": "FLEURS",
+   "what": "拿來考它的朗讀錄音"
+  }
+ ],
+ "demo": "原型「三聽字幕機」：選錄音、影片或直接錄一段，AI 用三種語速各聽一次，聽法不同的字標黃；點黃字重聽、選對的字，再下載 SRT。",
+ "highlights": [
+  "換語速聽，結果不同的字有 49.5% 真的錯，其他字只有 3.8%（FLEURS 中文 140 句、5,401 字）",
+  "只看 5.2% 的字就找到 42% 的錯字；三次都聽錯成同一個字的抓不到",
+  "加速到 1.5 倍，錯誤率只從 10.4% 升到 11.7%；背景疊 4 個人講話就跳到 44.6%"
+ ],
+ "tags": [
+  "語音辨識",
+  "字幕",
+  "瀏覽器 AI",
+  "Telegram",
+  "校對"
+ ],
+ "ideas": [
+  {
+   "title": "先教它你的專有名詞",
+   "pitch": "貼上來賓、產品的名字再聽，補上三次都聽錯的人名。",
+   "effort": "一個週末",
+   "value": "放進免費工具，吸引做 podcast 和教學影片的人"
+  },
+  {
+   "title": "做成 Mac 剪片小幫手",
+   "pitch": "拖進影片，核對黃字，直接送回剪輯軟體，不限長度。",
+   "effort": "一個月",
+   "value": "一次買斷的 Mac app，賣給不想每月付字幕費的人"
+  },
+  {
+   "title": "訪談逐字稿先標可疑處",
+   "pitch": "整段訪談變成文字，引用前先核對黃字，附上那一秒的錄音連結。",
+   "effort": "一個月",
+   "value": "賣給記者、研究生和做使用者訪談的團隊，錄音不離開電腦"
+  }
+ ],
+ "sources": [
+  "https://github.com/dkaraush/tinyasr",
+  "https://api.github.com/repos/dkaraush/tinyasr",
+  "https://huggingface.co/TelegramMessenger/TinyASR",
+  "https://github.com/dkaraush/tinyasr/commit/ded454f",
+  "https://huggingface.co/spaces/tinyasr-online/tinyasr-video-to-srt",
+  "https://github.com/Ryan-PG/Ry-SRT",
+  "https://github.com/dkaraush/tinyasr/issues/90",
+  "https://github.com/dkaraush/tinyasr/issues/143",
+  "https://github.com/dkaraush/tinyasr/issues/106",
+  "https://github.com/dkaraush/tinyasr/issues/91",
+  "https://github.com/dkaraush/tinyasr/issues/107",
+  "https://github.com/dkaraush/tinyasr/issues/135",
+  "https://huggingface.co/TelegramMessenger/TinyASR/discussions/2",
+  "https://huggingface.co/TelegramMessenger/TinyASR/discussions/13",
+  "https://github.com/chidiwilliams/buzz/issues/1570",
+  "https://github.com/chidiwilliams/buzz/pull/1710",
+  "https://github.com/SubtitleEdit/subtitleedit/issues/15290",
+  "https://news.ycombinator.com/item?id=46109511",
+  "https://subanana.com/zh-TW/blog/five-ai-subtitle-app-comparison",
+  "https://www.capcut.com/help/capcut-pro-prompt-standard-user",
+  "https://huggingface.co/datasets/google/fleurs",
+  "https://github.com/snakers4/silero-vad",
+  "https://slidehelper.com"
+ ],
+ "poolAdd": [
+  {
+   "name": "colombo-77/trapman",
+   "url": "https://github.com/colombo-77/trapman",
+   "domain": "評測與安全",
+   "why": "2026-12-28 的 AI 攻擊代理迷宮（Apache-2.0，HN 190 分，零依賴 Node）；可做「AI 走迷宮」的互動地圖"
+  },
+  {
+   "name": "kantiai/kanti-tts",
+   "url": "https://github.com/kantiai/kanti-tts",
+   "domain": "語音・影像・影片",
+   "why": "254 KB 的英文語音合成（Apache-2.0，HN 245 分），能在微控制器上跑；等語音領域冷卻期過"
+  },
+  {
+   "name": "simeronAI/marlin",
+   "url": "https://github.com/simeronAI/marlin",
+   "domain": "模型",
+   "why": "2026-12-24 的 4B 模型（2.6 GB 量化版，HN 595 分）；可在沙盒 CPU 重測它贏大模型的說法"
+  }
+ ],
+ "wish": null,
+ "nextHint": "下一集想看 Trapman：專門困住 AI 駭客的無盡迷宮，看一個 AI 在裡面會繞多久。",
+ "palette": {
+  "source": "slidehelper",
+  "combo": 37,
+  "accent": 2,
+  "stage": 2,
+  "colors": [
+   "#1b998b",
+   "#2d3047",
+   "#fffd82",
+   "#ff9b71",
+   "#e84855"
+  ],
+  "names": [
+   "色1",
+   "色2",
+   "色3",
+   "色4",
+   "色5"
+  ],
+  "why": "剪片桌面和螢光筆：深藍是字幕軌的底，黃色只標要你核對的字，紅色只標真的聽錯的字",
+  "url": "https://slidehelper.com"
+ },
+ "layout": {
+  "kind": "product",
+  "why": "讀者手上就有錄音，選檔、核對黃字、下載字幕一次走完"
+ },
+ "novelty": {
+  "kind": "new-model",
+  "date": "2026-12-17",
+  "evidence": "https://huggingface.co/api/models/TelegramMessenger/TinyASR",
+  "why": "12 月 17 日上 Hugging Face，12 月 29 日改成能放進付費軟體的授權"
+ },
+ "trend": {
+  "kind": "dev",
+  "topic": "TinyASR 語音辨識",
+  "source": "Hugging Face",
+  "url": "https://huggingface.co/TelegramMessenger/TinyASR",
+  "date": "2026-12-31",
+  "traffic": "熱門模型第 1 名",
+  "why": "Hugging Face 熱門模型第一名，37 MB 就能聽懂中文"
+ },
+ "prototype": {
+  "name": "三聽字幕機",
+  "pitch": "給自己剪片的人：錄音變字幕，先核對標黃的字，再下載字幕檔（SRT）",
+  "who": "自己錄、自己剪、自己上字幕的創作者與開發者",
+  "job": "把一段錄音變成能用的字幕，不必從頭重聽找錯字",
+  "flow": [
+   "輸入：選錄音或影片，或直接錄一段",
+   "結果：逐行字幕，三次聽法不同的字標黃，點了重聽、選字或自己打",
+   "帶走：下載 SRT 或複製文字稿"
+  ],
+  "output": [
+   "download",
+   "copy"
+  ],
+  "notDone": [
+   "中文以外的語言",
+   "分辨誰在說話",
+   "把字幕燒進影片",
+   "存檔"
+  ],
+  "gaps": [
+   "人名、術語要能先教它",
+   "一次最多 20 分鐘，還沒接剪輯軟體"
+  ],
+  "why": "多個字幕工具的使用者要的是「告訴我哪裡可疑」。現有做法只抓固定句子；多聽兩次、比對差異，能抓到一般的同音錯字，而且量得出準不準。",
+  "evidence": [
+   {
+    "id": "E1",
+    "type": "issue",
+    "url": "https://github.com/chidiwilliams/buzz/issues/1570",
+    "date": "2026-07-27",
+    "title": "Buzz：標出可能聽錯的段落",
+    "signal": "希望辨識完把可疑段落標出來讓人看，不要自動刪、也不要程式替人猜"
+   },
+   {
+    "id": "E2",
+    "type": "issue",
+    "url": "https://github.com/chidiwilliams/buzz/pull/1710",
+    "date": "2026-11-17",
+    "title": "Buzz：標出可疑段落的外掛",
+    "signal": "有人動手做了，但只抓固定句子和重複字；聽不到聲音的讀者最需要這個"
+   },
+   {
+    "id": "E3",
+    "type": "discussion",
+    "url": "https://huggingface.co/TelegramMessenger/TinyASR/discussions/2",
+    "date": "2026-12-26",
+    "title": "TinyASR 中文辨識問題",
+    "signal": "說很快但中文滿是錯字，問怎麼改善；作者回覆模型只針對說話，不含唱歌"
+   },
+   {
+    "id": "E4",
+    "type": "issue",
+    "url": "https://github.com/SubtitleEdit/subtitleedit/issues/15290",
+    "date": "2026-09-25",
+    "title": "Subtitle Edit：清理聽錯的字",
+    "signal": "校字幕的人要處理同音聽錯、人名、術語，逐行改太累；2026-09-28 維護者說測試版加了語音轉文字清理範本和名詞參考欄"
+   },
+   {
+    "id": "E5",
+    "type": "forum",
+    "url": "https://news.ycombinator.com/item?id=46109511",
+    "date": "2025-12-01",
+    "title": "HN：sub-tools",
+    "signal": "作者不想花好幾個小時人工聽打，也不想付昂貴服務，所以自己做了校對流程"
+   },
+   {
+    "id": "E6",
+    "type": "competitor",
+    "url": "https://subanana.com/zh-TW/blog/five-ai-subtitle-app-comparison",
+    "date": "2026-08-30",
+    "title": "Subanana 五款字幕工具比較",
+    "signal": "免費版不能匯出 SRT，完整匯出要付費：月繳 18 美元，年繳換算每月 9 美元"
+   },
+   {
+    "id": "E7",
+    "type": "competitor",
+    "url": "https://www.capcut.com/help/capcut-pro-prompt-standard-user",
+    "date": "2026-04-03",
+    "title": "CapCut：為什麼要我升級 Pro",
+    "signal": "自動字幕可能含 Pro 功能，做完要匯出時才被要求升級"
+   },
+   {
+    "id": "E8",
+    "type": "discussion",
+    "url": "https://huggingface.co/TelegramMessenger/TinyASR/discussions/13",
+    "date": "2026-12-30",
+    "title": "Take Map：用 TinyASR 對稿",
+    "signal": "錄旁白的人受不了拉時間軸找錯，自己做工具比對稿子和錄音"
+   },
+   {
+    "id": "E9",
+    "type": "issue",
+    "url": "https://github.com/dkaraush/tinyasr/issues/91",
+    "date": "2026-12-29",
+    "title": "TinyASR：快速語音整段沒字",
+    "signal": "口述病歷漏掉整句，連藥物劑量都不見，使用者最怕默默出錯"
+   },
+   {
+    "id": "E10",
+    "type": "article",
+    "url": "https://analyticsindiamag.com/ai-news/telegram-just-open-sourced-a-family-of-tiny-speech-models",
+    "date": "2026-12-28",
+    "title": "AIM：Telegram 開源小型語音模型",
+    "signal": "媒體報導 75 種語言、每包 30–38 MB；當時授權還寫 GPL"
+   }
+  ],
+  "candidates": [
+   {
+    "name": "三聽字幕機",
+    "pitch": "錄音變字幕，標出三次聽法不同的字讓人核對",
+    "evidence": [
+     "E1",
+     "E2",
+     "E3",
+     "E4",
+     "E5",
+     "E6"
+    ],
+    "score": {
+     "need": 5,
+     "feasible": 5,
+     "wow": 4
+    },
+    "picked": true
+   },
+   {
+    "name": "漏字警報",
+    "pitch": "找出有人聲卻沒有字的地方，再重聽一次",
+    "evidence": [
+     "E1",
+     "E9"
+    ],
+    "score": {
+     "need": 4,
+     "feasible": 2,
+     "wow": 3
+    }
+   },
+   {
+    "name": "旁白對稿機",
+    "pitch": "貼上稿子，找出念錯、漏念的句子",
+    "evidence": [
+     "E8",
+     "E5"
+    ],
+    "score": {
+     "need": 3,
+     "feasible": 4,
+     "wow": 3
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,16 @@
+[2026-12-31 08:45] exit 1（188 秒，ai-explorer-box:2，網路開）$ bash fetch.sh
+[2026-12-31 08:47] exit 0（68 秒，ai-explorer-box:2，網路開）$ cd /work/m && [ -d test ] || tar xzf fleurs-test.tar.gz --no-same-owner; ls test | wc -l; cd /work/ep/lab; node -e "const c=require(\"./common.js\");const l=c.clips(3);console.log(l,c.clips(9999).length);c.engine().then(e=>{console.log(e.langs);for(const k of l)for(const b of [1,4])for(const g of [\"zh-Hans\",\"zh-Hant\"])console.log(b,g,e.transcribe(c.wav(k.file),{lang:g,beam:b}).map(w=>w.text).join(\"\"))})"; (node speed.js 1 1 60 & node speed.js 4 1 60 & node speed.js 1 1.5 60 & node speed.js
+[2026-12-31 08:50] exit 0（132 秒，ai-explorer-box:2，網路開）$ cd /work/ep/lab; (node stress.js cut 0 50 & node stress.js pad 0 50 & node stress.js babble 0 40 & node stress.js long15 0 8 & wait); (node stress.js long20 0 8 & node stress.js quiet 0 8 & node speed.js 1 2 60 & node speed.js 4 2 60 & wait)
+[2026-12-31 08:51] exit 0（47 秒，ai-explorer-box:2，網路開）$ cd /work/ep/lab; for p in 0 1 2 3; do node twice.js dev 0 60 $p 4 & done; wait; node twice_sum.js dev; node -e "const r=require(\"./out/twice-dev.json\").rows;for(const x of r.slice(0,14))console.log(x.ref+\"\\n\"+x.a+\"\\n\"+x.good+\"\\n\"+x.v[\"x1.25\"].h+\"\\n\")"
+[2026-12-31 08:57] exit 0（1 秒，ai-explorer-box:2，網路開）$ cd /work/ep/lab; node -e "
+const c=require(\"./common.js\"),t=require(\"./out/twice-test.json\").rows,all=c.clips(999);const ix=new Map(all.map((x,i)=>[x.id,i]));
+for(const r of t){const x=all[ix.get(r.id)],s=c.wav(x.file).length/16000;if(s>10.5||/[a-z]/i.test(x.raw))continue;const bad=[...r.good].map((g,i)=>g===\"0\"?i:-1).filter(i=>i>=0);if(!bad.length||bad.length>5)continue;const f=i=>r.v[\"x0.8\"].agree[i]===\"0\"||r.v[\"x1.5\"].agree[i]===\"0\";console.log(ix.get(r.id),s.toFixed(1),x.sex[0]
+[2026-12-31 08:57] exit 0（283 秒，ai-explorer-box:2，網路開）$ bash /work/ep/lab/run_all.sh
+[2026-12-31 08:57] exit 0（7 秒，ai-explorer-box:2，網路開）$ cd /work/ep/lab && node make_sample.js; cp /work/log.txt /work/authors.txt out/; ls -la out; du -sh out
+[2026-12-31 08:58] exit 0（11 秒，ai-explorer-box:2，網路開）$ cd /work/ep/lab && node make_sample.js
+[2026-12-31 09:00] exit 0（1 秒，ai-explorer-box:2，網路開）$ cd /work/start && node lab/start.js sample-clear.wav > out.srt; head -12 out.srt; node --version
+[2026-12-31 09:01] exit 0（1 秒，ai-explorer-box:2，網路開）$ cd /work/start/ep-014-tinyasr && node lab/start.js sample-clear.wav > out.srt; head -3 out.srt
+[2026-12-31 09:14] exit 0（12 秒，ai-explorer-box:2，網路開）$ cd /work/ep/lab && node make_sample.js
+[2026-12-31 09:17] exit 0（78 秒，ai-explorer-box:2，網路開）$ cd /work/ep/lab && cp out/twice-test.json /tmp/t.json; node make_sample.js; for p in 0 1 2 3; do node twice.js test 60 140 $p 4 & done; wait; node twice_sum.js test; cmp /tmp/t.json out/twice-test.json && echo SAME; rm -f out/part-*
+[2026-12-31 09:24] exit 0（2 秒，ai-explorer-box:2，網路開）$ cd /work/qs/ep-014-tinyasr && time node lab/start.js sample-clear.wav | head -20
+[2026-12-31 09:36] exit 0（64 秒，ai-explorer-box:2，網路開）$ cd /work/ep/lab && (for c in "db10 4" "db10n10 1" "db10n10 4"; do node speed.js $c 60 & done; node passes.js; wait)

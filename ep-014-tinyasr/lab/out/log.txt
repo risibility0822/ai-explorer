@@ -1,0 +1,94 @@
+c2e03f2 2026-12-29 Dmytro Karaush Update README.md: Zipformer mention
+ded454f 2026-12-29 dkaraush License update from GPL-v3 to Apache 2.0
+8bdecc4 2026-12-29 dkaraush license exception for app stores
+39021c5 2026-12-23 dkaraush disallow passing multiple or none languages to tinyasr, forces to detect via tinylid
+b73ffea 2026-12-23 dkaraush benchmark quick chart
+b96f6cd 2026-12-22 dkaraush owsm in benchmark
+27a9038 2026-12-19 dkaraush rebuilt wasm demo
+e20edf8 2026-12-19 dkaraush supported context biasing
+f8b2a9b 2026-12-19 dkaraush - language detection speed up: 2.5x in arm64, 1.9x in wasm - transcription up to 1.6x faster - model load 1.3x faster, peak ram from 70 MiB to ~40 MiB - tinylid weights in ram from ~50 MiB to ~6-8 MiB - streaming of audio file into full mode transcription as the only api: from ~77-154 MiB (20 min), ~230-460 MiB (60 min) to ~1.6-2.5 MiB constant ram usage
+fcb04d3 2026-12-17 Dmytro Karaush hf link
+fe093cb 2026-12-16 dkaraush uploaded to crates.io: https://crates.io/crates/tinyasr
+fd0f28d 2026-12-16 dkaraush description update
+84fe3e8 2026-12-16 Dmytro Karaush Merge pull request #18 from miletskiy/crates-io-include
+8b01c3b 2026-12-16 dkaraush rebuilt wasm
+a3c8910 2026-12-16 dkaraush rebuilt wasm for tinylid inside tinyasr
+9895e12 2026-12-16 dkaraush Merge branch 'main' of github.com:dkaraush/tinyasr
+4e02e90 2026-12-16 dkaraush merged tinylid into tinyasr
+2326855 2026-12-15 Dmytro Karaush Merge pull request #25 from morethanwords/main
+be6f16d 2026-12-15 Eduard Kuzmenko Rebuild TinyASR WASM and add multithreaded TinyLID
+ba9af9a 2026-12-15 dkaraush faster first text chunk in transcription
+0b6d23a 2026-12-15 dkaraush kurdish remapped to lang codes ku-Sorani ku-Kurmanji
+169abbc 2026-12-15 dkaraush benchmarks
+25cfa0b 2026-12-14 dkaraush updated Persian, new Tajik, Turkmen, Amharic, Belarusian, Bengali languages models
+525b2b7 2026-12-13 dkaraush Kurdish, Mongolian, Tajik, Tatar, Bashkir language models; improved Kazakh, Kyrgyz model
+70ba462 2026-12-12 dkaraush Georgian, Armenian, Cantonese, Lithuanian, Latvian language models
+527796e 2026-12-12 dkaraush Greek language model
+f50c63d 2026-12-11 dkaraush Romanian, Albanian languages model
+badcc85 2026-12-11 dkaraush Hungarian, Finnish, Estonian language model
+047358f 2026-12-11 dkaraush Tamil, Telugu, Kannada, Malayalam language model
+d76888d 2026-12-11 Sergiy Miletskyi Cargo.toml: package only the code for crates.io
+bd8e599 2026-12-11 dkaraush Gujarati, Bengali, Punjabi, Sinhala, Odia, Assemese language model
+d3834d1 2026-12-10 dkaraush Thai, Lao, Burmese language models
+529f4b1 2026-12-09 dkaraush Kazakh, Kyrgyz language model
+9511b37 2026-12-09 dkaraush Hebrew language model
+b7f4825 2026-12-09 dkaraush fixed japanese lang codes
+db7627f 2026-12-09 dkaraush Japanese language model
+f23187c 2026-12-08 Dmytro Karaush Update README.md
+8ca4715 2026-12-08 dkaraush Dutch, Swedish, Norwegian (Bokmal and Nynorsk), Danish, Icelandic, Afrikaans language model
+4171b3a 2026-12-07 dkaraush patched korean (to highlight per character) and vietnamese (training bug, leading commas)
+e4faba5 2026-12-07 dkaraush Vietnamese language model
+5ee3fa3 2026-12-06 dkaraush Korean language model
+70dc778 2026-12-05 dkaraush update README for Bulgarian, Serbian, Croatian, Bosnian, Slovenian, Macedonian
+3538f9f 2026-12-05 dkaraush Bulgarian, Serbian, Croatian, Slovenian, Bosnian, Macedonian language model; zapformers with slightly different arch support
+fd5849b 2026-12-05 dkaraush tinypar fix
+827f0ef 2026-12-05 dkaraush better tinypar accuracy
+0efe0f1 2026-12-05 dkaraush some checks for no crashing
+c1b0314 2026-12-05 dkaraush divide into paragraphs only for text with >300 characters
+7c066a2 2026-12-05 dkaraush tinypar 700kb model for dividing large text transcriptions into paragraphs
+074a327 2026-12-03 dkaraush Polish, Czech, Slovak language model
+979d268 2026-12-03 dkaraush #7 fix
+5144cc9 2026-12-03 dkaraush fix bug of streaming words hanging after second pass
+166da6b 2026-12-03 dkaraush arm 32-bit kernels; various optimizations
+bcf0eb1 2026-12-02 dkaraush hindi, urdu, marathi language model
+bfa6105 2026-12-01 Dmytro Karaush Update README.md
+010dff5 2026-12-01 dkaraush turkish and azerbaijani language models
+890dcd1 2026-11-30 dkaraush version 7: updated silero vad, trained further new arabic model, getting 18.87% avg wer in https://huggingface.co/spaces/msalhab96/open_universal_arabic_asr_leaderboard_all reaching 2nd place (or 1st place among open-source models :D)
+e034289 2026-11-25 dkaraush Merge branch 'main' of github.com:dkaraush/tinyasr
+2b451db 2026-11-25 dkaraush chinese model
+58acbfd 2026-11-24 Dmytro Karaush Merge pull request #3 from biglinux/x86-avx-level
+5ac356b 2026-11-24 dkaraush support highlight by words vs character, and characters for . ! ? coming from model file itself; bumped version to 6
+8ad81cc 2026-11-23 dkaraush removed single id model, replaced with id-ms
+27e904d 2026-11-23 dkaraush rebuilt tinylid for web demo
+31ccf91 2026-11-23 dkaraush Merge branch 'main' of github.com:dkaraush/tinyasr
+9340f7f 2026-11-23 dkaraush malay, german, french models
+042d930 2026-11-23 dkaraush no_std fix
+749a275 2026-11-23 dkaraush Indonesian model
+42d8e11 2026-11-22 dkaraush arabic model, up the version to 4
+855613f 2026-11-22 dkaraush x1.5-x2 faster in full mode
+5451d39 2026-11-22 dkaraush Merge branch 'main' of github.com:dkaraush/tinyasr
+516f9e0 2026-11-21 Bruno Gonçalves Add an x86-64 level for AVX without AVX2
+d1adfce 2026-11-21 Bruno Gonçalves Build the f32 micro-kernel and activation quantizer for AVX
+8bbe9dd 2026-11-21 Dmytro Karaush Update README.md
+1cd95c6 2026-11-21 Dmytro Karaush Update README.md
+5a2c076 2026-11-21 dkaraush x86_64 kernels: up to 80-120x realtime speed for full mode in streaming delay from word spoken to recognized optimized from 0.57s to 0.14s (x4) multi-threading experiment in wasm demo
+70b0904 2026-11-20 dkaraush Merge branch 'main' of github.com:dkaraush/tinyasr
+fb59419 2026-11-20 dkaraush -3% faster on devices with no smmla
+5807974 2026-11-19 dkaraush new uzbek models
+054bd19 2026-11-19 dkaraush multi-threading: 1.5-2x faster
+c46d0d5 2026-11-19 dkaraush 1.5x faster, 40% less ram usage
+1e71924 2026-11-17 dkaraush safer usage of model files, license, bumped version to 2
+d5765bd 2026-11-16 dkaraush wasm kernels
+d573661 2026-11-16 dkaraush en-ru-uk model with tdt and lstm. fine tuned further persian model. beam search with 4 as default. version function
+3a60772 2026-11-14 dkaraush gzip models; end of turn fixes
+28de52a 2026-11-12 dkaraush build fix
+a9da261 2026-11-12 dkaraush khmer and persian punctuation fixes
+ef0e066 2026-11-12 dkaraush support character timestamps for khmer
+ccd8491 2026-11-12 dkaraush auto detect language with tinylid
+f5c785b 2026-11-12 dkaraush khmer language model fine tune on latin in textg
+0aae56a 2026-11-12 dkaraush khmer language pack
+0720d4a 2026-11-11 dkaraush removed auto mode from web demo
+8426d15 2026-11-11 dkaraush persian language model
+e83a9d5 2026-11-10 dkaraush uzbek language model
+d9acbd3 2026-11-10 Dmytro Karaush demo link
+1d06b9e 2026-11-10 dkaraush first commit
