@@ -994,5 +994,76 @@
   "lab": "ep-014-tinyasr/lab",
   "thumb": "ep-014-tinyasr/og.jpg",
   "createdAt": "2026-12-31T09:47:07+08:00"
+ },
+ {
+  "no": 15,
+  "id": "ep-015",
+  "date": "2027-01-01",
+  "title": "AI 評審給 93 分，人改只有 73 分（judge-checker）",
+  "oneliner": "很多團隊叫 AI 替 AI 打分數。實測小模型當評審，沒給標準答案時，人說錯的回答有 83% 被放行。原型讓你抽改幾十題，看分數能信多少，再帶走報告。",
+  "domain": "評測與安全",
+  "format": "組合技",
+  "tier": "新星",
+  "lens": "商業潛力",
+  "resources": [
+   {
+    "name": "Ade-Adeleke/judge-checker",
+    "url": "https://github.com/Ade-Adeleke/judge-checker",
+    "license": "Apache-2.0",
+    "stars": "292（2027-01-01）",
+    "lang": "Python",
+    "role": "main",
+    "title": "judge-checker",
+    "what": "檢查 AI 評審準不準，並修正它給的分數",
+    "commercial": "可免費商用"
+   },
+   {
+    "name": "Qwen/Qwen3.5-2B",
+    "url": "https://huggingface.co/Qwen/Qwen3.5-2B",
+    "license": "Apache-2.0",
+    "stars": "—",
+    "lang": "模型",
+    "role": "support",
+    "title": "Qwen3.5",
+    "what": "當評審的小模型"
+   },
+   {
+    "name": "wangcunxiang/QA-Eval",
+    "url": "https://github.com/wangcunxiang/QA-Eval",
+    "license": "Apache-2.0",
+    "stars": "25（2027-01-01）",
+    "lang": "資料集",
+    "role": "support",
+    "title": "EVOUNA",
+    "what": "人改過的考卷"
+   }
+  ],
+  "demo": "原型「AI 評審抽查台」：上傳 AI 評審的判定，隨機抽題自己按對或錯，馬上看到分數該打幾折、還要改幾題，再下載報告和標記檔。",
+  "highlights": [
+   "同樣 1,000 題，沒給標準答案的小模型評審給 93 分，真人改是 73 分；人說錯的有 83% 被放行",
+   "給了標準答案，小模型放行的比例降到 24%，總分 75 分，跟人改的只差 2 分",
+   "改滿 100 題後，只數人改的題目，95% 範圍是 ±8.6 分；用 AI 判定修正，最好的也要 ±9.8 分"
+  ],
+  "tags": [
+   "AI 評審",
+   "評測",
+   "統計",
+   "人工標記",
+   "品質管理"
+  ],
+  "novelty": {
+   "kind": "new-project",
+   "date": "2026-12-10",
+   "evidence": "https://api.github.com/repos/Ade-Adeleke/judge-checker",
+   "why": "剛公開三週，已出到 0.7 版；公開日"
+  },
+  "prototype": {
+   "name": "AI 評審抽查台",
+   "pitch": "給用 AI 打分數的人：自己抽改幾十題，看 AI 給的分數能信多少"
+  },
+  "path": "ep-015-judge-checker/",
+  "lab": "ep-015-judge-checker/lab",
+  "thumb": "ep-015-judge-checker/og.jpg",
+  "createdAt": "2027-01-01T09:36:01+08:00"
  }
 ]

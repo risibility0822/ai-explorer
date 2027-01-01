@@ -1,0 +1,289 @@
+{
+ "no": 15,
+ "id": "ep-015",
+ "slug": "ep-015-judge-checker",
+ "date": "2027-01-01",
+ "title": "AI 評審給 93 分，人改只有 73 分（judge-checker）",
+ "oneliner": "很多團隊叫 AI 替 AI 打分數。實測小模型當評審，沒給標準答案時，人說錯的回答有 83% 被放行。原型讓你抽改幾十題，看分數能信多少，再帶走報告。",
+ "domain": "評測與安全",
+ "format": "組合技",
+ "tier": "新星",
+ "lens": "商業潛力",
+ "resources": [
+  {
+   "name": "Ade-Adeleke/judge-checker",
+   "url": "https://github.com/Ade-Adeleke/judge-checker",
+   "license": "Apache-2.0",
+   "stars": "292（2027-01-01）",
+   "lang": "Python",
+   "role": "main",
+   "title": "judge-checker",
+   "what": "檢查 AI 評審準不準，並修正它給的分數",
+   "commercial": "可免費商用"
+  },
+  {
+   "name": "Qwen/Qwen3.5-2B",
+   "url": "https://huggingface.co/Qwen/Qwen3.5-2B",
+   "license": "Apache-2.0",
+   "stars": "—",
+   "lang": "模型",
+   "role": "support",
+   "title": "Qwen3.5",
+   "what": "當評審的小模型"
+  },
+  {
+   "name": "wangcunxiang/QA-Eval",
+   "url": "https://github.com/wangcunxiang/QA-Eval",
+   "license": "Apache-2.0",
+   "stars": "25（2027-01-01）",
+   "lang": "資料集",
+   "role": "support",
+   "title": "EVOUNA",
+   "what": "人改過的考卷"
+  }
+ ],
+ "demo": "原型「AI 評審抽查台」：上傳 AI 評審的判定，隨機抽題自己按對或錯，馬上看到分數該打幾折、還要改幾題，再下載報告和標記檔。",
+ "highlights": [
+  "同樣 1,000 題，沒給標準答案的小模型評審給 93 分，真人改是 73 分；人說錯的有 83% 被放行",
+  "給了標準答案，小模型放行的比例降到 24%，總分 75 分，跟人改的只差 2 分",
+  "改滿 100 題後，只數人改的題目，95% 範圍是 ±8.6 分；用 AI 判定修正，最好的也要 ±9.8 分"
+ ],
+ "tags": [
+  "AI 評審",
+  "評測",
+  "統計",
+  "人工標記",
+  "品質管理"
+ ],
+ "ideas": [
+  {
+   "title": "每週自動抽題寄給你改",
+   "pitch": "接上客服機器人的紀錄，每週隨機寄 20 題，改完就更新分數和範圍。",
+   "effort": "一個月",
+   "value": "收月費，賣給有客服機器人、沒有評測團隊的小公司"
+  },
+  {
+   "title": "照錯誤種類分開抽查",
+   "pitch": "把錯的回答分類，找出 AI 評審每次都放行的那一種。",
+   "effort": "一個月",
+   "value": "抽查台的付費進階功能"
+  },
+  {
+   "title": "開始前先算要改幾題",
+   "pitch": "填預估分數和想要的準度，馬上知道要改幾題、大概花多久。",
+   "effort": "一個週末",
+   "value": "免費工具，替抽查台引流"
+  }
+ ],
+ "sources": [
+  "https://github.com/Ade-Adeleke/judge-checker",
+  "https://api.github.com/repos/Ade-Adeleke/judge-checker",
+  "https://github.com/Ade-Adeleke/judge-checker/blob/main/docs/methods.md",
+  "https://arxiv.org/abs/2511.21140",
+  "https://github.com/wangcunxiang/QA-Eval",
+  "https://arxiv.org/abs/2305.12421",
+  "https://huggingface.co/Qwen/Qwen3.5-2B",
+  "https://github.com/ggml-org/llama.cpp",
+  "https://github.com/promptfoo/promptfoo/issues/13492",
+  "https://github.com/Ade-Adeleke/judge-checker/issues/104",
+  "https://github.com/Ade-Adeleke/judge-checker/issues/57",
+  "https://news.ycombinator.com/item?id=49981222",
+  "https://dev.to/maya_andersson_dev/calibration-set-size-for-llm-as-judge-when-50-traces-is-enough-and-when-200-is-mandatory-d1d",
+  "https://hamel.dev/blog/posts/llm-judge/",
+  "https://docs.langchain.com/langsmith/improve-judge-evaluator-feedback",
+  "https://www.langchain.com/pricing",
+  "https://www.promptfoo.dev/docs/guides/llm-as-a-judge/",
+  "https://www.braintrust.dev/pricing",
+  "https://slidehelper.com"
+ ],
+ "poolAdd": [
+  {
+   "name": "erkamyaman/safe-anything",
+   "url": "https://github.com/erkamyaman/safe-anything",
+   "domain": "評測與安全",
+   "why": "給程式碼與 AI agent 用的安全檢查器（MIT，Rust，2026-11-22 建立，1.4k 星）；可跟惡意 skill 事件合做安裝前檢查"
+  }
+ ],
+ "wish": null,
+ "nextHint": "下一集想看 Trapman：專門困住 AI 駭客的無盡迷宮，看一個 AI 在裡面會繞多久。",
+ "palette": {
+  "source": "slidehelper",
+  "combo": 118,
+  "accent": 5,
+  "stage": 4,
+  "colors": [
+   "#233d4d",
+   "#fe7f2d",
+   "#fcca46",
+   "#a1c181",
+   "#579c87"
+  ],
+  "names": [
+   "色1",
+   "色2",
+   "色3",
+   "色4",
+   "色5"
+  ],
+  "why": "改考卷的教室：綠＝黑板、也是人改過的結果；橘＝AI 評審的分數，像批改筆；黃＝粉筆，只標修正後的範圍",
+  "url": "https://slidehelper.com"
+ },
+ "layout": {
+  "kind": "product",
+  "why": "改一題、尺就動一次，最快看懂分數能信多少"
+ },
+ "novelty": {
+  "kind": "new-project",
+  "date": "2026-12-10",
+  "evidence": "https://api.github.com/repos/Ade-Adeleke/judge-checker",
+  "why": "剛公開三週，已出到 0.7 版；公開日"
+ },
+ "prototype": {
+  "name": "AI 評審抽查台",
+  "pitch": "給用 AI 打分數的人：自己抽改幾十題，看 AI 給的分數能信多少",
+  "who": "用 AI 評審替客服機器人、問答或 agent 打分數的小團隊",
+  "job": "決定 AI 給的通過率能不能拿去報告或放行",
+  "flow": [
+   "輸入：上傳或貼上 AI 評審的判定",
+   "結果：隨機抽題自己按對錯，看到實際分數的範圍",
+   "帶走：下載或複製報告，下載標記檔下次接著改"
+  ],
+  "output": [
+   "download",
+   "copy"
+  ],
+  "notDone": [
+   "呼叫 AI 評審",
+   "1–5 分的評分",
+   "多人一起改",
+   "雲端存檔"
+  ],
+  "gaps": [
+   "不會照錯誤種類分開算",
+   "要自己匯出判定，還沒接評測工具"
+  ],
+  "why": "手動標題目、比對 AI 評審的人真的存在，也抱怨只看一個總分會漏掉問題。大平台有類似功能，但要先接上它們；主角要用指令或寫 Python，也沒有改題的畫面。",
+  "evidence": [
+   {
+    "id": "E1",
+    "type": "issue",
+    "url": "https://github.com/promptfoo/promptfoo/issues/13492",
+    "date": "2026-12-23",
+    "title": "promptfoo：不要只看整體一致率",
+    "signal": "親手標 90 題比三個 AI 評審，最好的也放行 47 題錯的其中 12 題；總分看不出它漏掉哪一種"
+   },
+   {
+    "id": "E2",
+    "type": "issue",
+    "url": "https://github.com/Ade-Adeleke/judge-checker/issues/104",
+    "date": "2026-12-29",
+    "title": "judge-checker：照組別分開看",
+    "signal": "整體看起來還行的評審，可能幾乎每次都漏掉同一種錯"
+   },
+   {
+    "id": "E3",
+    "type": "issue",
+    "url": "https://github.com/Ade-Adeleke/judge-checker/issues/57",
+    "date": "2026-12-23",
+    "title": "judge-checker：還要標幾題的建議沒用",
+    "signal": "算出要再標兩萬多題，沒說真正的瓶頸；人工標記很貴，要先講清楚值不值得"
+   },
+   {
+    "id": "E4",
+    "type": "forum",
+    "url": "https://news.ycombinator.com/item?id=49981222",
+    "date": "2026-10-06",
+    "title": "HN 留言：自己量評審抓錯率",
+    "signal": "用 240 題人工標記比幾個評審，發現錯的只有 56 題，幾個分數的差距都在誤差內"
+   },
+   {
+    "id": "E5",
+    "type": "article",
+    "url": "https://dev.to/maya_andersson_dev/calibration-set-size-for-llm-as-judge-when-50-traces-is-enough-and-when-200-is-mandatory-d1d",
+    "date": "2026-06-04",
+    "title": "DEV：要標 50 題還是 200 題",
+    "signal": "實作者的經驗：對錯各半時 50 題常常夠，錯的很少見時要 200 題以上"
+   },
+   {
+    "id": "E6",
+    "type": "article",
+    "url": "https://hamel.dev/blog/posts/llm-judge/",
+    "date": "2026-09-01",
+    "title": "Hamel Husain：AI 評審完整指南",
+    "signal": "很多團隊有一堆自己不信的分數；建議先請懂的人改題，還推薦做個簡單網頁來看資料"
+   },
+   {
+    "id": "E7",
+    "type": "competitor",
+    "url": "https://docs.langchain.com/langsmith/improve-judge-evaluator-feedback",
+    "date": "2027-01-01",
+    "title": "LangSmith 的 Align Evaluator",
+    "signal": "有人工標記、跟評審比對的流程，但資料要先放進它的平台"
+   },
+   {
+    "id": "E8",
+    "type": "competitor",
+    "url": "https://www.promptfoo.dev/docs/guides/llm-as-a-judge/",
+    "date": "2027-01-01",
+    "title": "promptfoo 的 AI 評審指南",
+    "signal": "教人標題目、算一致率，要寫設定檔和跑指令"
+   },
+   {
+    "id": "E9",
+    "type": "competitor",
+    "url": "https://www.braintrust.dev/pricing",
+    "date": "2027-01-01",
+    "title": "Braintrust 價目",
+    "signal": "AI 評審的每次打分都算用量，免費方案每月 1 萬次，Pro 每月 249 美元"
+   }
+  ],
+  "candidates": [
+   {
+    "name": "AI 評審抽查台",
+    "pitch": "用 AI 打分數的人：抽改幾十題，看分數能信多少",
+    "evidence": [
+     "E1",
+     "E3",
+     "E4",
+     "E5",
+     "E6",
+     "E7"
+    ],
+    "score": {
+     "need": 5,
+     "feasible": 5,
+     "wow": 4
+    },
+    "picked": true
+   },
+   {
+    "name": "漏網錯誤分類器",
+    "pitch": "把錯的回答分類，找出評審每次都放行的那種",
+    "evidence": [
+     "E1",
+     "E2"
+    ],
+    "score": {
+     "need": 4,
+     "feasible": 3,
+     "wow": 3
+    },
+    "picked": false
+   },
+   {
+    "name": "標幾題才夠計算機",
+    "pitch": "還沒開始標的人：填幾個數字，算出要標幾題",
+    "evidence": [
+     "E3",
+     "E5"
+    ],
+    "score": {
+     "need": 3,
+     "feasible": 5,
+     "wow": 2
+    },
+    "picked": false
+   }
+  ]
+ }
+}

@@ -25,4 +25,5 @@
 | [012](ep-012-claude-json/) | 2026-12-29 | JSON 斷一截，硬補照樣過關：AI 回的資料要自己驗收（Claude 5.6） | AI 產品 |
 | [013](ep-013-paywall-expert/) | 2026-12-30 | 每天偷看漲價測試，四場有一場喊錯（Paywall Expert） | Agent 與框架 |
 | [014](ep-014-tinyasr/) | 2026-12-31 | 先看 5% 的字，抓到四成 AI 字幕錯字（TinyASR） | 語音・影像・影片 |
+| [015](ep-015-judge-checker/) | 2027-01-01 | AI 評審給 93 分，人改只有 73 分（judge-checker） | 評測與安全 |
 <!-- EPISODES:END -->

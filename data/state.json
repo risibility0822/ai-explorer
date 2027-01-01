@@ -1,22 +1,22 @@
 {
- "episodeCount": 14,
+ "episodeCount": 15,
  "domainCounts": {
   "模型": 3,
   "寫程式的 AI": 1,
   "語音・影像・影片": 3,
-  "評測與安全": 2,
+  "評測與安全": 3,
   "Agent 與框架": 2,
   "推論與基礎設施": 1,
   "AI 新聞與政策": 1,
   "AI 產品": 1
  },
  "recentDomains": [
-  "語音・影像・影片",
   "評測與安全",
   "模型",
   "AI 產品",
   "Agent 與框架",
-  "語音・影像・影片"
+  "語音・影像・影片",
+  "評測與安全"
  ],
  "covered": [
   "https://github.com/run-llama/liteparse",
@@ -32,7 +32,8 @@
   "https://github.com/taehnkim/webxtract",
   "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
   "https://github.com/adaptyteam/paywall-expert",
-  "https://github.com/dkaraush/tinyasr"
+  "https://github.com/dkaraush/tinyasr",
+  "https://github.com/Ade-Adeleke/judge-checker"
  ],
  "pool": [
   {
@@ -178,11 +179,17 @@
    "url": "https://github.com/simeronAI/marlin",
    "domain": "模型",
    "why": "2026-12-24 的 4B 模型（2.6 GB 量化版，HN 595 分）；可在沙盒 CPU 重測它贏大模型的說法"
+  },
+  {
+   "name": "erkamyaman/safe-anything",
+   "url": "https://github.com/erkamyaman/safe-anything",
+   "domain": "評測與安全",
+   "why": "給程式碼與 AI agent 用的安全檢查器（MIT，Rust，2026-11-22 建立，1.4k 星）；可跟惡意 skill 事件合做安裝前檢查"
   }
  ],
  "wishes": [],
  "feedback": {},
- "lastRunAt": "2026-12-31T09:47:07+08:00",
+ "lastRunAt": "2027-01-01T09:36:01+08:00",
  "nextHint": "下一集想看 Trapman：專門困住 AI 駭客的無盡迷宮，看一個 AI 在裡面會繞多久。",
  "starNotes": []
 }

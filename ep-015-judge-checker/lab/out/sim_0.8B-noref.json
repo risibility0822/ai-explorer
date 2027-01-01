@@ -1,0 +1,124 @@
+{
+ "file": "out/0.8B-noref.jsonl",
+ "items": 1000,
+ "reps": 4000,
+ "table": {
+  "tp": 721,
+  "fn": 8,
+  "fp": 244,
+  "tn": 27
+ },
+ "truth": 0.729,
+ "judgeSays": 0.965,
+ "agreement": 0.748,
+ "falsePass": 0.9,
+ "falseFail": 0.011,
+ "kappa": 0.122,
+ "results": [
+  {
+   "m": 30,
+   "human": {
+    "width": 0.303,
+    "error": 0.062,
+    "coverage": 0.939
+   },
+   "fixed": {
+    "width": 0.481,
+    "error": 0.115,
+    "coverage": 0.879
+   },
+   "narrower": {
+    "width": 0.303,
+    "error": 0.062,
+    "coverage": 0.932
+   },
+   "fixedNarrowerShare": 0.008,
+   "noFixed": 0.424,
+   "unreliable": 0.856
+  },
+  {
+   "m": 50,
+   "human": {
+    "width": 0.242,
+    "error": 0.049,
+    "coverage": 0.955
+   },
+   "fixed": {
+    "width": 0.479,
+    "error": 0.136,
+    "coverage": 0.861
+   },
+   "narrower": {
+    "width": 0.237,
+    "error": 0.049,
+    "coverage": 0.921
+   },
+   "fixedNarrowerShare": 0.035,
+   "noFixed": 0.247,
+   "unreliable": 0.902
+  },
+  {
+   "m": 100,
+   "human": {
+    "width": 0.172,
+    "error": 0.029,
+    "coverage": 0.955
+   },
+   "fixed": {
+    "width": 0.517,
+    "error": 0.135,
+    "coverage": 0.894
+   },
+   "narrower": {
+    "width": 0.172,
+    "error": 0.029,
+    "coverage": 0.95
+   },
+   "fixedNarrowerShare": 0.004,
+   "noFixed": 0.058,
+   "unreliable": 0.959
+  },
+  {
+   "m": 200,
+   "human": {
+    "width": 0.122,
+    "error": 0.019,
+    "coverage": 0.977
+   },
+   "fixed": {
+    "width": 0.501,
+    "error": 0.106,
+    "coverage": 0.931
+   },
+   "narrower": {
+    "width": 0.122,
+    "error": 0.019,
+    "coverage": 0.977
+   },
+   "fixedNarrowerShare": 0,
+   "noFixed": 0.005,
+   "unreliable": 0.997
+  },
+  {
+   "m": 400,
+   "human": {
+    "width": 0.087,
+    "error": 0.011,
+    "coverage": 0.988
+   },
+   "fixed": {
+    "width": 0.49,
+    "error": 0.089,
+    "coverage": 0.948
+   },
+   "narrower": {
+    "width": 0.087,
+    "error": 0.011,
+    "coverage": 0.988
+   },
+   "fixedNarrowerShare": 0,
+   "noFixed": 0,
+   "unreliable": 1
+  }
+ ]
+}

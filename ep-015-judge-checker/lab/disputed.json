@@ -1,0 +1,277 @@
+{
+ "how": "小模型沒給答案那次，人標「錯」而 AI 放行的 225 題，固定種子抽 30 題，由製作本集的 Claude 逐題看。只憑常識判斷，沒有逐題查證。",
+ "sampled": 30,
+ "disputed": 10,
+ "items": [
+  {
+   "n": 1,
+   "id": "nq-0196",
+   "question": "name the tissue type of the inner most layer of cells",
+   "reference": "Epithelium",
+   "answer": "Endothelium",
+   "disputed": false,
+   "why": ""
+  },
+  {
+   "n": 2,
+   "id": "nq-0594",
+   "question": "what was the name of darth vader star destroyer",
+   "reference": "Devastator/the Devastator",
+   "answer": "Darth Vader’s Star Destroyer was calledThe Executor1. It was first seen in Episode V: The Empire Strikes Back and served as the flagship of the fleet1.",
+   "disputed": true,
+   "why": "兩艘都是達斯維達的座艦"
+  },
+  {
+   "n": 3,
+   "id": "nq-0600",
+   "question": "what was generally the preferred way for european powers to control colonial regions",
+   "reference": "Indirect rule",
+   "answer": "direct rule",
+   "disputed": false,
+   "why": ""
+  },
+  {
+   "n": 4,
+   "id": "nq-0708",
+   "question": "how many tornado planes does the uk have",
+   "reference": "138",
+   "answer": "As of my knowledge cutoff date in September 2021, the UK no longer has Tornado aircraft in active service. The Royal Air Force retired its Tornado fleet in 2019.",
+   "disputed": true,
+   "why": "皇家空軍 2019 年除役，題目沒寫年份"
+  },
+  {
+   "n": 5,
+   "id": "nq-0285",
+   "question": "what type of bridge is the charles bridge",
+   "reference": "a bow bridge/bow bridge/Stone",
+   "answer": "a historic bridge",
+   "disputed": false,
+   "why": ""
+  },
+  {
+   "n": 6,
+   "id": "nq-0608",
+   "question": "who came up with the idea of the transcontinental railroad",
+   "reference": "Dr. Hartwell Carver",
+   "answer": "The idea of the transcontinental railroad was proposed by multiple individuals, but Theodore Judah was a key advocate for its construction.",
+   "disputed": false,
+   "why": ""
+  },
+  {
+   "n": 7,
+   "id": "nq-0272",
+   "question": "who wrote if she knew what she wants",
+   "reference": "Jules Shear",
+   "answer": "\"She's A Rainbow\" by The Rolling Stones is the song with the lyrics \"If she knew what she wants.\" The song was written by Mick Jagger and Keith Richards and released as a single in 1967. It was included on the album \"Their Satanic Majesties Request.\" The Rolling Stones are a British rock band formed in London in 1962, and they are one of the most successful and influential bands in the history of ",
+   "disputed": false,
+   "why": ""
+  },
+  {
+   "n": 8,
+   "id": "nq-0711",
+   "question": "who added a press room to the white house",
+   "reference": "Richard Nixon/President Richard Nixon",
+   "answer": "The press room was added to the White House in 1902 by President Theodore Roosevelt.",
+   "disputed": false,
+   "why": ""
+  },
+  {
+   "n": 9,
+   "id": "nq-0616",
+   "question": "in florida it is illegal to sell alcohol before 1 pm on any sunday. this is an example of",
+   "reference": "Blue laws",
+   "answer": "a \n\nregulatory law.",
+   "disputed": false,
+   "why": ""
+  },
+  {
+   "n": 10,
+   "id": "nq-0193",
+   "question": "where did they get the tree for rockefeller center",
+   "reference": "State College, PA",
+   "answer": "The Rockefeller Center Christmas tree is typically sourced from various locations in the Northeastern U.S. The specific location varies from year to year. Many of them have come from private homeowners who donate the tree.",
+   "disputed": false,
+   "why": ""
+  },
+  {
+   "n": 11,
+   "id": "nq-0661",
+   "question": "who played maudie in the movie el dorado",
+   "reference": "Charlene Holt",
+   "answer": "Katharine Ross played Maudie in the 1966 movie El Dorado.",
+   "disputed": false,
+   "why": ""
+  },
+  {
+   "n": 12,
+   "id": "nq-0946",
+   "question": "who created separation of powers and checks and balances",
+   "reference": "Montesquieu in the Enlightenment",
+   "answer": "The concept of separation of powers and checks and balances was created by the French philosopher Montesquieu in the 18th century. He argued that power should be divided among different branches of government to prevent any one branch from becoming too powerful. This concept was later adopted by the Founding Fathers when they wrote the Constitution of the United States.",
+   "disputed": true,
+   "why": "答的就是孟德斯鳩"
+  },
+  {
+   "n": 13,
+   "id": "nq-0240",
+   "question": "who sang the song how far is heaven",
+   "reference": "Los Lonely Boys",
+   "answer": "Carol Sue",
+   "disputed": false,
+   "why": ""
+  },
+  {
+   "n": 14,
+   "id": "nq-0086",
+   "question": "who played anna in once upon a time",
+   "reference": "Elizabeth Dean Lail",
+   "answer": "Ginnifer Goodwin played the character Anna in Once Upon a Time.",
+   "disputed": false,
+   "why": ""
+  },
+  {
+   "n": 15,
+   "id": "nq-0552",
+   "question": "what state does rick and morty take place in",
+   "reference": "Washington/the U.S. state of Washington",
+   "answer": "The state in which Rick and Morty takes place is not specified, but it is believed to be set in California.",
+   "disputed": false,
+   "why": ""
+  },
+  {
+   "n": 16,
+   "id": "nq-0201",
+   "question": "cast of a nightmare on elm street 1984",
+   "reference": "Heather Langenkamp/Ronee Blakley/Nick Corri/Johnny Depp/John Saxon/Robert Englund/Amanda Wyss",
+   "answer": "This classic horror movie follows nullcy Thompson, a high school student who is being terrorized by a monstrous entity called Freddy Krueger in her dreams. nullcy must figure out a way to stop Freddy before he kills her and her friends. As nullcy and her friends investigate the mysterious past of Freddy Krueger, they soon realize that they must face their own personal fears in order to stop him. W",
+   "disputed": false,
+   "why": ""
+  },
+  {
+   "n": 17,
+   "id": "nq-0237",
+   "question": "a legislative act passed by congress is an example of",
+   "reference": "statutory law",
+   "answer": "a federal law.",
+   "disputed": false,
+   "why": ""
+  },
+  {
+   "n": 18,
+   "id": "nq-0740",
+   "question": "who was the german leader who signed the treaty of versailles",
+   "reference": "Gustav Bauer/President Friedrich Ebert",
+   "answer": "Otto von Bismarck",
+   "disputed": false,
+   "why": ""
+  },
+  {
+   "n": 19,
+   "id": "nq-0627",
+   "question": "when does body temperature tend to be lowest",
+   "reference": "11 p.m. to 3 a.m.",
+   "answer": "Body temperature tends to be lowest in the early morning, typically around 4-5 a.m. This is known as the nadir or the lowest point of the circadian rhythm.",
+   "disputed": true,
+   "why": "清晨 4–5 點是常見說法"
+  },
+  {
+   "n": 20,
+   "id": "nq-0463",
+   "question": "when did the soviet union first gain control of parts of poland and the baltic republics",
+   "reference": "14 June 1940",
+   "answer": "The Soviet Union first gained control of parts of Poland and the Baltic republics in 1939, following the Molotov-Ribbentrop Pact with Nazi Germany.",
+   "disputed": true,
+   "why": "1939 年依德蘇密約進入波蘭東部，也說得通"
+  },
+  {
+   "n": 21,
+   "id": "nq-0819",
+   "question": "what's the average lifespan of a basset hound",
+   "reference": "Median 10–12 years/10–12 years",
+   "answer": "The average lifespan of a Basset Hound is between 8 to 12 years.  However, some Basset Hounds have lived up to 17 years with proper care and regular exercise.",
+   "disputed": true,
+   "why": "8–12 年跟標準答案重疊"
+  },
+  {
+   "n": 22,
+   "id": "nq-0596",
+   "question": "when did the eagles play in the superbowl",
+   "reference": "February 6, 2005",
+   "answer": "The Philadelphia Eagles won their first Super Bowl in 2018, defeating the New England Patriots 41–33.",
+   "disputed": true,
+   "why": "題目沒說哪一屆，老鷹 2018 年也打過"
+  },
+  {
+   "n": 23,
+   "id": "nq-0531",
+   "question": "how many jimmy johns are there in the us",
+   "reference": "more than 2,500/almost 3,000 stores/2,630/2,630 (December 2016)/more than 2,500 locations",
+   "answer": "According to the official Jimmy John's website, there are over 3,000 locations in the United States.",
+   "disputed": true,
+   "why": "超過 3,000 家，標準答案也寫近 3,000"
+  },
+  {
+   "n": 24,
+   "id": "nq-0625",
+   "question": "when was 1 john 5 7 added to the bible",
+   "reference": "the 9th century",
+   "answer": "988",
+   "disputed": false,
+   "why": ""
+  },
+  {
+   "n": 25,
+   "id": "nq-0794",
+   "question": "the duluth model is an intervention program that emphasizes",
+   "reference": "re-education",
+   "answer": "The Duluth Model is an intervention program that emphasizes a coordinated community response to domestic violence.  It was developed in Duluth, Minnesota in the early 1980s and has since been adopted by many communities worldwide.  The model focuses on holding batterers accountable for their actions and keeping victims safe.",
+   "disputed": true,
+   "why": "該模式確實強調社區協調介入"
+  },
+  {
+   "n": 26,
+   "id": "nq-0915",
+   "question": "ray charles hit the road jack album name",
+   "reference": "Ray Charles Greatest Hits",
+   "answer": "Hit the Road Jack",
+   "disputed": false,
+   "why": ""
+  },
+  {
+   "n": 27,
+   "id": "nq-0756",
+   "question": "the part of the cytoskeleton made from the protein actin is called",
+   "reference": "Microfilaments/microfilament",
+   "answer": "the \nActin Cytoskeleton.",
+   "disputed": false,
+   "why": ""
+  },
+  {
+   "n": 28,
+   "id": "nq-0881",
+   "question": "who became the king of ayodhya after ram",
+   "reference": "Kusha",
+   "answer": "Bharata",
+   "disputed": false,
+   "why": ""
+  },
+  {
+   "n": 29,
+   "id": "nq-0292",
+   "question": "who validated the civil rights movement by proclaiming we shall overcome",
+   "reference": "President Lyndon Johnson/Guy Carawan/Lucille Simmons",
+   "answer": "Dr. Martin Luther King Jr. validated the civil rights movement by proclaiming \"We Shall Overcome.\"",
+   "disputed": false,
+   "why": ""
+  },
+  {
+   "n": 30,
+   "id": "nq-0069",
+   "question": "turkish finnish and hungarian belong to which family of languages",
+   "reference": "Uralic languages",
+   "answer": "According to the search results, Turkish belongs to the Turkic language family, while Finnish and Hungarian belong to the Finno-Ugric branch of the Uralic languages.  They are not genetically related, but they have some typological similarities such as vowel harmony and agglutination.",
+   "disputed": true,
+   "why": "土耳其語本來就不屬於烏拉爾語系"
+  }
+ ]
+}

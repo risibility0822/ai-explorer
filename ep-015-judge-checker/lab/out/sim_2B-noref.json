@@ -1,0 +1,124 @@
+{
+ "file": "out/2B-noref.jsonl",
+ "items": 1000,
+ "reps": 4000,
+ "table": {
+  "tp": 708,
+  "fn": 21,
+  "fp": 225,
+  "tn": 46
+ },
+ "truth": 0.729,
+ "judgeSays": 0.933,
+ "agreement": 0.754,
+ "falsePass": 0.83,
+ "falseFail": 0.029,
+ "kappa": 0.185,
+ "results": [
+  {
+   "m": 30,
+   "human": {
+    "width": 0.303,
+    "error": 0.062,
+    "coverage": 0.939
+   },
+   "fixed": {
+    "width": 0.554,
+    "error": 0.141,
+    "coverage": 0.924
+   },
+   "narrower": {
+    "width": 0.303,
+    "error": 0.062,
+    "coverage": 0.912
+   },
+   "fixedNarrowerShare": 0.034,
+   "noFixed": 0.251,
+   "unreliable": 0.704
+  },
+  {
+   "m": 50,
+   "human": {
+    "width": 0.242,
+    "error": 0.049,
+    "coverage": 0.955
+   },
+   "fixed": {
+    "width": 0.562,
+    "error": 0.156,
+    "coverage": 0.941
+   },
+   "narrower": {
+    "width": 0.237,
+    "error": 0.049,
+    "coverage": 0.932
+   },
+   "fixedNarrowerShare": 0.023,
+   "noFixed": 0.101,
+   "unreliable": 0.739
+  },
+  {
+   "m": 100,
+   "human": {
+    "width": 0.172,
+    "error": 0.029,
+    "coverage": 0.955
+   },
+   "fixed": {
+    "width": 0.526,
+    "error": 0.125,
+    "coverage": 0.944
+   },
+   "narrower": {
+    "width": 0.172,
+    "error": 0.029,
+    "coverage": 0.953
+   },
+   "fixedNarrowerShare": 0.002,
+   "noFixed": 0.021,
+   "unreliable": 0.792
+  },
+  {
+   "m": 200,
+   "human": {
+    "width": 0.122,
+    "error": 0.019,
+    "coverage": 0.977
+   },
+   "fixed": {
+    "width": 0.473,
+    "error": 0.089,
+    "coverage": 0.948
+   },
+   "narrower": {
+    "width": 0.122,
+    "error": 0.019,
+    "coverage": 0.977
+   },
+   "fixedNarrowerShare": 0,
+   "noFixed": 0.001,
+   "unreliable": 0.881
+  },
+  {
+   "m": 400,
+   "human": {
+    "width": 0.087,
+    "error": 0.011,
+    "coverage": 0.988
+   },
+   "fixed": {
+    "width": 0.432,
+    "error": 0.075,
+    "coverage": 0.964
+   },
+   "narrower": {
+    "width": 0.087,
+    "error": 0.011,
+    "coverage": 0.988
+   },
+   "fixedNarrowerShare": 0,
+   "noFixed": 0,
+   "unreliable": 0.979
+  }
+ ]
+}

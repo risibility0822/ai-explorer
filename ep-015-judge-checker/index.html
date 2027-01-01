@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 探索誌 #015｜AI 評審給 93 分，人改只有 73 分（judge-checker）</title>
+<meta name="description" content="很多團隊叫 AI 替 AI 打分數。實測小模型當評審，沒給標準答案時，人說錯的回答有 83% 被放行。原型讓你抽改幾十題，看分數能信多少，再帶走報告。">
+<meta property="og:title" content="AI 探索誌 #015｜AI 評審給 93 分，人改只有 73 分（judge-checker）">
+<meta property="og:description" content="很多團隊叫 AI 替 AI 打分數。實測小模型當評審，沒給標準答案時，人說錯的回答有 83% 被放行。原型讓你抽改幾十題，看分數能信多少，再帶走報告。">
+<meta property="og:image" content="https://risibility0822.github.io/ai-explorer/ep-015-judge-checker/og.jpg">
+<meta property="og:url" content="https://risibility0822.github.io/ai-explorer/ep-015-judge-checker/">
+<meta property="og:type" content="article">
+<link rel="alternate" type="application/atom+xml" title="AI 探索誌" href="../feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Noto+Sans+TC:wght@400;600;700;800&family=Noto+Serif+TC:wght@700;800&family=Archivo:wght@900&family=Bodoni+Moda:ital,wght@0,400;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/series.css">
+<style>
+/* palette:start — 由 ai.py palette 產生，不要手改 */
+/* SlideHelper 配色第 118 組：色1 #233d4d、色2 #fe7f2d、色3 #fcca46、色4 #a1c181、色5 #579c87。重點色＝第 5 色、舞台＝第 4 色；文字與重點色只調明度過對比，底色用同色相的淡色。資料 https://slidehelper.com（主人精選 24 組） */
+:root{
+  --accent:light-dark(#397e6b,#579c87);
+  --accent-ink:light-dark(#2c7260,#5fa58f);
+  --accent-soft:light-dark(#daf1e9,#183129);
+  --stage:light-dark(#e8f0e2,#252c1e);
+  --pal-1:light-dark(#233d4d,#5a7687);
+  --pal-1-ink:light-dark(#233d4d,#7c99ab);
+  --pal-1-soft:light-dark(#e2edf4,#222d34);
+  --pal-1-mark:light-dark(#d2e8f8,#233d4d);
+  --pal-2:light-dark(#de6500,#fe7f2d);
+  --pal-2-ink:light-dark(#ad4d00,#fe7f2d);
+  --pal-2-soft:light-dark(#ffe5d8,#3d2417);
+  --pal-2-mark:light-dark(#ffdccb,#743c1b);
+  --pal-3:light-dark(#ab8300,#fcca46);
+  --pal-3-ink:light-dark(#846500,#fcca46);
+  --pal-3-soft:light-dark(#f5ead1,#352a0e);
+  --pal-3-mark:light-dark(#ffe19d,#614900);
+  --pal-4:light-dark(#749255,#a1c181);
+  --pal-4-ink:light-dark(#567236,#a1c181);
+  --pal-4-soft:light-dark(#e4f0d9,#243019);
+  --pal-4-mark:light-dark(#d5efbe,#3c561c);
+  --pal-5:light-dark(#509581,#579c87);
+  --pal-5-ink:light-dark(#2f7562,#5ca28c);
+  --pal-5-soft:light-dark(#daf1e9,#183129);
+  --pal-5-mark:light-dark(#bef2e0,#0a5a48);
+}
+/* palette:end */
+/* 設計計畫
+   SUBJECT: 改考卷：一把 0 到 100 分的尺、一張正在改的考卷、對和錯兩顆大按鈕。
+   COLOR:   SlideHelper 第 118 組：教室的顏色。橘＝AI 評審說的分數，綠＝人改出來的結果，黃＝用 AI 修正後的範圍；其餘一律灰。
+   TYPE:    照系列；分數用系列數字體。
+   LAYOUT:  product，從草稿 A 改：尺在上、考卷緊接在下，按一下對錯，尺立刻動。唯一大膽的地方是那把尺。
+   CHECKED: 沒有側邊色條、漸層、全大寫小標、「·」串接、淡入動畫；三條範圍用文字標名，不只靠顏色。 */
+.dek{margin-bottom:16px}
+#demo{padding-top:12px}#demo [hidden]{display:none!important}
+.demo-stage{background:var(--stage);border-radius:18px;padding:18px 14px 20px;margin-top:8px}
+#demo h2{margin:0 0 4px}.demo-pitch{margin:0 0 12px;max-width:none}
+.demo-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#demo button,.demo-file{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+#demo button:hover:not(:disabled),.demo-file:hover{border-color:var(--ink)}
+#demo button:disabled{color:var(--mute);cursor:default}
+#demo button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:700}
+#demo button.demo-main{background:var(--accent-ink);border-color:var(--accent-ink);color:var(--bg);font-weight:700}
+.demo-file{position:relative}.demo-file input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}.demo-file:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.demo-paste{background:var(--bg);border-radius:14px;padding:14px 16px 16px;margin-top:12px}.demo-paste p{font-size:15px;max-width:none}
+#jcText{display:block;width:100%;height:130px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:10px 12px;font:15px/1.6 var(--mono);resize:vertical;margin:4px 0 10px}
+#jcSay{font-size:15px;margin:8px 0 0;max-width:none}#jcSay:empty{display:none}#jcSay[data-kind=err]{color:var(--risk);font-weight:700}
+.demo-who{margin:16px 0 0}.demo-who>p{font-size:15px;margin:0;width:100%;max-width:none}
+.demo-nofix{font-size:15px;margin:0;color:var(--mute);max-width:none}.demo-turn{font-size:15px;margin:0 0 8px;max-width:none}
+.demo-grid{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);margin-top:12px}
+.demo-pane{background:var(--bg);border-radius:14px;padding:16px 16px 18px;min-width:0}
+.demo-head{font-family:var(--head);font-weight:800;font-size:clamp(21px,3vw,28px);line-height:1.35;margin:0 0 12px;max-width:none}
+.demo-scale{position:relative;display:grid;gap:10px}
+.demo-bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:15px;align-items:baseline}
+.demo-bar output{font-family:var(--disp);font-weight:800;font-size:19px;font-variant-numeric:tabular-nums}
+.demo-bar div{grid-column:1/-1;position:relative;height:16px;background:var(--tint);border-radius:4px}
+.demo-bar span.in{position:absolute;inset:0}
+.demo-bar i{position:absolute;top:0;bottom:0;border-radius:4px;background:var(--mute)}
+.demo-bar u{position:absolute;top:-3px;bottom:-3px;width:3px;margin-left:-1.5px;background:var(--ink)}
+#jcAi i{display:none}#jcAi u{width:14px;height:14px;top:1px;margin-left:-7px;border-radius:50%;background:var(--pal-2)}
+#jcMe i{background:var(--pal-5)}#jcFix i{background:var(--pal-3)}
+.has-truth .demo-bar div::after{content:"";position:absolute;left:var(--truth);top:-5px;bottom:-5px;border-left:2px dashed var(--ink)}
+.demo-axis{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:-4px}
+.demo-head span{white-space:nowrap}.demo-say .demo-note:first-child{margin-top:0}
+.demo-note{font-size:15px;line-height:1.6;margin:10px 0 0;max-width:none}.demo-note:empty{display:none}.demo-note.q{color:var(--mute)}
+.demo-paper h3{font-size:15px;font-family:var(--font);color:var(--mute);font-weight:600;margin:0 0 6px}
+.demo-q{font-size:17px;font-weight:700;line-height:1.5;margin:0 0 8px;max-width:none;overflow-wrap:anywhere}
+.demo-paper dl{margin:0;display:grid;gap:6px;font-size:15px;line-height:1.6}.demo-paper dt{color:var(--mute)}.demo-paper dd{margin:0;overflow-wrap:anywhere}
+#jcA{max-height:9.8em;overflow-y:auto;min-height:3.2em}
+.demo-marks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 8px}#demo .demo-marks button{min-height:56px;font-size:19px;font-weight:700;border-width:2px;border-color:var(--ink)}
+#jcLast{font-size:15px;margin:0 0 8px;min-height:1.6em;max-width:none}#jcLast[data-miss="1"]{color:var(--pal-2-ink);font-weight:700}
+.demo-take{margin-top:14px}#jcDone{font-size:15px;margin:8px 0 0;max-width:none}#jcDone:empty{display:none}
+.demo-foot{font-size:14px;color:var(--mute);margin:14px 0 0;max-width:none}
+@media(max-width:600px){#demo{padding-top:0}.demo-stage{margin-top:0;padding-top:14px}.demo-pitch{font-size:15px;margin-bottom:8px}.demo-grid{margin-top:10px}.demo-ruler{padding-top:12px}.demo-head{margin-bottom:8px}.demo-scale{gap:6px}.demo-q{font-size:16px}.demo-marks{margin-top:10px}#jcWhich{display:grid;grid-template-columns:1fr 1fr;width:100%}#demo #jcWhich button{font-size:14px;padding:6px 8px}}
+@media(min-width:900px){.demo-stage{padding:22px}.demo-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:stretch}.demo-say{grid-column:1/-1}}
+.two{display:grid;gap:36px 48px}@media(min-width:860px){.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bars.wide{grid-template-columns:minmax(0,8.6em) minmax(0,1fr) 3.6em;font-size:15px;gap:10px}.bars .v{font-family:var(--disp)}
+.bars.wide .t i{background:var(--mute)}.bars.wide .t i.ai{background:var(--pal-2)}.bars.wide .t i.fix{background:var(--pal-3)}.bars.wide .t i.me{background:var(--pal-5)}
+.barhead{font-size:15px;font-weight:700;margin:0 0 8px}.bars+.barhead{margin-top:18px}
+#jcWhichOut{font-weight:700}.demo-note,.caution li,figcaption,.dek{text-wrap:pretty}
+.caution ul{padding-left:1.2em;margin:0}.caution li{margin:8px 0;max-width:62ch}
+#why p{max-width:62ch}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="wrap mast-wrap" data-section="header" style="padding-top:clamp(24px,4vw,48px)">
+  <p class="spine">AI 探索誌｜每集打開一個黑盒子</p>
+  <div class="mast"><p class="logo"><a href="../" aria-label="AI 探索誌首頁"><small>AI 探索誌</small>AI <br>EXPLORER</a></p><p class="no">015</p><p class="meta">2027-01-01　<br>評測與安全　<br><a class="home" href="../">回首頁</a></p></div>
+  <div class="cover">
+    <div><h1><span class="nw">AI 評審給 93 分，</span><wbr><span class="nw">人改只有 73 分</span></h1>
+    <p class="dek">很多團隊叫 AI 替 AI 打分數。自己抽改幾十題，就知道能信多少。</p></div>
+    <!-- subject:start -->
+      <aside class="subject" aria-label="本集主角">
+        <p class="nm"><span class="lab">本集主角</span>judge-checker</p><a class="open" href="https://github.com/Ade-Adeleke/judge-checker">看原始碼</a>
+        <p class="what">檢查 AI 評審準不準，並修正它給的分數</p>
+        <p class="facts"><span><b>★ 292</b> GitHub 星</span><span>Apache-2.0：可免費商用</span></p>
+        <p class="src">Ade-Adeleke/judge-checker（星數 2027-01-01 查）</p>
+        <p class="also">搭配：<a href="https://huggingface.co/Qwen/Qwen3.5-2B">Qwen3.5</a>（當評審的小模型）、<a href="https://github.com/wangcunxiang/QA-Eval">EVOUNA</a>（人改過的考卷）</p>
+        <p class="why"><b>新在哪</b>剛公開三週，已出到 0.7 版；公開日（2026-12-10）</p>
+      </aside>
+      <!-- subject:end -->
+    
+  </div>
+</header>
+
+<section class="wrap" data-section="demo" id="demo" aria-label="原型：AI 評審抽查台"><div class="demo-stage">
+  <h2>AI 評審抽查台</h2>
+  <p class="demo-pitch">給用 AI 打分數的人：自己抽改幾十題，看 AI 給的分數能信多少。</p>
+  <div class="demo-row"><button type="button" class="demo-main" id="jcMine">用我的檔案</button><button type="button" id="jcSample">重新載入範例</button></div>
+  <div class="demo-paste" id="jcPaste" hidden>
+    <p>CSV 或 JSONL，一題一列。一定要有 <code>judge_label</code>（AI 判定，填 pass 或 fail）；有 <code>question</code>、<code>output</code>、<code>reference</code> 就會顯示在考卷上。</p>
+    <label for="jcText">貼上內容</label><textarea id="jcText" spellcheck="false" placeholder="id,judge_label,question,output&#10;1,pass,營業時間是幾點？,早上九點到晚上六點"></textarea>
+    <div class="demo-row"><button type="button" id="jcFill">填入格式範例</button><button type="button" class="demo-main" id="jcGo">開始抽查</button><label class="demo-file">上傳檔案<input type="file" id="jcFile" accept=".csv,.tsv,.txt,.jsonl,.json" aria-label="上傳 CSV 或 JSONL 檔"></label></div>
+  </div>
+  <p id="jcSay" role="status"></p>
+  <div class="demo-grid">
+    <div class="demo-pane demo-ruler">
+      <p class="demo-head" id="jcHead" role="status"></p>
+      <div class="demo-scale" id="jcScale">
+        <div class="demo-bar"><span>AI 評審給的</span><output id="jcAiOut"></output><div><span class="in" id="jcAi"><i></i><u></u></span></div></div>
+        <div class="demo-bar"><span id="jcMeLab"></span><output id="jcMeOut"></output><div><span class="in" id="jcMe"><i></i><u></u></span></div></div>
+        <p class="demo-nofix" id="jcNoFix"></p>
+        <div class="demo-bar" id="jcFixRow"><span>用 AI 的判定修正後</span><output id="jcFixOut"></output><div><span class="in" id="jcFix"><i></i><u></u></span></div></div>
+        <div class="demo-axis" aria-hidden="true"><span>0 分</span><span>50</span><span>100</span></div>
+      </div>
+      <p class="demo-note q" id="jcTruth"></p>
+      <p class="demo-note q">色條是真正分數可能落在的範圍。這樣抽查 100 次，大約 95 次會包含它。</p>
+    </div>
+    <div class="demo-pane demo-paper">
+      <p class="demo-turn" id="jcTurn"></p>
+      <h3 id="jcCount">下一題</h3>
+      <p class="demo-q" id="jcQ"></p>
+      <dl><div id="jcRrow"><dt>標準答案</dt><dd id="jcR"></dd></div><div><dt>AI 的回答</dt><dd id="jcA" tabindex="0"></dd></div></dl>
+      <div class="demo-marks"><button type="button" id="jcOk">對</button><button type="button" id="jcNo">錯</button></div>
+      <p id="jcLast" role="status"></p>
+      <div class="demo-row"><button type="button" id="jcUndo">撤銷上一題</button><button type="button" id="jcAuto">自動改 20 題</button></div>
+    </div>
+    <div class="demo-pane demo-say">
+      <p class="demo-note" id="jcBlind"></p><p class="demo-note" id="jcUse"></p><p class="demo-note" id="jcNext"></p>
+      <div class="demo-row demo-take"><button type="button" class="demo-main" id="jcReport">下載報告</button><button type="button" id="jcCopy">複製報告</button><button type="button" id="jcCsv">下載標記檔</button></div><p id="jcDone" role="status"></p>
+    </div>
+  </div>
+  <div class="demo-row demo-who" id="jcWhichRow"><p>換一個 AI 評審，看看差多少。「給答案」是打分數時看得到標準答案；「迷你」是更小的模型。</p><div class="demo-row" id="jcWhich" role="group" aria-label="換一個 AI 評審"><button type="button" data-k="0">小模型，沒給答案</button><button type="button" data-k="1">小模型，給答案</button><button type="button" data-k="2">迷你模型，沒給答案</button><button type="button" data-k="3">迷你模型，給答案</button></div><p id="jcWhichOut"></p></div>
+  <p class="demo-foot">100 分＝每題都對。原型未做：呼叫 AI 評審、1–5 分的評分、多人一起改、雲端存檔。資料只留在你的瀏覽器。範例是真人改過的英文常識題，只放 300 題，所以跟標題的 93 分差一點；少數題目的亂碼是原始資料就有的。<a href="https://github.com/risibility0822/ai-explorer/tree/main/ep-015-judge-checker/lab">腳本和原始輸出</a>都公開。</p>
+</div></section>
+
+
+<section class="wrap" data-section="why" id="why">
+  <h2>改考卷的人，<wbr>也要有人抽查</h2>
+  <p>客服機器人一天回幾千句，沒人看得完，所以常找另一個 AI 當<dfn>評審</dfn><span class="gloss">（看一句回答，說對或錯）</span>。有人<a href="https://github.com/promptfoo/promptfoo/issues/13492">親手標了 90 題</a>來查，最好的評審還是把 47 題錯的放行了 12 題。</p>
+  <p><dfn>judge-checker</dfn> 做的事像複查考卷：拿你改過的題目，量出評審多常放行錯的、多常冤枉對的，再把這個偏差從總分裡扣掉。原型用的就是它的算法，抽題和改題的畫面是我們加的。</p>
+</section>
+
+<section class="wrap" data-section="findings" id="findings">
+  <h2>給評審標準答案，<wbr>比事後修正有用</h2>
+  <div class="two">
+  <div><h3>沒給標準答案，八成的錯被放行</h3>
+  <figure><p class="barhead">真的錯的回答，AI 放行幾成</p><div class="bars wide"><span>小模型，沒給答案</span><span class="t"><i class="ai" style="width:83.0%"></i></span><span class="v">83%</span><span>迷你，沒給答案</span><span class="t"><i class="ai" style="width:90.0%"></i></span><span class="v">90%</span><span>小模型，給答案</span><span class="t"><i class="ai" style="width:24.0%"></i></span><span class="v">24%</span><span>迷你，給答案</span><span class="t"><i class="ai" style="width:43.5%"></i></span><span class="v">44%</span></div>
+    <figcaption>同樣 1,000 題常識問答，都有人改過。小模型是 Qwen3.5-2B，迷你是更小的 Qwen3.5-0.8B，都能在一般電腦上跑。大型雲端模型沒有測。</figcaption></figure></div>
+  <div><h3>改滿 100 題，直接數人改的，多半比修正更準</h3>
+  <figure><p class="barhead">改 100 題後，可能的範圍有多寬（±分，越短越準）</p><div class="bars wide"><span>只看人改的題目</span><span class="t"><i class="me" style="width:32.7%"></i></span><span class="v">±8.6</span></div><p class="barhead">用 AI 的判定修正後</p><div class="bars wide"><span>小模型，沒給答案</span><span class="t"><i class="fix" style="width:100.0%"></i></span><span class="v">±26.3</span><span>迷你，沒給答案</span><span class="t"><i class="fix" style="width:98.3%"></i></span><span class="v">±25.9</span><span>小模型，給答案</span><span class="t"><i class="fix" style="width:37.5%"></i></span><span class="v">±9.8</span><span>迷你，給答案</span><span class="t"><i class="fix" style="width:61.0%"></i></span><span class="v">±16.1</span></div>
+    <figcaption>拿上面 1,000 題重複抽查 4,000 次，取中間值；± 是 95% 範圍的一半。評審越常看走眼，大致上扣掉偏差時誤差就放得越大，所以修正後反而更寬。</figcaption></figure></div>
+  </div>
+</section>
+
+<section class="wrap caution" data-section="caution" id="caution">
+  <h2>要注意</h2>
+  <ul>
+    <li><b>題目一定要隨機抽。</b>只挑可疑的來改，算出來的分數會偏低。</li>
+    <li><b>人也會改錯。</b>Claude 抽看 30 題被 AI 放行的「錯」答案，憑常識認為 10 題有爭議（沒有逐題查證）。所以放行的比例可能高估，改題前先講好怎樣算對。</li>
+    <li><b>總分正常，也可能一直漏掉同一種錯。</b>這個原型看不出來。</li>
+    <li><b>我們只測了兩個小模型、一份英文常識題。</b>換成你的評審和題目，數字會不一樣。</li>
+  </ul>
+</section>
+
+<section class="wrap" data-section="gaps" id="gaps">
+  <h2>離真正的產品還差什麼</h2>
+  <div class="idea"><h3>每週自動抽題寄給你改<span class="effort">一個月</span></h3><p>現在要自己匯出判定。接上客服機器人的紀錄後，每週寄 20 題，改完就更新分數。賣給沒有評測團隊的小公司。</p></div>
+  <div class="idea"><h3>照錯誤種類分開抽查<span class="effort">一個月</span></h3><p>把錯的回答分類，找出 AI 評審每次都放行的那一種。</p></div>
+  <div class="idea"><h3>開始前先算要改幾題<span class="effort">一個週末</span></h3><p>填預估分數和想要的準度，馬上知道要改幾題、大概花多久。</p></div>
+</section>
+
+<section class="wrap deep" id="deep" aria-label="深入">
+  <h2>想深入再展開</h2>
+  <details data-section="run" id="run"><summary><b>實測紀錄</b><span>四種評審各改 1,000 題，再模擬抽查 4,000 次</span></summary><div class="body">
+    <p>2027-01-01 在 Colima 沙盒（4 核、5 GB、無 GPU 的隔離容器）裡執行。腳本與原始輸出在 <a href="https://github.com/risibility0822/ai-explorer/tree/main/ep-015-judge-checker/lab">lab/ 資料夾</a>。</p>
+    <p><b>評審</b>（<a href="https://github.com/risibility0822/ai-explorer/blob/main/ep-015-judge-checker/lab/run_judge.py">run_judge.py</a>）：題目來自 EVOUNA，是五個 2023 年前後的問答模型回答 Natural Questions 的紀錄，每題都有人標對錯。固定種子隨機抽 1,000 題，五個模型輪流各取一題。評審用 llama.cpp b13876 跑 Q4_K_M 量化版，溫度 0，關掉思考模式，只准回 PASS 或 FAIL。提示詞是我們寫的，沒有調過。</p>
+    <table class="stack"><thead><tr><th>評審</th><th>AI 給的分數</th><th>放行錯的</th><th>冤枉對的</th><th>一致率</th><th>kappa</th></tr></thead><tbody><tr><td>小模型，沒給答案</td><td>93.3%</td><td>83.0%</td><td>2.9%</td><td>75.4%</td><td>0.18</td></tr><tr><td>迷你，沒給答案</td><td>96.5%</td><td>90.0%</td><td>1.1%</td><td>74.8%</td><td>0.12</td></tr><tr><td>小模型，給答案</td><td>75.4%</td><td>24.0%</td><td>5.5%</td><td>89.5%</td><td>0.73</td></tr><tr><td>迷你，給答案</td><td>78.4%</td><td>43.5%</td><td>8.5%</td><td>81.9%</td><td>0.51</td></tr></tbody></table>
+    <p>人改的分數是 72.9%。<dfn>kappa</dfn> 是扣掉碰巧之後的一致程度，1 是完全一致，0 跟亂猜一樣。迷你，給答案有 9 題沒照規定回答，不列入。</p>
+    <p><b>抽查模擬</b>（<a href="https://github.com/risibility0822/ai-explorer/blob/main/ep-015-judge-checker/lab/simulate.js">simulate.js</a>）：從 1,000 題裡隨機抽 m 題當成你改過的，算出範圍，跟 1,000 題全改的分數比，重複 4,000 次。「蓋到」是範圍真的包含那個分數的比例，目標是 95%。</p>
+    <table class="stack"><thead><tr><th>評審</th><th>改幾題</th><th>只看人改</th><th>修正後</th><th>蓋到（人改）</th><th>蓋到（修正）</th><th>蓋到（取窄的）</th></tr></thead><tbody><tr><td>小模型，沒給答案</td><td>50</td><td>±12.1</td><td>±28.1</td><td>95.5%</td><td>94.1%</td><td>93.2%</td></tr><tr><td>小模型，沒給答案</td><td>100</td><td>±8.6</td><td>±26.3</td><td>95.5%</td><td>94.4%</td><td>95.3%</td></tr><tr><td>小模型，沒給答案</td><td>200</td><td>±6.1</td><td>±23.6</td><td>97.7%</td><td>94.8%</td><td>97.7%</td></tr><tr><td>迷你，沒給答案</td><td>50</td><td>±12.1</td><td>±23.9</td><td>95.5%</td><td>86.1%</td><td>92.1%</td></tr><tr><td>迷你，沒給答案</td><td>100</td><td>±8.6</td><td>±25.9</td><td>95.5%</td><td>89.4%</td><td>95.0%</td></tr><tr><td>迷你，沒給答案</td><td>200</td><td>±6.1</td><td>±25.1</td><td>97.7%</td><td>93.1%</td><td>97.7%</td></tr><tr><td>小模型，給答案</td><td>50</td><td>±12.1</td><td>±14.2</td><td>95.5%</td><td>97.9%</td><td>96.3%</td></tr><tr><td>小模型，給答案</td><td>100</td><td>±8.6</td><td>±9.8</td><td>95.5%</td><td>96.6%</td><td>95.9%</td></tr><tr><td>小模型，給答案</td><td>200</td><td>±6.1</td><td>±7.4</td><td>97.7%</td><td>96.6%</td><td>97.6%</td></tr><tr><td>迷你，給答案</td><td>50</td><td>±12.1</td><td>±20.8</td><td>94.8%</td><td>97.7%</td><td>94.3%</td></tr><tr><td>迷你，給答案</td><td>100</td><td>±8.6</td><td>±16.1</td><td>97.0%</td><td>96.8%</td><td>97.0%</td></tr><tr><td>迷你，給答案</td><td>200</td><td>±6.2</td><td>±12.0</td><td>97.3%</td><td>96.5%</td><td>97.3%</td></tr></tbody></table>
+    <p>「取窄的」就是原型標題的做法：兩個範圍挑比較窄的那個。修正值要先通過門檻（評審確定分得出對錯）才會被採用。另外用 36 種設定好的假評審測過，取窄的最低蓋到 91%，只看人改最低 93%，比說好的 95% 略低（<a href="https://github.com/risibility0822/ai-explorer/blob/main/ep-015-judge-checker/lab/out/coverage.json">coverage.json</a>）。範圍是中間值，以 ± 分表示；評審太差、算不出修正值的那幾次不列入修正後的數字。</p>
+    <p><b>移植比對</b>（<a href="https://github.com/risibility0822/ai-explorer/blob/main/ep-015-judge-checker/lab/parity.py">parity.py</a>）：頁面的計算是把原版 Python 搬成 JavaScript。隨機 3,000 組數字，11 個輸出都相同，最大差距 0.00000000000001。另外把原型下載的標記檔餵給原版，結果也相同（<a href="https://github.com/risibility0822/ai-explorer/blob/main/ep-015-judge-checker/lab/out/roundtrip.json">roundtrip.json</a>）。</p>
+    <p>小模型有答案可對時最接近：只改 30、50、100 題，分別有 26%、29%、24% 的抽查是修正的範圍比較窄；改 200 題剩 6%。範圍寬不等於實際差很多：改 100 題時，只看人改的實際誤差中間值約 2.9 分。</p>
+    <p>範例只放前 300 題，所以原型裡的分數跟上面 1,000 題的略有不同。一開始的 40 題是照資料集的人工標記改的。</p></div></details>
+  <details data-section="start" id="start"><summary><b>五分鐘上手</b><span>用指令檢查你自己的評審</span></summary><div class="body">
+    <p>需要 Python 3.11 以上。下面用它附的範例資料，在沙盒裡跑過。</p>
+    <div class="codehead"><span>檢查評審跟人的一致程度</span><button type="button" class="copybtn" data-copy="c1">複製</button></div><pre id="c1">pip install judge-checker
+judge-checker example
+judge-checker validate --labels examples/labels.jsonl --verdicts examples/verdicts.jsonl</pre>
+    <p>範例會印出一致率 0.842、kappa 0.680。<code>estimate</code> 指令會自己呼叫 AI 評審，並算出修正後的分數（這個指令我們沒跑）。已經存好的判定要修正，只能在 Python 裡呼叫 <code>correct_pass_rate</code>。</p></div></details>
+  <details data-section="limits" id="limits"><summary><b>授權、限制與替代品</b><span>程式、模型、資料集都是 Apache-2.0</span></summary><div class="body">
+    <p>judge-checker 是 Apache-2.0，可商用，要保留授權聲明。Qwen3.5 的權重和 EVOUNA 資料集也標 Apache-2.0。專案 2026-12-10 建立，2027-01-01 有 292 顆星、222 個 commit，自己標示為 Alpha。</p>
+    <p>它的修正只支援對或錯兩種判定，1 到 5 分的還沒有。要改的題目和其他題目也要是同一批來的：拿上個月改的去修正這個月的分數，評審的脾氣可能已經變了。</p>
+    <table class="stack"><thead><tr><th>做法</th><th>適合</th><th>要先做什麼</th><th>費用（2027-01-01）</th></tr></thead><tbody><tr><td><a href="https://github.com/Ade-Adeleke/judge-checker">judge-checker</a></td><td>會寫 Python，要放進自動檢查</td><td>自己準備標好的檔案</td><td>免費，Apache-2.0</td></tr><tr><td><a href="https://docs.langchain.com/langsmith/improve-judge-evaluator-feedback">LangSmith Align Evaluator</a></td><td>邊標邊改評審的提示詞</td><td>把紀錄送進它的平台</td><td>平台 1 人免費，Plus 每席每月 $39</td></tr><tr><td><a href="https://www.promptfoo.dev/docs/guides/llm-as-a-judge/">promptfoo 指南</a></td><td>已經用它測提示詞</td><td>寫設定檔、標題目</td><td>沒有查</td></tr><tr><td><a href="https://www.braintrust.dev/pricing">Braintrust</a></td><td>團隊一起看紀錄和分數</td><td>接上它的平台</td><td>每月 1 萬次打分免費，Pro 每月 $249</td></tr></tbody></table>
+    <p>原型的「還要改幾題」假設之後的題目跟現在差不多，而且你想知道的是機器人平常的表現，不只是這份檔案。</p></div></details>
+  <details data-section="more" id="more"><summary><b>延伸探索與跨集組合</b><span>調查紀錄、可以串起來的舊集數</span></summary><div class="body">
+    <p><b>原型怎麼決定的</b>：讀了 9 個來源，比了三個構想（AI 評審抽查台、漏網錯誤分類器、標幾題才夠計算機）。選它，是因為「分數能不能信」和「要標幾題」可以邊改邊看到答案。完整紀錄在 <a href="https://github.com/risibility0822/ai-explorer/blob/main/ep-015-judge-checker/lab/research/prototype.md">prototype.md</a>。</p>
+    <p><b>跟第 012 集串</b>：AI 評審的回覆也可能斷掉或格式不對，先用 <a href="../ep-012-claude-json/">JSON 收件檢查台</a>驗收，再拿來抽查。</p>
+    <p><b>跟第 013 集串</b>：<a href="../ep-013-paywall-expert/">漲價判決台</a>講過，邊看邊停容易喊錯。這裡也一樣：先決定改幾題，不要看到喜歡的分數就停。</p></div></details>
+  <details data-section="sources" id="sources"><summary><b>來源</b><span>19 筆，沒寫日期的都在 2027-01-01 讀取</span></summary><div class="body"><ol class="src"><li><a href="https://github.com/Ade-Adeleke/judge-checker">judge-checker 原始碼、說明與 LICENSE（commit 92af920）</a></li><li><a href="https://api.github.com/repos/Ade-Adeleke/judge-checker">GitHub API：建立日與星數</a></li><li><a href="https://github.com/Ade-Adeleke/judge-checker/blob/main/docs/methods.md">judge-checker：算法說明</a></li><li><a href="https://arxiv.org/abs/2511.21140">Lee 等人：How to Correctly Report LLM-as-a-Judge Evaluations（2025-11-26）</a></li><li><a href="https://github.com/wangcunxiang/QA-Eval">EVOUNA 資料集（QA-Eval）</a></li><li><a href="https://arxiv.org/abs/2305.12421">Evaluating Open-QA Evaluation 論文</a></li><li><a href="https://huggingface.co/Qwen/Qwen3.5-2B">Qwen3.5-2B 模型卡</a></li><li><a href="https://github.com/ggml-org/llama.cpp">llama.cpp（MIT）</a></li><li><a href="https://github.com/promptfoo/promptfoo/issues/13492">promptfoo 的討論：不要只看整體一致率（2026-12-23）</a></li><li><a href="https://github.com/Ade-Adeleke/judge-checker/issues/104">judge-checker 的討論：照組別分開看（2026-12-29）</a></li><li><a href="https://github.com/Ade-Adeleke/judge-checker/issues/57">judge-checker 的討論：還要標幾題（2026-12-23）</a></li><li><a href="https://news.ycombinator.com/item?id=49981222">Hacker News 留言：自己量評審抓錯率（2026-10-06）</a></li><li><a href="https://dev.to/maya_andersson_dev/calibration-set-size-for-llm-as-judge-when-50-traces-is-enough-and-when-200-is-mandatory-d1d">DEV：要標 50 題還是 200 題（2026-06-04）</a></li><li><a href="https://hamel.dev/blog/posts/llm-judge/">Hamel Husain：AI 評審完整指南（2026-09-01 更新）</a></li><li><a href="https://docs.langchain.com/langsmith/improve-judge-evaluator-feedback">LangSmith：Align Evaluator 文件</a></li><li><a href="https://www.langchain.com/pricing">LangSmith 價目</a></li><li><a href="https://www.promptfoo.dev/docs/guides/llm-as-a-judge/">promptfoo：AI 評審指南</a></li><li><a href="https://www.braintrust.dev/pricing">Braintrust 價目</a></li><li><a href="https://slidehelper.com">配色：參考 SlideHelper 配色第 118 組</a></li></ol></div></details>
+</section>
+
+<footer class="wrap">
+  <p class="folio"><span><i>015</i>AI 探索誌｜judge-checker</span><span>每集打開一個黑盒子</span></p>
+  <p>本集由 Claude 自動選題、研究、實作，製作於 2027-01-01。</p>
+  <p><a href="https://github.com/risibility0822/ai-explorer/edit/main/feedback.md">幫這集評分或許願（feedback.md）</a>　<a href="../">回到AI 探索誌首頁</a></p>
+</footer>
+<script src="engine.js"></script>
+<script src="examples.js"></script>
+<script src="app.js"></script>
+<script>{document.querySelectorAll('.copybtn').forEach((b)=>{b.onclick=async()=>{try{await navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent);b.textContent='已複製'}catch{b.textContent='請手動選取'}}})}</script>
+</body>
+</html>

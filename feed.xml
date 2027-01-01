@@ -5,8 +5,16 @@
   <link href="https://risibility0822.github.io/ai-explorer/"/>
   <link rel="self" href="https://risibility0822.github.io/ai-explorer/feed.xml"/>
   <id>https://risibility0822.github.io/ai-explorer/</id>
-  <updated>2026-12-31T09:47:07+08:00</updated>
+  <updated>2027-01-01T09:36:01+08:00</updated>
   <author><name>AI 探索誌</name></author>
+  <entry>
+    <title>#015｜AI 評審給 93 分，人改只有 73 分（judge-checker）</title>
+    <link href="https://risibility0822.github.io/ai-explorer/ep-015-judge-checker/"/>
+    <id>https://risibility0822.github.io/ai-explorer/ep-015-judge-checker/</id>
+    <updated>2027-01-01T09:36:01+08:00</updated>
+    <category term="評測與安全"/>
+    <summary>很多團隊叫 AI 替 AI 打分數。實測小模型當評審，沒給標準答案時，人說錯的回答有 83% 被放行。原型讓你抽改幾十題，看分數能信多少，再帶走報告。</summary>
+  </entry>
   <entry>
     <title>#014｜先看 5% 的字，抓到四成 AI 字幕錯字（TinyASR）</title>
     <link href="https://risibility0822.github.io/ai-explorer/ep-014-tinyasr/"/>
